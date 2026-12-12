@@ -1,0 +1,50 @@
+name: sync-rules
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync-rules
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e Sources/Packaging
+      - name: Cache upstream HTTP
+        uses: actions/cache@v4
+        with:
+          path: .cache/http
+          key: http-${{ hashFiles('Sources/Config/sources.yaml', 'Sources/Packaging/pyproject.toml') }}
+          restore-keys: http-
+      - name: Test
+        run: python -m unittest discover -s Sources/Tests -v
+      - name: Build rules
+        run: python -m Sources.Core
+      - name: Audit rules
+        run: python -m Sources.Core.audit --dist Dist --strict
+      - name: Mirror plugins
+        run: python -m Sources.Core.plugins --base-url "https://raw.githubusercontent.com/${{ github.repository }}/main"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Dist Plugins
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "chore: sync rules and plugins"
+          git push

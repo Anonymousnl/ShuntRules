@@ -1,0 +1,3462 @@
+{
+  "schema": 2,
+  "generated_at": "2026-12-12T16:42:49+08:00",
+  "categories": [
+    {
+      "name": "Speedtest",
+      "policy": "DIRECT",
+      "Loon": 3564,
+      "local_rules": 0,
+      "Mihomo": 3564
+    },
+    {
+      "name": "AppleIntelligence",
+      "policy": "AI专用策略",
+      "Loon": 38,
+      "local_rules": 0,
+      "Mihomo": 38
+    },
+    {
+      "name": "AppleCDN",
+      "policy": "DIRECT",
+      "Loon": 159,
+      "local_rules": 0,
+      "Mihomo": 159
+    },
+    {
+      "name": "AppleCN",
+      "policy": "DIRECT",
+      "Loon": 167,
+      "local_rules": 0,
+      "Mihomo": 167
+    },
+    {
+      "name": "AppleService",
+      "policy": "DIRECT",
+      "Loon": 1690,
+      "local_rules": 5,
+      "Mihomo": 1658
+    },
+    {
+      "name": "AppleMedia",
+      "policy": "美国时延优选",
+      "Loon": 50,
+      "local_rules": 0,
+      "Mihomo": 50
+    },
+    {
+      "name": "Download",
+      "policy": "DIRECT",
+      "Loon": 2135,
+      "local_rules": 0,
+      "Mihomo": 2134
+    },
+    {
+      "name": "DownloadCDN",
+      "policy": "DIRECT",
+      "Loon": 12,
+      "local_rules": 12,
+      "Mihomo": 12
+    },
+    {
+      "name": "Game",
+      "policy": "香港时延优选",
+      "Loon": 605,
+      "local_rules": 3,
+      "Mihomo": 605
+    },
+    {
+      "name": "MicrosoftCDN",
+      "policy": "DIRECT",
+      "Loon": 49,
+      "local_rules": 0,
+      "Mihomo": 47
+    },
+    {
+      "name": "AI",
+      "policy": "AI专用策略",
+      "Loon": 1045,
+      "local_rules": 1,
+      "Mihomo": 1044
+    },
+    {
+      "name": "Microsoft",
+      "policy": "DIRECT",
+      "Loon": 685,
+      "local_rules": 0,
+      "Mihomo": 687
+    },
+    {
+      "name": "Google",
+      "policy": "兜底后备策略",
+      "Loon": 23,
+      "local_rules": 0,
+      "Mihomo": 23
+    },
+    {
+      "name": "Instagram",
+      "policy": "美国时延优选",
+      "Loon": 4,
+      "local_rules": 0,
+      "Mihomo": 4
+    },
+    {
+      "name": "Twitter",
+      "policy": "兜底后备策略",
+      "Loon": 35,
+      "local_rules": 0,
+      "Mihomo": 35
+    },
+    {
+      "name": "Facebook",
+      "policy": "美国时延优选",
+      "Loon": 585,
+      "local_rules": 0,
+      "Mihomo": 585
+    },
+    {
+      "name": "Reddit",
+      "policy": "兜底后备策略",
+      "Loon": 8,
+      "local_rules": 0,
+      "Mihomo": 8
+    },
+    {
+      "name": "Telegram",
+      "policy": "兜底后备策略",
+      "Loon": 59,
+      "local_rules": 0,
+      "Mihomo": 59
+    },
+    {
+      "name": "TikTok",
+      "policy": "美国时延优选",
+      "Loon": 47,
+      "local_rules": 0,
+      "Mihomo": 46
+    },
+    {
+      "name": "YouTube",
+      "policy": "美国时延优选",
+      "Loon": 14,
+      "local_rules": 0,
+      "Mihomo": 14
+    },
+    {
+      "name": "Netflix",
+      "policy": "美国时延优选",
+      "Loon": 499,
+      "local_rules": 0,
+      "Mihomo": 499
+    },
+    {
+      "name": "Disney",
+      "policy": "美国时延优选",
+      "Loon": 172,
+      "local_rules": 0,
+      "Mihomo": 174
+    },
+    {
+      "name": "HBOMax",
+      "policy": "美国时延优选",
+      "Loon": 20,
+      "local_rules": 0,
+      "Mihomo": 20
+    },
+    {
+      "name": "PrimeVideo",
+      "policy": "美国时延优选",
+      "Loon": 29,
+      "local_rules": 0,
+      "Mihomo": 28
+    },
+    {
+      "name": "Spotify",
+      "policy": "美国时延优选",
+      "Loon": 31,
+      "local_rules": 0,
+      "Mihomo": 31
+    },
+    {
+      "name": "Emby",
+      "policy": "兜底后备策略",
+      "Loon": 195,
+      "local_rules": 0,
+      "Mihomo": 195
+    },
+    {
+      "name": "Porn",
+      "policy": "兜底后备策略",
+      "Loon": 26,
+      "local_rules": 0,
+      "Mihomo": 26
+    },
+    {
+      "name": "GitHub",
+      "policy": "兜底后备策略",
+      "Loon": 37,
+      "local_rules": 0,
+      "Mihomo": 37
+    },
+    {
+      "name": "Notion",
+      "policy": "兜底后备策略",
+      "Loon": 6,
+      "local_rules": 0,
+      "Mihomo": 6
+    },
+    {
+      "name": "Crypto",
+      "policy": "新国时延优选",
+      "Loon": 54,
+      "local_rules": 0,
+      "Mihomo": 54
+    },
+    {
+      "name": "PayPal",
+      "policy": "美国时延优选",
+      "Loon": 236,
+      "local_rules": 0,
+      "Mihomo": 235
+    },
+    {
+      "name": "StreamUS",
+      "policy": "美国时延优选",
+      "Loon": 195,
+      "local_rules": 0,
+      "Mihomo": 187
+    },
+    {
+      "name": "StreamEU",
+      "policy": "英国时延优选",
+      "Loon": 128,
+      "local_rules": 1,
+      "Mihomo": 119
+    },
+    {
+      "name": "StreamJP",
+      "policy": "日本时延优选",
+      "Loon": 71,
+      "local_rules": 0,
+      "Mihomo": 68
+    },
+    {
+      "name": "StreamKR",
+      "policy": "韩国时延优选",
+      "Loon": 23,
+      "local_rules": 18,
+      "Mihomo": 22
+    },
+    {
+      "name": "StreamSG",
+      "policy": "新国时延优选",
+      "Loon": 31,
+      "local_rules": 12,
+      "Mihomo": 30
+    },
+    {
+      "name": "StreamHK",
+      "policy": "香港时延优选",
+      "Loon": 73,
+      "local_rules": 0,
+      "Mihomo": 70
+    },
+    {
+      "name": "StreamTW",
+      "policy": "台湾时延优选",
+      "Loon": 40,
+      "local_rules": 0,
+      "Mihomo": 35
+    },
+    {
+      "name": "StreamOther",
+      "policy": "兜底后备策略",
+      "Loon": 354,
+      "local_rules": 0,
+      "Mihomo": 305
+    },
+    {
+      "name": "Lan",
+      "policy": "DIRECT",
+      "Loon": 91,
+      "local_rules": 0,
+      "Mihomo": 91
+    },
+    {
+      "name": "China",
+      "policy": "DIRECT",
+      "Loon": 33502,
+      "local_rules": 21,
+      "Mihomo": 33500
+    },
+    {
+      "name": "Direct",
+      "policy": "DIRECT",
+      "Loon": 253,
+      "local_rules": 0,
+      "Mihomo": 252
+    },
+    {
+      "name": "CDN",
+      "policy": "兜底后备策略",
+      "Loon": 4846,
+      "local_rules": 0,
+      "Mihomo": 4850
+    },
+    {
+      "name": "Global",
+      "policy": "兜底后备策略",
+      "Loon": 19451,
+      "local_rules": 0,
+      "Mihomo": 19427
+    }
+  ],
+  "extras": [
+    {
+      "name": "GeoCN",
+      "policy": "DIRECT",
+      "Loon": 1,
+      "local_rules": 0,
+      "Mihomo": 1
+    }
+  ],
+  "order": [
+    "Lan",
+    "Speedtest",
+    "Download",
+    "AppleIntelligence",
+    "AppleMedia",
+    "AppleCDN",
+    "AppleCN",
+    "AppleService",
+    "StreamEU",
+    "StreamSG",
+    "Crypto",
+    "Game",
+    "MicrosoftCDN",
+    "AI",
+    "YouTube",
+    "GitHub",
+    "Notion",
+    "Telegram",
+    "Instagram",
+    "Facebook",
+    "Twitter",
+    "Reddit",
+    "TikTok",
+    "StreamJP",
+    "StreamKR",
+    "StreamHK",
+    "StreamTW",
+    "StreamUS",
+    "Netflix",
+    "Disney",
+    "HBOMax",
+    "PrimeVideo",
+    "Spotify",
+    "Microsoft",
+    "Emby",
+    "Porn",
+    "DownloadCDN",
+    "China",
+    "PayPal",
+    "Direct",
+    "Google",
+    "StreamOther",
+    "CDN",
+    "GeoCN",
+    "Global"
+  ],
+  "totals": {
+    "Loon": 71337,
+    "Mihomo": 71200
+  },
+  "grand_totals": {
+    "Loon": 71338,
+    "Mihomo": 71201
+  },
+  "source_count": 234,
+  "source_counts": {
+    "sukka_domain:speedtest": {
+      "Loon": 3566,
+      "Mihomo": 3566
+    },
+    "sukka:apple_intelligence": {
+      "Loon": 6,
+      "Mihomo": 6
+    },
+    "Siri3": {
+      "Loon": 32,
+      "Mihomo": 32
+    },
+    "AppleFlow": {
+      "Loon": 38,
+      "Mihomo": 38
+    },
+    "sukka_domain:apple_cdn": {
+      "Loon": 160,
+      "Mihomo": 160
+    },
+    "repcz:AppleCN": {
+      "Loon": 167,
+      "Mihomo": 167
+    },
+    "sukka:apple_cn": {
+      "Loon": 10,
+      "Mihomo": 10
+    },
+    "repcz:Apple": {
+      "Loon": 67,
+      "Mihomo": 44
+    },
+    "repcz:AppleProxy": {
+      "Loon": 36,
+      "Mihomo": 37
+    },
+    "repcz:AppleServers": {
+      "Loon": 17,
+      "Mihomo": 25
+    },
+    "repcz:APNs": {
+      "Loon": 11,
+      "Mihomo": 11
+    },
+    "repcz:FitnessPlus": {
+      "Loon": 2,
+      "Mihomo": 2
+    },
+    "moli:APNs": {
+      "Loon": 11,
+      "Mihomo": 11
+    },
+    "moli:AppStore": {
+      "Loon": 2,
+      "Mihomo": 2
+    },
+    "moli:Apple": {
+      "Loon": 67,
+      "Mihomo": 44
+    },
+    "moli:AppleID": {
+      "Loon": 4,
+      "Mihomo": 4
+    },
+    "moli:AppleProxy": {
+      "Loon": 44,
+      "Mihomo": 40
+    },
+    "moli:TestFlight": {
+      "Loon": 3,
+      "Mihomo": 3
+    },
+    "wool:AppleAll": {
+      "Loon": 1613,
+      "Mihomo": 1590
+    },
+    "sukka:apple_services": {
+      "Loon": 26,
+      "Mihomo": 26
+    },
+    "repcz:AppleMedia": {
+      "Loon": 52,
+      "Mihomo": 52
+    },
+    "repcz:DownloadCDN_CN": {
+      "Loon": 17,
+      "Mihomo": 17
+    },
+    "repcz:DownloadCDN_Global": {
+      "Loon": 176,
+      "Mihomo": 176
+    },
+    "moli:DownloadCDN_CN": {
+      "Loon": 17,
+      "Mihomo": 17
+    },
+    "moli:DownloadCDN_Global": {
+      "Loon": 176,
+      "Mihomo": 176
+    },
+    "moli:Update": {
+      "Loon": 9,
+      "Mihomo": 9
+    },
+    "wool:apple_update": {
+      "Loon": 9,
+      "Mihomo": 9
+    },
+    "sukka:download": {
+      "Loon": 11,
+      "Mihomo": 10
+    },
+    "sukka_domain:download": {
+      "Loon": 1972,
+      "Mihomo": 1972
+    },
+    "repcz:Blizzard": {
+      "Loon": 39,
+      "Mihomo": 39
+    },
+    "repcz:EA": {
+      "Loon": 168,
+      "Mihomo": 168
+    },
+    "repcz:Epic": {
+      "Loon": 15,
+      "Mihomo": 15
+    },
+    "repcz:Game": {
+      "Loon": 547,
+      "Mihomo": 547
+    },
+    "repcz:Nintendo": {
+      "Loon": 124,
+      "Mihomo": 124
+    },
+    "repcz:Steam": {
+      "Loon": 20,
+      "Mihomo": 20
+    },
+    "repcz:UBI": {
+      "Loon": 6,
+      "Mihomo": 6
+    },
+    "repcz:Xbox": {
+      "Loon": 36,
+      "Mihomo": 36
+    },
+    "moli:Epic": {
+      "Loon": 15,
+      "Mihomo": 15
+    },
+    "moli:Game": {
+      "Loon": 612,
+      "Mihomo": 612
+    },
+    "moli:Steam": {
+      "Loon": 69,
+      "Mihomo": 69
+    },
+    "sukka:microsoft_cdn": {
+      "Loon": 50,
+      "Mihomo": 48
+    },
+    "repcz:AI": {
+      "Loon": 61,
+      "Mihomo": 60
+    },
+    "repcz:Claude": {
+      "Loon": 2,
+      "Mihomo": 2
+    },
+    "repcz:OpenAI": {
+      "Loon": 17,
+      "Mihomo": 17
+    },
+    "repcz:xAI": {
+      "Loon": 2,
+      "Mihomo": 2
+    },
+    "moli:AI": {
+      "Loon": 61,
+      "Mihomo": 60
+    },
+    "moli:Claude": {
+      "Loon": 3,
+      "Mihomo": 3
+    },
+    "moli:Gemini": {
+      "Loon": 13,
+      "Mihomo": 13
+    },
+    "moli:OpenAI": {
+      "Loon": 35,
+      "Mihomo": 35
+    },
+    "wool:AI": {
+      "Loon": 126,
+      "Mihomo": 126
+    },
+    "wool:OpenAI": {
+      "Loon": 32,
+      "Mihomo": 32
+    },
+    "wool:Talkatone": {
+      "Loon": 6,
+      "Mihomo": 6
+    },
+    "sukka:ai": {
+      "Loon": 61,
+      "Mihomo": 60
+    },
+    "sukka_ip:ai": {
+      "Loon": 855,
+      "Mihomo": 855
+    },
+    "kelee:Civitai": {
+      "Loon": 1,
+      "Mihomo": 1
+    },
+    "repcz:Microsoft": {
+      "Loon": 669,
+      "Mihomo": 669
+    },
+    "repcz:OneDrive": {
+      "Loon": 15,
+      "Mihomo": 17
+    },
+    "moli:Bing": {
+      "Loon": 9,
+      "Mihomo": 9
+    },
+    "moli:Microsoft": {
+      "Loon": 79,
+      "Mihomo": 79
+    },
+    "moli:OneDrive": {
+      "Loon": 15,
+      "Mihomo": 17
+    },
+    "moli:VSCode": {
+      "Loon": 3,
+      "Mihomo": 3
+    },
+    "sukka:microsoft": {
+      "Loon": 84,
+      "Mihomo": 84
+    },
+    "repcz:Google": {
+      "Loon": 25,
+      "Mihomo": 25
+    },
+    "moli:Google": {
+      "Loon": 25,
+      "Mihomo": 25
+    },
+    "repcz:Instagram": {
+      "Loon": 4,
+      "Mihomo": 4
+    },
+    "moli:Instagram": {
+      "Loon": 4,
+      "Mihomo": 4
+    },
+    "repcz:Twitter": {
+      "Loon": 34,
+      "Mihomo": 34
+    },
+    "moli:Twitter": {
+      "Loon": 33,
+      "Mihomo": 33
+    },
+    "wool:Twitter": {
+      "Loon": 26,
+      "Mihomo": 26
+    },
+    "repcz:Facebook": {
+      "Loon": 580,
+      "Mihomo": 580
+    },
+    "moli:Facebook": {
+      "Loon": 570,
+      "Mihomo": 570
+    },
+    "wool:Facebook": {
+      "Loon": 546,
+      "Mihomo": 546
+    },
+    "repcz:Reddit": {
+      "Loon": 8,
+      "Mihomo": 8
+    },
+    "repcz:Telegram": {
+      "Loon": 51,
+      "Mihomo": 51
+    },
+    "repcz:Telegram_NoIP": {
+      "Loon": 30,
+      "Mihomo": 30
+    },
+    "moli:Telegram": {
+      "Loon": 51,
+      "Mihomo": 51
+    },
+    "sukka_ip:telegram": {
+      "Loon": 15,
+      "Mihomo": 15
+    },
+    "sukka_ip:telegram_asn": {
+      "Loon": 6,
+      "Mihomo": 6
+    },
+    "repcz:TikTok": {
+      "Loon": 83,
+      "Mihomo": 83
+    },
+    "wool:TikTok": {
+      "Loon": 15,
+      "Mihomo": 14
+    },
+    "repcz:YouTube": {
+      "Loon": 14,
+      "Mihomo": 14
+    },
+    "moli:YouTube": {
+      "Loon": 14,
+      "Mihomo": 14
+    },
+    "repcz:Netflix": {
+      "Loon": 498,
+      "Mihomo": 498
+    },
+    "moli:Netflix": {
+      "Loon": 40,
+      "Mihomo": 40
+    },
+    "repcz:Disney": {
+      "Loon": 173,
+      "Mihomo": 175
+    },
+    "moli:Disney": {
+      "Loon": 172,
+      "Mihomo": 174
+    },
+    "repcz:HBO": {
+      "Loon": 51,
+      "Mihomo": 50
+    },
+    "moli:HBO": {
+      "Loon": 47,
+      "Mihomo": 48
+    },
+    "kelee:HBO": {
+      "Loon": 49,
+      "Mihomo": 47
+    },
+    "kelee:HBOUSA": {
+      "Loon": 12,
+      "Mihomo": 11
+    },
+    "repcz:PrimeVideo": {
+      "Loon": 27,
+      "Mihomo": 26
+    },
+    "moli:PrimeVideo": {
+      "Loon": 16,
+      "Mihomo": 16
+    },
+    "repcz:Spotify": {
+      "Loon": 20,
+      "Mihomo": 20
+    },
+    "moli:Spotify": {
+      "Loon": 29,
+      "Mihomo": 30
+    },
+    "repcz:Emby": {
+      "Loon": 195,
+      "Mihomo": 195
+    },
+    "repcz:Porn": {
+      "Loon": 26,
+      "Mihomo": 26
+    },
+    "repcz:Github": {
+      "Loon": 6,
+      "Mihomo": 6
+    },
+    "moli:GitHub": {
+      "Loon": 31,
+      "Mihomo": 31
+    },
+    "moli:GitLab": {
+      "Loon": 6,
+      "Mihomo": 6
+    },
+    "moli:Notion": {
+      "Loon": 6,
+      "Mihomo": 6
+    },
+    "kelee:Notion": {
+      "Loon": 6,
+      "Mihomo": 6
+    },
+    "repcz:Crypto": {
+      "Loon": 36,
+      "Mihomo": 36
+    },
+    "repcz:TronLink": {
+      "Loon": 6,
+      "Mihomo": 6
+    },
+    "wool:Binance": {
+      "Loon": 13,
+      "Mihomo": 13
+    },
+    "wool:OKX": {
+      "Loon": 3,
+      "Mihomo": 3
+    },
+    "repcz:PayPal": {
+      "Loon": 247,
+      "Mihomo": 246
+    },
+    "moli:PayPal": {
+      "Loon": 248,
+      "Mihomo": 247
+    },
+    "sukka:stream_us": {
+      "Loon": 53,
+      "Mihomo": 44
+    },
+    "sukka_ip:stream": {
+      "Loon": 20,
+      "Mihomo": 20
+    },
+    "kelee:Hulu": {
+      "Loon": 58,
+      "Mihomo": 58
+    },
+    "kelee:NBC": {
+      "Loon": 22,
+      "Mihomo": 22
+    },
+    "kelee:PBS": {
+      "Loon": 2,
+      "Mihomo": 1
+    },
+    "kelee:Peacock": {
+      "Loon": 2,
+      "Mihomo": 1
+    },
+    "kelee:CWSeed": {
+      "Loon": 5,
+      "Mihomo": 5
+    },
+    "kelee:ParamountPlus": {
+      "Loon": 10,
+      "Mihomo": 9
+    },
+    "kelee:DiscoveryPlus": {
+      "Loon": 17,
+      "Mihomo": 15
+    },
+    "kelee:ATTWatchTV": {
+      "Loon": 6,
+      "Mihomo": 6
+    },
+    "kelee:Sling": {
+      "Loon": 5,
+      "Mihomo": 5
+    },
+    "kelee:FuboTV": {
+      "Loon": 2,
+      "Mihomo": 2
+    },
+    "kelee:Twitch": {
+      "Loon": 21,
+      "Mihomo": 21
+    },
+    "kelee:Vimeo": {
+      "Loon": 16,
+      "Mihomo": 16
+    },
+    "sukka:stream_eu": {
+      "Loon": 11,
+      "Mihomo": 9
+    },
+    "kelee:BBC": {
+      "Loon": 29,
+      "Mihomo": 28
+    },
+    "kelee:ITV": {
+      "Loon": 4,
+      "Mihomo": 3
+    },
+    "kelee:All4": {
+      "Loon": 3,
+      "Mihomo": 2
+    },
+    "kelee:My5": {
+      "Loon": 4,
+      "Mihomo": 3
+    },
+    "kelee:BritboxUK": {
+      "Loon": 8,
+      "Mihomo": 8
+    },
+    "kelee:SkyGO": {
+      "Loon": 16,
+      "Mihomo": 16
+    },
+    "kelee:Dailymotion": {
+      "Loon": 5,
+      "Mihomo": 5
+    },
+    "kelee:Deezer": {
+      "Loon": 3,
+      "Mihomo": 2
+    },
+    "kelee:SoundCloud": {
+      "Loon": 4,
+      "Mihomo": 3
+    },
+    "kelee:TIDAL": {
+      "Loon": 6,
+      "Mihomo": 4
+    },
+    "kelee:LastFM": {
+      "Loon": 31,
+      "Mihomo": 31
+    },
+    "kelee:DAZN": {
+      "Loon": 19,
+      "Mihomo": 18
+    },
+    "sukka:stream_jp": {
+      "Loon": 28,
+      "Mihomo": 26
+    },
+    "kelee:Abema": {
+      "Loon": 20,
+      "Mihomo": 20
+    },
+    "kelee:AbemaTV": {
+      "Loon": 24,
+      "Mihomo": 23
+    },
+    "kelee:DMM": {
+      "Loon": 20,
+      "Mihomo": 20
+    },
+    "kelee:Niconico": {
+      "Loon": 10,
+      "Mihomo": 9
+    },
+    "kelee:TVer": {
+      "Loon": 7,
+      "Mihomo": 6
+    },
+    "kelee:HuluJP": {
+      "Loon": 5,
+      "Mihomo": 5
+    },
+    "sukka:stream_kr": {
+      "Loon": 4,
+      "Mihomo": 3
+    },
+    "blackmatrix7:PandoraTV": {
+      "Loon": 2,
+      "Mihomo": 2
+    },
+    "kelee:MeWatch": {
+      "Loon": 1,
+      "Mihomo": 1
+    },
+    "kelee:HBOAsia": {
+      "Loon": 20,
+      "Mihomo": 19
+    },
+    "blackmatrix7:MeWatch": {
+      "Loon": 1,
+      "Mihomo": 1
+    },
+    "sukka:stream_hk": {
+      "Loon": 37,
+      "Mihomo": 35
+    },
+    "kelee:NowE": {
+      "Loon": 2,
+      "Mihomo": 2
+    },
+    "kelee:ViuTV": {
+      "Loon": 9,
+      "Mihomo": 8
+    },
+    "kelee:PCCW": {
+      "Loon": 25,
+      "Mihomo": 25
+    },
+    "kelee:RTHK": {
+      "Loon": 13,
+      "Mihomo": 13
+    },
+    "kelee:CableTV": {
+      "Loon": 2,
+      "Mihomo": 2
+    },
+    "kelee:HKOpenTV": {
+      "Loon": 2,
+      "Mihomo": 2
+    },
+    "kelee:EncoreTVB": {
+      "Loon": 6,
+      "Mihomo": 5
+    },
+    "repcz:Bahamut": {
+      "Loon": 5,
+      "Mihomo": 5
+    },
+    "sukka:stream_tw": {
+      "Loon": 39,
+      "Mihomo": 35
+    },
+    "kelee:KKBOX": {
+      "Loon": 9,
+      "Mihomo": 9
+    },
+    "kelee:LineTV": {
+      "Loon": 9,
+      "Mihomo": 8
+    },
+    "kelee:LiTV": {
+      "Loon": 2,
+      "Mihomo": 2
+    },
+    "sukka:stream": {
+      "Loon": 336,
+      "Mihomo": 287
+    },
+    "repcz:Lan": {
+      "Loon": 14,
+      "Mihomo": 14
+    },
+    "moli:Lan": {
+      "Loon": 37,
+      "Mihomo": 37
+    },
+    "wool:LAN": {
+      "Loon": 9,
+      "Mihomo": 9
+    },
+    "sukka:lan": {
+      "Loon": 50,
+      "Mihomo": 50
+    },
+    "sukka_ip:lan": {
+      "Loon": 12,
+      "Mihomo": 12
+    },
+    "repcz:ChinaASN": {
+      "Loon": 5076,
+      "Mihomo": 5076
+    },
+    "repcz:ChinaDomain": {
+      "Loon": 13252,
+      "Mihomo": 13252
+    },
+    "repcz:ChinaIP": {
+      "Loon": 5153,
+      "Mihomo": 5153
+    },
+    "repcz:Bilibili": {
+      "Loon": 21,
+      "Mihomo": 21
+    },
+    "repcz:WeChat": {
+      "Loon": 341,
+      "Mihomo": 339
+    },
+    "moli:ChinaASN": {
+      "Loon": 5076,
+      "Mihomo": 5076
+    },
+    "moli:ChinaDomain": {
+      "Loon": 879,
+      "Mihomo": 876
+    },
+    "moli:DouYin": {
+      "Loon": 13,
+      "Mihomo": 13
+    },
+    "moli:Tencent": {
+      "Loon": 2518,
+      "Mihomo": 2518
+    },
+    "moli:WeChat": {
+      "Loon": 341,
+      "Mihomo": 339
+    },
+    "moli:Bilibili": {
+      "Loon": 21,
+      "Mihomo": 21
+    },
+    "moli:AutoBilibili": {
+      "Loon": 12,
+      "Mihomo": 12
+    },
+    "wool:Douyin": {
+      "Loon": 2,
+      "Mihomo": 2
+    },
+    "wool:GeoIP_CN": {
+      "Loon": 1,
+      "Mihomo": 1
+    },
+    "wool:HonorOfKings": {
+      "Loon": 6,
+      "Mihomo": 6
+    },
+    "wool:KuaiShou": {
+      "Loon": 2,
+      "Mihomo": 2
+    },
+    "wool:RedBook": {
+      "Loon": 1,
+      "Mihomo": 1
+    },
+    "wool:Soul": {
+      "Loon": 30,
+      "Mihomo": 30
+    },
+    "wool:TencentVideo": {
+      "Loon": 26,
+      "Mihomo": 26
+    },
+    "sukka:domestic": {
+      "Loon": 879,
+      "Mihomo": 876
+    },
+    "sukka:domestic_cdn": {
+      "Loon": 47,
+      "Mihomo": 47
+    },
+    "sukka_ip:domestic": {
+      "Loon": 3,
+      "Mihomo": 3
+    },
+    "sukka_ip:china_ip": {
+      "Loon": 3864,
+      "Mihomo": 3864
+    },
+    "sukka_ip:china_ip_ipv6": {
+      "Loon": 1291,
+      "Mihomo": 1291
+    },
+    "wool_asn:ASN-CN": {
+      "Loon": 5139,
+      "Mihomo": 5139
+    },
+    "v2fly:geolocation-cn": {
+      "Loon": 9646,
+      "Mihomo": 9649
+    },
+    "repcz:Direct": {
+      "Loon": 34,
+      "Mihomo": 34
+    },
+    "sukka:direct": {
+      "Loon": 220,
+      "Mihomo": 219
+    },
+    "repcz:CDN": {
+      "Loon": 4783,
+      "Mihomo": 4726
+    },
+    "repcz:Cloudflare": {
+      "Loon": 30,
+      "Mihomo": 30
+    },
+    "moli:CDN": {
+      "Loon": 86,
+      "Mihomo": 86
+    },
+    "moli:Cloudflare": {
+      "Loon": 65,
+      "Mihomo": 65
+    },
+    "sukka:cdn": {
+      "Loon": 86,
+      "Mihomo": 86
+    },
+    "sukka_ip:cdn": {
+      "Loon": 4,
+      "Mihomo": 4
+    },
+    "sukka_domain:cdn": {
+      "Loon": 4704,
+      "Mihomo": 4704
+    },
+    "repcz:FILTER_REGION": {
+      "Loon": 1,
+      "Mihomo": 1
+    },
+    "repcz:Oracle": {
+      "Loon": 25,
+      "Mihomo": 25
+    },
+    "repcz:Prevent_DNS_Leaks": {
+      "Loon": 22,
+      "Mihomo": 22
+    },
+    "repcz:Proxy": {
+      "Loon": 17453,
+      "Mihomo": 17466
+    },
+    "repcz:ProxyGFW": {
+      "Loon": 7958,
+      "Mihomo": 7957
+    },
+    "repcz:ProxyMedia": {
+      "Loon": 321,
+      "Mihomo": 286
+    },
+    "repcz:Talkatone": {
+      "Loon": 16,
+      "Mihomo": 16
+    },
+    "repcz:Trust": {
+      "Loon": 13,
+      "Mihomo": 13
+    },
+    "moli:Oracle": {
+      "Loon": 25,
+      "Mihomo": 25
+    },
+    "moli:ProxyGFW": {
+      "Loon": 7601,
+      "Mihomo": 7601
+    },
+    "moli:Taida": {
+      "Loon": 51,
+      "Mihomo": 51
+    },
+    "moli:TeamViewer": {
+      "Loon": 8,
+      "Mihomo": 8
+    },
+    "moli:Trendmicro": {
+      "Loon": 4,
+      "Mihomo": 4
+    },
+    "sukka:global": {
+      "Loon": 1279,
+      "Mihomo": 1278
+    },
+    "kelee:Atlassian": {
+      "Loon": 5,
+      "Mihomo": 5
+    },
+    "kelee:Discord": {
+      "Loon": 29,
+      "Mihomo": 29
+    },
+    "kelee:Docker": {
+      "Loon": 7,
+      "Mihomo": 7
+    },
+    "kelee:eBay": {
+      "Loon": 44,
+      "Mihomo": 44
+    },
+    "kelee:Figma": {
+      "Loon": 1,
+      "Mihomo": 1
+    },
+    "kelee:GitLab": {
+      "Loon": 6,
+      "Mihomo": 6
+    },
+    "kelee:Hkgolden": {
+      "Loon": 2,
+      "Mihomo": 2
+    },
+    "kelee:Imgur": {
+      "Loon": 2,
+      "Mihomo": 2
+    },
+    "kelee:Jetbrains": {
+      "Loon": 14,
+      "Mihomo": 14
+    },
+    "kelee:KakaoTalk": {
+      "Loon": 15,
+      "Mihomo": 15
+    },
+    "kelee:Line": {
+      "Loon": 24,
+      "Mihomo": 24
+    },
+    "kelee:LinkedIn": {
+      "Loon": 12,
+      "Mihomo": 12
+    },
+    "kelee:Naver": {
+      "Loon": 60,
+      "Mihomo": 59
+    },
+    "kelee:PChome": {
+      "Loon": 5,
+      "Mihomo": 5
+    },
+    "kelee:Pixnet": {
+      "Loon": 9,
+      "Mihomo": 9
+    },
+    "kelee:Rakuten": {
+      "Loon": 18,
+      "Mihomo": 18
+    },
+    "kelee:Slack": {
+      "Loon": 11,
+      "Mihomo": 11
+    },
+    "kelee:Snap": {
+      "Loon": 6,
+      "Mihomo": 6
+    },
+    "kelee:SourceForge": {
+      "Loon": 4,
+      "Mihomo": 4
+    },
+    "kelee:Stackexchange": {
+      "Loon": 20,
+      "Mihomo": 20
+    }
+  },
+  "sources": [
+    {
+      "label": "sukka_domain:speedtest",
+      "provider": "sukka_domain",
+      "name": "speedtest",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/domainset/speedtest.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/domainset/speedtest.conf",
+      "loon_format": "domainset",
+      "mihomo_format": "domainset"
+    },
+    {
+      "label": "sukka:apple_intelligence",
+      "provider": "sukka",
+      "name": "apple_intelligence",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/apple_intelligence.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/apple_intelligence.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "Siri3",
+      "provider": "inline",
+      "name": "Siri3",
+      "loon": "https://raw.githubusercontent.com/byx020119/Shadowrocket-Siri/main/lists/siri3.list",
+      "mihomo": "https://raw.githubusercontent.com/byx020119/Shadowrocket-Siri/main/lists/siri3.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "AppleFlow",
+      "provider": "inline",
+      "name": "AppleFlow",
+      "loon": "https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/surge/Apple-AI-All.list",
+      "mihomo": "https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/clash/Apple-AI-All.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "sukka_domain:apple_cdn",
+      "provider": "sukka_domain",
+      "name": "apple_cdn",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/domainset/apple_cdn.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/domainset/apple_cdn.conf",
+      "loon_format": "domainset",
+      "mihomo_format": "domainset"
+    },
+    {
+      "label": "repcz:AppleCN",
+      "provider": "repcz",
+      "name": "AppleCN",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/AppleCN.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/AppleCN.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka:apple_cn",
+      "provider": "sukka",
+      "name": "apple_cn",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/apple_cn.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/apple_cn.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Apple",
+      "provider": "repcz",
+      "name": "Apple",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Apple.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Apple.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:AppleProxy",
+      "provider": "repcz",
+      "name": "AppleProxy",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/AppleProxy.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/AppleProxy.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:AppleServers",
+      "provider": "repcz",
+      "name": "AppleServers",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/AppleServers.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/AppleServers.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:APNs",
+      "provider": "repcz",
+      "name": "APNs",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/APNs.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/APNs.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:FitnessPlus",
+      "provider": "repcz",
+      "name": "FitnessPlus",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/FitnessPlus.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/FitnessPlus.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:APNs",
+      "provider": "moli",
+      "name": "APNs",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/APNs.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/APNs.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:AppStore",
+      "provider": "moli",
+      "name": "AppStore",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/AppStore.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/AppStore.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Apple",
+      "provider": "moli",
+      "name": "Apple",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Apple.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Apple.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:AppleID",
+      "provider": "moli",
+      "name": "AppleID",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/AppleID.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/AppleID.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:AppleProxy",
+      "provider": "moli",
+      "name": "AppleProxy",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/AppleProxy.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/AppleProxy.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:TestFlight",
+      "provider": "moli",
+      "name": "TestFlight",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/TestFlight.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/TestFlight.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:AppleAll",
+      "provider": "wool",
+      "name": "AppleAll",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/AppleAll.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/AppleAll.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka:apple_services",
+      "provider": "sukka",
+      "name": "apple_services",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/apple_services.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/apple_services.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:AppleMedia",
+      "provider": "repcz",
+      "name": "AppleMedia",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/AppleMedia.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/AppleMedia.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:DownloadCDN_CN",
+      "provider": "repcz",
+      "name": "DownloadCDN_CN",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/DownloadCDN_CN.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/DownloadCDN_CN.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:DownloadCDN_Global",
+      "provider": "repcz",
+      "name": "DownloadCDN_Global",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/DownloadCDN_Global.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/DownloadCDN_Global.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:DownloadCDN_CN",
+      "provider": "moli",
+      "name": "DownloadCDN_CN",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/DownloadCDN_CN.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/DownloadCDN_CN.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:DownloadCDN_Global",
+      "provider": "moli",
+      "name": "DownloadCDN_Global",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/DownloadCDN_Global.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/DownloadCDN_Global.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Update",
+      "provider": "moli",
+      "name": "Update",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Update.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Update.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:apple_update",
+      "provider": "wool",
+      "name": "apple_update",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/apple_update.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/apple_update.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka:download",
+      "provider": "sukka",
+      "name": "download",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/download.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/download.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka_domain:download",
+      "provider": "sukka_domain",
+      "name": "download",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/domainset/download.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/domainset/download.conf",
+      "loon_format": "domainset",
+      "mihomo_format": "domainset"
+    },
+    {
+      "label": "repcz:Blizzard",
+      "provider": "repcz",
+      "name": "Blizzard",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Blizzard.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Blizzard.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:EA",
+      "provider": "repcz",
+      "name": "EA",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/EA.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/EA.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Epic",
+      "provider": "repcz",
+      "name": "Epic",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Epic.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Epic.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Game",
+      "provider": "repcz",
+      "name": "Game",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Game.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Game.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Nintendo",
+      "provider": "repcz",
+      "name": "Nintendo",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Nintendo.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Nintendo.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Steam",
+      "provider": "repcz",
+      "name": "Steam",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Steam.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Steam.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:UBI",
+      "provider": "repcz",
+      "name": "UBI",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/UBI.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/UBI.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Xbox",
+      "provider": "repcz",
+      "name": "Xbox",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Xbox.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Xbox.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Epic",
+      "provider": "moli",
+      "name": "Epic",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Epic.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Epic.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Game",
+      "provider": "moli",
+      "name": "Game",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Game.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Game.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Steam",
+      "provider": "moli",
+      "name": "Steam",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Steam.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Steam.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka:microsoft_cdn",
+      "provider": "sukka",
+      "name": "microsoft_cdn",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/microsoft_cdn.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/microsoft_cdn.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:AI",
+      "provider": "repcz",
+      "name": "AI",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/AI.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/AI.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Claude",
+      "provider": "repcz",
+      "name": "Claude",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Claude.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Claude.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:OpenAI",
+      "provider": "repcz",
+      "name": "OpenAI",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/OpenAI.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/OpenAI.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:xAI",
+      "provider": "repcz",
+      "name": "xAI",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/xAI.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/xAI.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:AI",
+      "provider": "moli",
+      "name": "AI",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/AI.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/AI.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Claude",
+      "provider": "moli",
+      "name": "Claude",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Claude.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Claude.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Gemini",
+      "provider": "moli",
+      "name": "Gemini",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Gemini.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Gemini.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:OpenAI",
+      "provider": "moli",
+      "name": "OpenAI",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/OpenAI.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/OpenAI.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:AI",
+      "provider": "wool",
+      "name": "AI",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/AI.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/AI.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:OpenAI",
+      "provider": "wool",
+      "name": "OpenAI",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/OpenAI.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/OpenAI.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:Talkatone",
+      "provider": "wool",
+      "name": "Talkatone",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/Talkatone.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/Talkatone.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka:ai",
+      "provider": "sukka",
+      "name": "ai",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/ai.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/ai.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka_ip:ai",
+      "provider": "sukka_ip",
+      "name": "ai",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/ai.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/ai.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "kelee:Civitai",
+      "provider": "kelee",
+      "name": "Civitai",
+      "loon": "https://rule.kelee.one/Loon/Civitai.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Civitai.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "repcz:Microsoft",
+      "provider": "repcz",
+      "name": "Microsoft",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Microsoft.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Microsoft.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:OneDrive",
+      "provider": "repcz",
+      "name": "OneDrive",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/OneDrive.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/OneDrive.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Bing",
+      "provider": "moli",
+      "name": "Bing",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Bing.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Bing.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Microsoft",
+      "provider": "moli",
+      "name": "Microsoft",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Microsoft.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Microsoft.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:OneDrive",
+      "provider": "moli",
+      "name": "OneDrive",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/OneDrive.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/OneDrive.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:VSCode",
+      "provider": "moli",
+      "name": "VSCode",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/VSCode.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/VSCode.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka:microsoft",
+      "provider": "sukka",
+      "name": "microsoft",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/microsoft.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/microsoft.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Google",
+      "provider": "repcz",
+      "name": "Google",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Google.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Google.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Google",
+      "provider": "moli",
+      "name": "Google",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Google.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Google.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Instagram",
+      "provider": "repcz",
+      "name": "Instagram",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Instagram.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Instagram.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Instagram",
+      "provider": "moli",
+      "name": "Instagram",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Instagram.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Instagram.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Twitter",
+      "provider": "repcz",
+      "name": "Twitter",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Twitter.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Twitter.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Twitter",
+      "provider": "moli",
+      "name": "Twitter",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Twitter.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Twitter.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:Twitter",
+      "provider": "wool",
+      "name": "Twitter",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/Twitter.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/Twitter.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Facebook",
+      "provider": "repcz",
+      "name": "Facebook",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Facebook.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Facebook.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Facebook",
+      "provider": "moli",
+      "name": "Facebook",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Facebook.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Facebook.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:Facebook",
+      "provider": "wool",
+      "name": "Facebook",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/Facebook.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/Facebook.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Reddit",
+      "provider": "repcz",
+      "name": "Reddit",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Reddit.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Reddit.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Telegram",
+      "provider": "repcz",
+      "name": "Telegram",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Telegram.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Telegram.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Telegram_NoIP",
+      "provider": "repcz",
+      "name": "Telegram_NoIP",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Telegram_NoIP.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Telegram_NoIP.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Telegram",
+      "provider": "moli",
+      "name": "Telegram",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Telegram.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Telegram.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka_ip:telegram",
+      "provider": "sukka_ip",
+      "name": "telegram",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/telegram.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/telegram.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka_ip:telegram_asn",
+      "provider": "sukka_ip",
+      "name": "telegram_asn",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/telegram_asn.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/telegram_asn.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:TikTok",
+      "provider": "repcz",
+      "name": "TikTok",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/TikTok.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/TikTok.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:TikTok",
+      "provider": "wool",
+      "name": "TikTok",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/TikTok.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/TikTok.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:YouTube",
+      "provider": "repcz",
+      "name": "YouTube",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/YouTube.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/YouTube.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:YouTube",
+      "provider": "moli",
+      "name": "YouTube",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/YouTube.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/YouTube.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Netflix",
+      "provider": "repcz",
+      "name": "Netflix",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Netflix.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Netflix.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Netflix",
+      "provider": "moli",
+      "name": "Netflix",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Netflix.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Netflix.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Disney",
+      "provider": "repcz",
+      "name": "Disney",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Disney.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Disney.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Disney",
+      "provider": "moli",
+      "name": "Disney",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Disney.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Disney.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:HBO",
+      "provider": "repcz",
+      "name": "HBO",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/HBO.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/HBO.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:HBO",
+      "provider": "moli",
+      "name": "HBO",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/HBO.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/HBO.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "kelee:HBO",
+      "provider": "kelee",
+      "name": "HBO",
+      "loon": "https://rule.kelee.one/Loon/HBO.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/HBO.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:HBOUSA",
+      "provider": "kelee",
+      "name": "HBOUSA",
+      "loon": "https://rule.kelee.one/Loon/HBOUSA.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/HBOUSA.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "repcz:PrimeVideo",
+      "provider": "repcz",
+      "name": "PrimeVideo",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/PrimeVideo.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/PrimeVideo.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:PrimeVideo",
+      "provider": "moli",
+      "name": "PrimeVideo",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/PrimeVideo.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/PrimeVideo.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Spotify",
+      "provider": "repcz",
+      "name": "Spotify",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Spotify.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Spotify.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Spotify",
+      "provider": "moli",
+      "name": "Spotify",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Spotify.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Spotify.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Emby",
+      "provider": "repcz",
+      "name": "Emby",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Emby.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Emby.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Porn",
+      "provider": "repcz",
+      "name": "Porn",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Porn.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Porn.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Github",
+      "provider": "repcz",
+      "name": "Github",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Github.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Github.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:GitHub",
+      "provider": "moli",
+      "name": "GitHub",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/GitHub.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/GitHub.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:GitLab",
+      "provider": "moli",
+      "name": "GitLab",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/GitLab.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/GitLab.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Notion",
+      "provider": "moli",
+      "name": "Notion",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Notion.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Notion.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "kelee:Notion",
+      "provider": "kelee",
+      "name": "Notion",
+      "loon": "https://rule.kelee.one/Loon/Notion.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Notion.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "repcz:Crypto",
+      "provider": "repcz",
+      "name": "Crypto",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Crypto.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Crypto.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:TronLink",
+      "provider": "repcz",
+      "name": "TronLink",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/TronLink.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/TronLink.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:Binance",
+      "provider": "wool",
+      "name": "Binance",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/Binance.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/Binance.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:OKX",
+      "provider": "wool",
+      "name": "OKX",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/OKX.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/OKX.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:PayPal",
+      "provider": "repcz",
+      "name": "PayPal",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/PayPal.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/PayPal.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:PayPal",
+      "provider": "moli",
+      "name": "PayPal",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/PayPal.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/PayPal.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka:stream_us",
+      "provider": "sukka",
+      "name": "stream_us",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/stream_us.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/stream_us.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka_ip:stream",
+      "provider": "sukka_ip",
+      "name": "stream",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/stream.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/stream.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "kelee:Hulu",
+      "provider": "kelee",
+      "name": "Hulu",
+      "loon": "https://rule.kelee.one/Loon/Hulu.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Hulu.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:NBC",
+      "provider": "kelee",
+      "name": "NBC",
+      "loon": "https://rule.kelee.one/Loon/NBC.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/NBC.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:PBS",
+      "provider": "kelee",
+      "name": "PBS",
+      "loon": "https://rule.kelee.one/Loon/PBS.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/PBS.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Peacock",
+      "provider": "kelee",
+      "name": "Peacock",
+      "loon": "https://rule.kelee.one/Loon/Peacock.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Peacock.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:CWSeed",
+      "provider": "kelee",
+      "name": "CWSeed",
+      "loon": "https://rule.kelee.one/Loon/CWSeed.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/CWSeed.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:ParamountPlus",
+      "provider": "kelee",
+      "name": "ParamountPlus",
+      "loon": "https://rule.kelee.one/Loon/ParamountPlus.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/ParamountPlus.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:DiscoveryPlus",
+      "provider": "kelee",
+      "name": "DiscoveryPlus",
+      "loon": "https://rule.kelee.one/Loon/DiscoveryPlus.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/DiscoveryPlus.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:ATTWatchTV",
+      "provider": "kelee",
+      "name": "ATTWatchTV",
+      "loon": "https://rule.kelee.one/Loon/ATTWatchTV.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/ATTWatchTV.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Sling",
+      "provider": "kelee",
+      "name": "Sling",
+      "loon": "https://rule.kelee.one/Loon/Sling.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Sling.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:FuboTV",
+      "provider": "kelee",
+      "name": "FuboTV",
+      "loon": "https://rule.kelee.one/Loon/FuboTV.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/FuboTV.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Twitch",
+      "provider": "kelee",
+      "name": "Twitch",
+      "loon": "https://rule.kelee.one/Loon/Twitch.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Twitch.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Vimeo",
+      "provider": "kelee",
+      "name": "Vimeo",
+      "loon": "https://rule.kelee.one/Loon/Vimeo.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Vimeo.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "sukka:stream_eu",
+      "provider": "sukka",
+      "name": "stream_eu",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/stream_eu.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/stream_eu.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "kelee:BBC",
+      "provider": "kelee",
+      "name": "BBC",
+      "loon": "https://rule.kelee.one/Loon/BBC.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/BBC.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:ITV",
+      "provider": "kelee",
+      "name": "ITV",
+      "loon": "https://rule.kelee.one/Loon/ITV.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/ITV.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:All4",
+      "provider": "kelee",
+      "name": "All4",
+      "loon": "https://rule.kelee.one/Loon/All4.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/All4.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:My5",
+      "provider": "kelee",
+      "name": "My5",
+      "loon": "https://rule.kelee.one/Loon/My5.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/My5.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:BritboxUK",
+      "provider": "kelee",
+      "name": "BritboxUK",
+      "loon": "https://rule.kelee.one/Loon/BritboxUK.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/BritboxUK.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:SkyGO",
+      "provider": "kelee",
+      "name": "SkyGO",
+      "loon": "https://rule.kelee.one/Loon/SkyGO.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/SkyGO.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Dailymotion",
+      "provider": "kelee",
+      "name": "Dailymotion",
+      "loon": "https://rule.kelee.one/Loon/Dailymotion.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Dailymotion.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Deezer",
+      "provider": "kelee",
+      "name": "Deezer",
+      "loon": "https://rule.kelee.one/Loon/Deezer.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Deezer.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:SoundCloud",
+      "provider": "kelee",
+      "name": "SoundCloud",
+      "loon": "https://rule.kelee.one/Loon/SoundCloud.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/SoundCloud.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:TIDAL",
+      "provider": "kelee",
+      "name": "TIDAL",
+      "loon": "https://rule.kelee.one/Loon/TIDAL.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/TIDAL.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:LastFM",
+      "provider": "kelee",
+      "name": "LastFM",
+      "loon": "https://rule.kelee.one/Loon/LastFM.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/LastFM.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:DAZN",
+      "provider": "kelee",
+      "name": "DAZN",
+      "loon": "https://rule.kelee.one/Loon/DAZN.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/DAZN.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "sukka:stream_jp",
+      "provider": "sukka",
+      "name": "stream_jp",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/stream_jp.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/stream_jp.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "kelee:Abema",
+      "provider": "kelee",
+      "name": "Abema",
+      "loon": "https://rule.kelee.one/Loon/Abema.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Abema.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:AbemaTV",
+      "provider": "kelee",
+      "name": "AbemaTV",
+      "loon": "https://rule.kelee.one/Loon/AbemaTV.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/AbemaTV.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:DMM",
+      "provider": "kelee",
+      "name": "DMM",
+      "loon": "https://rule.kelee.one/Loon/DMM.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/DMM.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Niconico",
+      "provider": "kelee",
+      "name": "Niconico",
+      "loon": "https://rule.kelee.one/Loon/Niconico.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Niconico.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:TVer",
+      "provider": "kelee",
+      "name": "TVer",
+      "loon": "https://rule.kelee.one/Loon/TVer.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/TVer.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:HuluJP",
+      "provider": "kelee",
+      "name": "HuluJP",
+      "loon": "https://rule.kelee.one/Loon/HuluJP.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/HuluJP.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "sukka:stream_kr",
+      "provider": "sukka",
+      "name": "stream_kr",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/stream_kr.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/stream_kr.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "blackmatrix7:PandoraTV",
+      "provider": "blackmatrix7",
+      "name": "PandoraTV",
+      "loon": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/PandoraTV/PandoraTV.list",
+      "mihomo": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PandoraTV/PandoraTV.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "kelee:MeWatch",
+      "provider": "kelee",
+      "name": "MeWatch",
+      "loon": "https://rule.kelee.one/Loon/MeWatch.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/MeWatch.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:HBOAsia",
+      "provider": "kelee",
+      "name": "HBOAsia",
+      "loon": "https://rule.kelee.one/Loon/HBOAsia.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/HBOAsia.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "blackmatrix7:MeWatch",
+      "provider": "blackmatrix7",
+      "name": "MeWatch",
+      "loon": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/MeWatch/MeWatch.list",
+      "mihomo": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/MeWatch/MeWatch.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka:stream_hk",
+      "provider": "sukka",
+      "name": "stream_hk",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/stream_hk.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/stream_hk.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "kelee:NowE",
+      "provider": "kelee",
+      "name": "NowE",
+      "loon": "https://rule.kelee.one/Loon/NowE.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/NowE.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:ViuTV",
+      "provider": "kelee",
+      "name": "ViuTV",
+      "loon": "https://rule.kelee.one/Loon/ViuTV.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/ViuTV.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:PCCW",
+      "provider": "kelee",
+      "name": "PCCW",
+      "loon": "https://rule.kelee.one/Loon/PCCW.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/PCCW.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:RTHK",
+      "provider": "kelee",
+      "name": "RTHK",
+      "loon": "https://rule.kelee.one/Loon/RTHK.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/RTHK.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:CableTV",
+      "provider": "kelee",
+      "name": "CableTV",
+      "loon": "https://rule.kelee.one/Loon/CableTV.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/CableTV.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:HKOpenTV",
+      "provider": "kelee",
+      "name": "HKOpenTV",
+      "loon": "https://rule.kelee.one/Loon/HKOpenTV.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/HKOpenTV.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:EncoreTVB",
+      "provider": "kelee",
+      "name": "EncoreTVB",
+      "loon": "https://rule.kelee.one/Loon/EncoreTVB.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/EncoreTVB.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "repcz:Bahamut",
+      "provider": "repcz",
+      "name": "Bahamut",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Bahamut.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Bahamut.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka:stream_tw",
+      "provider": "sukka",
+      "name": "stream_tw",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/stream_tw.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/stream_tw.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "kelee:KKBOX",
+      "provider": "kelee",
+      "name": "KKBOX",
+      "loon": "https://rule.kelee.one/Loon/KKBOX.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/KKBOX.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:LineTV",
+      "provider": "kelee",
+      "name": "LineTV",
+      "loon": "https://rule.kelee.one/Loon/LineTV.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/LineTV.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:LiTV",
+      "provider": "kelee",
+      "name": "LiTV",
+      "loon": "https://rule.kelee.one/Loon/LiTV.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/LiTV.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "sukka:stream",
+      "provider": "sukka",
+      "name": "stream",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/stream.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/stream.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka_ip:stream",
+      "provider": "sukka_ip",
+      "name": "stream",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/stream.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/stream.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Lan",
+      "provider": "repcz",
+      "name": "Lan",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Lan.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Lan.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Lan",
+      "provider": "moli",
+      "name": "Lan",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Lan.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Lan.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:LAN",
+      "provider": "wool",
+      "name": "LAN",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/LAN.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/LAN.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka:lan",
+      "provider": "sukka",
+      "name": "lan",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/lan.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/lan.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka_ip:lan",
+      "provider": "sukka_ip",
+      "name": "lan",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/lan.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/lan.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:ChinaASN",
+      "provider": "repcz",
+      "name": "ChinaASN",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/ChinaASN.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/ChinaASN.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:ChinaDomain",
+      "provider": "repcz",
+      "name": "ChinaDomain",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/ChinaDomain.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/ChinaDomain.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:ChinaIP",
+      "provider": "repcz",
+      "name": "ChinaIP",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/ChinaIP.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/ChinaIP.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Bilibili",
+      "provider": "repcz",
+      "name": "Bilibili",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Bilibili.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Bilibili.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:WeChat",
+      "provider": "repcz",
+      "name": "WeChat",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/WeChat.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/WeChat.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:ChinaASN",
+      "provider": "moli",
+      "name": "ChinaASN",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/ChinaASN.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/ChinaASN.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:ChinaDomain",
+      "provider": "moli",
+      "name": "ChinaDomain",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/ChinaDomain.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/ChinaDomain.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:DouYin",
+      "provider": "moli",
+      "name": "DouYin",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/DouYin.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/DouYin.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Tencent",
+      "provider": "moli",
+      "name": "Tencent",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Tencent.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Tencent.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:WeChat",
+      "provider": "moli",
+      "name": "WeChat",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/WeChat.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/WeChat.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Bilibili",
+      "provider": "moli",
+      "name": "Bilibili",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Bilibili.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Bilibili.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:AutoBilibili",
+      "provider": "moli",
+      "name": "AutoBilibili",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/AutoBilibili.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/AutoBilibili.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:Douyin",
+      "provider": "wool",
+      "name": "Douyin",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/Douyin.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/Douyin.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:GeoIP_CN",
+      "provider": "wool",
+      "name": "GeoIP_CN",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/GeoIP_CN.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/GeoIP_CN.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:HonorOfKings",
+      "provider": "wool",
+      "name": "HonorOfKings",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/HonorOfKings.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/HonorOfKings.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:KuaiShou",
+      "provider": "wool",
+      "name": "KuaiShou",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/KuaiShou.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/KuaiShou.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:RedBook",
+      "provider": "wool",
+      "name": "RedBook",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/RedBook.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/RedBook.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:Soul",
+      "provider": "wool",
+      "name": "Soul",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/Soul.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/Soul.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:TencentVideo",
+      "provider": "wool",
+      "name": "TencentVideo",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/TencentVideo.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/TencentVideo.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka:domestic",
+      "provider": "sukka",
+      "name": "domestic",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/domestic.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/domestic.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka:domestic_cdn",
+      "provider": "sukka",
+      "name": "domestic_cdn",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/domestic_cdn.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/domestic_cdn.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka_ip:domestic",
+      "provider": "sukka_ip",
+      "name": "domestic",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/domestic.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/domestic.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka_ip:china_ip",
+      "provider": "sukka_ip",
+      "name": "china_ip",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/china_ip.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/china_ip.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka_ip:china_ip_ipv6",
+      "provider": "sukka_ip",
+      "name": "china_ip_ipv6",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/china_ip_ipv6.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/china_ip_ipv6.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool_asn:ASN-CN",
+      "provider": "wool_asn",
+      "name": "ASN-CN",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/ASN/ASN-CN.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/ASN/ASN-CN.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "v2fly:geolocation-cn",
+      "provider": "v2fly",
+      "name": "geolocation-cn",
+      "loon": "https://codeload.github.com/v2fly/domain-list-community/zip/refs/heads/master",
+      "mihomo": "https://codeload.github.com/v2fly/domain-list-community/zip/refs/heads/master",
+      "loon_format": "v2ray",
+      "mihomo_format": "v2ray"
+    },
+    {
+      "label": "repcz:Direct",
+      "provider": "repcz",
+      "name": "Direct",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Direct.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Direct.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka:direct",
+      "provider": "sukka",
+      "name": "direct",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/direct.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/direct.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:CDN",
+      "provider": "repcz",
+      "name": "CDN",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/CDN.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/CDN.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Cloudflare",
+      "provider": "repcz",
+      "name": "Cloudflare",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Cloudflare.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Cloudflare.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:CDN",
+      "provider": "moli",
+      "name": "CDN",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/CDN.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/CDN.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Cloudflare",
+      "provider": "moli",
+      "name": "Cloudflare",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Cloudflare.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Cloudflare.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka:cdn",
+      "provider": "sukka",
+      "name": "cdn",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/cdn.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/cdn.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka_ip:cdn",
+      "provider": "sukka_ip",
+      "name": "cdn",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/cdn.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/cdn.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka_domain:cdn",
+      "provider": "sukka_domain",
+      "name": "cdn",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/domainset/cdn.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/domainset/cdn.conf",
+      "loon_format": "domainset",
+      "mihomo_format": "domainset"
+    },
+    {
+      "label": "repcz:FILTER_REGION",
+      "provider": "repcz",
+      "name": "FILTER_REGION",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/FILTER_REGION.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/FILTER_REGION.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Oracle",
+      "provider": "repcz",
+      "name": "Oracle",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Oracle.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Oracle.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Prevent_DNS_Leaks",
+      "provider": "repcz",
+      "name": "Prevent_DNS_Leaks",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Prevent_DNS_Leaks.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Prevent_DNS_Leaks.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Proxy",
+      "provider": "repcz",
+      "name": "Proxy",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Proxy.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Proxy.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:ProxyGFW",
+      "provider": "repcz",
+      "name": "ProxyGFW",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/ProxyGFW.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/ProxyGFW.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:ProxyMedia",
+      "provider": "repcz",
+      "name": "ProxyMedia",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/ProxyMedia.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/ProxyMedia.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Talkatone",
+      "provider": "repcz",
+      "name": "Talkatone",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Talkatone.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Talkatone.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "repcz:Trust",
+      "provider": "repcz",
+      "name": "Trust",
+      "loon": "https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Trust.list",
+      "mihomo": "https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Trust.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Oracle",
+      "provider": "moli",
+      "name": "Oracle",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Oracle.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Oracle.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:ProxyGFW",
+      "provider": "moli",
+      "name": "ProxyGFW",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/ProxyGFW.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/ProxyGFW.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Taida",
+      "provider": "moli",
+      "name": "Taida",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Taida.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Taida.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:TeamViewer",
+      "provider": "moli",
+      "name": "TeamViewer",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/TeamViewer.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/TeamViewer.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "moli:Trendmicro",
+      "provider": "moli",
+      "name": "Trendmicro",
+      "loon": "https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/Trendmicro.list",
+      "mihomo": "https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/Trendmicro.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "wool:Talkatone",
+      "provider": "wool",
+      "name": "Talkatone",
+      "loon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/Talkatone.list",
+      "mihomo": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/Talkatone.list",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "sukka:global",
+      "provider": "sukka",
+      "name": "global",
+      "loon": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/global.conf",
+      "mihomo": "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/global.conf",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    },
+    {
+      "label": "kelee:Atlassian",
+      "provider": "kelee",
+      "name": "Atlassian",
+      "loon": "https://rule.kelee.one/Loon/Atlassian.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Atlassian.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Discord",
+      "provider": "kelee",
+      "name": "Discord",
+      "loon": "https://rule.kelee.one/Loon/Discord.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Discord.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Docker",
+      "provider": "kelee",
+      "name": "Docker",
+      "loon": "https://rule.kelee.one/Loon/Docker.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Docker.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:eBay",
+      "provider": "kelee",
+      "name": "eBay",
+      "loon": "https://rule.kelee.one/Loon/eBay.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/eBay.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Figma",
+      "provider": "kelee",
+      "name": "Figma",
+      "loon": "https://rule.kelee.one/Loon/Figma.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Figma.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:GitLab",
+      "provider": "kelee",
+      "name": "GitLab",
+      "loon": "https://rule.kelee.one/Loon/GitLab.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/GitLab.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Hkgolden",
+      "provider": "kelee",
+      "name": "Hkgolden",
+      "loon": "https://rule.kelee.one/Loon/Hkgolden.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Hkgolden.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Imgur",
+      "provider": "kelee",
+      "name": "Imgur",
+      "loon": "https://rule.kelee.one/Loon/Imgur.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Imgur.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Jetbrains",
+      "provider": "kelee",
+      "name": "Jetbrains",
+      "loon": "https://rule.kelee.one/Loon/Jetbrains.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Jetbrains.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:KakaoTalk",
+      "provider": "kelee",
+      "name": "KakaoTalk",
+      "loon": "https://rule.kelee.one/Loon/KakaoTalk.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/KakaoTalk.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Line",
+      "provider": "kelee",
+      "name": "Line",
+      "loon": "https://rule.kelee.one/Loon/Line.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Line.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:LinkedIn",
+      "provider": "kelee",
+      "name": "LinkedIn",
+      "loon": "https://rule.kelee.one/Loon/LinkedIn.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/LinkedIn.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Naver",
+      "provider": "kelee",
+      "name": "Naver",
+      "loon": "https://rule.kelee.one/Loon/Naver.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Naver.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:PCCW",
+      "provider": "kelee",
+      "name": "PCCW",
+      "loon": "https://rule.kelee.one/Loon/PCCW.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/PCCW.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:PChome",
+      "provider": "kelee",
+      "name": "PChome",
+      "loon": "https://rule.kelee.one/Loon/PChome.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/PChome.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Pixnet",
+      "provider": "kelee",
+      "name": "Pixnet",
+      "loon": "https://rule.kelee.one/Loon/Pixnet.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Pixnet.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Rakuten",
+      "provider": "kelee",
+      "name": "Rakuten",
+      "loon": "https://rule.kelee.one/Loon/Rakuten.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Rakuten.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Slack",
+      "provider": "kelee",
+      "name": "Slack",
+      "loon": "https://rule.kelee.one/Loon/Slack.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Slack.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Snap",
+      "provider": "kelee",
+      "name": "Snap",
+      "loon": "https://rule.kelee.one/Loon/Snap.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Snap.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:SourceForge",
+      "provider": "kelee",
+      "name": "SourceForge",
+      "loon": "https://rule.kelee.one/Loon/SourceForge.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/SourceForge.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "kelee:Stackexchange",
+      "provider": "kelee",
+      "name": "Stackexchange",
+      "loon": "https://rule.kelee.one/Loon/Stackexchange.lsr",
+      "mihomo": "https://rule.kelee.one/Clash/Stackexchange.yaml",
+      "loon_format": "lines",
+      "mihomo_format": "yaml"
+    },
+    {
+      "label": "RegionSplitter",
+      "provider": "inline",
+      "name": "RegionSplitter",
+      "loon": "https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr",
+      "mihomo": "https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr",
+      "loon_format": "lines",
+      "mihomo_format": "lines"
+    }
+  ],
+  "warnings": []
+}

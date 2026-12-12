@@ -1,0 +1,31 @@
+# ShuntRules - StreamKR
+# Policy: 韩国时延优选
+# Rules: 23
+# Generated: 2026-12-12 16:42:49 (Asia/Shanghai)
+# Sources:
+#   - sukka:stream_kr
+#   - blackmatrix7:PandoraTV
+#   - local:curated (18 rules)
+DOMAIN-SUFFIX,tv.naver.com
+DOMAIN-SUFFIX,smartmediarep.com
+DOMAIN-SUFFIX,kmplayer.com
+DOMAIN-SUFFIX,pandora.tv
+DOMAIN-SUFFIX,tving.com
+DOMAIN-SUFFIX,wavve.com
+DOMAIN-SUFFIX,wavve.co.kr
+DOMAIN-SUFFIX,watcha.com
+DOMAIN-SUFFIX,watcha.co.kr
+DOMAIN-SUFFIX,coupangplay.com
+DOMAIN-SUFFIX,coupangplay.co.kr
+DOMAIN-SUFFIX,afreecatv.com
+DOMAIN-SUFFIX,afreeca.tv
+DOMAIN-SUFFIX,kakaotv.com
+DOMAIN-SUFFIX,tv.kakao.com
+DOMAIN-SUFFIX,vibe.naver.com
+DOMAIN-SUFFIX,melon.com
+DOMAIN-SUFFIX,genie.co.kr
+DOMAIN-SUFFIX,bugs.co.kr
+DOMAIN-SUFFIX,seezn.com
+DOMAIN-SUFFIX,oksusu.com
+DOMAIN-SUFFIX,pooq.com
+USER-AGENT,Naver TV*

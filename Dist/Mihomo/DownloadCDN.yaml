@@ -1,0 +1,19 @@
+# ShuntRules - DownloadCDN
+# Policy: DIRECT
+# Rules: 12
+# Generated: 2026-12-12 16:42:49 (Asia/Shanghai)
+# Sources:
+#   - local:curated (12 rules)
+payload:
+- DOMAIN-SUFFIX,s3.amazonaws.com
+- DOMAIN-SUFFIX,s3-ap-southeast-1.amazonaws.com
+- DOMAIN-SUFFIX,s3.ap-southeast-1.amazonaws.com
+- DOMAIN-SUFFIX,s3-us-east-2.amazonaws.com
+- DOMAIN-SUFFIX,s3.us-east-2.amazonaws.com
+- DOMAIN-SUFFIX,blob.core.windows.net
+- DOMAIN-SUFFIX,oss-cn-hongkong.aliyuncs.com
+- DOMAIN-SUFFIX,cdn.ea.com
+- DOMAIN-SUFFIX,cdn.ubi.com
+- DOMAIN-SUFFIX,hf.co
+- DOMAIN-SUFFIX,ghcr.io
+- DOMAIN-SUFFIX,steamcontent.com

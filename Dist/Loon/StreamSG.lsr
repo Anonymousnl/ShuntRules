@@ -1,0 +1,40 @@
+# ShuntRules - StreamSG
+# Policy: 新国时延优选
+# Rules: 31
+# Generated: 2026-12-12 16:42:49 (Asia/Shanghai)
+# Sources:
+#   - kelee:MeWatch
+#   - kelee:HBOAsia
+#   - blackmatrix7:MeWatch
+#   - local:curated (12 rules)
+DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
+DOMAIN,s3-ap-southeast-1.amazonaws.com
+DOMAIN,hbounify-prod.evergent.com
+DOMAIN,hbolb.onwardsmg.com
+DOMAIN,wmff.warnermediacdn.com
+DOMAIN,bcbolthboa-a.akamaihd.net
+DOMAIN,hboasia1-i.akamaihd.net
+DOMAIN,hboasia2-i.akamaihd.net
+DOMAIN,hboasia3-i.akamaihd.net
+DOMAIN,hboasia4-i.akamaihd.net
+DOMAIN,hboasia5-i.akamaihd.net
+DOMAIN,hboasialive.akamaized.net
+DOMAIN,hbogoprod-vod.akamaized.net
+DOMAIN,cf-images.ap-southeast-1.prod.boltdns.net
+DOMAIN,dai3fd1oh325y.cloudfront.net
+DOMAIN-SUFFIX,mewatch.sg
+DOMAIN-SUFFIX,hbogoasia.com
+DOMAIN-SUFFIX,hbogoasia.hk
+DOMAIN-SUFFIX,starhub.com
+DOMAIN-SUFFIX,starhubtvplus.com
+DOMAIN-SUFFIX,starhubgo.com
+DOMAIN-SUFFIX,singtel.com
+DOMAIN-SUFFIX,singtel.com.sg
+DOMAIN-SUFFIX,singtel.tv
+DOMAIN-SUFFIX,mediacorp.sg
+DOMAIN-SUFFIX,mediacorp.com.sg
+DOMAIN-SUFFIX,cna.asia
+DOMAIN-SUFFIX,channelnewsasia.com
+DOMAIN-SUFFIX,8world.com
+DOMAIN-KEYWORD,hbogoasia
+USER-AGENT,HBO%20GO%20PROD*

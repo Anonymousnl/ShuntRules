@@ -1,0 +1,859 @@
+# ShuntRules 来源表：44 个分类，分类自包含；插件镜像见 Plugins/manifest.json
+# 分类可选 exclude：按完整规则语法在去重前过滤；DOMAIN-SUFFIX / DOMAIN-KEYWORD 会按 owner 语义覆盖子域和关键词。
+version: 2
+fetch:
+  timeout: 60
+  retries: 3
+  workers: 12
+  max_age: 3600
+  user_agent: clash.meta
+output:
+  loon: Dist/Loon
+  mihomo: Dist/Mihomo
+# 公共测试域名只用于上游自检，不进入任何分类产物。
+drop:
+- DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+# 客户端实际引用顺序：具体服务在前，宽父域在后。
+order:
+- Lan
+- Speedtest
+- Download
+- AppleIntelligence
+- AppleMedia
+- AppleCDN
+- AppleCN
+- AppleService
+- StreamEU
+- StreamSG
+- Crypto
+- Game
+- MicrosoftCDN
+- AI
+- YouTube
+- GitHub
+- Notion
+- Telegram
+- Instagram
+- Facebook
+- Twitter
+- Reddit
+- TikTok
+- StreamJP
+- StreamKR
+- StreamHK
+- StreamTW
+- StreamUS
+- Netflix
+- Disney
+- HBOMax
+- PrimeVideo
+- Spotify
+- Microsoft
+- Emby
+- Porn
+- DownloadCDN
+- China
+- PayPal
+- Direct
+- Google
+- StreamOther
+- CDN
+- GeoCN
+- Global
+providers:
+- name: repcz
+  loon: https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/{name}.list
+  mihomo: https://raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/{name}.list
+  format: lines
+- name: moli
+  loon: https://raw.githubusercontent.com/Moli-X/Tool/X/Loon/Rules/{name}.list
+  mihomo: https://raw.githubusercontent.com/Moli-X/Tool/X/Clash/Rules/{name}.list
+  format: lines
+- name: wool
+  loon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/{name}.list
+  mihomo: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/{name}.list
+  format: lines
+- name: wool_asn
+  loon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/ASN/{name}.list
+  mihomo: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/ASN/{name}.list
+  format: lines
+- name: kelee
+  loon: https://rule.kelee.one/Loon/{name}.lsr
+  mihomo: https://rule.kelee.one/Clash/{name}.yaml
+  loon_format: lines
+  mihomo_format: yaml
+- name: blackmatrix7
+  loon: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/{name}/{name}.list
+  mihomo: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/{name}/{name}.list
+  format: lines
+- name: sukka
+  loon: https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/{name}.conf
+  mihomo: https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/non_ip/{name}.conf
+  format: lines
+- name: sukka_ip
+  loon: https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/{name}.conf
+  mihomo: https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/ip/{name}.conf
+  format: lines
+- name: sukka_domain
+  loon: https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/domainset/{name}.conf
+  mihomo: https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/domainset/{name}.conf
+  format: domainset
+- name: v2fly
+  type: v2ray_zip
+  zip: https://codeload.github.com/v2fly/domain-list-community/zip/refs/heads/master
+  entry: geolocation-cn
+categories:
+- name: Speedtest
+  policy: DIRECT
+  sources:
+  - sukka_domain: speedtest
+- name: AppleIntelligence
+  policy: AI专用策略
+  exclude:
+  # iCloud Private Relay / iCloud 基础服务不属于 AI，交回 AppleService 直连。
+  - DOMAIN,cp4.cloudflare.com
+  - DOMAIN-KEYWORD,apple-relay
+  - DOMAIN-KEYWORD,apple-carry-relay
+  - DOMAIN,gspe1-ssl.ls.apple.com
+  - DOMAIN-SUFFIX,apple-dns.net
+  - DOMAIN-SUFFIX,mask.icloud.com
+  - DOMAIN,mask-api.icloud.com
+  - DOMAIN,mask-h2.icloud.com
+  - DOMAIN,gateway.icloud.com
+  - DOMAIN,probe.icloud.com
+  - DOMAIN,metrics.icloud.com
+  sources:
+  - sukka: apple_intelligence
+  - name: Siri3
+    loon: https://raw.githubusercontent.com/byx020119/Shadowrocket-Siri/main/lists/siri3.list
+    mihomo: https://raw.githubusercontent.com/byx020119/Shadowrocket-Siri/main/lists/siri3.list
+    format: lines
+  - name: AppleFlow
+    loon: https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/surge/Apple-AI-All.list
+    mihomo: https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/clash/Apple-AI-All.yaml
+    loon_format: lines
+    mihomo_format: yaml
+- name: AppleCDN
+  policy: DIRECT
+  sources:
+  - sukka_domain: apple_cdn
+- name: AppleCN
+  policy: DIRECT
+  sources:
+  - repcz: AppleCN
+  - sukka: apple_cn
+- name: AppleService
+  policy: DIRECT
+  exclude:
+  # Siri 与 AppleIntelligence 的 Siri 入口归前序 AI 分类，避免重复死规则。
+  - DOMAIN-SUFFIX,siri.com
+  - DOMAIN,api-glb-sea.smoot.apple.com
+  sources:
+  - repcz: Apple
+  - repcz: AppleProxy
+  - repcz: AppleServers
+  - repcz: APNs
+  - repcz: FitnessPlus
+  - moli: APNs
+  - moli: AppStore
+  - moli: Apple
+  - moli: AppleID
+  - moli: AppleProxy
+  - moli: TestFlight
+  - wool: AppleAll
+  - sukka: apple_services
+  rules:
+  # Private Relay 的第三方入口；主域已由 apple.com/icloud.com/apple-dns.net 覆盖。
+  - DOMAIN,cp4.cloudflare.com
+  - DOMAIN-SUFFIX,apple-carry-relay.cloudflare.com
+  - DOMAIN-SUFFIX,apple-relay.cloudflare.com
+  - DOMAIN-SUFFIX,apple-relay.fastly-edge.com
+  - DOMAIN-SUFFIX,apple-relay.akamaized.net
+- name: AppleMedia
+  policy: 美国时延优选
+  exclude:
+  # .cn 的 Apple TV 域名归 AppleService 直连，不走美国媒体策略。
+  - DOMAIN-SUFFIX,appletv4.cn
+  - DOMAIN-SUFFIX,appletv4.com.cn
+  sources:
+  - repcz: AppleMedia
+- name: Download
+  policy: DIRECT
+  exclude:
+  # 通用对象存储/CDN 宽父域移到后置 DownloadCDN；具体服务子域由前序分类接管。
+  - DOMAIN-SUFFIX,s3.amazonaws.com
+  - DOMAIN-SUFFIX,s3-ap-southeast-1.amazonaws.com
+  - DOMAIN-SUFFIX,s3.ap-southeast-1.amazonaws.com
+  - DOMAIN-SUFFIX,s3-us-east-2.amazonaws.com
+  - DOMAIN-SUFFIX,s3.us-east-2.amazonaws.com
+  - DOMAIN-SUFFIX,blob.core.windows.net
+  - DOMAIN-SUFFIX,oss-cn-hongkong.aliyuncs.com
+  - DOMAIN-SUFFIX,cdn.ea.com
+  - DOMAIN-SUFFIX,cdn.ubi.com
+  - DOMAIN-SUFFIX,hf.co
+  - DOMAIN-SUFFIX,ghcr.io
+  - DOMAIN-SUFFIX,steamcontent.com
+  - DOMAIN,xz.pphimalayanrt.com
+  sources:
+  - repcz: DownloadCDN_CN
+  - repcz: DownloadCDN_Global
+  - moli: DownloadCDN_CN
+  - moli: DownloadCDN_Global
+  - moli: Update
+  - wool: apple_update
+  - sukka: download
+  - sukka_domain: download
+- name: DownloadCDN
+  policy: DIRECT
+  # 宽父域后置：具体服务子域先由 Game/AI/GitHub 等分类命中，通用下载仍直连。
+  rules:
+  - DOMAIN-SUFFIX,s3.amazonaws.com
+  - DOMAIN-SUFFIX,s3-ap-southeast-1.amazonaws.com
+  - DOMAIN-SUFFIX,s3.ap-southeast-1.amazonaws.com
+  - DOMAIN-SUFFIX,s3-us-east-2.amazonaws.com
+  - DOMAIN-SUFFIX,s3.us-east-2.amazonaws.com
+  - DOMAIN-SUFFIX,blob.core.windows.net
+  - DOMAIN-SUFFIX,oss-cn-hongkong.aliyuncs.com
+  - DOMAIN-SUFFIX,cdn.ea.com
+  - DOMAIN-SUFFIX,cdn.ubi.com
+  - DOMAIN-SUFFIX,hf.co
+  - DOMAIN-SUFFIX,ghcr.io
+  - DOMAIN-SUFFIX,steamcontent.com
+- name: Game
+  policy: 香港时延优选
+  exclude:
+  - DOMAIN-SUFFIX,cn
+  - DOMAIN-SUFFIX,nintendoswitch.cn
+  - DOMAIN-SUFFIX,nintendoswitch.com.cn
+  - DOMAIN-SUFFIX,nintendolabo.cn
+  - DOMAIN-SUFFIX,mariokart.cn
+  - DOMAIN-SUFFIX,mariokart.com.cn
+  - DOMAIN-SUFFIX,legendofzelda.cn
+  - DOMAIN-SUFFIX,legendofzelda.com.cn
+  - DOMAIN-SUFFIX,steamchina.com
+  - DOMAIN-SUFFIX,steamserver.net
+  - DOMAIN-SUFFIX,wmsjsteam.com
+  - DOMAIN-SUFFIX,wmsj.cn
+  - DOMAIN-SUFFIX,blizzard.cn
+  - DOMAIN-SUFFIX,blizzardgames.cn
+  - DOMAIN-SUFFIX,blzstatic.cn
+  - DOMAIN-SUFFIX,battlenet.com.cn
+  - DOMAIN-SUFFIX,juequling.com
+  # 通用客服 SDK，不属于游戏分类。
+  - DOMAIN-SUFFIX,helpshift.com
+  # 关键词会截走 epicgames.cn；改为下面的精确后缀保留全球 Epic 域名。
+  - DOMAIN-KEYWORD,epicgames
+  sources:
+  - repcz: Blizzard
+  - repcz: EA
+  - repcz: Epic
+  - repcz: Game
+  - repcz: Nintendo
+  - repcz: Steam
+  - repcz: UBI
+  - repcz: Xbox
+  - moli: Epic
+  - moli: Game
+  - moli: Steam
+  rules:
+  # 保留 Epic 全球域名；epicgames.cn 由 China 的 DOMAIN-SUFFIX,cn 接管。
+  # epicgamescdn.com 已在 Download 中作为下载 CDN 直连，不在这里重复。
+  - DOMAIN-SUFFIX,epicgames.com
+  - DOMAIN-SUFFIX,epicgames.dev
+  - DOMAIN-SUFFIX,epicgames.net
+- name: MicrosoftCDN
+  policy: DIRECT
+  sources:
+  - sukka: microsoft_cdn
+- name: AI
+  policy: AI专用策略
+  exclude:
+  - DOMAIN-SUFFIX,vimeo.com
+  - DOMAIN-SUFFIX,vimeocdn.com
+  # 通用 SaaS / 监控域名不归 AI，交给后置 CDN/Global 兜底。
+  - DOMAIN-SUFFIX,intercom.io
+  - DOMAIN-SUFFIX,intercomcdn.com
+  - DOMAIN-SUFFIX,sentry.io
+  - DOMAIN-SUFFIX,segment.io
+  # 共享 SaaS、支付、反爬、特征开关和通用 CDN，不属于 AI。
+  - DOMAIN-SUFFIX,akamaized.com
+  - DOMAIN-SUFFIX,auth0.com
+  - DOMAIN-SUFFIX,stripe.com
+  - DOMAIN-SUFFIX,challenges.cloudflare.com
+  - DOMAIN-SUFFIX,hcaptcha.com
+  - DOMAIN-SUFFIX,client-api.arkoselabs.com
+  - DOMAIN-SUFFIX,algolia.net
+  - DOMAIN-SUFFIX,launchdarkly.com
+  - DOMAIN-SUFFIX,api.statsig.com
+  - DOMAIN-SUFFIX,events.statsigapi.net
+  - DOMAIN-SUFFIX,featuregates.org
+  - DOMAIN-SUFFIX,identrust.com
+  - DOMAIN-SUFFIX,observeit.net
+  - DOMAIN-SUFFIX,mfx.mobilefuse.co
+  sources:
+  - repcz: AI
+  - repcz: Claude
+  - repcz: OpenAI
+  - repcz: xAI
+  - moli: AI
+  - moli: Claude
+  - moli: Gemini
+  - moli: OpenAI
+  - wool: AI
+  - wool: OpenAI
+  - wool: Talkatone
+  - sukka: ai
+  - sukka_ip: ai
+  - kelee: Civitai
+  rules:
+  # 本地精确规则优先于上面的宽域排除，保留 Anthropic 登录入口。
+  - DOMAIN,anthropic.auth0.com
+- name: Microsoft
+  policy: DIRECT
+  exclude:
+  # 通用客服/AB 测试 SDK；游戏分类和 Microsoft 分类都不应接管。
+  - DOMAIN-SUFFIX,helpshift.com
+  - DOMAIN-SUFFIX,optimizely.com
+  sources:
+  - repcz: Microsoft
+  - repcz: OneDrive
+  - moli: Bing
+  - moli: Microsoft
+  - moli: OneDrive
+  - moli: VSCode
+  - sukka: microsoft
+- name: Google
+  policy: 兜底后备策略
+  exclude:
+  # gstatic.cn 可从 Google 删除；googleapis.cn 由前置 China 命中（DOMAIN-KEYWORD,google 无法按 host 排除）。
+  - DOMAIN-SUFFIX,googleapis.cn
+  - DOMAIN-SUFFIX,gstatic.cn
+  sources:
+  - repcz: Google
+  - moli: Google
+- name: Instagram
+  policy: 美国时延优选
+  sources:
+  - repcz: Instagram
+  - moli: Instagram
+- name: Twitter
+  policy: 兜底后备策略
+  sources:
+  - repcz: Twitter
+  - moli: Twitter
+  - wool: Twitter
+- name: Facebook
+  policy: 美国时延优选
+  sources:
+  - repcz: Facebook
+  - moli: Facebook
+  - wool: Facebook
+- name: Reddit
+  policy: 兜底后备策略
+  sources:
+  - repcz: Reddit
+- name: Telegram
+  policy: 兜底后备策略
+  sources:
+  - repcz: Telegram
+  - repcz: Telegram_NoIP
+  - moli: Telegram
+  - sukka_ip: telegram
+  - sukka_ip: telegram_asn
+- name: TikTok
+  policy: 美国时延优选
+  exclude:
+  - DOMAIN-SUFFIX,bytedance.com
+  - DOMAIN-SUFFIX,bytedance.net
+  - DOMAIN-SUFFIX,bytedapm.com
+  - DOMAIN-SUFFIX,byteglb.com
+  - DOMAIN-SUFFIX,byteintl.com
+  - DOMAIN-SUFFIX,byteintl.net
+  - DOMAIN-SUFFIX,byteoversea.com
+  - DOMAIN-SUFFIX,byteoversea.net
+  - DOMAIN-SUFFIX,ibytedtos.com
+  - DOMAIN-SUFFIX,ibyteimg.com
+  - DOMAIN-SUFFIX,musical.ly
+  - DOMAIN-SUFFIX,musically.app.link
+  - DOMAIN-SUFFIX,musically-alternate.app.link
+  - DOMAIN-SUFFIX,snssdk.com
+  - DOMAIN-SUFFIX,pstatp.com
+  - DOMAIN-SUFFIX,sgpstatp.com
+  - DOMAIN-SUFFIX,ipstatp.com
+  - DOMAIN-SUFFIX,capcut.com
+  - DOMAIN-SUFFIX,muscdn.com
+  - DOMAIN-SUFFIX,p1-tt.byteimg.com
+  - DOMAIN-SUFFIX,p1-tt-ipv6.byteimg.com
+  - DOMAIN-SUFFIX,p26-tt.byteimg.com
+  - DOMAIN-SUFFIX,p3-tt-ipv6.byteimg.com
+  - DOMAIN-SUFFIX,p9-tt.byteimg.com
+  - DOMAIN-SUFFIX,lf16-pkgcdn.pitaya-clientai.com
+  - DOMAIN-SUFFIX,lf19-pkgcdn.pitaya-clientai.com
+  - DOMAIN-SUFFIX,musemuse.cn
+  - DOMAIN-KEYWORD,bytedance.map
+  - DOMAIN-KEYWORD,bytefcdn
+  - DOMAIN-KEYWORD,byteicdn
+  - DOMAIN-KEYWORD,byteigtm
+  - DOMAIN-KEYWORD,bytetcdn
+  - DOMAIN-KEYWORD,bytegecko
+  - DOMAIN-KEYWORD,musical.ly
+  # 非 TikTok 的 Snapchat、广告活动或第三方归因域名，不应占 TikTok 分类。
+  - DOMAIN,api.snapkit.com
+  - DOMAIN,courses.snapsolve.com
+  - DOMAIN,cocacola.co.jp
+  - DOMAIN,engagements.appsflyer.com
+  - DOMAIN,roovza-launches.appsflyersdk.com
+  sources:
+  - repcz: TikTok
+  - wool: TikTok
+- name: YouTube
+  policy: 美国时延优选
+  sources:
+  - repcz: YouTube
+  - moli: YouTube
+- name: Netflix
+  policy: 美国时延优选
+  sources:
+  - repcz: Netflix
+  - moli: Netflix
+- name: Disney
+  policy: 美国时延优选
+  exclude:
+  # 通用营销、分析、AB 测试域名，不是 Disney 专属。
+  - DOMAIN-SUFFIX,adobedtm.com
+  - DOMAIN-SUFFIX,braze.com
+  - DOMAIN-SUFFIX,conviva.com
+  - DOMAIN-SUFFIX,cdn.optimizely.com
+  sources:
+  - repcz: Disney
+  - moli: Disney
+- name: HBOMax
+  policy: 美国时延优选
+  exclude:
+  - DOMAIN-KEYWORD,hboasia
+  - DOMAIN-KEYWORD,hbogo
+  - DOMAIN-KEYWORD,hbo%20go
+  - DOMAIN-SUFFIX,hbogo.co.th
+  - DOMAIN-SUFFIX,hbogo.eu
+  - DOMAIN-SUFFIX,hbogo.com
+  - DOMAIN-SUFFIX,hbogoasia.com
+  - DOMAIN-SUFFIX,hbogoasia.hk
+  - DOMAIN-SUFFIX,hbogoasia.id
+  - DOMAIN-SUFFIX,hbogoasia.ph
+  - DOMAIN-SUFFIX,hbogoasia.sg
+  - DOMAIN-SUFFIX,hbogoasia.tw
+  - DOMAIN-SUFFIX,hbolb.onwardsmg.com
+  - DOMAIN-SUFFIX,hbounify-prod.evergent.com
+  - DOMAIN-SUFFIX,now.com
+  - DOMAIN-SUFFIX,now.com.hk
+  - DOMAIN-SUFFIX,now-tv.com
+  - DOMAIN-SUFFIX,now-ashare.com
+  - DOMAIN-SUFFIX,nowe.com
+  - DOMAIN-SUFFIX,nowe.hk
+  - DOMAIN-SUFFIX,players.brightcove.net
+  - DOMAIN-SUFFIX,manifest.prod.boltdns.net
+  - DOMAIN-SUFFIX,wmff.warnermediacdn.com
+  - DOMAIN-SUFFIX,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
+  - DOMAIN-SUFFIX,execute-api.ap-southeast-1.amazonaws.com
+  - DOMAIN-SUFFIX,bcbolthboa-a.akamaihd.net
+  - DOMAIN-SUFFIX,cf-images.ap-southeast-1.prod.boltdns.net
+  - DOMAIN-SUFFIX,dai3fd1oh325y.cloudfront.net
+  - DOMAIN-SUFFIX,s3-ap-southeast-1.amazonaws.com
+  - USER-AGENT,HBO%20GO*
+  - USER-AGENT,HBO%20NOW*
+  sources:
+  - repcz: HBO
+  - moli: HBO
+  - kelee: HBO
+  - kelee: HBOUSA
+- name: PrimeVideo
+  policy: 美国时延优选
+  exclude:
+  # 中国区 Prime Video 域名归 China/DIRECT。
+  - DOMAIN-SUFFIX,amazonprimevideo.cn
+  - DOMAIN-SUFFIX,amazonprimevideo.com.cn
+  sources:
+  - repcz: PrimeVideo
+  - moli: PrimeVideo
+- name: Spotify
+  policy: 美国时延优选
+  sources:
+  - repcz: Spotify
+  - moli: Spotify
+- name: Emby
+  policy: 兜底后备策略
+  sources:
+  - repcz: Emby
+- name: Porn
+  policy: 兜底后备策略
+  sources:
+  - repcz: Porn
+- name: GitHub
+  policy: 兜底后备策略
+  sources:
+  - repcz: Github
+  - moli: GitHub
+  - moli: GitLab
+- name: Notion
+  policy: 兜底后备策略
+  sources:
+  - moli: Notion
+  - kelee: Notion
+- name: Crypto
+  policy: 新国时延优选
+  exclude:
+  - DOMAIN-SUFFIX,qcloud.com
+  - DOMAIN-SUFFIX,myqcloud.com
+  # 通用归因域名，不属于 Crypto。
+  - DOMAIN-SUFFIX,appsflyer.com
+  sources:
+  - repcz: Crypto
+  - repcz: TronLink
+  - wool: Binance
+  - wool: OKX
+- name: PayPal
+  policy: 美国时延优选
+  exclude:
+  # 中国区 PayPal 合作/服务域名归 China/DIRECT，不跟美国策略。
+  - DOMAIN-SUFFIX,anfutong.cn
+  - DOMAIN-SUFFIX,anfutong.com.cn
+  - DOMAIN-SUFFIX,beibao.cn
+  - DOMAIN-SUFFIX,beibao.com.cn
+  - DOMAIN-SUFFIX,paypal.com.cn
+  - DOMAIN-SUFFIX,paypal.cn
+  - DOMAIN-SUFFIX,paypal.net.cn
+  - DOMAIN-SUFFIX,paypal.org.cn
+  - DOMAIN-SUFFIX,paypalcommunity.cn
+  - DOMAIN-SUFFIX,paypalhere.cn
+  - DOMAIN-SUFFIX,paypalhere.com.cn
+  - DOMAIN-SUFFIX,xn--bnq297cix3a.cn
+  - DOMAIN-SUFFIX,xoom.net.cn
+  - DOMAIN-SUFFIX,易付通.cn
+  sources:
+  - repcz: PayPal
+  - moli: PayPal
+- name: StreamUS
+  policy: 美国时延优选
+  exclude:
+  - DOMAIN-KEYWORD,hbo
+  - DOMAIN-KEYWORD,encoretvb
+  - DOMAIN-SUFFIX,encoretvb.com
+  - DOMAIN-KEYWORD,now-tv
+  - DOMAIN-SUFFIX,now.com
+  - DOMAIN-SUFFIX,now.com.hk
+  - DOMAIN-SUFFIX,now-tv.com
+  - DOMAIN-SUFFIX,now-ashare.com
+  - DOMAIN-SUFFIX,nowe.com
+  - DOMAIN-SUFFIX,nowe.hk
+  - DOMAIN-SUFFIX,execute-api.ap-southeast-1.amazonaws.com
+  - DOMAIN-SUFFIX,bcbolt446c5271-a.akamaihd.net
+  - DOMAIN-SUFFIX,cf-images.ap-southeast-1.prod.boltdns.net
+  - DOMAIN-SUFFIX,dai3fd1oh325y.cloudfront.net
+  - DOMAIN-SUFFIX,manifest.prod.boltdns.net
+  - DOMAIN-SUFFIX,players.brightcove.net
+  - DOMAIN-SUFFIX,edge.api.brightcove.com
+  - DOMAIN-SUFFIX,wmff.warnermediacdn.com
+  - DOMAIN-SUFFIX,discoveryplus.in
+  - DOMAIN-SUFFIX,discoveryplus.co.uk
+  - DOMAIN-SUFFIX,hulu.jp
+  - DOMAIN-SUFFIX,happyon.jp
+  - DOMAIN-SUFFIX,hjholdings.jp
+  - DOMAIN-SUFFIX,hjholdings.tv
+  - DOMAIN-SUFFIX,streaks.jp
+  - DOMAIN-SUFFIX,yb.uncn.jp
+  - DOMAIN-SUFFIX,dashasiafox.akamaized.net
+  - DOMAIN-SUFFIX,staticasiafox.akamaized.net
+  - USER-AGENT,TVer-Release*
+  - USER-AGENT,encoreTVB*
+  - USER-AGENT,HBO*
+  sources:
+  - sukka: stream_us
+  - sukka_ip: stream
+  - kelee: Hulu
+  - kelee: NBC
+  - kelee: PBS
+  - kelee: Peacock
+  - kelee: CWSeed
+  - kelee: ParamountPlus
+  - kelee: DiscoveryPlus
+  - kelee: ATTWatchTV
+  - kelee: Sling
+  - kelee: FuboTV
+  - kelee: Twitch
+  - kelee: Vimeo
+- name: StreamEU
+  policy: 英国时延优选
+  exclude:
+  # intercom/sentry 是上游混入的通用 SaaS；交给后置 CDN/Global 兜底。
+  - DOMAIN-SUFFIX,intercom.io
+  - DOMAIN-SUFFIX,sentry.io
+  # 非欧洲域名，避免占用英国策略。
+  - DOMAIN-SUFFIX,skygo.co.nz
+  - DOMAIN-SUFFIX,lastfm.cn
+  # 关键词会继续匹配 skygo.co.nz，单纯排除具体域名无效；这里移除关键词。
+  - DOMAIN-KEYWORD,skygo
+  sources:
+  - sukka: stream_eu
+  - kelee: BBC
+  - kelee: ITV
+  - kelee: All4
+  - kelee: My5
+  - kelee: BritboxUK
+  - kelee: SkyGO
+  - kelee: Dailymotion
+  - kelee: Deezer
+  - kelee: SoundCloud
+  - kelee: TIDAL
+  - kelee: LastFM
+  - kelee: DAZN
+  rules:
+  # 保留 Sky Go 意大利入口；英国 go.sky.com 已由 sky.com 覆盖。
+  - DOMAIN-SUFFIX,skygo.sky.it
+- name: StreamJP
+  policy: 日本时延优选
+  exclude:
+  # 通用 Brightcove 入口归 StreamOther，不绑定日本。
+  - DOMAIN-SUFFIX,edge.api.brightcove.com
+  sources:
+  - sukka: stream_jp
+  - kelee: Abema
+  - kelee: AbemaTV
+  - kelee: DMM
+  - kelee: Niconico
+  - kelee: TVer
+  - kelee: HuluJP
+- name: StreamKR
+  policy: 韩国时延优选
+  sources:
+  - sukka: stream_kr
+  - blackmatrix7: PandoraTV
+  # 韩国本地 OTT 的少量核心域名：现有 kelee/sukka 没有稳定覆盖，
+  # 先作为可维护的本地补充；仍会与上游规则一起去重、排序。
+  rules:
+  - DOMAIN-SUFFIX,tving.com
+  - DOMAIN-SUFFIX,wavve.com
+  - DOMAIN-SUFFIX,wavve.co.kr
+  - DOMAIN-SUFFIX,watcha.com
+  - DOMAIN-SUFFIX,watcha.co.kr
+  - DOMAIN-SUFFIX,coupangplay.com
+  - DOMAIN-SUFFIX,coupangplay.co.kr
+  - DOMAIN-SUFFIX,afreecatv.com
+  - DOMAIN-SUFFIX,afreeca.tv
+  - DOMAIN-SUFFIX,kakaotv.com
+  - DOMAIN-SUFFIX,tv.kakao.com
+  - DOMAIN-SUFFIX,vibe.naver.com
+  - DOMAIN-SUFFIX,melon.com
+  - DOMAIN-SUFFIX,genie.co.kr
+  - DOMAIN-SUFFIX,bugs.co.kr
+  - DOMAIN-SUFFIX,seezn.com
+  - DOMAIN-SUFFIX,oksusu.com
+  - DOMAIN-SUFFIX,pooq.com
+- name: StreamSG
+  policy: 新国时延优选
+  exclude:
+  # 通用 Brightcove 入口归 StreamOther；新加坡专用 cf-images 保留。
+  - DOMAIN-SUFFIX,players.brightcove.net
+  - DOMAIN-SUFFIX,edge.api.brightcove.com
+  sources:
+  - kelee: MeWatch
+  - kelee: HBOAsia
+  - blackmatrix7: MeWatch
+  # 新加坡本地流媒体/电视台；MeWatch 与 HBO Asia 之外的缺口。
+  rules:
+  - DOMAIN-SUFFIX,mewatch.sg
+  - DOMAIN-SUFFIX,starhub.com
+  - DOMAIN-SUFFIX,starhubtvplus.com
+  - DOMAIN-SUFFIX,starhubgo.com
+  - DOMAIN-SUFFIX,singtel.com
+  - DOMAIN-SUFFIX,singtel.com.sg
+  - DOMAIN-SUFFIX,singtel.tv
+  - DOMAIN-SUFFIX,mediacorp.sg
+  - DOMAIN-SUFFIX,mediacorp.com.sg
+  - DOMAIN-SUFFIX,cna.asia
+  - DOMAIN-SUFFIX,channelnewsasia.com
+  - DOMAIN-SUFFIX,8world.com
+- name: StreamHK
+  policy: 香港时延优选
+  exclude:
+  - DOMAIN-KEYWORD,hbo
+  - DOMAIN-SUFFIX,hbolb.onwardsmg.com
+  - DOMAIN-SUFFIX,hbounify-prod.evergent.com
+  - DOMAIN-SUFFIX,wmff.warnermediacdn.com
+  - DOMAIN-SUFFIX,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
+  - DOMAIN-SUFFIX,bcbolthboa-a.akamaihd.net
+  - DOMAIN-SUFFIX,cf-images.ap-southeast-1.prod.boltdns.net
+  - DOMAIN-SUFFIX,dai3fd1oh325y.cloudfront.net
+  - DOMAIN-SUFFIX,s3-ap-southeast-1.amazonaws.com
+  # 通用 Brightcove 入口归 StreamOther，不绑定香港。
+  - DOMAIN-SUFFIX,players.brightcove.net
+  - DOMAIN-SUFFIX,manifest.prod.boltdns.net
+  - DOMAIN-SUFFIX,edge.api.brightcove.com
+  sources:
+  - sukka: stream_hk
+  - kelee: NowE
+  - kelee: ViuTV
+  - kelee: PCCW
+  - kelee: RTHK
+  - kelee: CableTV
+  - kelee: HKOpenTV
+  - kelee: EncoreTVB
+- name: StreamTW
+  policy: 台湾时延优选
+  exclude:
+  - DOMAIN-KEYWORD,hbo
+  - DOMAIN-SUFFIX,hbolb.onwardsmg.com
+  - DOMAIN-SUFFIX,hbounify-prod.evergent.com
+  - DOMAIN-SUFFIX,wmff.warnermediacdn.com
+  - DOMAIN-SUFFIX,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
+  - DOMAIN-SUFFIX,bcbolthboa-a.akamaihd.net
+  - DOMAIN-SUFFIX,cf-images.ap-southeast-1.prod.boltdns.net
+  - DOMAIN-SUFFIX,dai3fd1oh325y.cloudfront.net
+  - DOMAIN-SUFFIX,s3-ap-southeast-1.amazonaws.com
+  # 通用 Brightcove 入口归 StreamOther，不绑定台湾。
+  - DOMAIN-SUFFIX,players.brightcove.net
+  - DOMAIN-SUFFIX,manifest.prod.boltdns.net
+  - DOMAIN-SUFFIX,edge.api.brightcove.com
+  # 全球漫画站不属于台湾本地流媒体。
+  - DOMAIN-SUFFIX,fanfox.net
+  - DOMAIN-SUFFIX,mangafox.me
+  - DOMAIN-SUFFIX,kfs.io
+  sources:
+  - repcz: Bahamut
+  - sukka: stream_tw
+  - kelee: KKBOX
+  - kelee: LineTV
+  - kelee: LiTV
+- name: StreamOther
+  policy: 兜底后备策略
+  sources:
+  - sukka: stream
+  - sukka_ip: stream
+- name: Lan
+  policy: DIRECT
+  sources:
+  - repcz: Lan
+  - moli: Lan
+  - wool: LAN
+  - sukka: lan
+  - sukka_ip: lan
+- name: China
+  policy: DIRECT
+  sources:
+  - repcz: ChinaASN
+  - repcz: ChinaDomain
+  - repcz: ChinaIP
+  - repcz: Bilibili
+  - repcz: WeChat
+  - moli: ChinaASN
+  - moli: ChinaDomain
+  - moli: DouYin
+  - moli: Tencent
+  - moli: WeChat
+  - moli: Bilibili
+  - moli: AutoBilibili
+  - wool: Douyin
+  - wool: GeoIP_CN
+  - wool: HonorOfKings
+  - wool: KuaiShou
+  - wool: RedBook
+  - wool: Soul
+  - wool: TencentVideo
+  - sukka: domestic
+  - sukka: domestic_cdn
+  - sukka_ip: domestic
+  - sukka_ip: china_ip
+  - sukka_ip: china_ip_ipv6
+  - wool_asn: ASN-CN
+  - v2fly: geolocation-cn
+  rules:
+  # .cn 统一归中国直连，避免 Global/CDN 兜底接管。
+  - DOMAIN-SUFFIX,cn
+  # 从 Google/PrimeVideo/PayPal 排出的中国域名，明确归 China/DIRECT。
+  - DOMAIN-SUFFIX,google.cn
+  - DOMAIN-SUFFIX,google.com.cn
+  - DOMAIN-SUFFIX,googleapis.cn
+  - DOMAIN-SUFFIX,gstatic.cn
+  - DOMAIN-SUFFIX,amazonprimevideo.cn
+  - DOMAIN-SUFFIX,amazonprimevideo.com.cn
+  - DOMAIN-SUFFIX,anfutong.cn
+  - DOMAIN-SUFFIX,anfutong.com.cn
+  - DOMAIN-SUFFIX,beibao.cn
+  - DOMAIN-SUFFIX,beibao.com.cn
+  - DOMAIN-SUFFIX,paypal.com.cn
+  - DOMAIN-SUFFIX,paypal.cn
+  - DOMAIN-SUFFIX,paypal.net.cn
+  - DOMAIN-SUFFIX,paypal.org.cn
+  - DOMAIN-SUFFIX,paypalcommunity.cn
+  - DOMAIN-SUFFIX,paypalhere.cn
+  - DOMAIN-SUFFIX,paypalhere.com.cn
+  - DOMAIN-SUFFIX,xn--bnq297cix3a.cn
+  - DOMAIN-SUFFIX,xoom.net.cn
+  - DOMAIN-SUFFIX,易付通.cn
+- name: Direct
+  policy: DIRECT
+  sources:
+  - repcz: Direct
+  - sukka: direct
+- name: CDN
+  policy: 兜底后备策略
+  exclude:
+  # 中国域名统一交给 China/DIRECT，不让 CDN 兜底接管。
+  - DOMAIN-SUFFIX,cn
+  sources:
+  - repcz: CDN
+  - repcz: Cloudflare
+  - moli: CDN
+  - moli: Cloudflare
+  - sukka: cdn
+  - sukka_ip: cdn
+  - sukka_domain: cdn
+- name: Global
+  policy: 兜底后备策略
+  exclude:
+  # 中国域名统一交给 China/DIRECT，不让 Global 兜底接管。
+  - DOMAIN-SUFFIX,cn
+  sources:
+  - repcz: FILTER_REGION
+  - repcz: Oracle
+  - repcz: Prevent_DNS_Leaks
+  - repcz: Proxy
+  - repcz: ProxyGFW
+  - repcz: ProxyMedia
+  - repcz: Talkatone
+  - repcz: Trust
+  - moli: Oracle
+  - moli: ProxyGFW
+  - moli: Taida
+  - moli: TeamViewer
+  - moli: Trendmicro
+  - wool: Talkatone
+  - sukka: global
+  - kelee: Atlassian
+  - kelee: Discord
+  - kelee: Docker
+  - kelee: eBay
+  - kelee: Figma
+  - kelee: GitLab
+  - kelee: Hkgolden
+  - kelee: Imgur
+  - kelee: Jetbrains
+  - kelee: KakaoTalk
+  - kelee: Line
+  - kelee: LinkedIn
+  - kelee: Naver
+  - kelee: PCCW
+  - kelee: PChome
+  - kelee: Pixnet
+  - kelee: Rakuten
+  - kelee: Slack
+  - kelee: Snap
+  - kelee: SourceForge
+  - kelee: Stackexchange
+extras:
+- name: GeoCN
+  policy: DIRECT
+  sources:
+  - name: RegionSplitter
+    loon: https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr
+    mihomo: https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr
+    format: lines

@@ -1,0 +1,11 @@
+# ShuntRules - Instagram
+# Policy: 美国时延优选
+# Rules: 4
+# Generated: 2026-12-12 16:42:49 (Asia/Shanghai)
+# Sources:
+#   - repcz:Instagram
+#   - moli:Instagram
+DOMAIN-SUFFIX,cdninstagram.com
+DOMAIN-SUFFIX,instagr.am
+DOMAIN-SUFFIX,instagram.com
+DOMAIN-KEYWORD,instagram

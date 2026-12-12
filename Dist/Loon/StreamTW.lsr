@@ -1,0 +1,50 @@
+# ShuntRules - StreamTW
+# Policy: 台湾时延优选
+# Rules: 40
+# Generated: 2026-12-12 16:42:49 (Asia/Shanghai)
+# Sources:
+#   - repcz:Bahamut
+#   - sukka:stream_tw
+#   - kelee:KKBOX
+#   - kelee:LineTV
+#   - kelee:LiTV
+DOMAIN,bahamut.akamaized.net
+DOMAIN,gamer-cds.cdn.hinet.net
+DOMAIN,gamer2-cds.cdn.hinet.net
+DOMAIN,www.litv.tv
+DOMAIN,cdi.ofiii.com
+DOMAIN,video.friday.tw
+DOMAIN,ana.video.friday.tw
+DOMAIN,ntdfreepc-tgc.cdn.hinet.net
+DOMAIN,d3c7rimkq79yfu.cloudfront.net
+DOMAIN,4gtvfreepcvod-cds.cdn.hinet.net
+DOMAIN,litvfreemobile-hichannel.cdn.hinet.net
+DOMAIN,d17lx9ucc6k9fc.cloudfront.net
+DOMAIN,d3pgb93pk7bvxj.cloudfront.net
+DOMAIN,d3vm9lcxb6xcm4.cloudfront.net
+DOMAIN-SUFFIX,bahamut.com.tw
+DOMAIN-SUFFIX,gamer.com.tw
+DOMAIN-SUFFIX,4gtv.tv
+DOMAIN-SUFFIX,kktv.me
+DOMAIN-SUFFIX,kk.stream
+DOMAIN-SUFFIX,linetv.tw
+DOMAIN-SUFFIX,kktv.com.tw
+DOMAIN-SUFFIX,viblast.com
+DOMAIN-SUFFIX,ani.gamer.com.tw
+DOMAIN-SUFFIX,api.gamer.com.tw
+DOMAIN-SUFFIX,kkbox.com
+DOMAIN-SUFFIX,kkbox-prime.com
+DOMAIN-SUFFIX,kktix.com
+DOMAIN-SUFFIX,theater-kktv.cdn.hinet.net
+DOMAIN-SUFFIX,kkbox.com.tw
+DOMAIN-SUFFIX,d3c7rimkq79yfu.cloudfront.net
+DOMAIN-SUFFIX,line-cdn.net
+DOMAIN-SUFFIX,line-scdn.net
+DOMAIN-SUFFIX,chocotv.com.tw
+DOMAIN-SUFFIX,litv.tv
+PROCESS-NAME,com.linecorp.linetv
+USER-AGENT,com.kktv.ios.kktv*
+USER-AGENT,KKTV*
+USER-AGENT,LINE TV*
+USER-AGENT,Anime*
+USER-AGENT,LINE%20TV*

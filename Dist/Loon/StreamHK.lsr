@@ -1,0 +1,86 @@
+# ShuntRules - StreamHK
+# Policy: 香港时延优选
+# Rules: 73
+# Generated: 2026-12-12 16:42:49 (Asia/Shanghai)
+# Sources:
+#   - sukka:stream_hk
+#   - kelee:NowE
+#   - kelee:ViuTV
+#   - kelee:PCCW
+#   - kelee:RTHK
+#   - kelee:CableTV
+#   - kelee:HKOpenTV
+#   - kelee:EncoreTVB
+DOMAIN,apm-misaka.biliapi.net
+DOMAIN,dfp6rglgjqszk.cloudfront.net
+DOMAIN,d1k2us671qcoau.cloudfront.net
+DOMAIN,d2anahhhmp1ffz.cloudfront.net
+DOMAIN,upos-bstar-mirrorakam.akamaized.net
+DOMAIN,upos-bstar1-mirrorakam.akamaized.net
+DOMAIN,rthklive2-lh.akamaihd.net
+DOMAIN,rthkradio1-live.akamaized.net
+DOMAIN,rthkradio2-live.akamaized.net
+DOMAIN,rthkradio3-live.akamaized.net
+DOMAIN,rthkradio4-live.akamaized.net
+DOMAIN,rthkradio5-live.akamaized.net
+DOMAIN,rthkradiocmgrgb-live.akamaized.net
+DOMAIN,rthkradiocnrhk-live.akamaized.net
+DOMAIN,rthkradiopth-live.akamaized.net
+DOMAIN,rthktv31-live.akamaized.net
+DOMAIN,rthktv32-live.akamaized.net
+DOMAIN,content.jwplatform.com
+DOMAIN,videos-f.jwpsrv.com
+DOMAIN,bcbolt446c5271-a.akamaihd.net
+DOMAIN-SUFFIX,viu.tv
+DOMAIN-SUFFIX,tvb.com
+DOMAIN-SUFFIX,viu.com
+DOMAIN-SUFFIX,nowe.com
+DOMAIN-SUFFIX,bilibili.tv
+DOMAIN-SUFFIX,viu.now.com
+DOMAIN-SUFFIX,biliintl.com
+DOMAIN-SUFFIX,mytvsuper.com
+DOMAIN-SUFFIX,psg.cdn.hgc.com.hk
+DOMAIN-SUFFIX,nowestatic.com
+DOMAIN-SUFFIX,cognito-identity.us-east-1.amazonaws.com
+DOMAIN-SUFFIX,mobileanalytics.us-east-1.amazonaws.com
+DOMAIN-SUFFIX,d1k2us671qcoau.cloudfront.net
+DOMAIN-SUFFIX,d2anahhhmp1ffz.cloudfront.net
+DOMAIN-SUFFIX,dfp6rglgjqszk.cloudfront.net
+DOMAIN-SUFFIX,esmarthealth.com
+DOMAIN-SUFFIX,hkcsl.com
+DOMAIN-SUFFIX,hkt.com
+DOMAIN-SUFFIX,hkt-enterprise.com
+DOMAIN-SUFFIX,hkt-eye.com
+DOMAIN-SUFFIX,hkteducation.com
+DOMAIN-SUFFIX,hktpremier.com
+DOMAIN-SUFFIX,hktshop.com
+DOMAIN-SUFFIX,netvigator.com
+DOMAIN-SUFFIX,now.com
+DOMAIN-SUFFIX,now-ashare.com
+DOMAIN-SUFFIX,now-tv.com
+DOMAIN-SUFFIX,pccw.com
+DOMAIN-SUFFIX,pccwglobal.com
+DOMAIN-SUFFIX,pccwsolutions.com
+DOMAIN-SUFFIX,uhub.com
+DOMAIN-SUFFIX,1010.com.hk
+DOMAIN-SUFFIX,now.com.hk
+DOMAIN-SUFFIX,theclub.com.hk
+DOMAIN-SUFFIX,moov.hk
+DOMAIN-SUFFIX,nowe.hk
+DOMAIN-SUFFIX,rthk.org.hk
+DOMAIN-SUFFIX,rthk.hk
+DOMAIN-SUFFIX,i-cable.com
+DOMAIN-SUFFIX,cabletv.com.hk
+DOMAIN-SUFFIX,hkopentv.com
+DOMAIN-SUFFIX,fantv.hk
+DOMAIN-SUFFIX,encoretvb.com
+DOMAIN-KEYWORD,nowtv100
+DOMAIN-KEYWORD,rthklive
+PROCESS-NAME,com.viu.pad
+PROCESS-NAME,com.viu.phone
+PROCESS-NAME,com.vuclip.viu
+PROCESS-NAME,com.hktve.viutv
+PROCESS-NAME,com.bstar.intl
+USER-AGENT,Viu*
+USER-AGENT,mytv*
+USER-AGENT,encoreTVB*

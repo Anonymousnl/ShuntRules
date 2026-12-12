@@ -1,0 +1,30 @@
+# ShuntRules - HBOMax
+# Policy: 美国时延优选
+# Rules: 20
+# Generated: 2026-12-12 16:42:49 (Asia/Shanghai)
+# Sources:
+#   - repcz:HBO
+#   - moli:HBO
+#   - kelee:HBO
+#   - kelee:HBOUSA
+payload:
+- DOMAIN,telegraph.prd.api.discomax.com
+- DOMAIN-SUFFIX,cinemax.com
+- DOMAIN-SUFFIX,execute-api.us-east-1.amazonaws.com
+- DOMAIN-SUFFIX,forthethrone.com
+- DOMAIN-SUFFIX,hbo.com
+- DOMAIN-SUFFIX,hbo.com.c.footprint.net
+- DOMAIN-SUFFIX,hbo.com.edgesuite.net
+- DOMAIN-SUFFIX,hbo.map.fastly.net
+- DOMAIN-SUFFIX,hbogeo.cust.footprint.net
+- DOMAIN-SUFFIX,hbomax.com
+- DOMAIN-SUFFIX,hbomaxcdn.com
+- DOMAIN-SUFFIX,hbomaxdash.s.llnwi.net
+- DOMAIN-SUFFIX,hbonow.com
+- DOMAIN-SUFFIX,max.com
+- DOMAIN-SUFFIX,maxgo.com
+- DOMAIN-SUFFIX,warnermediacdn.com
+- DOMAIN-SUFFIX,youboranqs01.com
+- DOMAIN-SUFFIX,discomax.com
+- DOMAIN-SUFFIX,h264.io
+- PROCESS-NAME,com.hbo.hbonow

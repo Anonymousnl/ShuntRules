@@ -1,0 +1,7 @@
+# ShuntRules - GeoCN
+# Policy: DIRECT
+# Rules: 1
+# Generated: 2026-12-12 16:42:49 (Asia/Shanghai)
+# Sources:
+#   - RegionSplitter
+GEOIP,cn

@@ -1,0 +1,36 @@
+# ShuntRules - PrimeVideo
+# Policy: 美国时延优选
+# Rules: 28
+# Generated: 2026-12-12 16:42:49 (Asia/Shanghai)
+# Sources:
+#   - repcz:PrimeVideo
+#   - moli:PrimeVideo
+payload:
+- DOMAIN,d1v5ir2lpwr8os.cloudfront.net
+- DOMAIN,d22qjgkvxw22r6.cloudfront.net
+- DOMAIN,d25xi40x97liuc.cloudfront.net
+- DOMAIN,d27xxe7juh1us6.cloudfront.net
+- DOMAIN,dmqdd6hw24ucf.cloudfront.net
+- DOMAIN,atv-ps.amazon.com
+- DOMAIN,avodmp4s3ww-a.akamaihd.net
+- DOMAIN,fls-na.amazon.com
+- DOMAIN,www.amazon.com
+- DOMAIN-SUFFIX,aiv-cdn.net
+- DOMAIN-SUFFIX,aiv-delivery.net
+- DOMAIN-SUFFIX,amazonprimevideos.com
+- DOMAIN-SUFFIX,amazonvideo.cc
+- DOMAIN-SUFFIX,amazonvideo.com
+- DOMAIN-SUFFIX,atv-ps.amazon.com
+- DOMAIN-SUFFIX,avodmp4s3ww-a.akamaihd.net
+- DOMAIN-SUFFIX,fls-na.amazon.com
+- DOMAIN-SUFFIX,llnwd.net
+- DOMAIN-SUFFIX,media-amazon.com
+- DOMAIN-SUFFIX,prime-video.com
+- DOMAIN-SUFFIX,primevideo.cc
+- DOMAIN-SUFFIX,primevideo.com
+- DOMAIN-SUFFIX,primevideo.info
+- DOMAIN-SUFFIX,primevideo.org
+- DOMAIN-SUFFIX,primevideo.tv
+- DOMAIN-SUFFIX,pv-cdn.net
+- DOMAIN-KEYWORD,avoddashs
+- PROCESS-NAME,com.amazon.avod.thirdpartyclient
