@@ -1,0 +1,16 @@
+# ShuntRules - Spotify
+# Policy: 美国时延优选
+# Rules: 8
+# Generated: 2026-12-14 14:57:40 (Asia/Shanghai)
+# Sources:
+#   - repcz:Spotify
+#   - moli:Spotify
+payload:
+- DOMAIN-SUFFIX,pscdn.co
+- DOMAIN-SUFFIX,scdn.co
+- DOMAIN-SUFFIX,spoti.fi
+- DOMAIN-SUFFIX,spotilocal.com
+- DOMAIN-KEYWORD,spotify
+- IP-CIDR,35.186.224.47/32,no-resolve
+- IP-CIDR,104.154.127.126/32,no-resolve
+- PROCESS-NAME,com.spotify.music

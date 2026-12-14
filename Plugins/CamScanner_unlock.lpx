@@ -1,0 +1,20 @@
+#!name=扫描全能王会员
+#!desc=扫描全能王-解锁VIP（改写会员属性与权益接口）
+#!openUrl=https://apps.apple.com/app/id388627783
+#!author=Anonymous[https://github.com/Anonymousnl]
+#!tag=功能增强
+#!system=
+#!system_version=
+#!loon_version=3.4.0(962)
+#!homepage=https://github.com/Anonymousnl/ShuntRules
+#!icon=https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Icons/App/CamScanner.png
+#!date=2026-12-19 12:04:00
+
+[Rewrite]
+^https?:\/\/api\.intsig\.net\/user\/cs\/operating\/app\/get_startpic(?:\/|\?|$) reject-dict
+
+[Script]
+http-response (?i)^https?:\/\/(?:[^\/]+\.)+(?:camscanner\.com|intsig\.net)(?::\d+)?\/(?:[A-Za-z0-9._-]+\/)*(?:query_property|queryproperty|getprivilegeitem|profile)(?:\/?(?:\?|$)) script-path=https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Plugins/Scripts/CamScanner.js, requires-body=true, timeout=10, tag=扫描全能王会员
+
+[Mitm]
+hostname = *.camscanner.com,*.intsig.net

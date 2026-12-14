@@ -1,0 +1,43 @@
+#!name=今日水印相机去广告
+#!desc=今日水印相机_移除横幅、开屏与穿山甲广告素材及接口；素材规则按域名全局生效，可能误伤同 CDN 其他 App
+#!openUrl=https://apps.apple.com/app/id1319071502
+#!author=Anonymous[https://github.com/Anonymousnl]
+#!tag=去广告
+#!system=
+#!system_version=
+#!loon_version=3.5.1(998)
+#!homepage=https://github.com/Anonymousnl/ShuntRules
+#!icon=https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Icons/App/Watermark.png
+#!date=2026-12-19 11:57:26
+
+[Rule]
+AND,((DOMAIN,ad.xhey.top),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,pglstatp-toutiao.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,pglstatp-toutiao-b.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,pglstatp-sdk-toutiao.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,pglstatp-sdk-toutiao-b.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,pangolin-sdk-toutiao.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,pangle.cn),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,api.sogaha.cn),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-KEYWORD,ad-sign.byteimg.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-KEYWORD,-ad.douyinvod.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+DOMAIN,ad.xhey.top,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pglstatp-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-KEYWORD,ad-sign.byteimg.com,REJECT
+DOMAIN-KEYWORD,-ad.douyinvod.com,REJECT
+
+[Rewrite]
+^https?://api\.sogaha\.cn/ssp/ad(?:/|\?|$) reject-dict
+^https?://(?:api-access|gromore|sdk)\.pangolin-sdk-toutiao(?:-b)?\d*\.com/api/ad(?:/|\?|$) reject-200
+^https?://[^/]+\.pangle\.cn/(?:ad|api/ad|material|splash)(?:/|\?|$).* reject-200
+
+[Mitm]
+hostname = *.pangle.cn,api-access.pangolin-sdk-toutiao.com,api-access.pangolin-sdk-toutiao1.com,api-access.pangolin-sdk-toutiao-b.com,gromore.pangolin-sdk-toutiao.com,gromore.pangolin-sdk-toutiao1.com,gromore.pangolin-sdk-toutiao-b.com,sdk.pangolin-sdk-toutiao.com,sdk.pangolin-sdk-toutiao1.com,sdk.pangolin-sdk-toutiao-b.com,api.sogaha.cn

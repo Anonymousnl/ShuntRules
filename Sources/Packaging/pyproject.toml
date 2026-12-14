@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ShuntRules"
+version = "2.0.0"
+description = "ShuntRules: Loon/Mihomo rule sets built from multiple upstreams"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+shuntrules = "Sources.Core.build:main"
+
+[tool.setuptools]
+packages = ["Sources.Core"]
+package-dir = {"Sources.Core" = "../Core"}

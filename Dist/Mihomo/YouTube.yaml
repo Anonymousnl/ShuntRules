@@ -1,0 +1,15 @@
+# ShuntRules - YouTube
+# Policy: 美国时延优选
+# Rules: 7
+# Generated: 2026-12-14 14:57:40 (Asia/Shanghai)
+# Sources:
+#   - repcz:YouTube
+#   - moli:YouTube
+payload:
+- DOMAIN,yt3.ggpht.com
+- DOMAIN-SUFFIX,googlevideo.com
+- DOMAIN-SUFFIX,gvt2.com
+- DOMAIN-SUFFIX,youtu.be
+- DOMAIN-SUFFIX,yt.be
+- DOMAIN-SUFFIX,ytimg.com
+- DOMAIN-KEYWORD,youtube

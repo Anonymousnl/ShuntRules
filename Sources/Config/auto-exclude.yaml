@@ -1,0 +1,7 @@
+# ShuntRules 自动排除表：由 Sources.Core.repair 维护，仅保存精确规则，重建后必须通过严格审计。
+version: 1
+exclude:
+  AppleIntelligence:
+  - DOMAIN-SUFFIX,grok.com
+  Game:
+  - DOMAIN,gog-cdn-lumen.secure2.footprint.net

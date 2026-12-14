@@ -1,0 +1,553 @@
+import hashlib
+import re
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from Sources.Core.jdpure import (
+    HEADER_ORDER,
+    PLUGIN_NAME,
+    PLUGIN_URL,
+    build_jdpure,
+    local_script_name,
+    parse_header,
+    patch_js,
+    patch_plugin,
+    script_version,
+    write_jdpure,
+)
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+PLUGIN = """#!name = JDPure
+#!desc = JDPure v19
+#!author = Hey-sayiwanna
+#!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
+#!system = iOS,iPadOS
+#!loon_version = 3.2.1(734)
+#!date = 2026-12-07
+#!tag = 去广告
+
+[Argument]
+top_keep_tejia = switch,true,tag=首页顶栏保留「特价」
+top_keep_new = switch,false,tag=首页顶栏保留「新品」
+keep_wallet = switch,false,tag=「我的」页保留钱包
+
+[Script]
+http-request ^https://pro\\.m\\.jd\\.com/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v18.js, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=test
+"""
+
+JS = """const args = { top_keep_tejia: 1, top_keep_new: 0, keep_wallet: 0 };
+const ARG_MAP = { "顶栏保留特价": "top_keep_tejia", "顶栏保留新品": "top_keep_new", top_keep_tejia: "top_keep_tejia", top_keep_new: "top_keep_new", "我的保留钱包": "keep_wallet", keep_wallet: "keep_wallet" };
+const applyArgVal = (rawK, rawV) => {
+  const s = String(rawV).trim();
+  if (!s || s.startsWith("{{{")) return;
+};
+function personinfo(obj) {
+  const DROP = new Set(["bigSaleFloor", "behaviorFloor", "iconToolFloor", "actionTNFloor"]);
+  const clean = (floors) => {
+    const out = [];
+    for (const f of floors) {
+      if (!f || typeof f !== "object") continue;
+      if (DROP.has(String(f.mId || ""))) continue;
+      out.push(f);
+    }
+    return out;
+  };
+  return clean(obj.floors || []);
+}
+const ITEMS = [
+  { k: "top_keep_tejia", n: "首页顶栏保留「特价」", d: "关掉就没有特价页" },
+  { k: "keep_wallet", n: "「我的」页保留钱包", d: "钱包栏" }
+];
+"""
+
+
+class JDPureTests(unittest.TestCase):
+    def test_plugin_patch(self):
+        patched = patch_plugin(PLUGIN, base_url="https://example.com/repo", date="2026-12-12 10:00:00")
+        header = [line for line in patched.splitlines() if line.startswith("#!")]
+        self.assertEqual(
+            [line.split("=", 1)[0] for line in header],
+            ["#!name", "#!desc", "#!openUrl", "#!author", "#!tag", "#!system", "#!system_version", "#!loon_version", "#!homepage", "#!icon", "#!date"],
+        )
+        self.assertIn("keep_tools = switch,true", patched)
+        self.assertIn("{keep_wallet},{keep_tools}", patched)
+        self.assertIn("https://example.com/repo/Plugins/Scripts/JDPure.js", patched)
+        self.assertNotIn("raw.githubusercontent.com/Hey-sayiwanna", patched)
+        self.assertIn("#!icon=https://example.com/repo/Icons/App/JD.png", patched)
+        self.assertIn("#!name=京东去广告", patched)
+        self.assertIn("#!openUrl=https://apps.apple.com/app/id414245413", patched)
+        self.assertIn("#!desc=JDPure v19", patched)
+        self.assertNotIn("Surge 模块", patched)
+        self.assertIn("#!date=2026-12-12 10:00:00", patched)
+
+    def test_plugin_header_with_utf8_bom_is_parsed_and_rewritten(self):
+        parsed, _ = parse_header("\ufeff" + PLUGIN)
+        patched = patch_plugin("\ufeff" + PLUGIN, base_url="https://example.com/repo", date="2026-12-12 10:00:00")
+
+        self.assertEqual(parsed["name"], "JDPure")
+        self.assertTrue(patched.startswith("#!name=京东去广告"))
+        self.assertNotIn("\ufeff", patched)
+        self.assertIn("#!author=Hey-sayiwanna", patched)
+        self.assertIn("#!tag=去广告", patched)
+        self.assertEqual(patched.count("[Argument]"), 1)
+
+    def test_plugin_version_follows_upstream_script(self):
+        upgraded = self.plugin_with_script("JDPure.v20.js")
+        patched = patch_plugin(upgraded, base_url="https://example.com/repo", date="2026-12-12 10:00:00")
+        self.assertIn("#!desc=JDPure v19", patched)
+        self.assertNotIn("Surge 模块", patched)
+        self.assertIn("Plugins/Scripts/JDPure.js", patched)
+        self.assertIn('VERSION = "v20";', patch_js(JS, version="v20"))
+
+        result = build_jdpure(
+            upgraded,
+            {"JDPure.v20.js": JS},
+            base_url="https://example.com/repo",
+            date="2026-12-12 10:00:00",
+        )
+        result_header, _ = parse_header(result.plugin.decode())
+        self.assertEqual(result_header["desc"], "JDPure v19")
+        self.assertEqual(
+            result.scripts["JDPure.js"].decode().splitlines()[0],
+            'VERSION = "v20";',
+        )
+
+    def test_upstream_script_names_map_to_one_stable_file(self):
+        self.assertEqual(script_version("JDPure.v24.js"), "v24")
+        self.assertEqual(local_script_name("JDPure.v24.js"), "JDPure.js")
+        self.assertEqual(local_script_name("JDPure.js"), "JDPure.js")
+
+    @staticmethod
+    def plugin_with_script(name: str) -> str:
+        return PLUGIN.replace("JDPure.v18.js", name)
+
+    def test_js_patch_and_idempotence(self):
+        patched = patch_js(JS)
+        self.assertTrue(patched.startswith('VERSION = "v23";\n'))
+        self.assertIn("const args = {", patched)
+        self.assertIn("keep_tools: 1", patched)
+        self.assertIn('"我的工具": "keep_tools"', patched)
+        self.assertIn("KEEP_TOOLS_FLOOR", patched)
+        self.assertIn("KEEP_TOOLS_HIT", patched)
+        self.assertIn("jdmine_", patched)
+        self.assertIn("actionTNFloor", patched)
+        self.assertIn("out.push(f); continue;", patched)
+        self.assertIn("!args.keep_tools", patched)
+        self.assertIn("KEEP_TOOLS_FLOOR.test(String(f.mId", patched)
+        self.assertIn("KEEP_TOOLS_FLOOR.test(String(f.refId", patched)
+        self.assertIn('s.startsWith("{{{")', patched)
+        self.assertIn('{ k: "keep_tools"', patched)
+        self.assertEqual(patch_js(patched), patched)
+
+    def test_js_patch_preserves_upstream_keep_tools_implementation(self):
+        upstream_js = """const args = { top_keep_tejia: 1, keep_wallet: 0, keep_tools: 0 };
+const ARG_MAP = { "我的工具": "keep_tools", keep_wallet: "keep_wallet" };
+const applyArgVal = (rawK, rawV) => {};
+function personinfo(obj) {
+  const clean = (floors) => {
+    const out = [];
+    for (const f of floors) {
+      if (!f || typeof f !== "object") continue;
+      const KEEP_TOOLS_FLOOR = /^upstream-floor$/;
+      if (args.keep_tools && KEEP_TOOLS_FLOOR.test(String(f.mId || ""))) { out.push(f); continue; }
+      out.push(f);
+    }
+    return out;
+  };
+  return clean(obj.floors || []);
+}
+const ITEMS = [
+  { k: "keep_wallet", n: "「我的」页保留钱包", d: "钱包栏" },
+  { k: "keep_tools", n: "「我的」页保留我的工具", d: "上游实现" }
+];
+"""
+        patched = patch_js(upstream_js, version="v23")
+        self.assertIn("keep_wallet: 0, keep_tools: 0", patched)
+        self.assertNotIn("keep_tools: 1", patched)
+        self.assertIn('"我的工具": "keep_tools"', patched)
+        self.assertIn('"我的保留工具": "keep_tools"', patched)
+        self.assertIn('keep_tools: "keep_tools"', patched)
+        self.assertEqual(patched.count("const KEEP_TOOLS_FLOOR"), 1)
+        self.assertIn("const KEEP_TOOLS_FLOOR = /^upstream-floor$/;", patched)
+        self.assertNotIn("jdmine_", patched)
+        self.assertEqual(patched.count('k: "keep_tools"'), 1)
+        self.assertIn('d: "上游实现"', patched)
+        self.assertEqual(patch_js(patched, version="v23"), patched)
+
+    def test_plugin_patch_preserves_upstream_keep_tools_argument(self):
+        upstream = PLUGIN.replace(
+            "[Argument]\n",
+            "[Argument]\n"
+            "keep_tools = switch,false,tag=上游保留工具\n",
+        ).replace(
+            "{keep_wallet}]",
+            "{keep_wallet},{keep_tools}]",
+        )
+        patched = patch_plugin(
+            upstream,
+            base_url="https://example.com/repo",
+            date="2026-12-12 10:00:00",
+        )
+        self.assertEqual(
+            patched.count("keep_tools = switch,false,tag=上游保留工具"),
+            1,
+        )
+        self.assertNotIn("keep_tools = switch,true", patched)
+        self.assertEqual(patched.count("{keep_tools}"), 1)
+
+    def test_js_patch_strips_leading_comments_only(self):
+        raw = "// header line\n/* block comment\n   second line */\n\n" + JS + "\n// trailing comment\n"
+        patched = patch_js(raw)
+        self.assertTrue(patched.startswith('VERSION = "v23";\n'))
+        self.assertIn("const args = ", patched)
+        self.assertNotIn("header line", patched)
+        self.assertNotIn("block comment", patched)
+        self.assertNotIn("// KEEP_TOOLS_FLOOR", patched)
+        self.assertIn("const KEEP_TOOLS_FLOOR", patched)
+        self.assertIn("// trailing comment", patched)
+        self.assertEqual(patch_js(patched), patched)
+
+    def test_js_patch_accepts_new_args_and_trailing_comma(self):
+        js = """const args = {
+  top_keep_tejia: 1,
+  top_keep_new: 0,
+  keep_wallet: 1,
+  ms_keep_ziti: 0,
+  ms_keep_butie: 0
+};
+const ARG_MAP = { "顶栏保留特价": "top_keep_tejia", "顶栏保留新品": "top_keep_new", top_keep_tejia: "top_keep_tejia", top_keep_new: "top_keep_new", "我的保留钱包": "keep_wallet", keep_wallet: "keep_wallet" };
+function personinfo(obj) {
+  const clean = (floors) => {
+    const out = [];
+    for (const f of floors) {
+      if (!f || typeof f !== "object") continue;
+      out.push(f);
+    }
+    return out;
+  };
+}
+const ITEMS = [
+  { k: "keep_wallet", n: "「我的」页保留钱包", d: "钱包栏" },
+  { k: "ms_keep_ziti", n: "秒送 · 保留顶部两排按钮", d: "秒送" }
+];
+"""
+        patched = patch_js(js)
+        self.assertIn(
+            "keep_wallet: 1, keep_tools: 1,\n  ms_keep_ziti: 0",
+            patched,
+        )
+        self.assertIn('{ k: "keep_tools"', patched)
+        self.assertIn('{ k: "ms_keep_ziti"', patched)
+        self.assertIn('"我的工具": "keep_tools"', patched)
+        self.assertEqual(patch_js(patched), patched)
+
+    def test_comments_do_not_skip_argument_or_args_injection(self):
+        commented_plugin = PLUGIN.replace(
+            "[Argument]\n", "[Argument]\n# keep_tools = switch,false\n"
+        )
+        patched_plugin = patch_plugin(
+            commented_plugin,
+            base_url="https://example.com/repo",
+            date="2026-12-12 10:00:00",
+        )
+        self.assertEqual(patched_plugin.count("\nkeep_tools = switch,true"), 1)
+
+        prefixed_wallet = PLUGIN.replace(
+            "keep_wallet = switch",
+            "keep_wallet_extra = switch,false,tag=extra\nkeep_wallet = switch",
+        )
+        prefixed_patch = patch_plugin(
+            prefixed_wallet,
+            base_url="https://example.com/repo",
+            date="2026-12-12 10:00:00",
+        )
+        lines = prefixed_patch.splitlines()
+        wallet_at = lines.index(
+            "keep_wallet = switch,false,tag=「我的」页保留钱包"
+        )
+        tools_at = next(i for i, line in enumerate(lines) if line.startswith("keep_tools = switch,true"))
+        self.assertEqual(tools_at, wallet_at + 1)
+
+        commented_js = JS.replace(
+            "const applyArgVal",
+            "// keep_tools is documented here\nconst applyArgVal",
+        )
+        patched_js = patch_js(commented_js)
+        self.assertIn("keep_wallet: 0, keep_tools: 1", patched_js)
+        self.assertIn("// keep_tools is documented here", patched_js)
+        self.assertEqual(patch_js(patched_js), patched_js)
+
+    def test_unchanged_content_keeps_date(self):
+        first = build_jdpure(PLUGIN, {"JDPure.v18.js": JS}, base_url="https://example.com/repo", date="2026-12-12 10:00:00")
+        second = build_jdpure(
+            PLUGIN,
+            {"JDPure.v18.js": JS},
+            base_url="https://example.com/repo",
+            local_plugin=first.plugin.decode(),
+            local_scripts={"JDPure.js": first.scripts["JDPure.js"].decode()},
+            date="2026-12-13 10:00:00",
+        )
+        self.assertFalse(second.changed)
+        self.assertEqual(second.date, "2026-12-12 10:00:00")
+
+    def test_crlf_inputs_are_normalized_and_still_idempotent(self):
+        crlf_plugin = PLUGIN.replace("\n", "\r\n")
+        crlf_js = JS.replace("\n", "\r\n")
+        first = build_jdpure(
+            crlf_plugin,
+            {"JDPure.v18.js": crlf_js},
+            base_url="https://example.com/repo",
+            date="2026-12-12 10:00:00",
+        )
+        self.assertNotIn("\r", first.plugin.decode())
+        self.assertNotIn("\r", first.scripts["JDPure.js"].decode())
+        second = build_jdpure(
+            crlf_plugin,
+            {"JDPure.v18.js": crlf_js},
+            base_url="https://example.com/repo",
+            local_plugin=first.plugin.decode().replace("\n", "\r\n"),
+            local_scripts={
+                "JDPure.js": first.scripts["JDPure.js"]
+                .decode()
+                .replace("\n", "\r\n")
+            },
+            date="2026-12-13 10:00:00",
+        )
+        self.assertFalse(second.changed)
+        self.assertEqual(second.date, "2026-12-12 10:00:00")
+        self.assertEqual(second.plugin, first.plugin)
+        self.assertEqual(second.scripts, first.scripts)
+
+    def test_script_change_updates_date(self):
+        first = build_jdpure(PLUGIN, {"JDPure.v18.js": JS}, base_url="https://example.com/repo", date="2026-12-12 10:00:00")
+        changed_js = JS + "\n// upstream changed\n"
+        second = build_jdpure(
+            PLUGIN,
+            {"JDPure.v18.js": changed_js},
+            base_url="https://example.com/repo",
+            local_plugin=first.plugin.decode(),
+            local_scripts={"JDPure.js": first.scripts["JDPure.js"].decode()},
+            date="2026-12-13 10:00:00",
+        )
+        self.assertTrue(second.changed)
+        self.assertEqual(second.date, "2026-12-13 10:00:00")
+
+    def test_patch_plugin_is_idempotent_and_rejects_bad_sections(self):
+        once = patch_plugin(PLUGIN, base_url="https://example.com/repo", date="2026-12-12 10:00:00")
+        twice = patch_plugin(once, base_url="https://example.com/repo", date="2026-12-12 10:00:00")
+        self.assertEqual(twice, once)
+        self.assertEqual(once.count("keep_tools = switch"), 1)
+        self.assertEqual(once.count("argument=["), 1)
+        self.assertEqual(once.count("{keep_tools}"), 1)
+
+        with self.assertRaisesRegex(ValueError, r"\[Argument\] section missing"):
+            patch_plugin(
+                PLUGIN.replace("[Argument]\n", ""),
+                base_url="https://example.com/repo",
+                date="2026-12-12 10:00:00",
+            )
+        without_wallet = "\n".join(
+            line for line in PLUGIN.splitlines() if not line.startswith("keep_wallet")
+        )
+        with self.assertRaisesRegex(ValueError, "keep_wallet argument missing"):
+            patch_plugin(
+                without_wallet,
+                base_url="https://example.com/repo",
+                date="2026-12-12 10:00:00",
+            )
+
+    def test_patch_js_rejects_broken_anchors(self):
+        with self.assertRaisesRegex(ValueError, "args anchor missing"):
+            patch_js(JS.replace("keep_wallet: 0", "keep_other: 0"))
+        without_arg_map = re.sub(r"const ARG_MAP = \{[^\n]*\};", "", JS)
+        with self.assertRaisesRegex(ValueError, "ARG_MAP anchor missing"):
+            patch_js(without_arg_map)
+        with self.assertRaisesRegex(ValueError, "personinfo floor loop anchor missing"):
+            patch_js(
+                JS.replace(
+                    "for (const f of floors) {\n"
+                    '      if (!f || typeof f !== "object") continue;',
+                    "for (const f of floors) { continue;",
+                )
+            )
+        without_item = re.sub(r'\n\s*\{ k: "keep_wallet",[^\n]*\}', "", JS)
+        with self.assertRaisesRegex(ValueError, "settings item anchor missing"):
+            patch_js(without_item)
+
+    def test_plugin_change_updates_date(self):
+        first = build_jdpure(
+            PLUGIN,
+            {"JDPure.v18.js": JS},
+            base_url="https://example.com/repo",
+            date="2026-12-12 10:00:00",
+        )
+        changed_plugin = PLUGIN + "\n[Rule]\nDOMAIN,example.com,DIRECT\n"
+        second = build_jdpure(
+            changed_plugin,
+            {"JDPure.v18.js": JS},
+            base_url="https://example.com/repo",
+            local_plugin=first.plugin.decode(),
+            local_scripts={"JDPure.js": first.scripts["JDPure.js"].decode()},
+            date="2026-12-13 10:00:00",
+        )
+        self.assertTrue(second.changed)
+        self.assertEqual(second.date, "2026-12-13 10:00:00")
+        self.assertIn("DOMAIN,example.com,DIRECT", second.plugin.decode())
+
+    def test_write_jdpure_metadata_and_stale_cleanup(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scripts = root / "Plugins" / "Scripts"
+            scripts.mkdir(parents=True)
+            (scripts / "JDPure.v17.js").write_text("old\n", encoding="utf-8")
+            (scripts / "Other.js").write_text("keep\n", encoding="utf-8")
+
+            result = build_jdpure(
+                PLUGIN,
+                {"JDPure.v18.js": JS},
+                base_url="https://example.com/repo",
+                date="2026-12-12 10:00:00",
+            )
+            source = "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v18.js"
+            metadata = write_jdpure(root, result, {"JDPure.js": source})
+
+            self.assertEqual((root / "Plugins" / "JDPure.lpx").read_bytes(), result.plugin)
+            self.assertEqual((scripts / "JDPure.js").read_bytes(), result.scripts["JDPure.js"])
+            self.assertFalse((scripts / "JDPure.v17.js").exists())
+            self.assertTrue((scripts / "Other.js").exists())
+            self.assertEqual(list(root.rglob("*.tmp")), [])
+            self.assertEqual(metadata["name"], "JDPure")
+            self.assertEqual(metadata["plugin"], "Plugins/JDPure.lpx")
+            self.assertEqual(metadata["plugin_source"], PLUGIN_URL)
+            self.assertEqual(metadata["date"], "2026-12-12 10:00:00")
+            self.assertTrue(metadata["changed"])
+            self.assertEqual(metadata["sha256"], hashlib.sha256(result.plugin).hexdigest())
+            self.assertEqual(metadata["size"], len(result.plugin))
+            self.assertEqual(
+                metadata["scripts"],
+                [{
+                    "file": "Plugins/Scripts/JDPure.js",
+                    "source": source,
+                    "sha256": hashlib.sha256(result.scripts["JDPure.js"]).hexdigest(),
+                    "size": len(result.scripts["JDPure.js"]),
+                }],
+            )
+
+            with mock.patch.object(
+                Path, "write_bytes", side_effect=AssertionError("unchanged file rewritten")
+            ):
+                again = write_jdpure(root, result, {"JDPure.js": source})
+            self.assertEqual(again, metadata)
+
+    def test_write_jdpure_rewrites_crlf_to_lf(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scripts = root / "Plugins" / "Scripts"
+            scripts.mkdir(parents=True)
+            result = build_jdpure(
+                PLUGIN,
+                {"JDPure.v18.js": JS},
+                base_url="https://example.com/repo",
+                date="2026-12-12 10:00:00",
+            )
+            plugin_path = root / "Plugins" / "JDPure.lpx"
+            script_path = scripts / "JDPure.js"
+            plugin_path.write_bytes(result.plugin.replace(b"\n", b"\r\n"))
+            script_path.write_bytes(result.scripts["JDPure.js"].replace(b"\n", b"\r\n"))
+
+            write_jdpure(root, result, {})
+
+            self.assertEqual(plugin_path.read_bytes(), result.plugin)
+            self.assertEqual(script_path.read_bytes(), result.scripts["JDPure.js"])
+            self.assertNotIn(b"\r", plugin_path.read_bytes())
+            self.assertNotIn(b"\r", script_path.read_bytes())
+
+    def test_write_jdpure_failure_keeps_old_files_and_cleans_temps(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scripts = root / "Plugins" / "Scripts"
+            scripts.mkdir(parents=True)
+            plugin_path = root / "Plugins" / "JDPure.lpx"
+            script_path = scripts / "JDPure.js"
+            old_plugin = b"#!name=old\n"
+            old_script = b"old script\n"
+            plugin_path.write_bytes(old_plugin)
+            script_path.write_bytes(old_script)
+            result = build_jdpure(
+                PLUGIN,
+                {"JDPure.v18.js": JS},
+                base_url="https://example.com/repo",
+                date="2026-12-16 10:00:00",
+            )
+
+            with mock.patch.object(Path, "replace", side_effect=OSError("locked")):
+                with self.assertRaisesRegex(OSError, "locked"):
+                    write_jdpure(root, result, {})
+
+            self.assertEqual(plugin_path.read_bytes(), old_plugin)
+            self.assertEqual(script_path.read_bytes(), old_script)
+            self.assertEqual(list(root.rglob("*.tmp")), [])
+
+    def test_write_jdpure_scripts_replace_before_plugin(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scripts = root / "Plugins" / "Scripts"
+            scripts.mkdir(parents=True)
+            plugin_path = root / "Plugins" / "JDPure.lpx"
+            script_path = scripts / "JDPure.js"
+            old_plugin = b"#!name=old\n"
+            old_script = b"old script\n"
+            plugin_path.write_bytes(old_plugin)
+            script_path.write_bytes(old_script)
+            result = build_jdpure(
+                PLUGIN,
+                {"JDPure.v18.js": JS},
+                base_url="https://example.com/repo",
+                date="2026-12-16 10:00:00",
+            )
+            original_replace = Path.replace
+            calls: list[Path] = []
+
+            def fail_second(self_path: Path, target: Path) -> None:
+                calls.append(target)
+                if len(calls) == 2:
+                    raise OSError("locked")
+                original_replace(self_path, target)
+
+            with mock.patch.object(Path, "replace", new=fail_second):
+                with self.assertRaisesRegex(OSError, "locked"):
+                    write_jdpure(root, result, {})
+
+            self.assertEqual(calls, [script_path, plugin_path])
+            self.assertEqual(plugin_path.read_bytes(), old_plugin)
+            self.assertEqual(script_path.read_bytes(), result.scripts["JDPure.js"])
+            self.assertEqual(list(root.rglob("*.tmp")), [])
+
+
+class RepoJDPureTests(unittest.TestCase):
+    def test_repo_jdpure_plugin_and_script_match_current_builder_rules(self):
+        plugin_path = REPO_ROOT / "Plugins" / "JDPure.lpx"
+        text = plugin_path.read_text(encoding="utf-8")
+        header, body = parse_header(text)
+        self.assertEqual(list(header), HEADER_ORDER)
+        self.assertEqual(header["name"], PLUGIN_NAME)
+        self.assertRegex(header["date"], r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$")
+
+        scripts = sorted(set(re.findall(r"Plugins/Scripts/(JDPure\.js)", body)))
+        self.assertEqual(len(scripts), 1)
+        script_path = REPO_ROOT / "Plugins" / "Scripts" / scripts[0]
+        self.assertTrue(script_path.is_file())
+        script_text = script_path.read_text(encoding="utf-8")
+        version_match = re.search(r'^VERSION = "(v\d+)";', script_text, re.MULTILINE)
+        self.assertIsNotNone(version_match)
+        self.assertTrue(header["desc"])
+        self.assertNotIn("Surge 模块", header["desc"])
+        self.assertEqual(patch_js(script_text, version=version_match.group(1)), script_text)
+        self.assertIn("try { jdpure(); } catch (_) { $done({}); }", script_text)
+
+
+if __name__ == "__main__":
+    unittest.main()

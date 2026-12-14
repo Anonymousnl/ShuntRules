@@ -1,0 +1,66 @@
+#!name=番茄小说去广告
+#!desc=移除番茄小说开屏广告、移除文章底部和章末广告、移除听书页面广告、移除悬浮部件和底栏多余的福利标签。
+#!openUrl=https://apps.apple.com/app/id1468454200
+#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md], Anonymous[https://github.com/Anonymousnl]
+#!tag=去广告
+#!system=
+#!system_version=
+#!loon_version=3.5.1(998)
+#!homepage=https://hub.kelee.one
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DragonRead.png
+#!date=2026-12-19 14:46:05
+
+[Argument]
+empty_ad_sdk = switch,true,tag=广告请求本地秒空,desc=穿山甲/巨量聚合、ads*-normal.zijieapi.com、pglstatp-*toutiao*.com 与 ad-sign.byteimg.com 广告主机的 /api/ad/... 请求及专用广告域名请求在本地直接回 200 空包，广告位判无填充，不转圈也不换源重试。默认在 [Mitm] 用 3 个穿山甲根域通配主机、ads0/1/2/4-normal.zijieapi.com、pglstatp 四个根域及子域通配与 ad-sign.byteimg.com 覆盖；关闭本开关会同时停用请求秒空与广告响应兜底脚本，上述主机仍会被 [Mitm] 解密。
+clean_api = switch,true,tag=净化阅读接口（进阶）,desc=递归清掉番茄接口 JSON 里的广告字段，支持根对象与根数组响应，并跳过登录 / 鉴权相关接口。默认开：已在 [Mitm] 内置 5 个阅读主机（api5-normal-* 4 个 + reading.snssdk.com）。注意：关闭本开关只会停用脚本改写，5 个主机仍会被 [Mitm] 解密；若出现章节空白 / 转圈，请从 [Mitm] 删除这 5 个主机或关闭本插件。
+popup_clean = switch,true,tag=弹窗净化,desc=clean_api 打开时，连 popup / dialog / 浮层 / 开屏配置一起清；误删了正常弹窗就关掉这个，广告字段清理不受影响
+drama_clean = switch,true,tag=短剧推荐净化,desc=clean_api 打开时，清掉阅读页底部「推荐短剧」模块、短剧卡片和短剧推广字段；若误删正常短剧入口 / 书架短剧，就关掉这个
+reader_clean = switch,true,tag=阅读页广告推广净化,desc=clean_api 打开时，清掉阅读页页面内广告及其位置 / 标签 / 样式 / 埋点 / 事件 / 场景 / 曝光 / 文案 / 策略 / 时长等元数据、文字链 / 章节断点 / 章末 / 页间 / 翻页广告（含复合状态开关）、阅读器顶部与底部 banner、底部推广卡片、相关推荐 / 同作者推荐及下载 / 打开 App / 跳转引导模块；仅在识别为章节 / 阅读页响应（含阅读元素根数组）时生效，含登录提示的字段与条目会保留
+debug = switch,false,tag=调试日志,desc=把命中的广告请求、清空的广告响应与清掉的字段打到 Loon 脚本日志，方便番茄换域名后自己补规则
+
+[Rule]
+DOMAIN, zlink.ugsdk.cn, REJECT
+DOMAIN, mon.toutiaocloud.net, REJECT
+DOMAIN, lf-normal-gr-sourcecdn.bytegecko.com, REJECT
+DOMAIN, lf-webcast-gr-sourcecdn.bytegecko.com, REJECT
+DOMAIN, p3-developer.bytemaimg.com, REJECT
+DOMAIN, webcast-open.douyin.com, REJECT
+DOMAIN, p11-webcast-sign.douyinpic.com, REJECT
+DOMAIN, p3-webcast-sign.douyinpic.com, REJECT
+DOMAIN, log3-applog.fqnovel.com, REJECT
+DOMAIN, log5-applog.fqnovel.com, REJECT
+DOMAIN, mon11-misc-lq.fqnovel.com, REJECT
+DOMAIN, mon11-misc.fqnovel.com, REJECT
+DOMAIN, mon3-misc.fqnovel.com, REJECT
+DOMAIN, rtlog3-applog.fqnovel.com, REJECT
+DOMAIN, rtlog5-applog.fqnovel.com, REJECT
+DOMAIN, effect.snssdk.com, REJECT
+DOMAIN, i.snssdk.com, REJECT
+DOMAIN, is-lq.snssdk.com, REJECT
+DOMAIN, is.snssdk.com, REJECT
+DOMAIN, security.snssdk.com, REJECT
+DOMAIN, vas.snssdk.com, REJECT
+DOMAIN, mon.toutiaocloud.com, REJECT
+DOMAIN, abtest3-misc.zijieapi.com, REJECT
+DOMAIN, ads3-normal.zijieapi.com, REJECT
+DOMAIN, ads5-normal.zijieapi.com, REJECT
+DOMAIN, feedback-c.zijieapi.com, REJECT
+DOMAIN, gecko3.zijieapi.com, REJECT
+DOMAIN, gecko5.zijieapi.com, REJECT
+DOMAIN, ma.zijieapi.com, REJECT
+DOMAIN, minigame3-normal.zijieapi.com, REJECT
+DOMAIN, minigame5-normal.zijieapi.com, REJECT
+DOMAIN, mssdk.zijieapi.com, REJECT
+DOMAIN, timon.zijieapi.com, REJECT
+DOMAIN, vcs.zijieapi.com, REJECT
+
+[Script]
+request if ${url} ~= /^https?:\/\/(?:(?:[a-z0-9-]+\.)?pangolin-sdk-toutiao(?:-b)?\d*\.com|(?:[a-z0-9-]+\.)?ads\d+-normal[a-z0-9-]*\.zijieapi\.com)(?::\d+)?\/api\/ad(?:\/|\?|$)/i then script("https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Plugins/Scripts/DragonReadPure.js", {${empty_ad_sdk}, ${clean_api}, ${popup_clean}, ${drama_clean}, ${reader_clean}, ${debug}}) with enable=${empty_ad_sdk}, timeout=6, tag="番茄广告请求本地秒空"
+response if ${url} ~= /^https?:\/\/(?:(?:[a-z0-9-]+\.)?pangolin-sdk-toutiao(?:-b)?\d*\.com|(?:[a-z0-9-]+\.)?ads\d+-normal[a-z0-9-]*\.zijieapi\.com)(?::\d+)?\/api\/ad(?:\/|\?|$)/i then script("https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Plugins/Scripts/DragonReadPure.js", {${empty_ad_sdk}, ${clean_api}, ${popup_clean}, ${drama_clean}, ${reader_clean}, ${debug}}) with enable=${empty_ad_sdk}, requires_body=true, timeout=6, tag="番茄广告响应兜底清空"
+request if ${url} ~= /^https?:\/\/(?:(?:[a-z0-9-]+\.)?pglstatp-(?:sdk-)?toutiao(?:-b)?\.com|ad-sign\.byteimg\.com)(?::\d+)?(?:\/|\?|$)/i then script("https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Plugins/Scripts/DragonReadPure.js", {${empty_ad_sdk}, ${clean_api}, ${popup_clean}, ${drama_clean}, ${reader_clean}, ${debug}}) with enable=${empty_ad_sdk}, timeout=6, tag="番茄广告域名请求本地秒空"
+response if ${url} ~= /^https?:\/\/(?:(?:[a-z0-9-]+\.)?pglstatp-(?:sdk-)?toutiao(?:-b)?\.com|ad-sign\.byteimg\.com)(?::\d+)?(?:\/|\?|$)/i then script("https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Plugins/Scripts/DragonReadPure.js", {${empty_ad_sdk}, ${clean_api}, ${popup_clean}, ${drama_clean}, ${reader_clean}, ${debug}}) with enable=${empty_ad_sdk}, requires_body=true, timeout=6, tag="番茄广告域名响应兜底清空"
+response if ${url} ~= /^https?:\/\/(?!(?:[a-z0-9-]+\.)*(?:[a-z0-9-]*(?:passport|login|signin|auth|sso|account|security|captcha|verify)[a-z0-9-]*)(?:\.|$))(?:[a-z0-9-]+\.)*fqnovel\.com(?::\d+)?\/(?:reading|bookapi|reader|api)\/(?!(?:.*\/)?(?:[a-z0-9_-]*(?:login|logout|signin|signup|register|password|passport|oauth|captcha|sso|verify|vcode|sms[-_]?code|token|session|account|security|authorization|authorize|authentication|authenticate|auth(?!or)|signout)[a-z0-9_-]*|auth(?:[_-][a-z0-9_-]*)?|authorize(?:[_-][a-z0-9_-]*)?)(?:\/|\?|$)|[^#]*[?&](?:login[-_]?url|login[-_]?type|login[-_]?scene|login[-_]?status|login[-_]?info|login[-_]?required|login[-_]?prompt|login[-_]?token|is[-_]?login|is[-_]?need[-_]?login|is[-_]?need[-_]?auth|need[-_]?login|must[-_]?login|one[-_]?key[-_]?login|need[-_]?auth|auth[-_]?type|auth[-_]?url|auth[-_]?info|auth[-_]?token|authorization|passport[-_]?info|passport[-_]?url|sso[-_]?url|verify[-_]?type|verify[-_]?code|verify[-_]?url|captcha[-_]?url|sms[-_]?code|vcode|login|passport|sso|captcha|verify|auth)(?:=|&|$))/i then script("https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Plugins/Scripts/DragonReadPure.js", {${empty_ad_sdk}, ${clean_api}, ${popup_clean}, ${drama_clean}, ${reader_clean}, ${debug}}) with enable=${clean_api}, requires_body=true, timeout=10, tag="番茄阅读接口净化（fqnovel）"
+response if ${url} ~= /^https?:\/\/reading\.snssdk\.com(?::\d+)?\/(?:reading|bookapi|reader|api)\/(?!(?:.*\/)?(?:[a-z0-9_-]*(?:login|logout|signin|signup|register|password|passport|oauth|captcha|sso|verify|vcode|sms[-_]?code|token|session|account|security|authorization|authorize|authentication|authenticate|auth(?!or)|signout)[a-z0-9_-]*|auth(?:[_-][a-z0-9_-]*)?|authorize(?:[_-][a-z0-9_-]*)?)(?:\/|\?|$)|[^#]*[?&](?:login[-_]?url|login[-_]?type|login[-_]?scene|login[-_]?status|login[-_]?info|login[-_]?required|login[-_]?prompt|login[-_]?token|is[-_]?login|is[-_]?need[-_]?login|is[-_]?need[-_]?auth|need[-_]?login|must[-_]?login|one[-_]?key[-_]?login|need[-_]?auth|auth[-_]?type|auth[-_]?url|auth[-_]?info|auth[-_]?token|authorization|passport[-_]?info|passport[-_]?url|sso[-_]?url|verify[-_]?type|verify[-_]?code|verify[-_]?url|captcha[-_]?url|sms[-_]?code|vcode|login|passport|sso|captcha|verify|auth)(?:=|&|$))/i then script("https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Plugins/Scripts/DragonReadPure.js", {${empty_ad_sdk}, ${clean_api}, ${popup_clean}, ${drama_clean}, ${reader_clean}, ${debug}}) with enable=${clean_api}, requires_body=true, timeout=10, tag="番茄阅读接口净化（reading）"
+
+[Mitm]
+hostname = *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao1.com, *.pangolin-sdk-toutiao-b.com, ads0-normal.zijieapi.com, ads1-normal.zijieapi.com, ads2-normal.zijieapi.com, ads4-normal.zijieapi.com, pglstatp-toutiao.com, *.pglstatp-toutiao.com, pglstatp-toutiao-b.com, *.pglstatp-toutiao-b.com, pglstatp-sdk-toutiao.com, *.pglstatp-sdk-toutiao.com, pglstatp-sdk-toutiao-b.com, *.pglstatp-sdk-toutiao-b.com, ad-sign.byteimg.com, api5-normal-sinfonlineb.fqnovel.com, api5-normal-sinfonlinea.fqnovel.com, api5-normal-lf.fqnovel.com, api5-normal-lq.fqnovel.com, reading.snssdk.com

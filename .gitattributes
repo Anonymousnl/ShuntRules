@@ -1,0 +1,7 @@
+# Keep generated rules byte-stable across Windows and Linux checkouts.
+# Without this, Git for Windows may check text files out as CRLF, which makes
+# every file look modified after a build even though the content is identical.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary

@@ -1,0 +1,76 @@
+{
+  "hub_manifest": "Plugins/hub-manifest.json",
+  "jdpure": {
+    "name": "JDPure",
+    "plugin": "Plugins/JDPure.lpx",
+    "plugin_source": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.plugin",
+    "date": "2026-12-18 23:51:12",
+    "changed": false,
+    "sha256": "ae310f10c4faa7830b21a8ce12587832834816dd2bb4d78f7f9242e59884e2b7",
+    "size": 8365,
+    "scripts": [
+      {
+        "file": "Plugins/Scripts/JDPure.js",
+        "source": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js",
+        "sha256": "dfca806e9f448cc2d36e95e10229f3af7b784f138817d0ff7188867572cd342e",
+        "size": 54010
+      }
+    ]
+  },
+  "dragonread": {
+    "name": "DragonRead",
+    "plugin": "Plugins/DragonRead_remove_ads.lpx",
+    "plugin_source": "https://kelee.one/Tool/Loon/Lpx/DragonRead_remove_ads.lpx",
+    "date": "2026-12-19 14:46:05",
+    "changed": false,
+    "sha256": "592feb382d67654c9c88462641f9fb421bb9a617a8c5b5d1b3f2126c67453f94",
+    "size": 9111,
+    "scripts": [
+      {
+        "file": "Plugins/Scripts/DragonReadPure.js",
+        "version": "v114",
+        "body_sha256": "6d1138913540ff8b0523c34064989dcfadc15c472947ac4094b914424cacc3a3",
+        "sha256": "45a61184b229f0c9cd7e373972c55de3f77fb16e1de6d036669e68a26a4e54d1",
+        "size": 83277
+      }
+    ]
+  },
+  "local": [
+    {
+      "name": "扫描全能王会员",
+      "desc": "扫描全能王-解锁VIP（改写会员属性与权益接口）",
+      "tag": [
+        "功能增强"
+      ],
+      "icon": "https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Icons/App/CamScanner.png",
+      "date": "2026-12-19 12:04:00",
+      "source": "local",
+      "file": "Plugins/CamScanner_unlock.lpx",
+      "sha256": "296fde45b05b10f063a04a5a69d67cc3d62d90e3c0c34a1deb3c4b0b95d64db1",
+      "size": 953,
+      "scripts": [
+        {
+          "file": "Plugins/Scripts/CamScanner.js",
+          "version": "v10",
+          "body_sha256": "cd7e72974b958333262be071e4f5c7048e328e6c8b1ce1350e3e687617fac1db",
+          "sha256": "27d3bc715badcd44575d5844d1621b75cde0742b04c1e59cb01e8d75cbad50bf",
+          "size": 10788
+        }
+      ]
+    },
+    {
+      "name": "今日水印相机去广告",
+      "desc": "今日水印相机_移除横幅、开屏与穿山甲广告素材及接口；素材规则按域名全局生效，可能误伤同 CDN 其他 App",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Icons/App/Watermark.png",
+      "date": "2026-12-19 11:57:26",
+      "source": "local",
+      "file": "Plugins/Watermark_remove_ads.lpx",
+      "sha256": "6b9e33eef8e2880f65f75067888a80c885e1e983286bcfb9abd4318d23a2761a",
+      "size": 2435,
+      "scripts": []
+    }
+  ]
+}
