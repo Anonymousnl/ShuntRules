@@ -1,7 +1,7 @@
 # ShuntRules - Speedtest
 # Policy: DIRECT
-# Rules: 3569
-# Generated: 2026-12-19 15:20:35 (Asia/Shanghai)
+# Rules: 3571
+# Generated: 2026-12-20 17:32:10 (Asia/Shanghai)
 # Sources:
 #   - sukka_domain:speedtest
 DOMAIN,fastme.ir
@@ -344,6 +344,7 @@ DOMAIN,speedtest.eyg01.nl
 DOMAIN,speedtest.fhsu.edu
 DOMAIN,speedtest.fiuc.net
 DOMAIN,speedtest.hbci.com
+DOMAIN,speedtest.ilpt.com
 DOMAIN,speedtest.inoc.net
 DOMAIN,speedtest.itel.com
 DOMAIN,speedtest.k-fo.net
@@ -702,6 +703,7 @@ DOMAIN,speedtest.netafy.com
 DOMAIN,speedtest.nethiz.net
 DOMAIN,speedtest.netpool.in
 DOMAIN,speedtest.netrack.ru
+DOMAIN,speedtest.novatio.es
 DOMAIN,speedtest.oopaya.com
 DOMAIN,speedtest.opiquad.it
 DOMAIN,speedtest.quadro.net

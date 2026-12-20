@@ -1,17 +1,17 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-19T15:21:17+08:00",
+  "generated_at": "2026-12-20T17:32:10+08:00",
   "categories": [
     {
       "name": "Speedtest",
       "policy": "DIRECT",
       "local_rules": 0,
-      "Loon": 3569,
+      "Loon": 3571,
       "pruned": {
         "Loon": 0,
         "Mihomo": 0
       },
-      "Mihomo": 3569
+      "Mihomo": 3571
     },
     {
       "name": "AppleIntelligence",
@@ -446,12 +446,12 @@
       "name": "China",
       "policy": "DIRECT",
       "local_rules": 1,
-      "Loon": 24575,
+      "Loon": 24560,
       "pruned": {
-        "Loon": 10267,
-        "Mihomo": 10267
+        "Loon": 10272,
+        "Mihomo": 10272
       },
-      "Mihomo": 24576
+      "Mihomo": 24561
     },
     {
       "name": "Direct",
@@ -548,18 +548,18 @@
     "Global"
   ],
   "totals": {
-    "Loon": 56826,
-    "Mihomo": 56699
+    "Loon": 56813,
+    "Mihomo": 56686
   },
   "grand_totals": {
-    "Loon": 56827,
-    "Mihomo": 56700
+    "Loon": 56814,
+    "Mihomo": 56687
   },
   "source_count": 234,
   "source_counts": {
     "sukka_domain:speedtest": {
-      "Loon": 3575,
-      "Mihomo": 3575
+      "Loon": 3577,
+      "Mihomo": 3577
     },
     "sukka:apple_intelligence": {
       "Loon": 5,
@@ -1226,8 +1226,8 @@
       "Mihomo": 14609
     },
     "repcz:ChinaIP": {
-      "Loon": 5201,
-      "Mihomo": 5201
+      "Loon": 5185,
+      "Mihomo": 5185
     },
     "repcz:Bilibili": {
       "Loon": 21,
@@ -1310,16 +1310,16 @@
       "Mihomo": 3856
     },
     "sukka_ip:china_ip_ipv6": {
-      "Loon": 1346,
-      "Mihomo": 1346
+      "Loon": 1329,
+      "Mihomo": 1329
     },
     "wool_asn:ASN-CN": {
       "Loon": 5139,
       "Mihomo": 5139
     },
     "v2fly:geolocation-cn": {
-      "Loon": 9648,
-      "Mihomo": 9651
+      "Loon": 9657,
+      "Mihomo": 9660
     },
     "repcz:Direct": {
       "Loon": 34,
