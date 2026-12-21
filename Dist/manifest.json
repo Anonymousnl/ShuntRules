@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-20T17:32:10+08:00",
+  "generated_at": "2026-12-21T18:52:05+08:00",
   "categories": [
     {
       "name": "Speedtest",
@@ -94,12 +94,12 @@
       "name": "Game",
       "policy": "香港时延优选",
       "local_rules": 3,
-      "Loon": 609,
+      "Loon": 621,
       "pruned": {
         "Loon": 13,
         "Mihomo": 13
       },
-      "Mihomo": 609
+      "Mihomo": 621
     },
     {
       "name": "MicrosoftCDN",
@@ -446,12 +446,12 @@
       "name": "China",
       "policy": "DIRECT",
       "local_rules": 1,
-      "Loon": 24560,
+      "Loon": 24533,
       "pruned": {
-        "Loon": 10272,
-        "Mihomo": 10272
+        "Loon": 10280,
+        "Mihomo": 10280
       },
-      "Mihomo": 24561
+      "Mihomo": 24534
     },
     {
       "name": "Direct",
@@ -479,12 +479,12 @@
       "name": "Global",
       "policy": "兜底后备策略",
       "local_rules": 0,
-      "Loon": 15197,
+      "Loon": 15202,
       "pruned": {
         "Loon": 6223,
         "Mihomo": 6223
       },
-      "Mihomo": 15179
+      "Mihomo": 15184
     }
   ],
   "extras": [
@@ -548,12 +548,12 @@
     "Global"
   ],
   "totals": {
-    "Loon": 56813,
-    "Mihomo": 56686
+    "Loon": 56803,
+    "Mihomo": 56676
   },
   "grand_totals": {
-    "Loon": 56814,
-    "Mihomo": 56687
+    "Loon": 56804,
+    "Mihomo": 56677
   },
   "source_count": 234,
   "source_counts": {
@@ -686,8 +686,8 @@
       "Mihomo": 15
     },
     "repcz:Game": {
-      "Loon": 573,
-      "Mihomo": 573
+      "Loon": 586,
+      "Mihomo": 586
     },
     "repcz:Nintendo": {
       "Loon": 124,
@@ -1222,12 +1222,12 @@
       "Mihomo": 5076
     },
     "repcz:ChinaDomain": {
-      "Loon": 14605,
-      "Mihomo": 14609
+      "Loon": 14613,
+      "Mihomo": 14617
     },
     "repcz:ChinaIP": {
-      "Loon": 5185,
-      "Mihomo": 5185
+      "Loon": 5158,
+      "Mihomo": 5158
     },
     "repcz:Bilibili": {
       "Loon": 21,
@@ -1306,12 +1306,12 @@
       "Mihomo": 2
     },
     "sukka_ip:china_ip": {
-      "Loon": 3856,
-      "Mihomo": 3856
+      "Loon": 3855,
+      "Mihomo": 3855
     },
     "sukka_ip:china_ip_ipv6": {
-      "Loon": 1329,
-      "Mihomo": 1329
+      "Loon": 1302,
+      "Mihomo": 1302
     },
     "wool_asn:ASN-CN": {
       "Loon": 5139,
@@ -1366,8 +1366,8 @@
       "Mihomo": 22
     },
     "repcz:Proxy": {
-      "Loon": 19563,
-      "Mihomo": 19582
+      "Loon": 19568,
+      "Mihomo": 19587
     },
     "repcz:ProxyGFW": {
       "Loon": 7958,

@@ -1,7 +1,7 @@
 # ShuntRules - Global
 # Policy: 兜底后备策略
-# Rules: 15197
-# Generated: 2026-12-17 12:49:52 (Asia/Shanghai)
+# Rules: 15202
+# Generated: 2026-12-21 18:52:05 (Asia/Shanghai)
 # Sources:
 #   - repcz:Oracle
 #   - repcz:Prevent_DNS_Leaks
@@ -816,6 +816,8 @@ DOMAIN-SUFFIX,akastream.com
 DOMAIN-SUFFIX,akastream.net
 DOMAIN-SUFFIX,akatns.net
 DOMAIN-SUFFIX,akatsukiworks.com
+DOMAIN-SUFFIX,aki-game.net
+DOMAIN-SUFFIX,aki-game2.net
 DOMAIN-SUFFIX,akiba-online.com
 DOMAIN-SUFFIX,akiba-web.com
 DOMAIN-SUFFIX,akile.io
@@ -7218,6 +7220,9 @@ DOMAIN-SUFFIX,kum.com
 DOMAIN-SUFFIX,kun.im
 DOMAIN-SUFFIX,kundun1069.com
 DOMAIN-SUFFIX,kurashsultan.com
+DOMAIN-SUFFIX,kurogame-service.com
+DOMAIN-SUFFIX,kurogame.net
+DOMAIN-SUFFIX,kurogames.net
 DOMAIN-SUFFIX,kurtmunger.com
 DOMAIN-SUFFIX,kusocity.com
 DOMAIN-SUFFIX,kusugurizanmai.com

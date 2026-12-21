@@ -1,7 +1,7 @@
 # ShuntRules - Game
 # Policy: 香港时延优选
-# Rules: 609
-# Generated: 2026-12-17 17:18:41 (Asia/Shanghai)
+# Rules: 621
+# Generated: 2026-12-21 18:52:05 (Asia/Shanghai)
 # Sources:
 #   - repcz:Blizzard
 #   - repcz:EA
@@ -235,6 +235,10 @@ DOMAIN-SUFFIX,unrealengine.com
 DOMAIN-SUFFIX,unrealtournament.com
 DOMAIN-SUFFIX,100classicbooks.com
 DOMAIN-SUFFIX,ac-pocketcamp.com
+DOMAIN-SUFFIX,aki-game.com
+DOMAIN-SUFFIX,aki-game.net
+DOMAIN-SUFFIX,aki-game2.com
+DOMAIN-SUFFIX,aki-game2.net
 DOMAIN-SUFFIX,amiibo.com
 DOMAIN-SUFFIX,api-priconne-redive.cygames.jp
 DOMAIN-SUFFIX,avatargarenanow-a.akamaihd.net
@@ -306,6 +310,14 @@ DOMAIN-SUFFIX,humblebundle.com
 DOMAIN-SUFFIX,instituteofwar.org
 DOMAIN-SUFFIX,kirbysepicyarn.com
 DOMAIN-SUFFIX,kirbysuperstarultra.com
+DOMAIN-SUFFIX,kurobbs.com
+DOMAIN-SUFFIX,kurogame-service.com
+DOMAIN-SUFFIX,kurogame.com
+DOMAIN-SUFFIX,kurogame.net
+DOMAIN-SUFFIX,kurogame.xyz
+DOMAIN-SUFFIX,kurogames-ads.com
+DOMAIN-SUFFIX,kurogames.com
+DOMAIN-SUFFIX,kurogames.net
 DOMAIN-SUFFIX,kyurem.com
 DOMAIN-SUFFIX,lcsmerch.com
 DOMAIN-SUFFIX,leaguehighschool.com
