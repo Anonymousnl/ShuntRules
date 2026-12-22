@@ -1,7 +1,7 @@
 # ShuntRules - China
 # Policy: DIRECT
-# Rules: 24533
-# Generated: 2026-12-21 18:52:05 (Asia/Shanghai)
+# Rules: 24551
+# Generated: 2026-12-22 18:28:16 (Asia/Shanghai)
 # Sources:
 #   - repcz:ChinaASN
 #   - repcz:ChinaDomain
@@ -934,7 +934,6 @@ DOMAIN,goproxy.io
 DOMAIN,dengguobi.com
 DOMAIN,houyicaiji.com
 DOMAIN,jinglingbiaozhu.com
-DOMAIN,moark.com
 DOMAIN,frontjs.com
 DOMAIN,asktug.com
 DOMAIN,pingcap.com
@@ -1145,9 +1144,6 @@ DOMAIN,kurogame.net
 DOMAIN,kurogames.net
 DOMAIN,aki-game.net
 DOMAIN,aki-game2.net
-DOMAIN,mhystatic.com
-DOMAIN,bhsr.com
-DOMAIN,juequling.com
 DOMAIN,vrzwk.com
 DOMAIN,vrzwk.net
 DOMAIN,vrzwk.top
@@ -2261,26 +2257,6 @@ DOMAIN,zhiye.com
 DOMAIN,bluepoch.com
 DOMAIN,bytedance.map.fastly.net
 DOMAIN,kesong.co
-DOMAIN,bytedapm.com
-DOMAIN,tiktok-minis.com
-DOMAIN,tiktok-row.net
-DOMAIN,tiktokcdn-eu.com
-DOMAIN,tiktokd.net
-DOMAIN,tiktokd.org
-DOMAIN,tiktokeu-cdn.com
-DOMAIN,tiktokglobalshopv.com
-DOMAIN,tiktokminis.us
-DOMAIN,tiktokrow-cdn.com
-DOMAIN,tiktokshop.com
-DOMAIN,tiktokstaticb.com
-DOMAIN,tiktokv.eu
-DOMAIN,tiktokvapp.com
-DOMAIN,tiktokw.eu
-DOMAIN,tiktokw.us
-DOMAIN,ttcdn-us.com
-DOMAIN,ttlivecdn.com
-DOMAIN,ttoverseaus.net
-DOMAIN,ttwstatic.com
 DOMAIN,tiktokcdn-us.com.edgesuite.net
 DOMAIN,tiktokcdn.com.akamaized.net
 DOMAIN,tiktokcdn.com.edgesuite.net
@@ -4107,6 +4083,7 @@ DOMAIN-SUFFIX,bh3.com
 DOMAIN-SUFFIX,bh8cg18i96.com
 DOMAIN-SUFFIX,bhgslb.com
 DOMAIN-SUFFIX,bhgtm.com
+DOMAIN-SUFFIX,bhsr.com
 DOMAIN-SUFFIX,bhuvgy.com
 DOMAIN-SUFFIX,bhzw.cc
 DOMAIN-SUFFIX,biancheng.net
@@ -4405,6 +4382,7 @@ DOMAIN-SUFFIX,bytedanceapi.com
 DOMAIN-SUFFIX,bytedancehermestest.com
 DOMAIN-SUFFIX,bytedanceoss.net
 DOMAIN-SUFFIX,bytedancevod.com
+DOMAIN-SUFFIX,bytedapm.com
 DOMAIN-SUFFIX,bytedcdn.com
 DOMAIN-SUFFIX,bytedeliver.com
 DOMAIN-SUFFIX,bytedgames.com
@@ -6269,6 +6247,7 @@ DOMAIN-SUFFIX,geilijiasu.net
 DOMAIN-SUFFIX,geilimei.cc
 DOMAIN-SUFFIX,geindex.com
 DOMAIN-SUFFIX,genelinkout.com
+DOMAIN-SUFFIX,genshinimpact.com
 DOMAIN-SUFFIX,geometryauto.com
 DOMAIN-SUFFIX,gepush.com
 DOMAIN-SUFFIX,geseek.com
@@ -7042,6 +7021,8 @@ DOMAIN-SUFFIX,hongsanban.com
 DOMAIN-SUFFIX,hongshu.com
 DOMAIN-SUFFIX,hongxiu.com
 DOMAIN-SUFFIX,hongyeshuzhai.com
+DOMAIN-SUFFIX,honkaiimpact3.com
+DOMAIN-SUFFIX,honkaistarrail.com
 DOMAIN-SUFFIX,hoopchina.com
 DOMAIN-SUFFIX,hostacc.net
 DOMAIN-SUFFIX,hostacc1.com
@@ -7057,6 +7038,9 @@ DOMAIN-SUFFIX,hotsoonzb.net
 DOMAIN-SUFFIX,houdao.com
 DOMAIN-SUFFIX,houseimg.com
 DOMAIN-SUFFIX,houyuantuan.com
+DOMAIN-SUFFIX,hoyo.link
+DOMAIN-SUFFIX,hoyolab.com
+DOMAIN-SUFFIX,hoyoverse.com
 DOMAIN-SUFFIX,hpearx.com
 DOMAIN-SUFFIX,hr-welink.com
 DOMAIN-SUFFIX,hrcwelink.com
@@ -7859,6 +7843,7 @@ DOMAIN-SUFFIX,jtamac.com
 DOMAIN-SUFFIX,juangua.com
 DOMAIN-SUFFIX,juefeng.com
 DOMAIN-SUFFIX,juejin.im
+DOMAIN-SUFFIX,juequling.com
 DOMAIN-SUFFIX,juhezw.com
 DOMAIN-SUFFIX,juhuasuan.com
 DOMAIN-SUFFIX,juhuiwan.com
@@ -8725,6 +8710,7 @@ DOMAIN-SUFFIX,mhacn.com
 DOMAIN-SUFFIX,mhacn.net
 DOMAIN-SUFFIX,mht.tw
 DOMAIN-SUFFIX,mhtla.com
+DOMAIN-SUFFIX,mhystatic.com
 DOMAIN-SUFFIX,mi-ae.com
 DOMAIN-SUFFIX,mi-ae.net
 DOMAIN-SUFFIX,mi-cache.com
@@ -8866,6 +8852,7 @@ DOMAIN-SUFFIX,mnc004.mcc460.pub.3gppnetwork.org
 DOMAIN-SUFFIX,mnc007.mcc460.pub.3gppnetwork.org
 DOMAIN-SUFFIX,mnc011.mcc460.pub.3gppnetwork.org
 DOMAIN-SUFFIX,mndqlib.net
+DOMAIN-SUFFIX,moark.com
 DOMAIN-SUFFIX,mob.com
 DOMAIN-SUFFIX,mobhui.com
 DOMAIN-SUFFIX,mobike.com
@@ -9035,6 +9022,7 @@ DOMAIN-SUFFIX,mzstatic.com
 DOMAIN-SUFFIX,mzsvn.com
 DOMAIN-SUFFIX,mzyispmc.com
 DOMAIN-SUFFIX,n0808.com
+DOMAIN-SUFFIX,n0vadesktop.com
 DOMAIN-SUFFIX,n423.com
 DOMAIN-SUFFIX,n802.com
 DOMAIN-SUFFIX,nagcloudcs.com
@@ -11288,11 +11276,26 @@ DOMAIN-SUFFIX,tigerbrokers.net
 DOMAIN-SUFFIX,tigerfintech.com
 DOMAIN-SUFFIX,tigr.link
 DOMAIN-SUFFIX,tik-tokapi.com
+DOMAIN-SUFFIX,tiktok-minis.com
+DOMAIN-SUFFIX,tiktok-row.net
 DOMAIN-SUFFIX,tiktok.com
+DOMAIN-SUFFIX,tiktokcdn-eu.com
 DOMAIN-SUFFIX,tiktokcdn-us.com
 DOMAIN-SUFFIX,tiktokcdn.com
+DOMAIN-SUFFIX,tiktokd.net
+DOMAIN-SUFFIX,tiktokd.org
+DOMAIN-SUFFIX,tiktokeu-cdn.com
+DOMAIN-SUFFIX,tiktokglobalshopv.com
+DOMAIN-SUFFIX,tiktokminis.us
+DOMAIN-SUFFIX,tiktokrow-cdn.com
+DOMAIN-SUFFIX,tiktokshop.com
+DOMAIN-SUFFIX,tiktokstaticb.com
 DOMAIN-SUFFIX,tiktokv.com
+DOMAIN-SUFFIX,tiktokv.eu
 DOMAIN-SUFFIX,tiktokv.us
+DOMAIN-SUFFIX,tiktokvapp.com
+DOMAIN-SUFFIX,tiktokw.eu
+DOMAIN-SUFFIX,tiktokw.us
 DOMAIN-SUFFIX,timedl.com
 DOMAIN-SUFFIX,timedoo.com
 DOMAIN-SUFFIX,timibase.com
@@ -11547,12 +11550,15 @@ DOMAIN-SUFFIX,tswjs.org
 DOMAIN-SUFFIX,tsxgedz.com
 DOMAIN-SUFFIX,ttbyte.com
 DOMAIN-SUFFIX,ttbyte.net
+DOMAIN-SUFFIX,ttcdn-us.com
 DOMAIN-SUFFIX,ttgslb.com
 DOMAIN-SUFFIX,ttgtm.com
 DOMAIN-SUFFIX,ttjisu.com
 DOMAIN-SUFFIX,ttkxs.org
+DOMAIN-SUFFIX,ttlivecdn.com
 DOMAIN-SUFFIX,ttmeiju.com
 DOMAIN-SUFFIX,ttnea.com
+DOMAIN-SUFFIX,ttoverseaus.net
 DOMAIN-SUFFIX,ttplayer.com
 DOMAIN-SUFFIX,ttpod.com
 DOMAIN-SUFFIX,ttqiadar.com
@@ -11561,6 +11567,7 @@ DOMAIN-SUFFIX,ttsim.com
 DOMAIN-SUFFIX,ttsim.net
 DOMAIN-SUFFIX,ttvmexmk.com
 DOMAIN-SUFFIX,ttwebview.com
+DOMAIN-SUFFIX,ttwstatic.com
 DOMAIN-SUFFIX,ttzw.com
 DOMAIN-SUFFIX,tu54o7863tbf6.com
 DOMAIN-SUFFIX,tudou.com
@@ -17704,7 +17711,6 @@ IP-CIDR,45.254.64.0/20
 IP-CIDR,45.254.8.0/22
 IP-CIDR,45.40.192.0/18
 IP-CIDR,45.61.200.0/23
-IP-CIDR,45.61.226.0/24
 IP-CIDR,45.65.20.0/22
 IP-CIDR,45.67.223.0/24
 IP-CIDR,45.81.34.0/24
@@ -19119,16 +19125,24 @@ IP-CIDR6,240a:a040::/26
 IP-CIDR6,240a:a080::/25
 IP-CIDR6,240a:a100::/24
 IP-CIDR6,240a:a200::/23
-IP-CIDR6,240a:a400::/27
-IP-CIDR6,240a:a420::/28
-IP-CIDR6,240a:a430::/29
-IP-CIDR6,240a:a438::/31
-IP-CIDR6,240a:a43a::/32
-IP-CIDR6,240a:a43c::/30
-IP-CIDR6,240a:a440::/26
-IP-CIDR6,240a:a480::/25
-IP-CIDR6,240a:a500::/24
-IP-CIDR6,240a:a600::/23
+IP-CIDR6,240a:a400::/24
+IP-CIDR6,240a:a500::/25
+IP-CIDR6,240a:a580::/27
+IP-CIDR6,240a:a5a0::/28
+IP-CIDR6,240a:a5b0::/29
+IP-CIDR6,240a:a5b8::/30
+IP-CIDR6,240a:a5bc::/31
+IP-CIDR6,240a:a5be::/32
+IP-CIDR6,240a:a5c0::/26
+IP-CIDR6,240a:a600::/24
+IP-CIDR6,240a:a700::/25
+IP-CIDR6,240a:a780::/27
+IP-CIDR6,240a:a7a0::/28
+IP-CIDR6,240a:a7b0::/29
+IP-CIDR6,240a:a7b8::/30
+IP-CIDR6,240a:a7bd::/32
+IP-CIDR6,240a:a7be::/31
+IP-CIDR6,240a:a7c0::/26
 IP-CIDR6,240a:a800::/31
 IP-CIDR6,240a:a804::/31
 IP-CIDR6,240a:a807::/32
@@ -19259,6 +19273,10 @@ IP-CIDR6,2c0f:f7a8:815f::/48
 IP-CIDR6,2c0f:f7a8:8211::/48
 IP-CIDR6,2c0f:f7a8:9041::/48
 IP-CIDR,43.132.0.0/16,no-resolve
+IP-CIDR,43.255.229.0/24
+IP-CIDR,43.255.230.0/23
+IP-CIDR,45.61.226.0/24
+IP-CIDR,103.239.204.0/23
 IP-ASN,10111
 IP-ASN,10206
 IP-ASN,10212

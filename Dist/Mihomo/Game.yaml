@@ -1,7 +1,7 @@
 # ShuntRules - Game
 # Policy: 香港时延优选
-# Rules: 621
-# Generated: 2026-12-21 18:52:05 (Asia/Shanghai)
+# Rules: 642
+# Generated: 2026-12-22 18:28:16 (Asia/Shanghai)
 # Sources:
 #   - repcz:Blizzard
 #   - repcz:EA
@@ -242,8 +242,10 @@ payload:
 - DOMAIN-SUFFIX,aki-game2.net
 - DOMAIN-SUFFIX,amiibo.com
 - DOMAIN-SUFFIX,api-priconne-redive.cygames.jp
+- DOMAIN-SUFFIX,arcane.com
 - DOMAIN-SUFFIX,avatargarenanow-a.akamaihd.net
 - DOMAIN-SUFFIX,ayudanintendo.com
+- DOMAIN-SUFFIX,bandletale.com
 - DOMAIN-SUFFIX,beth.games
 - DOMAIN-SUFFIX,bethesda.net
 - DOMAIN-SUFFIX,bethesdagamestudios.com
@@ -253,6 +255,7 @@ payload:
 - DOMAIN-SUFFIX,cdngarenanow-a.akamaihd.net
 - DOMAIN-SUFFIX,championshipseriesleague.com
 - DOMAIN-SUFFIX,client-update.queniuqe.com
+- DOMAIN-SUFFIX,competetft.com
 - DOMAIN-SUFFIX,convrgencegame.com
 - DOMAIN-SUFFIX,dialga.com
 - DOMAIN-SUFFIX,diddykongracing.com
@@ -266,6 +269,7 @@ payload:
 - DOMAIN-SUFFIX,drmario-world.com
 - DOMAIN-SUFFIX,edge.steam-dns.top.comcast.net
 - DOMAIN-SUFFIX,elderscrolls.com
+- DOMAIN-SUFFIX,emea-competitiveops.com
 - DOMAIN-SUFFIX,excitebots.com
 - DOMAIN-SUFFIX,f3b7q2p3.ssl.hwcdn.net
 - DOMAIN-SUFFIX,fanatical.com
@@ -299,6 +303,7 @@ payload:
 - DOMAIN-SUFFIX,gogalaxy.com
 - DOMAIN-SUFFIX,gstore.val.manlaxy.com
 - DOMAIN-SUFFIX,hackyourconsole.com
+- DOMAIN-SUFFIX,hextechmayhem.com
 - DOMAIN-SUFFIX,historyofdota.com
 - DOMAIN-SUFFIX,historyofdota.net
 - DOMAIN-SUFFIX,historyofdota.org
@@ -404,6 +409,8 @@ payload:
 - DOMAIN-SUFFIX,personaltrainermath.com
 - DOMAIN-SUFFIX,playartifact.com
 - DOMAIN-SUFFIX,playnintendo.com
+- DOMAIN-SUFFIX,playriftbound.com
+- DOMAIN-SUFFIX,playruneterra.com
 - DOMAIN-SUFFIX,playstation.com
 - DOMAIN-SUFFIX,playstation.net
 - DOMAIN-SUFFIX,playstationnetwork.com
@@ -435,21 +442,29 @@ payload:
 - DOMAIN-SUFFIX,priconne-redive.jp
 - DOMAIN-SUFFIX,pvp.net
 - DOMAIN-SUFFIX,pvp.tv
+- DOMAIN-SUFFIX,rdatasrv.net
 - DOMAIN-SUFFIX,renovacionxboxlive.com
+- DOMAIN-SUFFIX,rgmerch.io
 - DOMAIN-SUFFIX,rgpub.io
 - DOMAIN-SUFFIX,riot-games.com
+- DOMAIN-SUFFIX,riot-store.co.kr
 - DOMAIN-SUFFIX,riot.com
 - DOMAIN-SUFFIX,riot.net
+- DOMAIN-SUFFIX,riotcdn.com
 - DOMAIN-SUFFIX,riotcdn.net
+- DOMAIN-SUFFIX,riotesports.com
+- DOMAIN-SUFFIX,riotesportsdata.com
 - DOMAIN-SUFFIX,riotforgegames.com
 - DOMAIN-SUFFIX,riotgames.co.kr
 - DOMAIN-SUFFIX,riotgames.com
 - DOMAIN-SUFFIX,riotgames.info
+- DOMAIN-SUFFIX,riotgames.io
 - DOMAIN-SUFFIX,riotgames.jp
 - DOMAIN-SUFFIX,riotgames.net
 - DOMAIN-SUFFIX,riotgames.tv
 - DOMAIN-SUFFIX,riotpin.com
 - DOMAIN-SUFFIX,riotpoints.com
+- DOMAIN-SUFFIX,riotsports.com
 - DOMAIN-SUFFIX,rockstargames.com
 - DOMAIN-SUFFIX,rockstarnorth.com
 - DOMAIN-SUFFIX,rsg.ms
@@ -458,6 +473,7 @@ payload:
 - DOMAIN-SUFFIX,ruinedking.com
 - DOMAIN-SUFFIX,s.team
 - DOMAIN-SUFFIX,seagroup.com
+- DOMAIN-SUFFIX,songofnunu.com
 - DOMAIN-SUFFIX,sonyentertainmentnetwork.com
 - DOMAIN-SUFFIX,splatoon2tournament.com
 - DOMAIN-SUFFIX,st.dl.bscstorage.net
@@ -505,8 +521,11 @@ payload:
 - DOMAIN-SUFFIX,superpapermario.com
 - DOMAIN-SUFFIX,supremacy.com
 - DOMAIN-SUFFIX,supremacy.net
+- DOMAIN-SUFFIX,teamfighttactics.com
 - DOMAIN-SUFFIX,tellmewhygame.com
+- DOMAIN-SUFFIX,tellstones.com
 - DOMAIN-SUFFIX,thelegendarystarfy.com
+- DOMAIN-SUFFIX,themageseeker.com
 - DOMAIN-SUFFIX,themisweeps.com
 - DOMAIN-SUFFIX,thewonderful101.com
 - DOMAIN-SUFFIX,ubi.com
@@ -517,6 +536,7 @@ payload:
 - DOMAIN-SUFFIX,ulol.com
 - DOMAIN-SUFFIX,underlords.com
 - DOMAIN-SUFFIX,uplay.com
+- DOMAIN-SUFFIX,valorantesports.com
 - DOMAIN-SUFFIX,valve.net
 - DOMAIN-SUFFIX,valvesoftware.com
 - DOMAIN-SUFFIX,videos-rockstargames-com.akamaized.net
@@ -530,6 +550,7 @@ payload:
 - DOMAIN-SUFFIX,wiisportsresort.com
 - DOMAIN-SUFFIX,wiiugamepad.com
 - DOMAIN-SUFFIX,wiivc.net
+- DOMAIN-SUFFIX,wildriftesports.com
 - DOMAIN-SUFFIX,xbox
 - DOMAIN-SUFFIX,xbox.co
 - DOMAIN-SUFFIX,xbox.com
