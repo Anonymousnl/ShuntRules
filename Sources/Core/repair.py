@@ -67,7 +67,7 @@ def _excludable(line: str) -> bool:
 
 def _read_report(path: Path) -> list[dict]:
     try:
-        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        data = json.loads(Path(path).read_text(encoding="utf-8-sig"))
     except (OSError, ValueError) as error:
         raise ValueError(f"{path}: cannot read audit report: {error}") from error
     if not isinstance(data, list) or not all(isinstance(item, dict) for item in data):
@@ -78,7 +78,7 @@ def _read_report(path: Path) -> list[dict]:
 def _dist_rules(dist: Path) -> dict[str, list[Rule]]:
     manifest_path = Path(dist) / "manifest.json"
     try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
     except (OSError, ValueError) as error:
         raise ValueError(f"{manifest_path}: cannot read manifest: {error}") from error
     if not isinstance(manifest, dict):

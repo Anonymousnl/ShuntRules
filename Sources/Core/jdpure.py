@@ -1,13 +1,13 @@
 """Mirror and patch JDPure for the ShuntRules plugin repository."""
 from __future__ import annotations
 
-import hashlib
 import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
 
 from .build import now_beijing
+from .plugin_utils import sha256, strip_date as _strip_date
 
 PLUGIN_URL = "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.plugin"
 SCRIPT_RE = re.compile(r"https://raw\.githubusercontent\.com/Hey-sayiwanna/Surge-Modules/main/JD/[A-Za-z0-9._-]+\.js")
@@ -68,7 +68,9 @@ def reorder_header(header: dict[str, str], body: str) -> str:
     for key, value in header.items():
         if key not in used:
             output.append(f"#!{key}={value}")
-    return "\n".join(output) + "\n\n" + body.lstrip("\n")
+    body = body.lstrip("\n").rstrip("\n")
+    text = "\n".join(output) + "\n\n" + body if body else "\n".join(output)
+    return text.rstrip("\n") + "\n"
 
 
 def _add_argument(body: str) -> str:
@@ -131,21 +133,19 @@ def local_script_name(name: str) -> str:
 
 def patch_plugin(text: str, *, base_url: str, date: str | None = None) -> str:
     header, body = parse_header(text)
+    if not header:
+        raise ValueError("JDPure: plugin header missing")
     body = _add_argument(body)
     body = _add_argument_placeholders(body)
     body = _rewrite_script_paths(body, base_url)
     header = dict(header)
-    header["date"] = date or header.get("date") or now_beijing()[:10]
+    header["date"] = date or header.get("date") or now_beijing()
     header["icon"] = f"{base_url.rstrip('/')}/{ICON_PATH}"
     # 本地品牌头：标题固定，说明保持上游原文不动。
     header["name"] = PLUGIN_NAME
     header["openUrl"] = PLUGIN_OPEN_URL
     header.setdefault("system_version", "")
     return reorder_header(header, body)
-
-
-def _strip_date(text: str) -> str:
-    return re.sub(r"^#!date=.*$", "#!date=", text, flags=re.MULTILINE)
 
 
 def strip_leading_comments(text: str) -> str:
@@ -294,10 +294,6 @@ def script_urls(plugin_text: str) -> list[str]:
     return sorted(set(SCRIPT_RE.findall(plugin_text)))
 
 
-def sha256(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
 def write_jdpure(root: Path, result: JDPureResult, upstream_urls: dict[str, str]) -> dict:
     plugin_path = root / "Plugins" / "JDPure.lpx"
     script_dir = root / "Plugins" / "Scripts"
@@ -332,8 +328,8 @@ def write_jdpure(root: Path, result: JDPureResult, upstream_urls: dict[str, str]
     try:
         for path, data in pending:
             temp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
-            temp.write_bytes(data)
             staged.append((temp, path))
+            temp.write_bytes(data)
         for temp, path in staged:
             temp.replace(path)
     except BaseException:

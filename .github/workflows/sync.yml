@@ -55,13 +55,16 @@ jobs:
         run: python -m Sources.Core --strict
       - name: Verify rules
         run: python -m Sources.Core.audit --dist Dist --strict
+      - name: Sync README rule counts
+        run: python -m Sources.Core.readme_counts
       - name: Mirror plugins
+        # Also rebuilds JDPure, DragonRead and Taobao, and refreshes local plugins.
         run: python -m Sources.Core.plugins --base-url "https://raw.githubusercontent.com/${{ github.repository }}/main" --hub-json Plugins/hub-manifest.json
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Dist Plugins Sources/Config/auto-exclude.yaml
+          git add Dist Plugins Sources/Config/auto-exclude.yaml README.md
           if git diff --cached --quiet; then
             echo "no changes"
             exit 0

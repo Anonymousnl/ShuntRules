@@ -3585,7 +3585,7 @@
         "去广告"
       ],
       "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Taobao.png",
-      "date": "2026-10-02 13:57:49",
+      "date": "2026-12-23 21:23:40",
       "author": [
         {
           "name": "RuCu6",
@@ -3594,8 +3594,25 @@
       ],
       "source": "https://kelee.one/Tool/Loon/Lpx/Taobao_remove_ads.lpx",
       "file": "Plugins/Taobao_remove_ads.lpx",
-      "sha256": "23f29f4b051c237b802a5b22a4fd9f7e7eb713a559e5f81ca94d8d6b6f4554cc",
-      "size": 2702
+      "sha256": "506bfe9fd6603e87a3161c01e64e3fd9390bd798336bfec569ad9de3a5e1fcb3",
+      "size": 13959,
+      "scripts": [
+        {
+          "file": "Plugins/Scripts/Taobao.js",
+          "sha256": "91fc45705c12a77335e5eca7e6c4fba68ea4dc10338d16464575fbe91ebf3166",
+          "size": 53813
+        },
+        {
+          "file": "Plugins/Scripts/TaobaoBadge.js",
+          "sha256": "3bb4ff960a785a90879eaf8eb04c4ce3824611e9de954922c82be6ecb7e27268",
+          "size": 2756
+        },
+        {
+          "file": "Plugins/Scripts/TaobaoGlobal.js",
+          "sha256": "1f796e004bd5e39eb1bfa5ef08649bdbbb50b10cdcbd71ef48acefcc05560420",
+          "size": 9162
+        }
+      ]
     },
     {
       "name": "淘票票去广告",

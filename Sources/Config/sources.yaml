@@ -1,4 +1,4 @@
-# ShuntRules 来源表：44 个分类，分类自包含；插件镜像见 Plugins/hub-manifest.json
+# ShuntRules 来源表：45 个分类，分类自包含；插件镜像见 Plugins/hub-manifest.json
 # 分类可选 exclude：按完整规则语法在去重前过滤；DOMAIN-SUFFIX / DOMAIN-KEYWORD 会按 owner 语义覆盖子域和关键词，被更宽条目覆盖的 exclude 不必重复列出。
 # 部分 exclude 当前未命中任何上游（如 StreamUS 的 HBO / Now TV 资产），是跨区归属防线，上游回填时才会生效，不要因未命中而删除。
 # 构建会先精确去重，再裁掉被同分类更宽规则完全覆盖的条目（同策略、同选项）：父后缀 > 子后缀/精确域名/通配符，关键词 > 含该关键词的域名，大网段 > 小网段，短关键词 > 长关键词，不带 no-resolve 的 IP 规则 > 同网段的 no-resolve 副本；分类之间不互相裁剪。
@@ -28,6 +28,7 @@ order:
 - Speedtest
 - Download
 - AppleIntelligence
+- APNs
 - AppleMedia
 - AppleCDN
 - AppleCN
@@ -148,6 +149,17 @@ categories:
     mihomo: https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/clash/Apple-AI-All.yaml
     loon_format: lines
     mihomo_format: yaml
+- name: APNs
+  policy: 兜底策略
+  rules:
+  # 只接管 Apple 推送域名与官方推送网段，须排在 AppleIntelligence 之后、Apple 直连分类之前。
+  - DOMAIN-SUFFIX,push.apple.com
+  - DOMAIN-SUFFIX,push-apple.com.akadns.net
+  - IP-CIDR,17.249.0.0/16,no-resolve
+  - IP-CIDR,17.252.0.0/16,no-resolve
+  - IP-CIDR,17.57.144.0/22,no-resolve
+  - IP-CIDR,17.188.128.0/18,no-resolve
+  - IP-CIDR,17.188.20.0/23,no-resolve
 - name: AppleCDN
   policy: DIRECT
   sources:
@@ -189,7 +201,7 @@ categories:
   # iCloud 辅助中继；PCC 中继（cp4.cloudflare.com、apple-relay.*）归 AppleIntelligence。
   - DOMAIN-SUFFIX,apple-carry-relay.cloudflare.com
 - name: AppleMedia
-  policy: 美国时延优选
+  policy: 美国优选
   exclude:
   # .cn 的 Apple TV 域名归 AppleService 直连，不走美国媒体策略。
   - DOMAIN-SUFFIX,appletv4.cn
@@ -247,7 +259,7 @@ categories:
   - DOMAIN-SUFFIX,ghcr.io
   - DOMAIN-SUFFIX,steamcontent.com
 - name: Game
-  policy: 香港时延优选
+  policy: 香港优选
   exclude:
   # .cn 游戏域名整体让给 China；下面四个不是 .cn，需单独排除。
   - DOMAIN-SUFFIX,cn
@@ -339,7 +351,7 @@ categories:
   - moli: VSCode
   - sukka: microsoft
 - name: Google
-  policy: 兜底后备策略
+  policy: 兜底策略
   exclude:
   # gstatic.cn 可从 Google 删除；googleapis.cn 由前置 China 命中（DOMAIN-KEYWORD,google 无法按 host 排除）。
   - DOMAIN-SUFFIX,googleapis.cn
@@ -348,28 +360,28 @@ categories:
   - repcz: Google
   - moli: Google
 - name: Instagram
-  policy: 美国时延优选
+  policy: 美国优选
   sources:
   - repcz: Instagram
   - moli: Instagram
 - name: Twitter
-  policy: 兜底后备策略
+  policy: 兜底策略
   sources:
   - repcz: Twitter
   - moli: Twitter
   - wool: Twitter
 - name: Facebook
-  policy: 美国时延优选
+  policy: 美国优选
   sources:
   - repcz: Facebook
   - moli: Facebook
   - wool: Facebook
 - name: Reddit
-  policy: 兜底后备策略
+  policy: 兜底策略
   sources:
   - repcz: Reddit
 - name: Telegram
-  policy: 兜底后备策略
+  policy: 兜底策略
   sources:
   - repcz: Telegram
   - repcz: Telegram_NoIP
@@ -377,7 +389,7 @@ categories:
   - sukka_ip: telegram
   - sukka_ip: telegram_asn
 - name: TikTok
-  policy: 美国时延优选
+  policy: 美国优选
   exclude:
   - DOMAIN-SUFFIX,bytedance.com
   - DOMAIN-SUFFIX,bytedance.net
@@ -422,17 +434,17 @@ categories:
   - repcz: TikTok
   - wool: TikTok
 - name: YouTube
-  policy: 美国时延优选
+  policy: 美国优选
   sources:
   - repcz: YouTube
   - moli: YouTube
 - name: Netflix
-  policy: 美国时延优选
+  policy: 美国优选
   sources:
   - repcz: Netflix
   - moli: Netflix
 - name: Disney
-  policy: 美国时延优选
+  policy: 美国优选
   exclude:
   # 通用营销、分析、AB 测试域名，不是 Disney 专属。
   - DOMAIN-SUFFIX,adobedtm.com
@@ -443,7 +455,7 @@ categories:
   - repcz: Disney
   - moli: Disney
 - name: HBOMax
-  policy: 美国时延优选
+  policy: 美国优选
   exclude:
   # 关键词 hboasia / hbogo 同时覆盖 hbogoasia.* 与 hbogo.*，不再逐条列出。
   - DOMAIN-KEYWORD,hboasia
@@ -472,7 +484,7 @@ categories:
   - kelee: HBO
   - kelee: HBOUSA
 - name: PrimeVideo
-  policy: 美国时延优选
+  policy: 美国优选
   exclude:
   # 中国区 Prime Video 域名归 China/DIRECT。
   - DOMAIN-SUFFIX,amazonprimevideo.cn
@@ -481,20 +493,20 @@ categories:
   - repcz: PrimeVideo
   - moli: PrimeVideo
 - name: Spotify
-  policy: 美国时延优选
+  policy: 美国优选
   sources:
   - repcz: Spotify
   - moli: Spotify
 - name: Emby
-  policy: 兜底后备策略
+  policy: 兜底策略
   sources:
   - repcz: Emby
 - name: Porn
-  policy: 兜底后备策略
+  policy: 兜底策略
   sources:
   - repcz: Porn
 - name: GitHub
-  policy: 兜底后备策略
+  policy: 兜底策略
   rules:
   # GitHub Release / 对象下载域名，避免落到前序 Download 的 DIRECT。
   - DOMAIN,codeload.github.com
@@ -506,12 +518,12 @@ categories:
   - moli: GitHub
   - moli: GitLab
 - name: Notion
-  policy: 兜底后备策略
+  policy: 兜底策略
   sources:
   - moli: Notion
   - kelee: Notion
 - name: Crypto
-  policy: 新国时延优选
+  policy: 新国优选
   exclude:
   - DOMAIN-SUFFIX,qcloud.com
   - DOMAIN-SUFFIX,myqcloud.com
@@ -523,7 +535,7 @@ categories:
   - wool: Binance
   - wool: OKX
 - name: PayPal
-  policy: 美国时延优选
+  policy: 美国优选
   exclude:
   # 中国区 PayPal 合作/服务域名归 China/DIRECT，不跟美国策略。
   - DOMAIN-SUFFIX,anfutong.cn
@@ -544,7 +556,7 @@ categories:
   - repcz: PayPal
   - moli: PayPal
 - name: StreamUS
-  policy: 美国时延优选
+  policy: 美国优选
   exclude:
   # encoretvb.com / now-tv.com 已被同名关键词覆盖，不再逐条列出。
   - DOMAIN-KEYWORD,hbo
@@ -592,7 +604,7 @@ categories:
   - kelee: Twitch
   - kelee: Vimeo
 - name: StreamEU
-  policy: 英国时延优选
+  policy: 英国优选
   exclude:
   # intercom/sentry 是上游混入的通用 SaaS；交给后置 CDN/Global 兜底。
   - DOMAIN-SUFFIX,intercom.io
@@ -618,7 +630,7 @@ categories:
   # 保留 Sky Go 意大利入口；英国 go.sky.com 已由 sky.com 覆盖。
   - DOMAIN-SUFFIX,skygo.sky.it
 - name: StreamJP
-  policy: 日本时延优选
+  policy: 日本优选
   exclude:
   # 通用 Brightcove 入口归 StreamOther，不绑定日本。
   - DOMAIN-SUFFIX,edge.api.brightcove.com
@@ -631,7 +643,7 @@ categories:
   - kelee: TVer
   - kelee: HuluJP
 - name: StreamKR
-  policy: 韩国时延优选
+  policy: 韩国优选
   sources:
   - sukka: stream_kr
   - blackmatrix7: PandoraTV
@@ -657,7 +669,7 @@ categories:
   - DOMAIN-SUFFIX,oksusu.com
   - DOMAIN-SUFFIX,pooq.com
 - name: StreamSG
-  policy: 新国时延优选
+  policy: 新国优选
   exclude:
   # 通用 Brightcove 入口归 StreamOther；新加坡专用 cf-images 保留。
   - DOMAIN-SUFFIX,players.brightcove.net
@@ -681,7 +693,7 @@ categories:
   - DOMAIN-SUFFIX,channelnewsasia.com
   - DOMAIN-SUFFIX,8world.com
 - name: StreamHK
-  policy: 香港时延优选
+  policy: 香港优选
   exclude:
   # 关键词 hbo 同时覆盖 hbolb.onwardsmg.com、hbounify-prod.evergent.com、bcbolthboa-a.akamaihd.net。
   - DOMAIN-KEYWORD,hbo
@@ -704,7 +716,7 @@ categories:
   - kelee: HKOpenTV
   - kelee: EncoreTVB
 - name: StreamTW
-  policy: 台湾时延优选
+  policy: 台湾优选
   exclude:
   # 关键词 hbo 同时覆盖 hbolb.onwardsmg.com、hbounify-prod.evergent.com、bcbolthboa-a.akamaihd.net。
   - DOMAIN-KEYWORD,hbo
@@ -728,7 +740,7 @@ categories:
   - kelee: LineTV
   - kelee: LiTV
 - name: StreamOther
-  policy: 兜底后备策略
+  policy: 兜底策略
   sources:
   - sukka: stream
   - sukka_ip: stream
@@ -785,7 +797,7 @@ categories:
   - repcz: Direct
   - sukka: direct
 - name: CDN
-  policy: 兜底后备策略
+  policy: 兜底策略
   exclude:
   # 中国域名统一交给 China/DIRECT，不让 CDN 兜底接管。
   - DOMAIN-SUFFIX,cn
@@ -798,7 +810,7 @@ categories:
   - sukka_ip: cdn
   - sukka_domain: cdn
 - name: Global
-  policy: 兜底后备策略
+  policy: 兜底策略
   exclude:
   # 中国域名统一交给 China/DIRECT，不让 Global 兜底接管。
   - DOMAIN-SUFFIX,cn

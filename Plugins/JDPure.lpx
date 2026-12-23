@@ -8,7 +8,7 @@
 #!loon_version=3.2.1(734)
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
 #!icon=https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Icons/App/JD.png
-#!date=2026-12-18 23:51:12
+#!date=2026-12-24 18:50:40
 
 [Argument]
 top_keep_tejia = switch,true,tag=首页顶栏保留「特价」,desc=关闭后移除首页顶栏「特价」标签页（京东「我的 → 设置 → 去广告设置」里保存的设置优先）

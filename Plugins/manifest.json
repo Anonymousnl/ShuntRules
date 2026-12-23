@@ -4,10 +4,10 @@
     "name": "JDPure",
     "plugin": "Plugins/JDPure.lpx",
     "plugin_source": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.plugin",
-    "date": "2026-12-18 23:51:12",
+    "date": "2026-12-24 18:50:40",
     "changed": false,
-    "sha256": "ae310f10c4faa7830b21a8ce12587832834816dd2bb4d78f7f9242e59884e2b7",
-    "size": 8365,
+    "sha256": "e634efa2c9c77b219e8388cb6b0627ee85dab312949ce16741dc9b9e4e3ef555",
+    "size": 8366,
     "scripts": [
       {
         "file": "Plugins/Scripts/JDPure.js",
@@ -32,6 +32,33 @@
         "body_sha256": "6d1138913540ff8b0523c34064989dcfadc15c472947ac4094b914424cacc3a3",
         "sha256": "45a61184b229f0c9cd7e373972c55de3f77fb16e1de6d036669e68a26a4e54d1",
         "size": 83277
+      }
+    ]
+  },
+  "taobao": {
+    "name": "Taobao",
+    "plugin": "Plugins/Taobao_remove_ads.lpx",
+    "plugin_source": "https://kelee.one/Tool/Loon/Lpx/Taobao_remove_ads.lpx",
+    "upstream": "https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.plugin",
+    "date": "2026-12-23 21:23:40",
+    "changed": false,
+    "sha256": "506bfe9fd6603e87a3161c01e64e3fd9390bd798336bfec569ad9de3a5e1fcb3",
+    "size": 13959,
+    "scripts": [
+      {
+        "file": "Plugins/Scripts/Taobao.js",
+        "sha256": "91fc45705c12a77335e5eca7e6c4fba68ea4dc10338d16464575fbe91ebf3166",
+        "size": 53813
+      },
+      {
+        "file": "Plugins/Scripts/TaobaoBadge.js",
+        "sha256": "3bb4ff960a785a90879eaf8eb04c4ce3824611e9de954922c82be6ecb7e27268",
+        "size": 2756
+      },
+      {
+        "file": "Plugins/Scripts/TaobaoGlobal.js",
+        "sha256": "1f796e004bd5e39eb1bfa5ef08649bdbbb50b10cdcbd71ef48acefcc05560420",
+        "size": 9162
       }
     ]
   },

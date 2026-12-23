@@ -90,6 +90,40 @@ class RepairTests(unittest.TestCase):
             self.assertEqual(repair_duplicates(report, current, previous, overlay), ({}, {}, []))
             self.assertEqual(overlay.read_text(encoding="utf-8"), text)
 
+    def test_repair_accepts_utf8_bom_report_and_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            previous = root / "previous"
+            current = root / "current"
+            overlay = root / "auto-exclude.yaml"
+            report = root / "report.json"
+            rule = "DOMAIN-SUFFIX,grok.com"
+            write_dist(previous, {"A": [rule, "DOMAIN,a.example"], "B": ["DOMAIN,b.example"]})
+            write_dist(
+                current,
+                {"A": [rule, "DOMAIN,a.example"], "B": [rule, "DOMAIN,b.example"]},
+            )
+            write_report(
+                report,
+                [
+                    {
+                        "check": "duplicate",
+                        "category": "A/B",
+                        "message": "1 exact rule(s) in two policies",
+                        "samples": [rule],
+                    }
+                ],
+            )
+            report.write_bytes(b"\xef\xbb\xbf" + report.read_bytes())
+            manifest = current / "manifest.json"
+            manifest.write_bytes(b"\xef\xbb\xbf" + manifest.read_bytes())
+
+            added, removed, unresolved = repair_duplicates(report, current, previous, overlay)
+
+            self.assertEqual(unresolved, [])
+            self.assertEqual(added, {"B": [rule]})
+            self.assertEqual(removed, {})
+
     def test_all_duplicates_are_fixed_even_when_report_samples_are_truncated(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

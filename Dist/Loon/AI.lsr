@@ -1,7 +1,7 @@
 # ShuntRules - AI
 # Policy: AI专用策略
 # Rules: 1002
-# Generated: 2026-12-14 18:09:33 (Asia/Shanghai)
+# Generated: 2026-12-23 23:38:08 (Asia/Shanghai)
 # Sources:
 #   - repcz:AI
 #   - repcz:Claude
@@ -29,6 +29,7 @@ DOMAIN,cloud.zed.dev
 DOMAIN,daily-cloudcode-pa.googleapis.com
 DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com
 DOMAIN,gateway.ai.cloudflare.com
+DOMAIN,geminiweb-pa.clients6.google.com
 DOMAIN,jules.google.com
 DOMAIN,openrouter.ai
 DOMAIN,robinfrontend-pa.googleapis.com
@@ -50,7 +51,6 @@ DOMAIN,antigravity.googleapis.com
 DOMAIN,appsgenaiserver-pa.clients6.google.com
 DOMAIN,appsgenaiserver-pa.googleapis.com
 DOMAIN,cloudaicompanion.googleapis.com
-DOMAIN,geminiweb-pa.clients6.google.com
 DOMAIN,notebooklm-pa.googleapis.com
 DOMAIN,notebooklm.googleapis.com
 DOMAIN,anthropic-com.ghost.io

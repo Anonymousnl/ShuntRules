@@ -74,6 +74,14 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(len(issues), 1)
         self.assertEqual(issues[0].check, "global-drop")
 
+    def test_global_drop_suffix_covers_subdomain_but_exact_entries_do_not(self):
+        subdomain = Rule("DOMAIN", "sub.prisoner-state-secret-journal-premier")
+        hits = global_drop_rule_hits({"Global": [subdomain]})
+        self.assertEqual(set(hits["Global"]), {subdomain.key})
+
+        exact_only = Rule("DOMAIN", "sub.7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe")
+        self.assertEqual(check_global_drop({"Global": [exact_only]}), [])
+
     def test_empty_category_is_reported(self):
         issues = check_empty({"AI": [Rule("DOMAIN", "a.com")], "Game": []})
         self.assertEqual([(issue.check, issue.category) for issue in issues], [("empty", "Game")])
@@ -622,7 +630,7 @@ class AuditTests(unittest.TestCase):
             "Download": [Rule("DOMAIN", "api.example.com")],
             "Game": [Rule("DOMAIN-SUFFIX", "example.com")],
         }
-        policies = {"Download": "DIRECT", "Game": "香港时延优选"}
+        policies = {"Download": "DIRECT", "Game": "香港优选"}
         self.assertEqual(check_exact_shadowing(rules, policies, ["Game", "Download"]), [])
         issues = check_exact_shadowing(rules, policies, ["Download", "Game"])
         self.assertEqual(len(issues), 1)

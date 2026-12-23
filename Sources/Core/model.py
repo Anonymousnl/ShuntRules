@@ -218,6 +218,23 @@ def wildcard_covers(pattern: str, value: str) -> bool:
     return re.fullmatch(regex, value, re.IGNORECASE) is not None
 
 
+def _wildcard_covers_suffix(pattern: str, value: str) -> bool:
+    """Whether a wildcard matches both a suffix itself and every subdomain.
+
+    ``a?.com`` matches ``ab.com`` but not ``www.ab.com``, so a plain
+    ``wildcard_covers`` check must not prune ``DOMAIN-SUFFIX,ab.com``. The
+    pattern can cover arbitrary prefixes only when the part before its first
+    ``*`` consists solely of ``?`` wildcards; then any subdomain prefix is
+    absorbed by ``*`` once the suffix matches.
+    """
+    prefix, star, _ = pattern.partition("*")
+    return (
+        bool(star)
+        and set(prefix) <= {"?"}
+        and wildcard_covers(pattern, value)
+    )
+
+
 def prune_covered(rules: list[Rule]) -> list[Rule]:
     """Drop rules that are fully covered by a broader rule in the same set.
 
@@ -276,13 +293,27 @@ def prune_covered(rules: list[Rule]) -> list[Rule]:
                 core = rule.value.rsplit("*.", 1)[-1] if "*." in rule.value else ""
                 if core and (core in values or any(p in values for p in _domain_parents(core))):
                     continue
+                runs = [run for run in re.split(r"[*?]", rule.value) if run]
+                if any(
+                    keyword and keyword in run
+                    for keyword in keywords.get(options, ())
+                    for run in runs
+                ):
+                    continue
                 kept.append(rule)
                 continue
-            if any(
-                wildcard_covers(pattern, rule.value)
-                for pattern in wildcards.get(options, ())
-            ):
-                continue
+            if rule.kind == "DOMAIN":
+                if any(
+                    wildcard_covers(pattern, rule.value)
+                    for pattern in wildcards.get(options, ())
+                ):
+                    continue
+            elif rule.kind == "DOMAIN-SUFFIX":
+                if any(
+                    _wildcard_covers_suffix(pattern, rule.value)
+                    for pattern in wildcards.get(options, ())
+                ):
+                    continue
             if rule.kind == "DOMAIN" and rule.value in values:
                 continue
             if any(parent in values for parent in _domain_parents(rule.value)):

@@ -1,7 +1,7 @@
 # ShuntRules - AppleIntelligence
 # Policy: AI专用策略
-# Rules: 45
-# Generated: 2026-12-17 17:18:41 (Asia/Shanghai)
+# Rules: 46
+# Generated: 2026-12-23 23:38:08 (Asia/Shanghai)
 # Sources:
 #   - sukka:apple_intelligence
 #   - Siri3
@@ -28,6 +28,7 @@ DOMAIN-SUFFIX,mask-h2.icloud.com
 DOMAIN-SUFFIX,mask.apple-dns.net
 DOMAIN-SUFFIX,siri.apple.com
 DOMAIN-SUFFIX,siri.com
+DOMAIN-SUFFIX,smp-device-content.apple.com
 DOMAIN-SUFFIX,issuer.apple.com
 DOMAIN-SUFFIX,ropes.apple.com
 DOMAIN-SUFFIX,app.apple.com

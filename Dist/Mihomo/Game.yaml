@@ -1,7 +1,7 @@
 # ShuntRules - Game
-# Policy: 香港时延优选
-# Rules: 642
-# Generated: 2026-12-22 18:28:16 (Asia/Shanghai)
+# Policy: 香港优选
+# Rules: 660
+# Generated: 2026-12-23 23:38:08 (Asia/Shanghai)
 # Sources:
 #   - repcz:Blizzard
 #   - repcz:EA
@@ -246,10 +246,13 @@ payload:
 - DOMAIN-SUFFIX,avatargarenanow-a.akamaihd.net
 - DOMAIN-SUFFIX,ayudanintendo.com
 - DOMAIN-SUFFIX,bandletale.com
+- DOMAIN-SUFFIX,benghuai.com
 - DOMAIN-SUFFIX,beth.games
 - DOMAIN-SUFFIX,bethesda.net
 - DOMAIN-SUFFIX,bethesdagamestudios.com
 - DOMAIN-SUFFIX,bethsoft.com
+- DOMAIN-SUFFIX,bh3.com
+- DOMAIN-SUFFIX,bhsr.com
 - DOMAIN-SUFFIX,bowsersinsidestory.com
 - DOMAIN-SUFFIX,callersbane.com
 - DOMAIN-SUFFIX,cdngarenanow-a.akamaihd.net
@@ -313,6 +316,7 @@ payload:
 - DOMAIN-SUFFIX,hoyolab.com
 - DOMAIN-SUFFIX,hoyoverse.com
 - DOMAIN-SUFFIX,humblebundle.com
+- DOMAIN-SUFFIX,hygxbgd.com
 - DOMAIN-SUFFIX,instituteofwar.org
 - DOMAIN-SUFFIX,kirbysepicyarn.com
 - DOMAIN-SUFFIX,kirbysuperstarultra.com
@@ -354,12 +358,21 @@ payload:
 - DOMAIN-SUFFIX,mariokart8.com
 - DOMAIN-SUFFIX,mariosupersluggers.com
 - DOMAIN-SUFFIX,media-rockstargames-com.akamaized.net
+- DOMAIN-SUFFIX,mhystatic.com
+- DOMAIN-SUFFIX,mihayo.com
+- DOMAIN-SUFFIX,mihayou.com
+- DOMAIN-SUFFIX,mihoyo.com
+- DOMAIN-SUFFIX,mihoyocg.com
+- DOMAIN-SUFFIX,mihoyocloud.com
+- DOMAIN-SUFFIX,mihoyogift.com
+- DOMAIN-SUFFIX,mihoyomall.com
 - DOMAIN-SUFFIX,miitomo.com
 - DOMAIN-SUFFIX,miiverse.com
 - DOMAIN-SUFFIX,minecraft-services.net
 - DOMAIN-SUFFIX,minecraft.net
 - DOMAIN-SUFFIX,minecraftservices.com
 - DOMAIN-SUFFIX,minecraftshop.com
+- DOMAIN-SUFFIX,miyoushe.com
 - DOMAIN-SUFFIX,mojang.com
 - DOMAIN-SUFFIX,molesports.com
 - DOMAIN-SUFFIX,msgamestudios.com
@@ -407,6 +420,7 @@ payload:
 - DOMAIN-SUFFIX,opgg-static.akamaized.net
 - DOMAIN-SUFFIX,orithegame.com
 - DOMAIN-SUFFIX,personaltrainermath.com
+- DOMAIN-SUFFIX,pjsekai.sega.jp
 - DOMAIN-SUFFIX,playartifact.com
 - DOMAIN-SUFFIX,playnintendo.com
 - DOMAIN-SUFFIX,playriftbound.com
@@ -473,6 +487,7 @@ payload:
 - DOMAIN-SUFFIX,ruinedking.com
 - DOMAIN-SUFFIX,s.team
 - DOMAIN-SUFFIX,seagroup.com
+- DOMAIN-SUFFIX,sekai.colorfulpalette.org
 - DOMAIN-SUFFIX,songofnunu.com
 - DOMAIN-SUFFIX,sonyentertainmentnetwork.com
 - DOMAIN-SUFFIX,splatoon2tournament.com
@@ -574,6 +589,8 @@ payload:
 - DOMAIN-SUFFIX,xenoblade.com
 - DOMAIN-SUFFIX,xn--mts47c3w9b1qr.net
 - DOMAIN-SUFFIX,yoshisnewisland.com
+- DOMAIN-SUFFIX,yuanshen.com
+- DOMAIN-SUFFIX,zenlesszonezero.com
 - DOMAIN-SUFFIX,brawlstars.com
 - DOMAIN-SUFFIX,brawlstarsgame.com
 - DOMAIN-SUFFIX,game.maj-soul.com
@@ -600,6 +617,7 @@ payload:
 - DOMAIN-KEYWORD,steambroadcast
 - DOMAIN-KEYWORD,steamstore
 - DOMAIN-KEYWORD,steamuserimages
+- DOMAIN-REGEX,^.+-mihayo\.akamaized\.net$
 - IP-CIDR,103.10.124.0/23,no-resolve
 - IP-CIDR,103.28.54.0/24,no-resolve
 - IP-CIDR,103.4.114.233/32,no-resolve

@@ -196,6 +196,50 @@ class BuildTests(unittest.TestCase):
             [("DOMAIN", "anthropic.auth0.com")],
         )
 
+    def test_local_rule_count_matches_drop_filtered_curated_rules(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config = Config(
+                user_agent="",
+                timeout=1,
+                retries=1,
+                workers=1,
+                max_age=0,
+                cache_dir=root / ".cache",
+                loon_dir=root / "Loon",
+                mihomo_dir=root / "Mihomo",
+                categories=[
+                    Category(
+                        "LocalOnly",
+                        "PROXY",
+                        rules=(
+                            Rule("DOMAIN", "drop.example"),
+                            Rule("DOMAIN", "kept.example"),
+                        ),
+                    )
+                ],
+                extras=[],
+                order=["LocalOnly"],
+                drop=(_exclude_rule("DOMAIN,drop.example"),),
+            )
+
+            result = build(config, out_root=root, stamp="2026-12-12 00:00:00")
+
+            row = result.manifest["categories"][0]
+            self.assertEqual(row["local_rules"], 1)
+            rendered = {
+                name.replace("\\", "/"): data.decode("utf-8")
+                for name, data in result.files.items()
+                if name.replace("\\", "/").endswith(
+                    ("Loon/LocalOnly.lsr", "Mihomo/LocalOnly.yaml")
+                )
+            }
+            self.assertEqual(len(rendered), 2)
+            for text in rendered.values():
+                self.assertIn("local:curated (1 rule)", text)
+                self.assertNotIn("drop.example", text)
+                self.assertIn("kept.example", text)
+
 
 class SourceRowsTests(unittest.TestCase):
     def test_v2ray_source_row_records_entry_and_http_row_keeps_fields(self):

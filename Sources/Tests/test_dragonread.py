@@ -249,6 +249,29 @@ class DragonReadTests(unittest.TestCase):
             ],
         )
 
+    def test_patch_plugin_accepts_casefold_section_names(self):
+        upstream = (
+            UPSTREAM.replace("[Rule]", "[rule]")
+            + "\n[argument]\n"
+            "upstream_switch = switch,true,tag=上游开关\n"
+            "\n[mitm]\n"
+            "hostname = upstream.example.com\n"
+            "extra-line = keep-me\n"
+            "\n[script]\n"
+            "http-request ^https://upstream.example.com script-path=https://upstream.example.com/a.js\n"
+        )
+        patched = patch_plugin(
+            upstream, base_url="https://example.com/repo", date="2026-12-18 10:00:00"
+        )
+        _, body = parse_header(patched)
+        self.assertIn("[Rule]\nDOMAIN, zlink.ugsdk.cn, REJECT", body)
+        self.assertIn("upstream_switch = switch,true,tag=上游开关", body)
+        self.assertIn("hostname = upstream.example.com, ", body)
+        self.assertIn("extra-line = keep-me", body)
+        self.assertIn("https://upstream.example.com/a.js", body)
+        for folded in ("[rule]", "[argument]", "[mitm]", "[script]"):
+            self.assertNotIn(folded, body)
+
     def test_patch_plugin_keeps_upstream_header_fields_and_extra_sections(self):
         upstream = (
             UPSTREAM.replace("loon_version=3.5.1(998)", "loon_version=3.6.0(1)")
@@ -761,6 +784,24 @@ class DragonReadTests(unittest.TestCase):
             self.assertEqual(fourth["date"], "2026-12-14 10:00:00")
             self.assertEqual(fourth["scripts"][0]["version"], "v3")
             self.assertEqual(script_path.read_bytes(), expected_script)
+
+    def test_build_mirror_strips_utf8_bom_from_upstream_and_local_script(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script_path = root / SCRIPT_FILE
+            script_path.parent.mkdir(parents=True)
+            script_path.write_bytes(b"\xef\xbb\xbf" + SCRIPT)
+            cache = _Cache(b"\xef\xbb\xbf" + UPSTREAM.encode())
+
+            metadata = build_dragonread_mirror(root, cache, "https://example.com/repo")
+
+            self.assertEqual(script_path.read_bytes(), SCRIPT)
+            self.assertEqual(metadata["scripts"][0]["version"], "v2")
+            self.assertEqual(
+                metadata["scripts"][0]["sha256"], hashlib.sha256(SCRIPT).hexdigest()
+            )
+            plugin = (root / PLUGIN_FILE).read_text(encoding="utf-8")
+            self.assertFalse(plugin.startswith("\ufeff"))
 
     def test_build_mirror_rejects_bad_upstream_and_missing_script(self):
         with tempfile.TemporaryDirectory() as tmp:

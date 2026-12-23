@@ -94,6 +94,14 @@ class JDPureTests(unittest.TestCase):
         self.assertIn("#!tag=去广告", patched)
         self.assertEqual(patched.count("[Argument]"), 1)
 
+    def test_plugin_missing_date_falls_back_to_full_beijing_timestamp(self):
+        source = PLUGIN.replace("#!date = 2026-12-07\n", "")
+        with mock.patch("Sources.Core.jdpure.now_beijing", return_value="2026-12-24 12:34:56"):
+            patched = patch_plugin(source, base_url="https://example.com/repo")
+        header, _ = parse_header(patched)
+        self.assertEqual(header["date"], "2026-12-24 12:34:56")
+        self.assertIn("#!date=2026-12-24 12:34:56", patched)
+
     def test_plugin_version_follows_upstream_script(self):
         upgraded = self.plugin_with_script("JDPure.v20.js")
         patched = patch_plugin(upgraded, base_url="https://example.com/repo", date="2026-12-12 10:00:00")
@@ -197,6 +205,14 @@ const ITEMS = [
         )
         self.assertNotIn("keep_tools = switch,true", patched)
         self.assertEqual(patched.count("{keep_tools}"), 1)
+
+    def test_plugin_output_ends_with_single_newline(self):
+        kwargs = {"base_url": "https://example.com/repo", "date": "2026-12-12 10:00:00"}
+        patched = patch_plugin(PLUGIN, **kwargs)
+        self.assertTrue(patched.endswith("\n"))
+        self.assertFalse(patched.endswith("\n\n"))
+        self.assertNotIn("\r", patched)
+        self.assertEqual(patch_plugin(patched + "\n\n", **kwargs), patched)
 
     def test_js_patch_strips_leading_comments_only(self):
         raw = "// header line\n/* block comment\n   second line */\n\n" + JS + "\n// trailing comment\n"
@@ -343,6 +359,9 @@ const ITEMS = [
         self.assertEqual(once.count("argument=["), 1)
         self.assertEqual(once.count("{keep_tools}"), 1)
 
+        no_header = "\n".join(line for line in PLUGIN.splitlines() if not line.startswith("#!"))
+        with self.assertRaisesRegex(ValueError, "plugin header missing"):
+            patch_plugin(no_header, base_url="https://example.com/repo")
         with self.assertRaisesRegex(ValueError, r"\[Argument\] section missing"):
             patch_plugin(
                 PLUGIN.replace("[Argument]\n", ""),
@@ -524,6 +543,38 @@ const ITEMS = [
             self.assertEqual(calls, [script_path, plugin_path])
             self.assertEqual(plugin_path.read_bytes(), old_plugin)
             self.assertEqual(script_path.read_bytes(), result.scripts["JDPure.js"])
+            self.assertEqual(list(root.rglob("*.tmp")), [])
+
+    def test_write_jdpure_cleans_partial_temp_when_staging_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scripts = root / "Plugins" / "Scripts"
+            scripts.mkdir(parents=True)
+            plugin_path = root / "Plugins" / "JDPure.lpx"
+            script_path = scripts / "JDPure.js"
+            old_plugin = b"#!name=old\n"
+            old_script = b"old script\n"
+            plugin_path.write_bytes(old_plugin)
+            script_path.write_bytes(old_script)
+            result = build_jdpure(
+                PLUGIN,
+                {"JDPure.v18.js": JS},
+                base_url="https://example.com/repo",
+                date="2026-12-20 10:00:00",
+            )
+            original_write = Path.write_bytes
+
+            def write_then_fail(path: Path, data: bytes) -> None:
+                original_write(path, data)
+                if path.name.endswith(".tmp"):
+                    raise OSError("disk full")
+
+            with mock.patch.object(Path, "write_bytes", new=write_then_fail):
+                with self.assertRaisesRegex(OSError, "disk full"):
+                    write_jdpure(root, result, {})
+
+            self.assertEqual(plugin_path.read_bytes(), old_plugin)
+            self.assertEqual(script_path.read_bytes(), old_script)
             self.assertEqual(list(root.rglob("*.tmp")), [])
 
 

@@ -42,6 +42,11 @@ GLOBAL_DROP = {
     "this_ruleset_is_made_by_sukkaw.ruleset.skk.moe",
     "prisoner-state-secret-journal-premier",
 }
+# Mirrors the DOMAIN-SUFFIX entry in sources.yaml; the other drop values are
+# exact DOMAIN rules and must not widen to subdomains.
+GLOBAL_DROP_SUFFIXES = {
+    "prisoner-state-secret-journal-premier",
+}
 
 # These overlaps are intentional. Each category must remain useful when it is
 # subscribed alone (self-contained), so a later category keeps its own copy even
@@ -666,10 +671,22 @@ def check_banned(rules_by_category: dict[str, list[Rule]]) -> list[Issue]:
     return issues
 
 
+def _is_global_drop(rule: Rule) -> bool:
+    value = rule.value.casefold()
+    if value in GLOBAL_DROP:
+        return True
+    if rule.kind not in DOMAIN_KINDS:
+        return False
+    return any(
+        domain_covers("DOMAIN-SUFFIX", suffix, value)
+        for suffix in GLOBAL_DROP_SUFFIXES
+    )
+
+
 def _global_drop_matches(rules_by_category: dict[str, list[Rule]]) -> dict[str, list[Rule]]:
     matches: dict[str, list[Rule]] = {}
     for category, rules in rules_by_category.items():
-        hits = [rule for rule in rules if rule.value.casefold() in GLOBAL_DROP]
+        hits = [rule for rule in rules if _is_global_drop(rule)]
         if hits:
             matches[category] = hits
     return matches
@@ -786,7 +803,7 @@ def check_duplicates(
     )
     for category, rules in rules_by_category.items():
         for rule in rules:
-            if rule.value.casefold() in GLOBAL_DROP:
+            if _is_global_drop(rule):
                 continue
             # ``Rule.key`` keeps options (and case-sensitive values) in the
             # identity: a no-resolve copy is not an exact duplicate of the
@@ -923,7 +940,7 @@ def check_exact_shadowing(
 def audit(dist: Path, *, deep: bool = False, deep_all: bool = False) -> list[Issue]:
     manifest_path = dist / "manifest.json"
     try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
     except (OSError, ValueError) as error:
         raise ValueError(f"{manifest_path}: cannot read manifest: {error}") from error
     if not isinstance(manifest, dict):

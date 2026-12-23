@@ -1,6 +1,7 @@
 import unittest
 
 from Sources.Core.parse import (
+    looks_like_domainset,
     parse_domainset,
     parse_lines,
     parse_text,
@@ -144,6 +145,24 @@ full:exact.example
         text = ".one.example\n.two.example\nthree.example\n"
         rules = parse_text(text, "lines")
         self.assertEqual([rule.kind for rule in rules], ["DOMAIN-SUFFIX", "DOMAIN-SUFFIX", "DOMAIN"])
+
+    def test_bare_domainset_detected_in_lines_mode(self):
+        text = "one.example\ntwo.example#note\nthree.example\n"
+        rules = parse_text(text, "lines")
+        self.assertEqual(
+            [(rule.kind, rule.value) for rule in rules],
+            [
+                ("DOMAIN", "one.example"),
+                ("DOMAIN", "two.example"),
+                ("DOMAIN", "three.example"),
+            ],
+        )
+        # Adblock-style lines are not bare domainsets just because they contain a dot.
+        self.assertFalse(
+            looks_like_domainset(
+                "||one.example^\n||two.example^\n||three.example^\n"
+            )
+        )
 
     def test_utf8_bom_is_ignored_in_every_format(self):
         self.assertEqual(

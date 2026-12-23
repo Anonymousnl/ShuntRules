@@ -1,12 +1,12 @@
-"""Mirror the kelee plugin hub and build the JDPure / DragonRead mirrors."""
+"""Mirror the kelee plugin hub and build the JDPure / DragonRead / Taobao mirrors."""
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import re
 import sys
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
@@ -14,6 +14,11 @@ from urllib.parse import parse_qs, unquote, urlparse
 from .build import now_beijing
 from .dragonread import build_dragonread_mirror
 from .fetch import USER_AGENT, HttpCache
+from .plugin_utils import (
+    fresh_payload as _fresh_payload,
+    read_json as _read_json,
+    sha256 as _sha256,
+)
 from .script_version import sync_version, version_fields
 from .jdpure import (
     PLUGIN_URL,
@@ -24,6 +29,7 @@ from .jdpure import (
     script_version,
     write_jdpure,
 )
+from .taobao import build_taobao_mirror
 
 HUB_URL = "https://hub.kelee.one/list.json"
 DEFAULT_BASE_URL = "https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main"
@@ -33,11 +39,11 @@ LOCAL_PLUGINS = {
     "CamScanner_unlock.lpx",
     "Watermark_remove_ads.lpx",
 }
-# Hub plugins that are customized locally (DragonRead is generated from the
-# upstream copy plus the local DragonReadPure integration with dragonread.py).
+# Hub plugins that are customized locally (DragonRead and Taobao are generated
+# from the upstream copies plus local integrations in dragonread.py / taobao.py).
 # The mirror keeps the local file (and reports its hash) instead of overwriting
 # it with the upstream copy.
-LOCAL_OVERRIDES = {"DragonRead_remove_ads.lpx"}
+LOCAL_OVERRIDES = {"DragonRead_remove_ads.lpx", "Taobao_remove_ads.lpx"}
 # Every plugin whose local copy outranks the hub.
 LOCAL_FILES = LOCAL_PLUGINS | LOCAL_OVERRIDES
 LOCAL_FILE_CASEFOLD = {name.casefold(): name for name in LOCAL_FILES}
@@ -45,15 +51,6 @@ LOCAL_SCRIPT_RE = re.compile(r"Plugins/Scripts/([A-Za-z0-9._-]+\.js)")
 # The hub list is written to its own file; manifest.json only points at it so
 # the two never drift apart and the 200 KB snapshot is not stored twice.
 HUB_MANIFEST = "hub-manifest.json"
-
-
-def _read_json(path: Path) -> dict:
-    """Load a JSON object, returning {} when the file is missing or unreadable."""
-    try:
-        data = json.loads(path.read_text(encoding="utf-8-sig"))
-    except (OSError, ValueError):
-        return {}
-    return data if isinstance(data, dict) else {}
 
 
 def _hub_count(hub: dict) -> int:
@@ -105,7 +102,7 @@ def _local_file_name(name: str) -> str | None:
 
 def _file_meta(data: bytes) -> dict:
     """Hash and size of a file as every plugin manifest records them."""
-    return {"sha256": hashlib.sha256(data).hexdigest(), "size": len(data)}
+    return {"sha256": _sha256(data), "size": len(data)}
 
 
 def _local_bytes(path: Path) -> bytes:
@@ -121,14 +118,6 @@ def _local_bytes(path: Path) -> bytes:
     )
 
 
-def _fresh_payload(cache: HttpCache, url: str, label: str) -> bytes:
-    """Fetch an upstream payload, rejecting a stale-cache fallback."""
-    result = cache.fetch(url)
-    if getattr(result, "stale", False):
-        raise RuntimeError(f"{label}: upstream cache is stale: {url}")
-    return result.data
-
-
 def _scripts_for(root: Path, text: str) -> list[dict]:
     """Describe local script files referenced by a plugin."""
     script_dir = root / "Plugins" / "Scripts"
@@ -141,7 +130,7 @@ def _scripts_for(root: Path, text: str) -> list[dict]:
             )
         payload = _local_bytes(script_path)
         try:
-            script_text = payload.decode("utf-8")
+            script_text = payload.decode("utf-8-sig")
         except UnicodeDecodeError as error:
             raise RuntimeError(
                 f"script is not UTF-8: Plugins/Scripts/{script_name}: {error}"
@@ -191,7 +180,7 @@ def _unique_filename(url: str, used: dict[str, str]) -> str:
     name = base
     if collides(name):
         stem, suffix = Path(base).stem, Path(base).suffix
-        digest = hashlib.sha256(url.encode()).hexdigest()[:8]
+        digest = _sha256(url.encode())[:8]
         name = f"{stem}-{digest}{suffix}"
         counter = 2
         while collides(name):
@@ -249,7 +238,7 @@ def _script_changed_since(synced, previous: dict | None) -> bool:
             return True
     previous_sha = previous.get("sha256")
     if isinstance(previous_sha, str) and previous_sha:
-        full_hash = hashlib.sha256(synced.text.encode("utf-8")).hexdigest()
+        full_hash = _sha256(synced.text.encode("utf-8"))
         return full_hash != previous_sha
     return False
 
@@ -273,7 +262,7 @@ def sync_local_plugin_scripts(root: Path, previous: dict | None = None) -> list[
         if not plugin_path.is_file():
             continue
         try:
-            plugin_text = _local_bytes(plugin_path).decode("utf-8", "replace")
+            plugin_text = _local_bytes(plugin_path).decode("utf-8-sig", "replace")
         except OSError as error:
             updates.append({"file": f"Plugins/{name}", "error": str(error)})
             continue
@@ -286,7 +275,7 @@ def sync_local_plugin_scripts(root: Path, previous: dict | None = None) -> list[
                 continue
             previous_row = previous_rows.get(relative)
             try:
-                text = _local_bytes(script_path).decode("utf-8")
+                text = _local_bytes(script_path).decode("utf-8-sig")
                 synced = sync_version(text, previous_row)
             except (OSError, UnicodeDecodeError, ValueError) as error:
                 updates.append({"file": relative, "error": str(error)})
@@ -519,7 +508,8 @@ def mirror_hub(root: Path, cache: HttpCache, hub_json: Path | None = None) -> di
             rows.append(row)
 
     # Remove previously mirrored files that are no longer referenced. Keep
-    # local and generated plugins such as JDPure, DragonRead and the custom plugins.
+    # local and generated plugins such as JDPure, DragonRead, Taobao and the
+    # custom plugins.
     # A transient download failure, a stale cache fallback or a hub entry
     # without a usable URL must not prune files: only a complete, error-free,
     # freshly validated pass knows the full set.
@@ -554,7 +544,7 @@ def mirror_hub(root: Path, cache: HttpCache, hub_json: Path | None = None) -> di
 def build_jdpure_mirror(root: Path, cache: HttpCache, base_url: str) -> dict:
     raw = _fresh_payload(cache, PLUGIN_URL, "JDPure")
     try:
-        upstream = raw.decode("utf-8")
+        upstream = raw.decode("utf-8-sig")
     except UnicodeDecodeError as error:
         raise RuntimeError(f"JDPure: upstream is not UTF-8: {error}") from error
     urls = script_urls(upstream)
@@ -567,7 +557,7 @@ def build_jdpure_mirror(root: Path, cache: HttpCache, base_url: str) -> dict:
         name = url.rsplit("/", 1)[-1]
         payload = _fresh_payload(cache, url, "JDPure")
         try:
-            text = payload.decode("utf-8").replace("\r\n", "\n")
+            text = payload.decode("utf-8-sig").replace("\r\n", "\n")
         except UnicodeDecodeError as error:
             raise RuntimeError(
                 f"JDPure: upstream script is not UTF-8: {url}: {error}"
@@ -577,10 +567,10 @@ def build_jdpure_mirror(root: Path, cache: HttpCache, base_url: str) -> dict:
         upstream_urls[local_name] = url
         version = version or (script_version(name) or "")
     local_path = root / "Plugins" / "JDPure.lpx"
-    local = local_path.read_text(encoding="utf-8") if local_path.exists() else None
+    local = local_path.read_text(encoding="utf-8-sig") if local_path.exists() else None
     script_dir = root / "Plugins" / "Scripts"
     local_scripts = {
-        path.name: path.read_text(encoding="utf-8")
+        path.name: path.read_text(encoding="utf-8-sig")
         for path in script_dir.glob("JDPure*.js")
     } if script_dir.exists() else {}
     result = build_jdpure(
@@ -595,6 +585,22 @@ def build_jdpure_mirror(root: Path, cache: HttpCache, base_url: str) -> dict:
     return manifest
 
 
+def _run_builder(
+    manifest: dict, key: str, label: str, builder: Callable[[], dict]
+) -> dict | None:
+    """Run one generated-plugin builder without aborting the rules sync."""
+    try:
+        row = builder()
+    except Exception as error:  # noqa: BLE001 - keep rules sync alive on plugin drift
+        reason = f"{type(error).__name__}: {error}"
+        manifest[f"{key}_error"] = reason
+        print(f"::warning title={label} sync skipped::{reason}")
+        print(f"{label}: sync skipped, keeping previous mirror ({reason})")
+        return None
+    manifest[key] = row
+    return row
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("."))
@@ -602,6 +608,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skip-hub", action="store_true")
     parser.add_argument("--skip-jdpure", action="store_true")
     parser.add_argument("--skip-dragonread", action="store_true")
+    parser.add_argument("--skip-taobao", action="store_true")
     parser.add_argument("--hub-json", type=Path, help="local fallback copy of hub list.json")
     args = parser.parse_args(argv)
     root = args.root.resolve()
@@ -628,6 +635,7 @@ def main(argv: list[str] | None = None) -> int:
         "hub_manifest": f"Plugins/{HUB_MANIFEST}",
         "jdpure": previous_manifest.get("jdpure"),
         "dragonread": previous_manifest.get("dragonread"),
+        "taobao": previous_manifest.get("taobao"),
         "local": [],
     }
     hub = None
@@ -647,32 +655,40 @@ def main(argv: list[str] | None = None) -> int:
             hub = refresh_hub_overrides(root, hub)
             print(f"hub: kept previous list, refreshed local overrides ({_hub_count(hub)} entries)")
     if not args.skip_jdpure:
-        try:
-            manifest["jdpure"] = build_jdpure_mirror(root, get_cache(), args.base_url)
-        except Exception as error:  # noqa: BLE001 - keep rules sync alive on plugin drift
-            reason = f"{type(error).__name__}: {error}"
-            manifest["jdpure_error"] = reason
-            print(f"::warning title=JDPure sync skipped::{reason}")
-            print(f"JDPure: sync skipped, keeping previous mirror ({reason})")
-        else:
-            jdpure = manifest["jdpure"]
+        jdpure = _run_builder(
+            manifest,
+            "jdpure",
+            "JDPure",
+            lambda: build_jdpure_mirror(root, get_cache(), args.base_url),
+        )
+        if jdpure is not None:
             print(
                 f"JDPure: {jdpure['plugin']} date={jdpure['date']} "
                 f"scripts={len(jdpure['scripts'])}"
             )
     if not args.skip_dragonread:
-        try:
-            manifest["dragonread"] = build_dragonread_mirror(root, get_cache(), args.base_url)
-        except Exception as error:  # noqa: BLE001 - keep rules sync alive on plugin drift
-            reason = f"{type(error).__name__}: {error}"
-            manifest["dragonread_error"] = reason
-            print(f"::warning title=DragonRead sync skipped::{reason}")
-            print(f"DragonRead: sync skipped, keeping previous mirror ({reason})")
-        else:
-            dragonread = manifest["dragonread"]
+        dragonread = _run_builder(
+            manifest,
+            "dragonread",
+            "DragonRead",
+            lambda: build_dragonread_mirror(root, get_cache(), args.base_url),
+        )
+        if dragonread is not None:
             print(
                 f"DragonRead: {dragonread['plugin']} date={dragonread['date']} "
                 f"changed={dragonread['changed']}"
+            )
+    if not args.skip_taobao:
+        taobao = _run_builder(
+            manifest,
+            "taobao",
+            "Taobao",
+            lambda: build_taobao_mirror(root, get_cache(), args.base_url),
+        )
+        if taobao is not None:
+            print(
+                f"Taobao: {taobao['plugin']} date={taobao['date']} "
+                f"changed={taobao['changed']}"
             )
     try:
         script_updates = sync_local_plugin_scripts(root, previous_manifest)
@@ -697,10 +713,16 @@ def main(argv: list[str] | None = None) -> int:
     print(f"local: {len(manifest['local'])} plugin(s)")
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     _write_json(manifest_path, manifest)
-    if hub and (
-        hub.get("errors")
-        or hub.get("stale")
-        or _hub_count(hub) != hub.get("expected", _hub_count(hub))
+    # --skip-hub only refreshes local plugins/generators from the saved snapshot;
+    # historical stale/error markers in that snapshot must not fail the local run.
+    if (
+        not args.skip_hub
+        and hub
+        and (
+            hub.get("errors")
+            or hub.get("stale")
+            or _hub_count(hub) != hub.get("expected", _hub_count(hub))
+        )
     ):
         return 1
     return 0

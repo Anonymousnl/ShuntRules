@@ -140,7 +140,19 @@ def looks_like_domainset(text: str) -> bool:
     if not sample:
         return False
     markers = (".", "*.", *DOMAINSET_PREFIXES)
-    dotted = sum(1 for line in sample if line.startswith(markers))
+
+    def domain_like(line: str) -> bool:
+        if line.startswith(markers):
+            return True
+        candidate = _strip_inline_comment(line)
+        return (
+            "." in candidate
+            and any(char.isalpha() for char in candidate)
+            and not any(char.isspace() or char == "," for char in candidate)
+            and all(char.isalnum() or char in ".-*?_" for char in candidate)
+        )
+
+    dotted = sum(1 for line in sample if domain_like(line))
     return dotted >= max(2, len(sample) * 0.6)
 
 

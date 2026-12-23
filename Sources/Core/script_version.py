@@ -1,9 +1,10 @@
 """Keep the VERSION line of local plugin scripts in step with content changes."""
 from __future__ import annotations
 
-import hashlib
 import re
 from dataclasses import dataclass
+
+from .plugin_utils import sha256
 
 VERSION_LINE_RE = re.compile(r'VERSION = "v(\d+)";')
 
@@ -30,7 +31,7 @@ def _split(text: str) -> tuple[int, str, bool]:
 
 
 def _body_sha256(body: str) -> str:
-    return hashlib.sha256(body.encode("utf-8")).hexdigest()
+    return sha256(body.encode("utf-8"))
 
 
 def parse_version(text: str) -> int | None:
@@ -60,7 +61,7 @@ def sync_version(text: str, previous: dict | None = None) -> VersionSync:
     normalized = _normalize(text)
     current, body, has_newline = _split(normalized)
     body_hash = _body_sha256(body)
-    full_hash = hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+    full_hash = sha256(normalized.encode("utf-8"))
 
     previous = previous if isinstance(previous, dict) else {}
     previous_version = previous.get("version")

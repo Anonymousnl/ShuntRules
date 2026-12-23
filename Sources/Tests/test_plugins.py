@@ -12,6 +12,7 @@ from unittest import mock
 
 from Sources.Core import plugins as plugins_module
 from Sources.Core.jdpure import PLUGIN_URL as JDPURE_PLUGIN_URL
+from Sources.Tests.test_jdpure import JS as JDPURE_JS, PLUGIN as JDPURE_PLUGIN
 from Sources.Core.plugins import (
     DEFAULT_BASE_URL,
     HUB_URL,
@@ -356,7 +357,7 @@ class PluginMirrorTests(unittest.TestCase):
 
             with mock.patch("Sources.Core.plugins.HttpCache", return_value=cache):
                 code = plugins_main([
-                    "--root", tmp, "--skip-jdpure", "--skip-dragonread",
+                    "--root", tmp, "--skip-jdpure", "--skip-dragonread", "--skip-taobao",
                 ])
 
             self.assertEqual(code, 1)
@@ -456,7 +457,7 @@ class PluginMirrorTests(unittest.TestCase):
                 "Sources.Core.plugins.HttpCache", return_value=_BrokenAllCache()
             ), redirect_stderr(stderr):
                 code = plugins_main([
-                    "--root", tmp, "--skip-jdpure", "--skip-dragonread",
+                    "--root", tmp, "--skip-jdpure", "--skip-dragonread", "--skip-taobao",
                 ])
 
             self.assertEqual(code, 1)
@@ -482,7 +483,7 @@ class PluginMirrorTests(unittest.TestCase):
                 return_value=_BrokenHubCache(files={url: b"#!name=Test\n"}),
             ):
                 code = plugins_main([
-                    "--root", tmp, "--skip-jdpure", "--skip-dragonread",
+                    "--root", tmp, "--skip-jdpure", "--skip-dragonread", "--skip-taobao",
                     "--hub-json", str(fallback),
                 ])
 
@@ -916,6 +917,55 @@ class PluginMirrorTests(unittest.TestCase):
                 plugin_path.read_text(encoding="utf-8"),
             )
 
+    def test_sync_local_plugin_scripts_strips_utf8_bom_before_bumping(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            plugins = root / "Plugins"
+            scripts = plugins / "Scripts"
+            scripts.mkdir(parents=True)
+            plugin_path = plugins / "CamScanner_unlock.lpx"
+            plugin_path.write_bytes(
+                b"\xef\xbb\xbf" + (
+                    "#!name=扫描全能王会员\n"
+                    "#!date=2026-12-12 11:11:28\n\n[Script]\n"
+                    "http-response ^https://example\\.com "
+                    "script-path=Plugins/Scripts/CamScanner.js\n"
+                ).encode()
+            )
+            script_path = scripts / "CamScanner.js"
+            script_path.write_bytes(
+                b'\xef\xbb\xbfVERSION = "v1";\nconsole.log("new");\n'
+            )
+            previous = {
+                "local": [{
+                    "file": "Plugins/CamScanner_unlock.lpx",
+                    "scripts": [{
+                        "file": "Plugins/Scripts/CamScanner.js",
+                        "version": "v1",
+                        "body_sha256": hashlib.sha256(b"console.log('old');\n").hexdigest(),
+                    }],
+                }]
+            }
+
+            with mock.patch.object(
+                plugins_module, "now_beijing", return_value="2026-12-18 12:00:00"
+            ):
+                updates = sync_local_plugin_scripts(root, previous)
+
+            self.assertEqual(
+                updates,
+                [{"file": "Plugins/Scripts/CamScanner.js", "version": "v2", "changed": True}],
+            )
+            self.assertEqual(
+                script_path.read_bytes(),
+                b'VERSION = "v2";\nconsole.log("new");\n',
+            )
+            self.assertIn(
+                "#!date=2026-12-18 12:00:00",
+                plugin_path.read_text(encoding="utf-8"),
+            )
+            self.assertFalse(plugin_path.read_bytes().startswith(b"\xef\xbb\xbf"))
+
     def test_sync_local_plugin_scripts_isolates_bad_script(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -1027,7 +1077,7 @@ class PluginMirrorTests(unittest.TestCase):
                 plugins_module, "now_beijing", return_value="2026-12-18 12:00:00"
             ):
                 code = plugins_main([
-                    "--root", tmp, "--skip-hub", "--skip-jdpure", "--skip-dragonread",
+                    "--root", tmp, "--skip-hub", "--skip-jdpure", "--skip-dragonread", "--skip-taobao",
                 ])
 
             self.assertEqual(code, 0)
@@ -1101,7 +1151,7 @@ class PluginMirrorTests(unittest.TestCase):
             )
 
             code = plugins_main([
-                "--root", tmp, "--skip-hub", "--skip-jdpure", "--skip-dragonread",
+                "--root", tmp, "--skip-hub", "--skip-jdpure", "--skip-dragonread", "--skip-taobao",
             ])
 
             self.assertEqual(code, 0)
@@ -1115,7 +1165,7 @@ class PluginMirrorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             code = plugins_main([
-                "--root", tmp, "--skip-hub", "--skip-jdpure", "--skip-dragonread",
+                "--root", tmp, "--skip-hub", "--skip-jdpure", "--skip-dragonread", "--skip-taobao",
             ])
 
             self.assertEqual(code, 0)
@@ -1126,6 +1176,32 @@ class PluginMirrorTests(unittest.TestCase):
             self.assertEqual(manifest["local"], [])
             self.assertNotIn("jdpure_error", manifest)
             self.assertNotIn("dragonread_error", manifest)
+
+    def test_skip_hub_ignores_historical_stale_and_error_markers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            plugins = root / "Plugins"
+            plugins.mkdir()
+            (plugins / "hub-manifest.json").write_text(
+                json.dumps({
+                    "count": 1,
+                    "expected": 2,
+                    "stale": [HUB_URL],
+                    "errors": {"https://example.com/missing.lpx": "timeout"},
+                    "plugins": [],
+                }),
+                encoding="utf-8",
+            )
+
+            code = plugins_main([
+                "--root", tmp, "--skip-hub", "--skip-jdpure", "--skip-dragonread", "--skip-taobao",
+            ])
+
+            self.assertEqual(code, 0)
+            manifest = json.loads(
+                (plugins / "manifest.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(manifest["hub_manifest"], "Plugins/hub-manifest.json")
 
     def test_jdpure_success_refreshes_hub_snapshot_even_when_dragonread_skipped(self):
         url = "https://example.com/JDPure.lpx"
@@ -1164,7 +1240,7 @@ class PluginMirrorTests(unittest.TestCase):
             ):
                 code = plugins_main([
                     "--root", tmp,
-                    "--skip-dragonread",
+                    "--skip-dragonread", "--skip-taobao",
                     "--base-url", "https://example.com/repo",
                 ])
 
@@ -1200,7 +1276,7 @@ class PluginMirrorTests(unittest.TestCase):
                 side_effect=ValueError("JDPure: args anchor missing"),
             ):
                 code = plugins_main([
-                    "--root", tmp, "--skip-hub", "--skip-dragonread",
+                    "--root", tmp, "--skip-hub", "--skip-dragonread", "--skip-taobao",
                 ])
 
             self.assertEqual(code, 0)
@@ -1229,7 +1305,7 @@ class PluginMirrorTests(unittest.TestCase):
             cache = _StaleCache({JDPURE_PLUGIN_URL})
             with mock.patch("Sources.Core.plugins.HttpCache", return_value=cache):
                 code = plugins_main([
-                    "--root", tmp, "--skip-hub", "--skip-dragonread",
+                    "--root", tmp, "--skip-hub", "--skip-dragonread", "--skip-taobao",
                 ])
 
             self.assertEqual(code, 0)
@@ -1279,6 +1355,26 @@ class PluginMirrorTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "upstream script is not UTF-8"):
                 build_jdpure_mirror(root, bad_script, "https://example.com/repo")
 
+    def test_jdpure_mirror_strips_utf8_bom_from_upstream(self):
+        script_url = (
+            "https://raw.githubusercontent.com/Hey-sayiwanna/"
+            "Surge-Modules/main/JD/JDPure.v18.js"
+        )
+        cache = _Cache(files={
+            JDPURE_PLUGIN_URL: b"\xef\xbb\xbf" + JDPURE_PLUGIN.encode(),
+            script_url: b"\xef\xbb\xbf" + JDPURE_JS.encode(),
+        })
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build_jdpure_mirror(root, cache, "https://example.com/repo")
+
+            plugin = (root / "Plugins/JDPure.lpx").read_text(encoding="utf-8")
+            script = (root / "Plugins/Scripts/JDPure.js").read_text(encoding="utf-8")
+        self.assertTrue(plugin.startswith("#!name=京东去广告"))
+        self.assertNotIn("\ufeff", plugin)
+        self.assertTrue(script.startswith('VERSION = "v18";'))
+        self.assertNotIn("\ufeff", script)
+
     def test_jdpure_non_utf8_cli_keeps_previous_mirror(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -1298,7 +1394,7 @@ class PluginMirrorTests(unittest.TestCase):
             cache = _Cache(files={JDPURE_PLUGIN_URL: b"#!name=\xff\n"})
             with mock.patch("Sources.Core.plugins.HttpCache", return_value=cache):
                 code = plugins_main([
-                    "--root", tmp, "--skip-hub", "--skip-dragonread",
+                    "--root", tmp, "--skip-hub", "--skip-dragonread", "--skip-taobao",
                 ])
 
             self.assertEqual(code, 0)
@@ -1432,7 +1528,7 @@ class RepoPluginTests(unittest.TestCase):
         if jdpure.get("plugin"):
             paths.append(jdpure["plugin"])
         paths.extend(script["file"] for script in jdpure.get("scripts", []))
-        for key in ("dragonread",):
+        for key in ("dragonread", "taobao"):
             generated = manifest.get(key) or {}
             if generated.get("plugin"):
                 paths.append(generated["plugin"])
@@ -1466,7 +1562,7 @@ class RepoPluginTests(unittest.TestCase):
                 self.assertEqual(script["sha256"], hashlib.sha256(payload).hexdigest())
                 self.assertEqual(script["size"], len(payload))
 
-        for key in ("dragonread",):
+        for key in ("dragonread", "taobao"):
             generated = manifest.get(key) or {}
             if generated.get("plugin"):
                 path = REPO_ROOT / generated["plugin"]

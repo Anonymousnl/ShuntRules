@@ -14,6 +14,42 @@ def _load(text: str):
 
 
 class ConfigTests(unittest.TestCase):
+    def test_config_and_auto_exclude_accept_utf8_bom(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "sources.yaml").write_text(
+                "\ufeff" + textwrap.dedent(
+                    """\
+                    version: 2
+                    categories:
+                    - name: LocalOnly
+                      rules:
+                      - DOMAIN-SUFFIX,example.com
+                    order:
+                    - LocalOnly
+                    """
+                ),
+                encoding="utf-8",
+            )
+            (root / "auto-exclude.yaml").write_text(
+                "\ufeff" + textwrap.dedent(
+                    """\
+                    version: 1
+                    exclude:
+                      LocalOnly:
+                      - DOMAIN-SUFFIX,ads.example.com
+                    """
+                ),
+                encoding="utf-8",
+            )
+
+            config = load_config(root / "sources.yaml")
+
+        self.assertEqual(
+            config.categories[0].exclude[0].render("Loon"),
+            "DOMAIN-SUFFIX,ads.example.com",
+        )
+
     def test_category_names_differing_only_by_case_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "differ only by case"):
             _load(
@@ -345,7 +381,7 @@ class AutoExcludeTests(unittest.TestCase):
                       rules:
                       - DOMAIN-SUFFIX,example.com
                     - name: Twitter
-                      policy: 兜底后备策略
+                      policy: 兜底策略
                       rules:
                       - DOMAIN-SUFFIX,example.net
                     order:

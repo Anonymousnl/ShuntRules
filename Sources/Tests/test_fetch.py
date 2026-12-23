@@ -37,6 +37,31 @@ class AtomicWriteTests(unittest.TestCase):
             self.assertEqual(list(Path(tmp).glob("*.tmp")), [])
 
 
+class MirrorUrlTests(unittest.TestCase):
+    def test_raw_mirrors_normalize_refs_heads_and_tags(self):
+        raw = "https://raw.githubusercontent.com/xingjiu29/Taobao"
+        self.assertEqual(
+            HttpCache._mirrors(f"{raw}/main/Taobao.js"),
+            [
+                "https://cdn.jsdelivr.net/gh/xingjiu29/Taobao@main/Taobao.js",
+                f"https://ghproxy.net/{raw}/main/Taobao.js",
+            ],
+        )
+        self.assertEqual(
+            HttpCache._mirrors(f"{raw}/refs/heads/main/Taobao.js"),
+            [
+                "https://cdn.jsdelivr.net/gh/xingjiu29/Taobao@main/Taobao.js",
+                f"https://ghproxy.net/{raw}/refs/heads/main/Taobao.js",
+            ],
+        )
+        self.assertEqual(
+            HttpCache._mirrors(f"{raw}/refs/tags/v1/Taobao.js")[0],
+            "https://cdn.jsdelivr.net/gh/xingjiu29/Taobao@v1/Taobao.js",
+        )
+        self.assertEqual(HttpCache._mirrors(f"{raw}/main"), [])
+        self.assertEqual(HttpCache._mirrors("https://example.com/a"), [])
+
+
 class FetchMemoTests(unittest.TestCase):
     def test_offline_missing_cache_does_not_create_directory(self):
         with tempfile.TemporaryDirectory() as tmp:

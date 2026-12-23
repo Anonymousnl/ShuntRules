@@ -2,7 +2,7 @@
 
 # ShuntRules
 
-**Loon / Mihomo 规则聚合**：234 个上游来源 → 44 个自包含分类 + `GeoCN`，每日自动同步，四个本地维护 Loon 插件同仓。
+**Loon / Mihomo 规则聚合**：234 个上游来源 → 45 个自包含分类 + `GeoCN`，每日自动同步，五个本地维护或生成的 Loon 插件同仓。
 
 ![Loon](https://img.shields.io/badge/Loon-.lsr-1f6feb?style=flat-square)
 ![Mihomo](https://img.shields.io/badge/Mihomo-.yaml-30a46c?style=flat-square)
@@ -18,11 +18,11 @@
 
 | 产物 | 订阅 / 引用地址 | 规模 |
 | --- | --- | ---: |
-| Loon | `https://raw.githubusercontent.com/{owner}/ShuntRules/main/Dist/Loon/{分类}.lsr` | 56,827 条 / 45 个文件 |
-| Mihomo | `https://raw.githubusercontent.com/{owner}/ShuntRules/main/Dist/Mihomo/{分类}.yaml` | 56,700 条 / 45 个文件 |
+| Loon | `https://raw.githubusercontent.com/{owner}/ShuntRules/main/Dist/Loon/{分类}.lsr` | 56,779 条 / 46 个文件 |
+| Mihomo | `https://raw.githubusercontent.com/{owner}/ShuntRules/main/Dist/Mihomo/{分类}.yaml` | 56,653 条 / 46 个文件 |
 | 清单 | `https://raw.githubusercontent.com/{owner}/ShuntRules/main/Dist/manifest.json` | 分类、顺序、计数与裁剪条数 |
 
-条数以 `manifest.json` 的 `grand_totals` 为准（`totals` 不含 `GeoCN`）；加载顺序见[规则顺序](#规则顺序)。
+条数以 `manifest.json` 的 `grand_totals` 为准（`totals` 不含 `GeoCN`），定时同步会按 `Dist/` 自动刷新上表条数与文件数；加载顺序见[规则顺序](#规则顺序)。
 
 ## 插件
 
@@ -36,11 +36,12 @@
 | 番茄小说去广告 | `DragonRead_remove_ads.lpx` | `DragonReadPure.js` |
 | 扫描全能王解锁 | `CamScanner_unlock.lpx` | `CamScanner.js` |
 | 今日水印相机去广告 | `Watermark_remove_ads.lpx` | 无（纯规则 / 重写） |
+| 淘宝去广告（合并版） | `Taobao_remove_ads.lpx` | `Taobao.js`、`TaobaoBadge.js`、`TaobaoGlobal.js` |
 
-脚本走 raw 主链接，不附带 `?v=` 之类的版本查询参数。`DragonReadPure.js` / `CamScanner.js` 正文变化时，构建会自动递增首行 `VERSION` 并刷新所属插件的 `#!date`（手动升版会保留），`JDPure.js` 的 `VERSION` 跟随上游；仍显示旧版时删除插件重新导入。`JDPure.lpx`、`JDPure.js`、`DragonRead_remove_ads.lpx`、hub 镜像及 `Plugins/*manifest.json` 均为生成物，勿手改。插件不改 App 本体，接口变更后可能失效；不提供完整 `Loon.lcf`，hub 清单见 `Plugins/hub-manifest.json`。
+脚本走 raw 主链接，不附带 `?v=` 之类的版本查询参数。`DragonReadPure.js` / `CamScanner.js` 正文变化时，构建会自动递增首行 `VERSION` 并刷新所属插件的 `#!date`（手动升版会保留），`JDPure.js` 的 `VERSION` 跟随上游；淘宝三个脚本按上游原文同步，不注入 `VERSION`，插件 `#!date` 取模板与上游插件/脚本最新提交时间中的较晚者；仍显示旧版时删除插件重新导入。`JDPure.lpx`、`JDPure.js`、`DragonRead_remove_ads.lpx`、`Taobao_remove_ads.lpx`、`Plugins/Scripts/Taobao*.js`、hub 镜像及 `Plugins/*manifest.json` 均为生成物，勿手改。插件不改 App 本体，接口变更后可能失效；不提供完整 `Loon.lcf`，hub 清单见 `Plugins/hub-manifest.json`。
 
 <details>
-<summary><strong>插件说明</strong>：JD · 番茄小说 · 扫描全能王 · 今日水印相机</summary>
+<summary><strong>插件说明</strong>：JD · 番茄小说 · 扫描全能王 · 今日水印相机 · 淘宝</summary>
 
 **京东去广告** —— 由 `Sources/Core/jdpure.py` 从上游 `JDPure.plugin` 重建并镜像脚本，`VERSION` 随上游 `JDPure.vNN.js` 更新，`#!desc` 原样使用上游，保留「我的工具」一排；开关在京东「我的 → 设置 → 去广告设置」。`keep_tools` 等补丁以上游为准，只补本地缺失项。重建失败保留旧镜像并记 `jdpure_error`。`[Rule]` 拒绝规则必须用 `REJECT-NO-DROP`，`REJECT` 会被 Loon 升级为 `REJECT-DROP` 致转圈。
 
@@ -56,41 +57,43 @@
 
 **今日水印相机** —— 拦 `pglstatp-toutiao.com` / `pglstatp-sdk-toutiao.com`（含 `-b`）与穿山甲域素材、`ad-sign.byteimg.com` 图片及 `-ad.douyinvod.com` 视频；`[Rule]` 先拦 QUIC 再拦域名，`[Rewrite]` 覆盖 `api.sogaha.cn/ssp/ad`、穿山甲投放接口与 `*.pangle.cn` 素材路径，`[Mitm]` 覆盖 9 个穿山甲 API 主机。素材规则按域名全局生效，可能误伤同 CDN 的其他 App。
 
+**淘宝去广告（合并版）** —— 由 `Sources/Core/taobao.py` 每日从 kelee 模板 `https://kelee.one/Tool/Loon/Lpx/Taobao_remove_ads.lpx`（RuCu6）与 `xingjiu29/Taobao` 的 `Taobao.plugin` 合并生成：模板头部除 `#!date` 外保持不变；`#!date` 取模板日期与上游插件/三个脚本最新提交时间中的较晚者（北京时间）。合并时模板优先：规则按身份去重并跳过冲突项，重写去重并跳过由模板脚本处理的冲突项，脚本按整行去重；保留模板原有脚本与本地 REJECT 规则；追加 xingjiu29 的 `[Argument]`、非冲突规则/重写/脚本与 `[Mitm]` 主机并去重；xingjiu29 的 8 条脚本地址重写为本仓 `Plugins/Scripts/Taobao.js`、`TaobaoBadge.js`、`TaobaoGlobal.js` 并同步三个上游脚本原文、清理不再被引用的旧 `Taobao*.js`；重建失败保留旧镜像并记 `taobao_error`。
+
 </details>
 
 ## 规则
 
-文件头 `# Policy:` 是策略名；自建 `.lcf` 可用 `[Remote Rule]` 的 `policy=` 映射成更短的组名，`FINAL` 走兜底。
+文件头 `# Policy:` 是策略名，与 Loon / Mihomo 客户端策略组同名；`.lcf` 的 `[Remote Rule]` 用 `policy=` 指定对应策略，`FINAL` 走兜底策略。
 
-| 策略（规则名 → 客户端组名） | 分类 |
+| 策略 | 分类 |
 | --- | --- |
 | DIRECT | Lan、Speedtest、Download、AppleCDN、AppleCN、AppleService、MicrosoftCDN、Microsoft、DownloadCDN、China、Direct |
 | AI专用策略 | AppleIntelligence、AI |
-| 美国时延优选 → 美国优选 | AppleMedia、Instagram、Facebook、TikTok、YouTube、Netflix、Disney、HBOMax、PrimeVideo、Spotify、PayPal、StreamUS |
-| 香港时延优选 → 香港优选 | Game、StreamHK |
-| 英国时延优选 → 英国优选 | StreamEU |
-| 日本时延优选 → 日本优选 | StreamJP |
-| 韩国时延优选 → 韩国优选 | StreamKR |
-| 新国时延优选 → 新国优选 | StreamSG、Crypto |
-| 台湾时延优选 → 台湾优选 | StreamTW |
-| 兜底后备策略 → 兜底策略 | Google、Twitter、Reddit、Telegram、Emby、Porn、GitHub、Notion、StreamOther、CDN、Global |
-| DIRECT（额外文件） | GeoCN |
+| 美国优选 | AppleMedia、Instagram、Facebook、TikTok、YouTube、Netflix、Disney、HBOMax、PrimeVideo、Spotify、PayPal、StreamUS |
+| 香港优选 | Game、StreamHK |
+| 英国优选 | StreamEU |
+| 日本优选 | StreamJP |
+| 韩国优选 | StreamKR |
+| 新国优选 | StreamSG、Crypto |
+| 台湾优选 | StreamTW |
+| 兜底策略 | APNs、Google、Twitter、Reddit、Telegram、Emby、Porn、GitHub、Notion、StreamOther、CDN、Global |
+| DIRECT | GeoCN（额外文件） |
 
-`.cn` 默认由 `China` 兜底（Apple 域名先命中 `AppleCN`），两者均为 DIRECT；`Global` / `CDN` 排除 `.cn`，`Global` 不含 `GEOIP,CN`。`GeoCN` 是第 45 个文件，不计入 44 个分类。
+`.cn` 默认由 `China` 兜底（Apple 域名先命中 `AppleCN`），两者均为 DIRECT；`Global` / `CDN` 排除 `.cn`，`Global` 不含 `GEOIP,CN`。`GeoCN` 是第 46 个文件，不计入 45 个分类。
 
 ### 规则顺序
 
 分类规则自包含；在 Loon `[Remote Rule]` 或 Mihomo `rules` 中按「具体优先、宽泛兜底」排列（Loon 优先级：本地 > 插件 > 订阅）：
 
 ```text
-Lan → Speedtest → Download → AppleIntelligence → AppleMedia → AppleCDN → AppleCN → AppleService
+Lan → Speedtest → Download → AppleIntelligence → APNs → AppleMedia → AppleCDN → AppleCN → AppleService
 → StreamEU → StreamSG → Crypto → Game → MicrosoftCDN → AI → YouTube → GitHub → Notion → Telegram
 → Instagram → Facebook → Twitter → Reddit → TikTok → StreamJP → StreamKR → StreamHK → StreamTW → StreamUS
 → Netflix → Disney → HBOMax → PrimeVideo → Spotify → Microsoft → Emby → Porn
 → DownloadCDN → China → PayPal → Direct → Google → StreamOther → CDN → GeoCN → Global
 ```
 
-`Download` 放在 `AppleIntelligence` 前，避免下载域被宽后缀截走；`DownloadCDN` 后置，避免对象存储父域反吞具体子域；`China` 在 `PayPal` / `Google` 前，`Direct` 在 `PayPal` 后；`Microsoft` 在流媒体后，让 `edgesuite.net` 子域先命中。
+`Download` 放在 `AppleIntelligence` 前，避免下载域被宽后缀截走；`APNs` 放在 `AppleIntelligence` 后、Apple 直连分类前，让推送域名与官方网段走代理且不影响 Apple 智能；`DownloadCDN` 后置，避免对象存储父域反吞具体子域；`China` 在 `PayPal` / `Google` 前，`Direct` 在 `PayPal` 后；`Microsoft` 在流媒体后，让 `edgesuite.net` 子域先命中。
 
 <details>
 <summary><strong>构建与维护细节</strong>：设计约定 · 跨区归属 · 上游与抓取</summary>
@@ -107,7 +110,7 @@ Lan → Speedtest → Download → AppleIntelligence → AppleMedia → AppleCDN
 
 - `StreamUS` 清日本 Hulu / TVer、香港 Now TV / EncoreTVB、HBO、Asia Fox；`HBOMax` 只留美国 HBO；`StreamSG` 是 HBO Asia 唯一 owner，`StreamHK` / `StreamTW` 留本地服务，`StreamKR` 补 TVING、Wavve、Watcha、Coupang Play、AfreecaTV。
 - `TikTok` 排除 ByteDance 主站与国内 CDN；`AI` 排除共享 SaaS（保留 `anthropic.auth0.com`）；`Crypto` 排除 `qcloud.com`、`myqcloud.com`、`appsflyer.com`；`Disney` 清营销 / 分析域；`Game` / `Microsoft` 排除 `helpshift.com`。
-- `AppleIntelligence` 覆盖 PCC 入口（`gspe1-ssl.ls.apple.com`、`mask*.icloud.com`、`mask.apple-dns.net`、`issuer/ropes/app.apple.com`、`cp4.cloudflare.com` 等）；`Google` / `PrimeVideo` / `PayPal` 的 `.cn` 域归 `China / DIRECT`（`paypal.com`、`paypal.hk`、`paypal.jp` 等仍归 `PayPal`）。
+- `AppleIntelligence` 覆盖 PCC 入口（`gspe1-ssl.ls.apple.com`、`mask*.icloud.com`、`mask.apple-dns.net`、`issuer/ropes/app.apple.com`、`cp4.cloudflare.com` 等）；`APNs` 仅用本地 curated 列表接管 `push.apple.com`、`push-apple.com.akadns.net` 与 5 个官方推送网段，不引用上游宽 APNs 列表；`Google` / `PrimeVideo` / `PayPal` 的 `.cn` 域归 `China / DIRECT`（`paypal.com`、`paypal.hk`、`paypal.jp` 等仍归 `PayPal`）。
 - 全局 `drop` 排除 Sukka 自检域名与 1 条被上游误当域名的 PAC 路径。
 
 ### 上游与抓取
@@ -128,6 +131,7 @@ python -m Sources.Core                             # 抓取上游并重建 Dist/
 python -m Sources.Core --check                     # 只校验，不写文件（仍抓上游）
 python -m Sources.Core --offline --check           # 缓存完整时离线校验
 python -m Sources.Core.audit --dist Dist --strict  # 审计规则；致命问题退出 1
+python -m Sources.Core.readme_counts --check      # 校验 README 条数与文件数（去掉 --check 刷新）
 ```
 
 | 参数 | 作用 |
@@ -141,20 +145,21 @@ python -m Sources.Core.audit --dist Dist --strict  # 审计规则；致命问题
 自定义配置中的相对路径默认以配置文件所在目录为基准；仓库内的 `Sources/Config/*.yaml` 仍以仓库根目录为基准。
 
 <details>
-<summary><strong>插件镜像</strong>：同步命令 · JDPure / DragonRead 重建 · 换 owner</summary>
+<summary><strong>插件镜像</strong>：同步命令 · JDPure / DragonRead / Taobao 重建 · 换 owner</summary>
 
-- hub 的 275 个插件默认原样镜像；`DragonRead_remove_ads.lpx` 由生成器整合（`LOCAL_OVERRIDES`），`JDPure` / `CamScanner` / `Watermark` 在 `LOCAL_PLUGINS`，hub 不覆盖。`hub-manifest.json` 记 hub 清单；`manifest.json` 记 `hub_manifest` 指针与 `jdpure` / `dragonread` / `local` 条目（失败时含 `*_error`），哈希 / 体积按实际文件计算。
+- hub 的 275 个插件默认原样镜像；`DragonRead_remove_ads.lpx`、`Taobao_remove_ads.lpx` 由生成器整合（`LOCAL_OVERRIDES`），`JDPure` / `CamScanner` / `Watermark` 在 `LOCAL_PLUGINS`，hub 不覆盖。`hub-manifest.json` 记 hub 清单；`manifest.json` 记 `hub_manifest` 指针与 `jdpure` / `dragonread` / `taobao` / `local` 条目（失败时含 `*_error`），哈希 / 体积按实际文件计算。
 - `JDPure` 从 `Hey-sayiwanna/Surge-Modules` 重建并抓取引用 JS，固定存为 `JDPure.js`；`keep_tools` 补丁上游优先。
 - `DragonRead` 从 `kelee.one` 重建并上游优先合并；`DragonReadPure.js` 为本地维护文件。`DragonReadPure.js` / `CamScanner.js` 的 `VERSION` 自动递增并在清单记 `body_sha256`，脚本 URL 不追加版本参数。
-- 重建失败保留旧镜像并记 warning；本仓库 raw `script-path` 必须存在；hub 列表或正文使用过期缓存时保留快照并返回非零。`--skip-hub` 只刷新本地插件行，`--skip-jdpure` / `--skip-dragonread` 可跳过对应重建。
+- `Taobao` 从 `kelee.one` 模板与 `xingjiu29/Taobao` 的 `Taobao.plugin` 重建并模板优先合并：模板头部（除 `#!date`）、两条 kelee 脚本与冲突时的模板项保留；追加 xingjiu29 的 `[Argument]`、非冲突规则/重写/脚本与去重后的 `[Mitm]` 主机；`#!date` 取模板与上游插件/脚本最新提交时间的较晚者（北京时间）；xingjiu29 的 8 条脚本地址重写为本仓 `Plugins/Scripts/Taobao*.js` 并同步上游原文、清理旧脚本；重建失败保留旧镜像并记 `taobao_error`。
+- 重建失败保留旧镜像并记 warning；本仓库 raw `script-path` 必须存在；hub 列表或正文使用过期缓存时保留快照并返回非零。`--skip-hub` 跳过 hub 拉取但仍刷新本地插件与生成器，且不因旧快照中的 `stale` / `errors` 记失败；`--skip-jdpure` / `--skip-dragonread` / `--skip-taobao` 可跳过对应重建。
 
 ```powershell
 python -m Sources.Core.plugins --base-url https://raw.githubusercontent.com/{owner}/ShuntRules/main --hub-json Plugins/hub-manifest.json
 ```
 
-`--base-url` 重写脚本 / 图标地址（默认 `DEFAULT_BASE_URL`）；`--hub-json` 在 hub 列表拉取失败、格式无效、为空或条目缺 URL 时回退本地快照。
+`--base-url` 重写 JDPure 图标及 JDPure / DragonRead / Taobao 的本地脚本地址（默认 `DEFAULT_BASE_URL`）；`--hub-json` 在 hub 列表拉取失败、格式无效、为空或条目缺 URL 时回退本地快照。
 
-**换 owner / fork**：替换 README 与模板里的 `{owner}`，改 `Sources/Core/plugins.py` 的 `DEFAULT_BASE_URL`，再改 `CamScanner_unlock.lpx` / `Watermark_remove_ads.lpx` 的 `#!homepage`、`#!icon`、`#!author`（JDPure 由 `--base-url` 生成，DragonRead 头部跟随上游、仅 `#!author` 追加 `Anonymous` 并重写脚本地址），最后重跑一次完整插件同步刷新清单。
+**换 owner / fork**：把 README 示例中的 `{owner}` 换成实际账号并改 `Sources/Core/plugins.py` 的 `DEFAULT_BASE_URL`；同步 `Loon` 仓库 `Loon.lcf` 的规则 / 图标 / 插件地址、`Mihomo-Subscription.yaml` 的规则与策略组图标地址，以及两份 README 中的仓库链接；再改 `CamScanner_unlock.lpx` / `Watermark_remove_ads.lpx` 的 `#!homepage`、`#!icon`、`#!author`（JDPure 由 `--base-url` 生成，DragonRead 头部跟随上游、仅 `#!author` 追加 `Anonymous` 并重写脚本地址，Taobao 的脚本地址同样由 `--base-url` 生成），最后重跑一次完整插件同步刷新清单。
 
 </details>
 
@@ -162,8 +167,8 @@ python -m Sources.Core.plugins --base-url https://raw.githubusercontent.com/{own
 
 ```text
 .cache/http/                  上游缓存（gitignored）
-Dist/                         Loon/*.lsr、Mihomo/*.yaml（各 45 个）、manifest.json
-Icons/{App,Policy}/*.png      插件 / 策略图标（产物不引用）
+Dist/                         Loon/*.lsr、Mihomo/*.yaml（各 46 个）、manifest.json
+Icons/{App,Policy}/*.png      插件 / 策略图标（由本地插件 `#!icon`、`Loon.lcf` 与 Mihomo 策略组引用）
 Plugins/                      hub 镜像、本地插件、Scripts/、manifest
 Sources/                      Core/、Config/{sources,auto-exclude}.yaml、Tests/、Packaging/
 ```
@@ -173,9 +178,9 @@ Sources/                      Core/、Config/{sources,auto-exclude}.yaml、Tests
 `.github/workflows/sync.yml` 每天 UTC 03:17（北京时间 11:17）运行，也可手动触发，超时 40 分钟，仅需 `contents: write`：
 
 1. 安装依赖、恢复 / 保存 `.cache/http`、跑 `Sources/Tests` 全量测试。
-2. 备份旧 `Dist/`，以 `--ignore-auto-exclude --out "$RUNNER_TEMP/raw-dist"` 构建原始基线并输出 `audit --strict --json` 报告；`repair` 对照旧 `Dist` 全量对账 `auto-exclude.yaml`，再正常重建并以 `--strict` 复核。
-3. 镜像 hub 插件并重建 JDPure、DragonRead；插件重建失败只告警并保留旧镜像，规则仍会提交。
-4. `git add Dist Plugins Sources/Config/auto-exclude.yaml`，提交信息 `chore: sync rules and plugins`；无变化不提交，推送前 `git pull --rebase`。
+2. 备份旧 `Dist/`，以 `--ignore-auto-exclude --out "$RUNNER_TEMP/raw-dist"` 构建原始基线并输出 `audit --strict --json` 报告；`repair` 对照旧 `Dist` 全量对账 `auto-exclude.yaml`，再正常重建并以 `--strict` 复核；随后用 `Sources.Core.readme_counts` 按新清单刷新 README 的 Loon / Mihomo 条数与文件数。
+3. 镜像 hub 插件并重建 JDPure、DragonRead、Taobao（含 `Plugins/Scripts/Taobao*.js`）；插件重建失败只告警并保留旧镜像，规则仍会提交。
+4. `git add Dist Plugins Sources/Config/auto-exclude.yaml README.md`，提交信息 `chore: sync rules and plugins`；无变化不提交，推送前 `git pull --rebase`。
 
 ## 常见问题
 
@@ -197,10 +202,11 @@ Sources/                      Core/、Config/{sources,auto-exclude}.yaml、Tests
 | 抓取、解析、构建、审计逻辑 | `Sources/Core/*.py` | `python -m unittest discover -s Sources/Tests -v` |
 | JDPure 补丁 / 标题 / 脚本版本 | `Sources/Core/jdpure.py` | `test_jdpure` + `plugins --skip-hub` |
 | DragonRead 上游合并 / 本地整合段 | `Sources/Core/dragonread.py`、`Plugins/Scripts/DragonReadPure.js` | `test_dragonread` + `plugins --skip-hub`（正文变化自动递增 `VERSION`） |
-| 扫描 / 水印插件、插件文件改名 | `Plugins/CamScanner_unlock.lpx` 等本地文件与 `Plugins/Scripts/*.js`；改名同步 `plugins.py` 的 `LOCAL_PLUGINS` / `LOCAL_OVERRIDES` | `test_plugins` + `test_plugin_scripts`（含脚本行为 / `node --check`）+ 客户端重新导入 |
+| 淘宝模板合并 / 上游补充规则 | `Sources/Core/taobao.py` | `test_taobao` + `plugins --skip-hub`（模板或上游变更自动刷新日期与三个脚本） |
+| 扫描 / 水印插件、本地脚本与插件文件改名 | `Plugins/CamScanner_unlock.lpx`、`Plugins/Watermark_remove_ads.lpx` 与 `Plugins/Scripts/DragonReadPure.js` / `CamScanner.js`；改名同步 `plugins.py` 的 `LOCAL_PLUGINS` / `LOCAL_OVERRIDES` | `test_plugins` + `test_plugin_scripts`（含脚本行为 / `node --check`）+ 客户端重新导入 |
 | 插件清单 | 自动生成 | 不手改 `Plugins/*manifest.json` |
 
-`sources.yaml` 键名按白名单校验，拼错直接报错；provider 的 `{name}` 模板、来源名和 `order` 项在加载时校验类型与格式；`Dist/manifest.json` 的 `sources` 对 `v2ray_zip` 来源额外记录实际读取的 `entry`。`Dist/`、`Plugins/*manifest.json`、hub 镜像 `*.lpx`、`JDPure.lpx`、`DragonRead_remove_ads.lpx` 均为生成物；`CamScanner_unlock.lpx`、`Watermark_remove_ads.lpx` 与 `DragonReadPure.js` 等本地维护文件需与 `LOCAL_PLUGINS` / `LOCAL_OVERRIDES` / 生成器常量对齐。`sha256` 按 LF 字节计算；`DragonReadPure.js` / `CamScanner.js` 的清单脚本行另记 `version` 与去首行版本号后的正文哈希 `body_sha256`。
+`sources.yaml` 键名按白名单校验，拼错直接报错；provider 的 `{name}` 模板、来源名和 `order` 项在加载时校验类型与格式；`Dist/manifest.json` 的 `sources` 对 `v2ray_zip` 来源额外记录实际读取的 `entry`。`Dist/`、`Plugins/*manifest.json`、hub 镜像 `*.lpx`、`JDPure.lpx`、`JDPure.js`、`DragonRead_remove_ads.lpx`、`Taobao_remove_ads.lpx` 与 `Plugins/Scripts/Taobao*.js` 均为生成物；`CamScanner_unlock.lpx`、`Watermark_remove_ads.lpx` 与 `DragonReadPure.js` / `CamScanner.js` 等本地维护文件需与 `LOCAL_PLUGINS` / `LOCAL_OVERRIDES` / 生成器常量对齐。`sha256` 按 LF 字节计算；`DragonReadPure.js` / `CamScanner.js` 的清单脚本行另记 `version` 与去首行版本号后的正文哈希 `body_sha256`。
 
 ## 声明
 

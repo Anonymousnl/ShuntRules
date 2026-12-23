@@ -1,9 +1,6 @@
 """Generate DragonRead_remove_ads.lpx from the upstream plugin plus local rule/script/argument/MITM supplements."""
 from __future__ import annotations
 
-import hashlib
-import json
-import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -11,13 +8,20 @@ from pathlib import Path
 from .build import now_beijing
 from .fetch import HttpCache
 from .jdpure import parse_header, reorder_header
+from .plugin_utils import (
+    parse_sections as _parse_sections,
+    read_json as _read_json,
+    replace_files as _replace_files,
+    sha256,
+    strip_date as _strip_date,
+    trim_blank as _trim_blank,
+)
 from .script_version import sync_version, version_fields
 
 PLUGIN_URL = "https://kelee.one/Tool/Loon/Lpx/DragonRead_remove_ads.lpx"
 PLUGIN_FILE = "Plugins/DragonRead_remove_ads.lpx"
 SCRIPT_FILE = "Plugins/Scripts/DragonReadPure.js"
 SCRIPT_NAME = "DragonReadPure.js"
-SECTION_RE = re.compile(r"^\[([^\]]+)\]$")
 AUTHOR_ADDITION = "Anonymous[https://github.com/Anonymousnl]"
 
 
@@ -28,14 +32,6 @@ def _clean_lines(text: str) -> list[str]:
         if line.strip() and not line.lstrip().startswith("#")
     ]
 
-
-def _without_comments(text: str) -> str:
-    return "\n".join(_clean_lines(text))
-
-INTRO = """# 本文件基于可莉（luestr）原版 DragonRead_remove_ads.lpx：
-#   [Rule] 原样保留上游规则和顺序，不追加本地规则；
-#   本地仅整合 [Argument]、[Script] 与 [Mitm]；
-#   脚本托管在同仓库 Plugins/Scripts/DragonReadPure.js。"""
 
 ARGUMENT_BLOCK = """[Argument]
 empty_ad_sdk = switch,true,tag=广告请求本地秒空,desc=穿山甲/巨量聚合、ads*-normal.zijieapi.com、pglstatp-*toutiao*.com 与 ad-sign.byteimg.com 广告主机的 /api/ad/... 请求及专用广告域名请求在本地直接回 200 空包，广告位判无填充，不转圈也不换源重试。默认在 [Mitm] 用 3 个穿山甲根域通配主机、ads0/1/2/4-normal.zijieapi.com、pglstatp 四个根域及子域通配与 ad-sign.byteimg.com 覆盖；关闭本开关会同时停用请求秒空与广告响应兜底脚本，上述主机仍会被 [Mitm] 解密。
@@ -88,13 +84,6 @@ LOCAL_MITM_HOSTS = [
     "api5-normal-lq.fqnovel.com",
     "reading.snssdk.com",
 ]
-MITM_NOTES = """# 穿山甲使用 3 个根域通配主机，覆盖 api-access / gromore / sdk 及新增同类子域。
-# ads0/1/2/4-normal.zijieapi.com 为补充的广告 SDK 精确主机（ads3/5 已由上游 [Rule] 拒绝）。
-# pglstatp 四个根域及子域通配与 ad-sign.byteimg.com 为专用广告域名（不新增本地 [Rule]）。
-# clean_api 默认开启，以上 5 个阅读接口主机已包含在 LOCAL_MITM_HOSTS。
-# clean_api 关闭只会停用响应脚本，5 个阅读主机仍会被 [Mitm] 解密。
-# 若番茄接口证书校验导致章节空白，先关闭 clean_api；如仍异常，再移除 5 个阅读主机。"""
-
 LOCAL_ARGUMENT_LINES = tuple(
     line.strip()
     for line in _clean_lines(ARGUMENT_BLOCK)
@@ -146,106 +135,15 @@ class DragonReadResult:
     changed: bool
 
 
-def sha256(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
-def _write_bytes(path: Path, data: bytes) -> None:
-    temp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
-    try:
-        temp.write_bytes(data)
-        temp.replace(path)
-    except BaseException:
-        temp.unlink(missing_ok=True)
-        raise
-
-
-def _replace_files(changes: list[tuple[Path, bytes]]) -> None:
-    """Stage all changed files first and roll back if a later replace fails."""
-    staged: list[tuple[Path, Path, bytes | None]] = []
-    try:
-        for path, data in changes:
-            temp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
-            try:
-                temp.write_bytes(data)
-                try:
-                    old = path.read_bytes()
-                except OSError:
-                    old = None
-                staged.append((temp, path, old))
-            except BaseException:
-                temp.unlink(missing_ok=True)
-                raise
-    except BaseException:
-        for temp, _, _ in staged:
-            temp.unlink(missing_ok=True)
-        raise
-    replaced: list[tuple[Path, bytes | None]] = []
-    try:
-        for temp, path, old in staged:
-            temp.replace(path)
-            replaced.append((path, old))
-    except BaseException:
-        for path, old in reversed(replaced):
-            try:
-                if old is None:
-                    path.unlink(missing_ok=True)
-                else:
-                    _write_bytes(path, old)
-            except OSError:
-                pass
-        for temp, _, _ in staged:
-            temp.unlink(missing_ok=True)
-        raise
-
-
 def _script_fields(script: bytes) -> dict[str, str]:
     try:
-        text = script.decode("utf-8")
+        text = script.decode("utf-8-sig")
     except UnicodeDecodeError as error:
         raise RuntimeError(f"DragonRead: local script is not UTF-8: {error}") from error
     fields = version_fields(text)
     if not fields:
         raise RuntimeError('DragonRead: local script must start with VERSION = "vNN";')
     return fields
-
-
-def _strip_date(text: str) -> str:
-    return re.sub(r"^#!date=.*$", "#!date=", text, flags=re.MULTILINE)
-
-
-def _trim_blank(lines: list[str]) -> list[str]:
-    start = 0
-    end = len(lines)
-    while start < end and not lines[start].strip():
-        start += 1
-    while end > start and not lines[end - 1].strip():
-        end -= 1
-    return lines[start:end]
-
-
-def _parse_sections(body: str) -> tuple[list[str], list[tuple[str, list[str]]]]:
-    preamble: list[str] = []
-    sections: list[tuple[str, list[str]]] = []
-    current: list[str] | None = None
-    for line in body.splitlines():
-        match = SECTION_RE.match(line.strip())
-        if match:
-            current = []
-            sections.append((match.group(1), current))
-        elif current is None:
-            preamble.append(line)
-        else:
-            current.append(line)
-    return preamble, sections
-
-
-def _read_json(path: Path) -> dict:
-    try:
-        data = json.loads(path.read_text(encoding="utf-8-sig"))
-    except (OSError, ValueError):
-        return {}
-    return data if isinstance(data, dict) else {}
 
 
 def _script_block(base_url: str, upstream_script_lines: list[str]) -> str:
@@ -264,7 +162,7 @@ def _merge_arguments(sections: list[tuple[str, list[str]]]) -> list[str]:
     """Keep upstream argument lines first; only append missing local switches."""
     lines: list[str] = []
     for name, section_lines in sections:
-        if name == "Argument":
+        if name.casefold() == "argument":
             lines.extend(_clean_lines("\n".join(section_lines)))
     seen = {
         line.split("=", 1)[0].strip()
@@ -285,7 +183,7 @@ def _mitm_hosts(sections: list[tuple[str, list[str]]]) -> tuple[list[str], list[
     seen: set[str] = set()
     extra: list[str] = []
     for name, lines in sections:
-        if name != "Mitm":
+        if name.casefold() != "mitm":
             continue
         for line in _trim_blank(lines):
             stripped = line.strip()
@@ -314,7 +212,7 @@ def patch_plugin(text: str, *, base_url: str, date: str | None = None) -> str:
     rule_lines: list[str] = []
     found_rule = False
     for name, lines in sections:
-        if name == "Rule":
+        if name.casefold() == "rule":
             found_rule = True
             rule_lines.extend(_trim_blank(lines))
     if not found_rule:
@@ -331,7 +229,7 @@ def patch_plugin(text: str, *, base_url: str, date: str | None = None) -> str:
     other_sections: list[str] = []
     repatch = AUTHOR_ADDITION in header.get("author", "")
     for name, lines in sections:
-        if name == "Script":
+        if name.casefold() == "script":
             upstream_script_lines.extend(
                 line
                 for line in _trim_blank(lines)
@@ -339,7 +237,7 @@ def patch_plugin(text: str, *, base_url: str, date: str | None = None) -> str:
                 and not line.lstrip().startswith("#")
                 and not (repatch and _is_local_script_line(line))
             )
-        elif name in {"Rule", "Argument", "Mitm"}:
+        elif name.casefold() in {"rule", "argument", "mitm"}:
             continue
         else:
             trimmed = _clean_lines("\n".join(lines))
@@ -358,17 +256,16 @@ def patch_plugin(text: str, *, base_url: str, date: str | None = None) -> str:
 
     hosts, mitm_extra = _mitm_hosts(sections)
     mitm_lines = ["[Mitm]", f"hostname = {', '.join(hosts)}"]
-    mitm_lines.extend(_without_comments(MITM_NOTES).splitlines())
     mitm_lines.extend(mitm_extra)
 
-    intro = _without_comments(INTRO)
+    intro = ""
     preamble_lines = [
         line
         for line in _trim_blank(preamble)
         if line.strip() and not line.lstrip().startswith("#")
     ]
     if preamble_lines:
-        intro = "\n".join([intro, *preamble_lines]).strip()
+        intro = "\n".join(preamble_lines).strip()
 
     argument_lines = _merge_arguments(sections)
     argument_block = "\n".join(["[Argument]", *argument_lines])
@@ -468,19 +365,20 @@ def build_dragonread_mirror(root: Path, cache: HttpCache, base_url: str) -> dict
         raise RuntimeError(f"DragonRead: upstream cache is stale: {PLUGIN_URL}")
     raw = fetched.data
     try:
-        upstream = raw.decode("utf-8")
+        upstream = raw.decode("utf-8-sig")
     except UnicodeDecodeError as error:
         raise RuntimeError(f"DragonRead: upstream is not UTF-8: {error}") from error
     script_path = root / SCRIPT_FILE
     if not script_path.is_file():
         raise RuntimeError(f"DragonRead: local script missing: {SCRIPT_FILE}")
+    local_raw = script_path.read_bytes()
     try:
-        local_script = script_path.read_bytes().decode("utf-8")
+        local_script = local_raw.decode("utf-8-sig")
     except UnicodeDecodeError as error:
         raise RuntimeError(f"DragonRead: local script is not UTF-8: {error}") from error
 
     local_path = root / PLUGIN_FILE
-    local = local_path.read_text(encoding="utf-8") if local_path.exists() else None
+    local = local_path.read_text(encoding="utf-8-sig") if local_path.exists() else None
     previous = _read_json(root / "Plugins" / "manifest.json").get("dragonread")
     previous_row = None
     previous_script_hash = None
@@ -508,4 +406,9 @@ def build_dragonread_mirror(root: Path, cache: HttpCache, base_url: str) -> dict
         previous_script_sha256=previous_script_hash,
         local_plugin=local,
     )
-    return write_dragonread(root, result, script, update_script=synced.changed)
+    return write_dragonread(
+        root,
+        result,
+        script,
+        update_script=synced.changed or local_raw != script,
+    )

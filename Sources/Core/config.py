@@ -301,7 +301,7 @@ def load_auto_excludes(path: Path) -> dict[str, tuple[Rule, ...]]:
     if not path.is_file():
         return {}
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        raw = yaml.safe_load(path.read_text(encoding="utf-8-sig"))
     except (OSError, UnicodeDecodeError, yaml.YAMLError) as error:
         raise ValueError(f"{path}: cannot read auto-exclude overlay: {error}") from error
     if raw is None:
@@ -474,7 +474,7 @@ def _text_option(
 def load_config(path: Path, *, use_auto_exclude: bool = True) -> Config:
     path = Path(path)
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        raw = yaml.safe_load(path.read_text(encoding="utf-8-sig"))
     except (OSError, UnicodeDecodeError, yaml.YAMLError) as error:
         raise ValueError(f"{path}: cannot read config: {error}") from error
     if not isinstance(raw, dict):

@@ -186,7 +186,10 @@ def _render_category(
     platform: str,
     rules: list[Rule],
     stamp: str,
+    *,
+    local_rule_count: int | None = None,
 ) -> bytes:
+    local_count = len(category.rules) if local_rule_count is None else local_rule_count
     header = [
         f"# ShuntRules - {category.name}",
         f"# Policy: {category.policy}",
@@ -195,9 +198,10 @@ def _render_category(
         "# Sources:",
     ]
     header.extend(f"#   - {source.label}" for source in category.sources)
-    if category.rules:
-        count = len(category.rules)
-        header.append(f"#   - local:curated ({count} rule{'s' if count != 1 else ''})")
+    if local_count:
+        header.append(
+            f"#   - local:curated ({local_count} rule{'s' if local_count != 1 else ''})"
+        )
     if platform == "Mihomo":
         body = yaml.safe_dump(
             {"payload": [rule.render(platform) for rule in rules]},
@@ -238,7 +242,7 @@ SHRINK_MIN_RULES = 500
 def _previous_rows(path: Path) -> dict[str, dict]:
     """Read the previous manifest so a build can detect implausible shrinkage."""
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
     except (OSError, ValueError):
         return {}
     if not isinstance(data, dict) or data.get("schema") != 2:
@@ -297,10 +301,11 @@ def _render_category_files(
         parse_cache=parse_cache,
         prefetched=prefetched,
     )
+    local_rules = filter_excluded(list(category.rules), config.drop)
     row: dict = {
         "name": category.name,
         "policy": category.policy,
-        "local_rules": len(category.rules),
+        "local_rules": len(local_rules),
     }
     files: dict[str, bytes] = {}
     for platform, suffix in PLATFORMS:
@@ -316,7 +321,11 @@ def _render_category_files(
         row[platform] = len(rules)
         row.setdefault("pruned", {})[platform] = before_prune - len(rules)
         files[str(directory / f"{category.name}{suffix}")] = _render_category(
-            category, platform, rules, stamp
+            category,
+            platform,
+            rules,
+            stamp,
+            local_rule_count=len(local_rules),
         )
     return row, files, warnings, counts
 
@@ -469,7 +478,7 @@ def _normalized(name: str, data: bytes) -> bytes:
         return re.sub(rb"^# Generated:.*$", b"# Generated: <ignored>", data, flags=re.MULTILINE)
     if name.endswith("manifest.json"):
         try:
-            payload = json.loads(data.decode("utf-8"))
+            payload = json.loads(data.decode("utf-8-sig"))
             payload["generated_at"] = "<ignored>"
             return json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
         except (ValueError, KeyError, TypeError):
@@ -594,7 +603,7 @@ def main(argv: list[str] | None = None) -> int:
         manifest_path = root / "manifest.json"
         if manifest_path.exists():
             try:
-                previous = json.loads(manifest_path.read_text(encoding="utf-8"))["generated_at"]
+                previous = json.loads(manifest_path.read_text(encoding="utf-8-sig"))["generated_at"]
                 stamp = datetime.fromisoformat(previous).strftime("%Y-%m-%d %H:%M:%S")
             except (OSError, ValueError, KeyError, TypeError):
                 stamp = None

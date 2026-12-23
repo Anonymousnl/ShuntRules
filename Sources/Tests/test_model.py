@@ -171,6 +171,39 @@ class PruneCoveredTests(unittest.TestCase):
             ["DOMAIN-WILDCARD,a?b.example.com"],
         )
 
+    def test_wildcard_covered_by_keyword_literal_run(self):
+        rules = [
+            Rule("DOMAIN-KEYWORD", "ads.example"),
+            Rule("DOMAIN-WILDCARD", "*.ads.example.com"),
+            Rule("DOMAIN-WILDCARD", "a*b.example.com"),
+            Rule("DOMAIN-WILDCARD", "*.ads.example.net", ("force-remote-dns",)),
+        ]
+        self.assertEqual(
+            [rule.render("Loon") for rule in prune_covered(rules)],
+            [
+                "DOMAIN-KEYWORD,ads.example",
+                "DOMAIN-WILDCARD,a*b.example.com",
+                "DOMAIN-WILDCARD,*.ads.example.net,force-remote-dns",
+            ],
+        )
+
+    def test_wildcard_question_mark_does_not_cover_suffix_subdomains(self):
+        rules = [
+            Rule("DOMAIN-WILDCARD", "a?.com"),
+            Rule("DOMAIN-SUFFIX", "ab.com"),
+            Rule("DOMAIN-WILDCARD", "x*.com"),
+            Rule("DOMAIN-SUFFIX", "xy.com"),
+        ]
+        self.assertEqual(
+            [rule.render("Loon") for rule in prune_covered(rules)],
+            [
+                "DOMAIN-WILDCARD,a?.com",
+                "DOMAIN-SUFFIX,ab.com",
+                "DOMAIN-WILDCARD,x*.com",
+                "DOMAIN-SUFFIX,xy.com",
+            ],
+        )
+
     def test_wildcard_with_other_options_does_not_cover(self):
         rules = [
             Rule("DOMAIN-WILDCARD", "*.example.com", ("force-remote-dns",)),

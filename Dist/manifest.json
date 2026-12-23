@@ -1,28 +1,39 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-22T18:28:16+08:00",
+  "generated_at": "2026-12-24T18:00:38+08:00",
   "categories": [
     {
       "name": "Speedtest",
       "policy": "DIRECT",
       "local_rules": 0,
-      "Loon": 3571,
+      "Loon": 3612,
       "pruned": {
         "Loon": 0,
         "Mihomo": 0
       },
-      "Mihomo": 3571
+      "Mihomo": 3612
     },
     {
       "name": "AppleIntelligence",
       "policy": "AI专用策略",
       "local_rules": 5,
-      "Loon": 45,
+      "Loon": 46,
       "pruned": {
         "Loon": 17,
         "Mihomo": 17
       },
-      "Mihomo": 45
+      "Mihomo": 46
+    },
+    {
+      "name": "APNs",
+      "policy": "兜底策略",
+      "local_rules": 7,
+      "Loon": 7,
+      "pruned": {
+        "Loon": 0,
+        "Mihomo": 0
+      },
+      "Mihomo": 7
     },
     {
       "name": "AppleCDN",
@@ -59,7 +70,7 @@
     },
     {
       "name": "AppleMedia",
-      "policy": "美国时延优选",
+      "policy": "美国优选",
       "local_rules": 0,
       "Loon": 50,
       "pruned": {
@@ -72,12 +83,12 @@
       "name": "Download",
       "policy": "DIRECT",
       "local_rules": 0,
-      "Loon": 2022,
+      "Loon": 2023,
       "pruned": {
-        "Loon": 107,
-        "Mihomo": 107
+        "Loon": 106,
+        "Mihomo": 106
       },
-      "Mihomo": 2021
+      "Mihomo": 2022
     },
     {
       "name": "DownloadCDN",
@@ -92,14 +103,14 @@
     },
     {
       "name": "Game",
-      "policy": "香港时延优选",
+      "policy": "香港优选",
       "local_rules": 3,
-      "Loon": 642,
+      "Loon": 659,
       "pruned": {
-        "Loon": 13,
-        "Mihomo": 13
+        "Loon": 15,
+        "Mihomo": 15
       },
-      "Mihomo": 642
+      "Mihomo": 660
     },
     {
       "name": "MicrosoftCDN",
@@ -136,7 +147,7 @@
     },
     {
       "name": "Google",
-      "policy": "兜底后备策略",
+      "policy": "兜底策略",
       "local_rules": 0,
       "Loon": 22,
       "pruned": {
@@ -147,7 +158,7 @@
     },
     {
       "name": "Instagram",
-      "policy": "美国时延优选",
+      "policy": "美国优选",
       "local_rules": 0,
       "Loon": 2,
       "pruned": {
@@ -158,7 +169,7 @@
     },
     {
       "name": "Twitter",
-      "policy": "兜底后备策略",
+      "policy": "兜底策略",
       "local_rules": 0,
       "Loon": 26,
       "pruned": {
@@ -169,7 +180,7 @@
     },
     {
       "name": "Facebook",
-      "policy": "美国时延优选",
+      "policy": "美国优选",
       "local_rules": 0,
       "Loon": 404,
       "pruned": {
@@ -180,7 +191,7 @@
     },
     {
       "name": "Reddit",
-      "policy": "兜底后备策略",
+      "policy": "兜底策略",
       "local_rules": 0,
       "Loon": 14,
       "pruned": {
@@ -191,7 +202,7 @@
     },
     {
       "name": "Telegram",
-      "policy": "兜底后备策略",
+      "policy": "兜底策略",
       "local_rules": 0,
       "Loon": 42,
       "pruned": {
@@ -202,7 +213,7 @@
     },
     {
       "name": "TikTok",
-      "policy": "美国时延优选",
+      "policy": "美国优选",
       "local_rules": 0,
       "Loon": 37,
       "pruned": {
@@ -213,7 +224,7 @@
     },
     {
       "name": "YouTube",
-      "policy": "美国时延优选",
+      "policy": "美国优选",
       "local_rules": 0,
       "Loon": 7,
       "pruned": {
@@ -224,7 +235,7 @@
     },
     {
       "name": "Netflix",
-      "policy": "美国时延优选",
+      "policy": "美国优选",
       "local_rules": 0,
       "Loon": 83,
       "pruned": {
@@ -235,7 +246,7 @@
     },
     {
       "name": "Disney",
-      "policy": "美国时延优选",
+      "policy": "美国优选",
       "local_rules": 0,
       "Loon": 181,
       "pruned": {
@@ -246,7 +257,7 @@
     },
     {
       "name": "HBOMax",
-      "policy": "美国时延优选",
+      "policy": "美国优选",
       "local_rules": 0,
       "Loon": 55,
       "pruned": {
@@ -257,7 +268,7 @@
     },
     {
       "name": "PrimeVideo",
-      "policy": "美国时延优选",
+      "policy": "美国优选",
       "local_rules": 0,
       "Loon": 26,
       "pruned": {
@@ -268,7 +279,7 @@
     },
     {
       "name": "Spotify",
-      "policy": "美国时延优选",
+      "policy": "美国优选",
       "local_rules": 0,
       "Loon": 8,
       "pruned": {
@@ -279,7 +290,7 @@
     },
     {
       "name": "Emby",
-      "policy": "兜底后备策略",
+      "policy": "兜底策略",
       "local_rules": 0,
       "Loon": 184,
       "pruned": {
@@ -290,7 +301,7 @@
     },
     {
       "name": "Porn",
-      "policy": "兜底后备策略",
+      "policy": "兜底策略",
       "local_rules": 0,
       "Loon": 24,
       "pruned": {
@@ -301,7 +312,7 @@
     },
     {
       "name": "GitHub",
-      "policy": "兜底后备策略",
+      "policy": "兜底策略",
       "local_rules": 4,
       "Loon": 18,
       "pruned": {
@@ -312,7 +323,7 @@
     },
     {
       "name": "Notion",
-      "policy": "兜底后备策略",
+      "policy": "兜底策略",
       "local_rules": 0,
       "Loon": 6,
       "pruned": {
@@ -323,7 +334,7 @@
     },
     {
       "name": "Crypto",
-      "policy": "新国时延优选",
+      "policy": "新国优选",
       "local_rules": 0,
       "Loon": 54,
       "pruned": {
@@ -334,7 +345,7 @@
     },
     {
       "name": "PayPal",
-      "policy": "美国时延优选",
+      "policy": "美国优选",
       "local_rules": 0,
       "Loon": 76,
       "pruned": {
@@ -345,7 +356,7 @@
     },
     {
       "name": "StreamUS",
-      "policy": "美国时延优选",
+      "policy": "美国优选",
       "local_rules": 0,
       "Loon": 193,
       "pruned": {
@@ -356,7 +367,7 @@
     },
     {
       "name": "StreamEU",
-      "policy": "英国时延优选",
+      "policy": "英国优选",
       "local_rules": 1,
       "Loon": 116,
       "pruned": {
@@ -367,7 +378,7 @@
     },
     {
       "name": "StreamJP",
-      "policy": "日本时延优选",
+      "policy": "日本优选",
       "local_rules": 0,
       "Loon": 61,
       "pruned": {
@@ -378,7 +389,7 @@
     },
     {
       "name": "StreamKR",
-      "policy": "韩国时延优选",
+      "policy": "韩国优选",
       "local_rules": 18,
       "Loon": 23,
       "pruned": {
@@ -389,7 +400,7 @@
     },
     {
       "name": "StreamSG",
-      "policy": "新国时延优选",
+      "policy": "新国优选",
       "local_rules": 12,
       "Loon": 29,
       "pruned": {
@@ -400,7 +411,7 @@
     },
     {
       "name": "StreamHK",
-      "policy": "香港时延优选",
+      "policy": "香港优选",
       "local_rules": 0,
       "Loon": 68,
       "pruned": {
@@ -411,7 +422,7 @@
     },
     {
       "name": "StreamTW",
-      "policy": "台湾时延优选",
+      "policy": "台湾优选",
       "local_rules": 0,
       "Loon": 36,
       "pruned": {
@@ -422,7 +433,7 @@
     },
     {
       "name": "StreamOther",
-      "policy": "兜底后备策略",
+      "policy": "兜底策略",
       "local_rules": 0,
       "Loon": 357,
       "pruned": {
@@ -448,8 +459,8 @@
       "local_rules": 1,
       "Loon": 24551,
       "pruned": {
-        "Loon": 10304,
-        "Mihomo": 10304
+        "Loon": 10308,
+        "Mihomo": 10308
       },
       "Mihomo": 24552
     },
@@ -466,7 +477,7 @@
     },
     {
       "name": "CDN",
-      "policy": "兜底后备策略",
+      "policy": "兜底策略",
       "local_rules": 0,
       "Loon": 4809,
       "pruned": {
@@ -477,14 +488,14 @@
     },
     {
       "name": "Global",
-      "policy": "兜底后备策略",
+      "policy": "兜底策略",
       "local_rules": 0,
-      "Loon": 15202,
+      "Loon": 15071,
       "pruned": {
-        "Loon": 6228,
-        "Mihomo": 6228
+        "Loon": 6306,
+        "Mihomo": 6306
       },
-      "Mihomo": 15184
+      "Mihomo": 15053
     }
   ],
   "extras": [
@@ -505,6 +516,7 @@
     "Speedtest",
     "Download",
     "AppleIntelligence",
+    "APNs",
     "AppleMedia",
     "AppleCDN",
     "AppleCN",
@@ -548,18 +560,18 @@
     "Global"
   ],
   "totals": {
-    "Loon": 56842,
-    "Mihomo": 56715
+    "Loon": 56778,
+    "Mihomo": 56652
   },
   "grand_totals": {
-    "Loon": 56843,
-    "Mihomo": 56716
+    "Loon": 56779,
+    "Mihomo": 56653
   },
   "source_count": 234,
   "source_counts": {
     "sukka_domain:speedtest": {
-      "Loon": 3577,
-      "Mihomo": 3577
+      "Loon": 3618,
+      "Mihomo": 3618
     },
     "sukka:apple_intelligence": {
       "Loon": 5,
@@ -570,8 +582,8 @@
       "Mihomo": 32
     },
     "AppleFlow": {
-      "Loon": 41,
-      "Mihomo": 41
+      "Loon": 45,
+      "Mihomo": 45
     },
     "sukka_domain:apple_cdn": {
       "Loon": 159,
@@ -686,8 +698,8 @@
       "Mihomo": 15
     },
     "repcz:Game": {
-      "Loon": 607,
-      "Mihomo": 607
+      "Loon": 627,
+      "Mihomo": 628
     },
     "repcz:Nintendo": {
       "Loon": 126,
@@ -722,8 +734,8 @@
       "Mihomo": 47
     },
     "repcz:AI": {
-      "Loon": 61,
-      "Mihomo": 60
+      "Loon": 62,
+      "Mihomo": 61
     },
     "repcz:Claude": {
       "Loon": 2,
@@ -766,8 +778,8 @@
       "Mihomo": 6
     },
     "sukka:ai": {
-      "Loon": 60,
-      "Mihomo": 59
+      "Loon": 61,
+      "Mihomo": 60
     },
     "sukka_ip:ai": {
       "Loon": 854,
@@ -1222,12 +1234,12 @@
       "Mihomo": 5076
     },
     "repcz:ChinaDomain": {
-      "Loon": 14644,
-      "Mihomo": 14648
+      "Loon": 14659,
+      "Mihomo": 14663
     },
     "repcz:ChinaIP": {
-      "Loon": 5165,
-      "Mihomo": 5165
+      "Loon": 5159,
+      "Mihomo": 5159
     },
     "repcz:Bilibili": {
       "Loon": 21,
@@ -1294,8 +1306,8 @@
       "Mihomo": 26
     },
     "sukka:domestic": {
-      "Loon": 878,
-      "Mihomo": 875
+      "Loon": 881,
+      "Mihomo": 878
     },
     "sukka:domestic_cdn": {
       "Loon": 46,
@@ -1306,12 +1318,12 @@
       "Mihomo": 2
     },
     "sukka_ip:china_ip": {
-      "Loon": 3859,
-      "Mihomo": 3859
+      "Loon": 3866,
+      "Mihomo": 3866
     },
     "sukka_ip:china_ip_ipv6": {
-      "Loon": 1310,
-      "Mihomo": 1310
+      "Loon": 1293,
+      "Mihomo": 1293
     },
     "wool_asn:ASN-CN": {
       "Loon": 5139,
@@ -1366,8 +1378,8 @@
       "Mihomo": 22
     },
     "repcz:Proxy": {
-      "Loon": 19574,
-      "Mihomo": 19593
+      "Loon": 19514,
+      "Mihomo": 19533
     },
     "repcz:ProxyGFW": {
       "Loon": 7958,

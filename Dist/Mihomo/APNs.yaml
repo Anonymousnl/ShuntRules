@@ -1,0 +1,14 @@
+# ShuntRules - APNs
+# Policy: 兜底策略
+# Rules: 7
+# Generated: 2026-12-23 23:38:08 (Asia/Shanghai)
+# Sources:
+#   - local:curated (7 rules)
+payload:
+- DOMAIN-SUFFIX,push.apple.com
+- DOMAIN-SUFFIX,push-apple.com.akadns.net
+- IP-CIDR,17.249.0.0/16,no-resolve
+- IP-CIDR,17.252.0.0/16,no-resolve
+- IP-CIDR,17.57.144.0/22,no-resolve
+- IP-CIDR,17.188.128.0/18,no-resolve
+- IP-CIDR,17.188.20.0/23,no-resolve

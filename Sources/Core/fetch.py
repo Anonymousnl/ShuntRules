@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 USER_AGENT = "clash.meta"
-RAW_RE = re.compile(r"^https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/([^/]+)/(.+)$")
+RAW_RE = re.compile(r"^https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/(.+)$")
 SKK_LIST = "https://gitlab.com/SukkaW/ruleset.skk.moe/-/raw/master/List/"
 SKK_MIRROR = "https://ruleset.skk.moe/List/"
 # Transport failures worth a retry: DNS, TLS, timeouts, truncated responses and
@@ -158,11 +158,17 @@ class HttpCache:
     def _mirrors(url: str) -> list[str]:
         match = RAW_RE.match(url)
         if match:
-            owner, repo, ref, path = match.groups()
-            return [
-                f"https://cdn.jsdelivr.net/gh/{owner}/{repo}@{ref}/{path}",
-                f"https://ghproxy.net/{url}",
-            ]
+            owner, repo, tail = match.groups()
+            for prefix in ("refs/heads/", "refs/tags/"):
+                if tail.startswith(prefix):
+                    tail = tail[len(prefix):]
+                    break
+            ref, separator, path = tail.partition("/")
+            if separator and ref and path:
+                return [
+                    f"https://cdn.jsdelivr.net/gh/{owner}/{repo}@{ref}/{path}",
+                    f"https://ghproxy.net/{url}",
+                ]
         if url.startswith(SKK_LIST):
             return [SKK_MIRROR + url[len(SKK_LIST):]]
         return []
