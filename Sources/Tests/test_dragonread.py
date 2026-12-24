@@ -8,6 +8,7 @@ from unittest import mock
 
 from Sources.Core.dragonread import (
     AUTHOR_ADDITION,
+    LOCAL_RULES,
     PLUGIN_FILE,
     PLUGIN_URL,
     SCRIPT_FILE,
@@ -108,7 +109,7 @@ class DragonReadTests(unittest.TestCase):
         rules = body.split("[Rule]\n", 1)[1].split("\n\n", 1)[0].splitlines()
         self.assertEqual(
             rules,
-            ["DOMAIN, zlink.ugsdk.cn, REJECT", "DOMAIN, example.com, REJECT"],
+            ["DOMAIN, zlink.ugsdk.cn, REJECT", "DOMAIN, example.com, REJECT", *LOCAL_RULES],
         )
         for local_rule in (
             "AND,((DOMAIN-SUFFIX,zijieapi.com),(PROTOCOL,QUIC)),REJECT-NO-DROP",
@@ -127,14 +128,16 @@ class DragonReadTests(unittest.TestCase):
         script_targets = re.findall(r'then script\("([^"]+)"', body)
         self.assertEqual(
             script_targets,
-            ["https://example.com/repo/Plugins/Scripts/DragonReadPure.js"] * 6,
+            ["https://example.com/repo/Plugins/Scripts/DragonReadPure.js"] * 10,
         )
-        self.assertEqual(body.count("requires_body=true"), 4)
+        self.assertEqual(body.count("requires_body=true"), 6)
         self.assertEqual(body.count("enable=${clean_api}"), 2)
-        self.assertEqual(body.count("enable=${empty_ad_sdk}"), 4)
+        self.assertEqual(body.count("enable=${empty_ad_sdk}"), 8)
         self.assertEqual(body.count("(?!(?:.*\\/)?(?:[a-z0-9_-]*(?:login|logout"), 2)
         response_patterns = re.findall(r"(?m)^response if \$\{url\} ~= /(.+)/i then script", body)
-        self.assertEqual(len(response_patterns), 4)
+        self.assertEqual(len(response_patterns), 6)
+        request_patterns = re.findall(r"(?m)^request if \$\{url\} ~= /(.+)/i then script", body)
+        self.assertEqual(len(request_patterns), 4)
         ad_response = re.compile(response_patterns[0].replace("\\/", "/"), re.IGNORECASE)
         self.assertTrue(ad_response.search("https://api-access.pangolin-sdk-toutiao.com/api/ad/get_ads"))
         self.assertTrue(ad_response.search("https://gromore.pangolin-sdk-toutiao1.com/api/ad?x=1"))
@@ -161,7 +164,66 @@ class DragonReadTests(unittest.TestCase):
             "https://example.com/x",
         ):
             self.assertFalse(ad_domain_response.search(url), url)
-        for raw in response_patterns[2:]:
+        feed_response = re.compile(response_patterns[2].replace("\\/", "/"), re.IGNORECASE)
+        self.assertEqual(request_patterns[2], response_patterns[2])
+        for url in (
+            "https://ad.zijieapi.com/api/ad/v1/banner/",
+            "https://ad.zijieapi.com:8443/api/ad/v1/recall_ads/banner/?x=1",
+            "https://ad.zijieapi.com/api/ad/v1/patch/",
+            "https://ad.zijieapi.com/api/ad/v1/aggregate/",
+            "https://ad.zijieapi.com/api/ad/v1/byte_union/",
+            "https://ad.zijieapi.com/api/ad/v1/live_cmm/",
+            "https://ad.zijieapi.com/api/ad/splash/",
+            "https://ad.zijieapi.com/api/ad/splash",
+            "https://ad.zijieapi.com/api/ad/splash?x=1",
+            "https://ad.zijieapi.com/api/ad/v2/ack/splash",
+            "https://ad.zijieapi.com/api/ad/union/sdk/get_ads",
+            "https://ib.snssdk.com/api/ad/preload",
+            "https://ib.snssdk.com:8443/api/ad/",
+        ):
+            self.assertTrue(feed_response.search(url), url)
+        for url in (
+            "https://ad.zijieapi.com/api/ad/v1/inspire",
+            "https://ad.zijieapi.com/api/ad/v1/inspire_preload",
+            "https://ad.zijieapi.com/api/ad/v1/inspire_send",
+            "https://ad.zijieapi.com/api/incentive/reward",
+            "https://ad.zijieapi.com/api/ad/v1/other",
+            "https://ib.snssdk.com/api/ad/inspire",
+            "https://ib.snssdk.com/api/ad/v1/inspire_preload",
+            "https://ib.snssdk.com/api/ad/incentive/reward",
+            "https://ib.snssdk.com/api/other",
+            "https://ib.snssdk.com/apix/ad/",
+            "https://example.com/api/ad/v1/banner/",
+        ):
+            self.assertFalse(feed_response.search(url), url)
+        reading_promo_request = re.compile(request_patterns[3].replace("\\/", "/"), re.IGNORECASE)
+        reading_promo_response = re.compile(response_patterns[3].replace("\\/", "/"), re.IGNORECASE)
+        self.assertEqual(request_patterns[3], response_patterns[3])
+        for url in (
+            "https://reading.snssdk.com/reading/commerceapi/ad/",
+            "https://reading.snssdk.com/reading/commerceapi/ad",
+            "https://reading.snssdk.com/reading/commerceapi/ad?x=1",
+            "https://reading.snssdk.com/reading/commerceapi/ad/mix_game",
+            "https://reading.snssdk.com/reading/commerceapi/chapter_end/resource",
+            "https://reading.snssdk.com/reading/reader/banner/mget?x=1",
+            "https://reading.snssdk.com/reading/reader/recommend",
+            "https://reading.snssdk.com/reading/reader/recommend/item/v1",
+            "https://reading.snssdk.com/reading/reader/book/lastpage/recommend",
+            "https://reading.snssdk.com:8443/reading/reader/banner/mget?x=1",
+        ):
+            self.assertTrue(reading_promo_request.search(url), url)
+            self.assertTrue(reading_promo_response.search(url), url)
+        for url in (
+            "https://reading.snssdk.com/reading/reader/banner",
+            "https://reading.snssdk.com/reading/reader/bonus/",
+            "https://reading.snssdk.com/reading/commerceapi/game_center/",
+            "https://reading.snssdk.com/reading/reader/paragraph",
+            "https://reading.snssdk.com/reading/reader/recommended",
+            "https://example.com/reading/reader/banner/mget",
+        ):
+            self.assertFalse(reading_promo_request.search(url), url)
+            self.assertFalse(reading_promo_response.search(url), url)
+        for raw in response_patterns[4:]:
             compiled = re.compile(raw.replace("\\/", "/"), re.IGNORECASE)
             host = "reading.snssdk.com" if "reading\\.snssdk" in raw else "api5-normal-lf.fqnovel.com"
             self.assertTrue(compiled.search(f"https://{host}/reading/bookapi/get"))
@@ -218,6 +280,14 @@ class DragonReadTests(unittest.TestCase):
         self.assertIn('tag="番茄阅读接口净化（fqnovel）"', body)
         self.assertIn('tag="番茄广告响应兜底清空"', body)
         self.assertIn('tag="番茄广告域名响应兜底清空"', body)
+        self.assertIn('tag="番茄阅读流广告请求空列表"', body)
+        self.assertIn('tag="番茄阅读流广告响应兜底清空"', body)
+        self.assertIn('tag="番茄阅读页推广请求空列表"', body)
+        self.assertIn('tag="番茄阅读页推广响应兜底清空"', body)
+        self.assertIn("ad.zijieapi.com", body)
+        self.assertIn("ib.snssdk.com/api/ad/", body)
+        self.assertIn("不含激励视频 inspire / incentive", body)
+        self.assertIn("7 个阅读主机", body)
         self.assertIn("/api\\/ad(?:\\/|\\?|$)/i", body)
         self.assertNotIn("api5-normal[^", body)
         self.assertNotIn("Anonymousnl", body)
@@ -241,8 +311,12 @@ class DragonReadTests(unittest.TestCase):
                 "pglstatp-sdk-toutiao-b.com",
                 "*.pglstatp-sdk-toutiao-b.com",
                 "ad-sign.byteimg.com",
+                "ad.zijieapi.com",
+                "ib.snssdk.com",
                 "api5-normal-sinfonlineb.fqnovel.com",
                 "api5-normal-sinfonlinea.fqnovel.com",
+                "api5-normal-sinfonlinec.fqnovel.com",
+                "api5-normal-sinfnormal.fqnovel.com",
                 "api5-normal-lf.fqnovel.com",
                 "api5-normal-lq.fqnovel.com",
                 "reading.snssdk.com",
@@ -303,8 +377,9 @@ class DragonReadTests(unittest.TestCase):
             "pglstatp-toutiao-b.com, *.pglstatp-toutiao-b.com, "
             "pglstatp-sdk-toutiao.com, *.pglstatp-sdk-toutiao.com, "
             "pglstatp-sdk-toutiao-b.com, *.pglstatp-sdk-toutiao-b.com, "
-            "ad-sign.byteimg.com, "
+            "ad-sign.byteimg.com, ad.zijieapi.com, ib.snssdk.com, "
             "api5-normal-sinfonlineb.fqnovel.com, api5-normal-sinfonlinea.fqnovel.com, "
+            "api5-normal-sinfonlinec.fqnovel.com, api5-normal-sinfnormal.fqnovel.com, "
             "api5-normal-lf.fqnovel.com, api5-normal-lq.fqnovel.com, "
             "reading.snssdk.com",
             body,
@@ -342,8 +417,12 @@ class DragonReadTests(unittest.TestCase):
                 "pglstatp-sdk-toutiao-b.com",
                 "*.pglstatp-sdk-toutiao-b.com",
                 "ad-sign.byteimg.com",
+                "ad.zijieapi.com",
+                "ib.snssdk.com",
                 "api5-normal-sinfonlineb.fqnovel.com",
                 "api5-normal-sinfonlinea.fqnovel.com",
+                "api5-normal-sinfonlinec.fqnovel.com",
+                "api5-normal-sinfnormal.fqnovel.com",
                 "api5-normal-lf.fqnovel.com",
                 "api5-normal-lq.fqnovel.com",
                 "reading.snssdk.com",
@@ -372,7 +451,7 @@ class DragonReadTests(unittest.TestCase):
         self.assertEqual(once.count("[Argument]\n"), 1)
         self.assertEqual(len(re.findall(r"(?m)^\[Script\]$", once)), 1)
         self.assertEqual(len(re.findall(r"(?m)^\[Mitm\]$", once)), 1)
-        self.assertEqual(once.count("then script("), 6)
+        self.assertEqual(once.count("then script("), 10)
         self.assertEqual(once.count("script-path="), 0)
 
         with self.assertRaisesRegex(ValueError, r"\[Rule\] section missing"):
@@ -431,7 +510,10 @@ class DragonReadTests(unittest.TestCase):
             upstream, base_url="https://example.com/repo", date="2026-12-18 10:00:00"
         )
         body = patched.split("[Rule]\n", 1)[1].split("\n\n", 1)[0]
-        self.assertEqual(body.splitlines(), ["DOMAIN, zlink.ugsdk.cn, REJECT", *upstream_rules])
+        self.assertEqual(
+            body.splitlines(),
+            ["DOMAIN, zlink.ugsdk.cn, REJECT", *upstream_rules, *LOCAL_RULES],
+        )
         self.assertEqual(patched.count("DOMAIN, mcs.snssdk.com, REJECT-DICT"), 1)
         self.assertEqual(
             patched.count(
@@ -466,8 +548,8 @@ class DragonReadTests(unittest.TestCase):
             upstream, base_url="https://example.com/repo", date="2026-12-18 10:00:00"
         )
         self.assertEqual(patched.count("https://upstream.example/up.js"), 1)
-        self.assertEqual(patched.count("DragonReadPure.js"), 5)
-        self.assertEqual(patched.count("then script("), 6)
+        self.assertEqual(patched.count("DragonReadPure.js"), 9)
+        self.assertEqual(patched.count("then script("), 10)
         self.assertEqual(
             patch_plugin(patched, base_url="https://example.com/repo", date="2026-12-18 10:00:00"),
             patched,
@@ -487,7 +569,7 @@ class DragonReadTests(unittest.TestCase):
             "script-path=https://example.com/up.js, requires-body=false",
             patched,
         )
-        self.assertEqual(patched.count("then script("), 6)
+        self.assertEqual(patched.count("then script("), 10)
         self.assertEqual(
             patch_plugin(patched, base_url=base_url, date="2026-12-18 10:00:00"),
             patched,

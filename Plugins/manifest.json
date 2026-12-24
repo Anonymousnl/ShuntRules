@@ -21,17 +21,17 @@
     "name": "DragonRead",
     "plugin": "Plugins/DragonRead_remove_ads.lpx",
     "plugin_source": "https://kelee.one/Tool/Loon/Lpx/DragonRead_remove_ads.lpx",
-    "date": "2026-12-19 14:46:05",
+    "date": "2026-12-24 22:28:36",
     "changed": false,
-    "sha256": "592feb382d67654c9c88462641f9fb421bb9a617a8c5b5d1b3f2126c67453f94",
-    "size": 9111,
+    "sha256": "1c02891bcfe253f1791f9d199a0f9efa82ac8ccc60abfdfb4fdc5687aeb062cf",
+    "size": 12800,
     "scripts": [
       {
         "file": "Plugins/Scripts/DragonReadPure.js",
-        "version": "v114",
-        "body_sha256": "6d1138913540ff8b0523c34064989dcfadc15c472947ac4094b914424cacc3a3",
-        "sha256": "45a61184b229f0c9cd7e373972c55de3f77fb16e1de6d036669e68a26a4e54d1",
-        "size": 83277
+        "version": "v117",
+        "body_sha256": "89085cfc7341fd027ea5b953888c4e059d7c05d86f852a57c0626151fe4ffdcd",
+        "sha256": "8d353675885b51cadb55fa774e0b3db7b02fc1604b549d4a1685eb2d47da6bdc",
+        "size": 85449
       }
     ]
   },

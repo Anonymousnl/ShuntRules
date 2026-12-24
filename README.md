@@ -45,13 +45,13 @@
 
 **京东去广告** —— 由 `Sources/Core/jdpure.py` 从上游 `JDPure.plugin` 重建并镜像脚本，`VERSION` 随上游 `JDPure.vNN.js` 更新，`#!desc` 原样使用上游，保留「我的工具」一排；开关在京东「我的 → 设置 → 去广告设置」。`keep_tools` 等补丁以上游为准，只补本地缺失项。重建失败保留旧镜像并记 `jdpure_error`。`[Rule]` 拒绝规则必须用 `REJECT-NO-DROP`，`REJECT` 会被 Loon 升级为 `REJECT-DROP` 致转圈。
 
-**番茄小说去广告** —— 由 `Sources/Core/dragonread.py` 以上游优先方式合并生成：`[Rule]` 原样保留上游规则和顺序；`[Argument]`、`[Script]`、`[Mitm]` 保留上游项并只追加本地缺失项；头部除 `#!author` 追加 `Anonymous[https://github.com/Anonymousnl]`、`#!date` 由构建刷新外均沿用上游；重建失败保留旧镜像并记 `dragonread_error`。`DragonReadPure.js` 负责：
+**番茄小说去广告** —— 由 `Sources/Core/dragonread.py` 以上游优先方式合并生成：`[Rule]` 保留上游规则和顺序并追加本地缺失规则；`[Argument]`、`[Script]`、`[Mitm]` 保留上游项并只追加本地缺失项；头部除 `#!author` 追加 `Anonymous[https://github.com/Anonymousnl]`、`#!date` 由构建刷新外均沿用上游；重建失败保留旧镜像并记 `dragonread_error`。`DragonReadPure.js` 负责：
 
-- 穿山甲与 `ads*-normal.zijieapi.com` 的 `/api/ad/` 请求回 200 空包并兜底清空响应；`pglstatp-*toutiao*.com`、`ad-sign.byteimg.com` 走同一套 `[Mitm]` + `[Script]` 处理。
+- 穿山甲与 `ads*-normal.zijieapi.com` 的 `/api/ad/` 请求回 200 空包并兜底清空响应；`pglstatp-*toutiao*.com`、`ad-sign.byteimg.com` 走同一套 `[Mitm]` + `[Script]` 处理；`ad.zijieapi.com` 的阅读流插页 / 底部 Banner / 开屏 / 联盟广告与 `ib.snssdk.com/api/ad/` 预加载请求回空列表 JSON（`ib.snssdk.com` 路径排除激励视频 `inspire` / `incentive`），`reading.snssdk.com` 的章末卡 / 底部 Banner / 推荐 / 书末推荐接口请求秒空并由响应脚本兜底清空。
 - `clean_api` 清理阅读接口 JSON 中的广告、推广、弹窗、短剧、推荐 / 同作者 / 更多书籍、横幅、福利活动、页间 / 翻页插屏、全屏广告及相关元数据与动态开关；支持嵌套、空壳、根对象、根级数组（含长章节全量扫描）以及下划线 / camelCase / 连字符 / 复数等字段变体。
 - 登录保护：跳过登录 / 鉴权主机、路径、查询参数、非 2xx 响应和含登录提示的弹窗与数组项，并保留对应弹窗 / 全屏广告开关及登录敏感键。
 
-开关：`empty_ad_sdk`（开）、`clean_api`（开）、`popup_clean`（开）、`drama_clean`（开）、`reader_clean`（开）、`debug`（关）。`[Mitm]` 已包含穿山甲根域通配、`ads0/1/2/4-normal.zijieapi.com`（`ads3/5` 由上游 `[Rule]` 拒绝）、`pglstatp` 广告域、`ad-sign.byteimg.com` 和 5 个阅读接口主机；`clean_api` 会解密这些主机的全部 HTTPS 流量，若番茄出现章节空白 / 转圈，先关 `clean_api`；关闭开关不会取消 MITM 解密，仍异常需移除对应主机或停用插件。`security.snssdk.com,REJECT` 等上游 `[Rule]` 全局规则可能影响登录或其他字节 App；底栏「福利」为原生控件，只能清空福利页。
+开关：`empty_ad_sdk`（开）、`clean_api`（开）、`popup_clean`（开）、`drama_clean`（开）、`reader_clean`（开）、`debug`（关）。`[Mitm]` 已包含穿山甲根域通配、`ads0/1/2/4-normal.zijieapi.com`（`ads3/5` 与 `minigame3/5` 由上游精确规则和本地 `-hl/-lf/-lq` 子域规则拒绝）、`pglstatp` 广告域、`ad-sign.byteimg.com`、`ad.zijieapi.com`、`ib.snssdk.com` 和 7 个阅读接口主机（`api5-normal-{sinfonlinea,sinfonlineb,sinfonlinec,sinfnormal,lf,lq}.fqnovel.com` + `reading.snssdk.com`）；本地追加 `[Rule]` 还封掉 `-reading-ad.qznovelvod.com`、`-ad-sign` / `mgsdk-sign` / `luckycat` / `orange-sign` 等广告素材域、`httpdns.bytedance.com` / `httpdns.volces.com`，以及 `ad.zijieapi.com` / `ib.snssdk.com` / `reading.snssdk.com` 的 QUIC。`[Mitm]` 会解密这些主机的全部 HTTPS 流量，且不受开关影响；若番茄出现章节空白 / 转圈，先关 `clean_api`；仍异常需移除对应主机或停用插件。`security.snssdk.com,REJECT` 等上游 `[Rule]` 全局规则可能影响登录或其他字节 App；底栏「福利」为原生控件，只能清空福利页。
 
 **扫描全能王** —— `CamScanner.js` 本地维护，内容变化自动升 `VERSION` 并刷新 `#!date`。仅匹配 `query_property`、`queryProperty`、`getPrivilegeItem`、`profile` 路径（大小写不敏感、兼容末尾斜杠）：改写末尾的权益接口并按 `item` 合并权益、保留服务端额外条目；`profile` 等路径仅在 `data` / `data.ar_property` 含 `psnl_vip_property` 时合并。非目标路径、非 2xx / 非 JSON、含登录 / 注册 / 鉴权路径段或查询参数的响应直接放行。只改字段，不处理支付 / 订单。
 
@@ -188,8 +188,8 @@ Sources/                      Core/、Config/{sources,auto-exclude}.yaml、Tests
 | --- | --- |
 | Loon 里还是旧版 / 脚本 404 | 删除插件重新导入；确认 raw 链接可访问、`#!date` 已更新 |
 | 京东页面转圈、加载不出来 | `[Rule]` 拒绝规则必须是 `REJECT-NO-DROP`；检查 MitM 证书是否安装 |
-| 番茄章节空白 / 一直转圈 | 先关掉 `clean_api`；仍异常则移除 5 个阅读接口主机或停用插件 |
-| 番茄仍弹活动 / 更新窗，或底部还有「推荐短剧」 | 确认 `popup_clean`、`clean_api`、`drama_clean` 均开启且 `[Mitm]` 含 5 个阅读主机 |
+| 番茄章节空白 / 一直转圈 / 广告位卡加载 | 先关掉 `clean_api`；广告位仍异常再关 `empty_ad_sdk`；仍异常则移除 7 个阅读接口主机、`ad.zijieapi.com` / `ib.snssdk.com` 或停用插件 |
+| 番茄仍有活动 / 更新窗、底部「推荐短剧」或页面间插页 / 底部 Banner 广告 | 确认 `empty_ad_sdk`、`clean_api`、`popup_clean`、`drama_clean`、`reader_clean` 均开启且 `[Mitm]` 含 `ad.zijieapi.com`、`ib.snssdk.com`、`reading.snssdk.com` 与 6 个 fqnovel 阅读主机；仍出现时抓包确认是否新增了广告域名 / 路径 |
 | Apple 智能不可用 / 一直「正在准备」 | `AppleIntelligence` 须在 `AppleService` 前加载，`gspe1-ssl` / `mask*` 走 AI 策略；节点需美国出口 |
 | 扫描全能王没解锁 / 水印插件误伤 | 扫描：抓包确认三个接口仍匹配、脚本 URL 可访问；水印：注释 `pglstatp-*` / `ad-sign` / `douyinvod` 素材规则或停用插件 |
 

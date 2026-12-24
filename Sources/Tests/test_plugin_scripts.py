@@ -265,7 +265,14 @@ class LocalPluginContractTests(unittest.TestCase):
         self.assertIn("clean_api = switch,true,", text)
 
         lines = _script_lines(text)
-        self.assertEqual(len(lines), 6)
+        self.assertEqual(len(lines), 10)
+        for tag in (
+            "番茄阅读流广告请求空列表",
+            "番茄阅读流广告响应兜底清空",
+            "番茄阅读页推广请求空列表",
+            "番茄阅读页推广响应兜底清空",
+        ):
+            self.assertIn(f'tag="{tag}"', text)
         rules = _rule_lines(text)
         for local_rule in (
             "AND,((DOMAIN-SUFFIX,zijieapi.com),(PROTOCOL,QUIC)),REJECT-NO-DROP",
@@ -324,8 +331,12 @@ class LocalPluginContractTests(unittest.TestCase):
                 "pglstatp-sdk-toutiao-b.com",
                 "*.pglstatp-sdk-toutiao-b.com",
                 "ad-sign.byteimg.com",
+                "ad.zijieapi.com",
+                "ib.snssdk.com",
                 "api5-normal-sinfonlineb.fqnovel.com",
                 "api5-normal-sinfonlinea.fqnovel.com",
+                "api5-normal-sinfonlinec.fqnovel.com",
+                "api5-normal-sinfnormal.fqnovel.com",
                 "api5-normal-lf.fqnovel.com",
                 "api5-normal-lq.fqnovel.com",
                 "reading.snssdk.com",
@@ -2157,6 +2168,283 @@ class DragonReadScriptTests(unittest.TestCase):
             results[4]["logs"][0],
             r"^\[DragonReadPure v\d+\] 广告响应清空：",
         )
+
+    def _assert_empty_list_response(self, result):
+        done = _done(result)
+        response = done.get("response") or {}
+        self.assertEqual(response.get("status"), 200)
+        self.assertEqual(response.get("headers", {}).get("Content-Type"), "application/json; charset=utf-8")
+        payload = json.loads(response.get("body") or "")
+        self.assertEqual(payload["code"], 0)
+        self.assertEqual(payload["status_code"], 0)
+        self.assertEqual(payload["data"]["ad_data"], [])
+        self.assertEqual(payload["data"]["ad_items"], [])
+        self.assertEqual(payload["data"]["banner_list"], [])
+        self.assertEqual(payload["data"]["recommend_list"], [])
+        self.assertEqual(payload["ads"], [])
+        self.assertEqual(payload["data_list"], [])
+        self.assertEqual(payload["message"], "success")
+        return payload
+
+    def test_reading_feed_ad_requests_and_responses_return_empty_list(self):
+        request_scenarios = [
+            {"request": {"url": "https://ad.zijieapi.com/api/ad/v1/banner/"}},
+            {"request": {"url": "https://ad.zijieapi.com/api/ad/v1/recall_ads/banner/?x=1"}},
+            {"request": {"url": "https://ad.zijieapi.com/api/ad/splash/"}},
+            {"request": {"url": "https://ad.zijieapi.com/api/ad/v2/ack/splash"}},
+            {"request": {"url": "https://ad.zijieapi.com/api/ad/union/sdk/get_ads"}},
+            {"request": {"url": "https://ib.snssdk.com/api/ad/preload"}},
+            {
+                "request": {"url": "https://ad.zijieapi.com/api/ad/v1/banner/"},
+                "argument": {"debug": 1},
+            },
+            {
+                "request": {"url": "https://ad.zijieapi.com/api/ad/v1/banner/"},
+                "argument": {"empty_ad_sdk": 0},
+            },
+            {"request": {"url": "https://ad.zijieapi.com/api/ad/v1/inspire"}},
+            {"request": {"url": "https://ad.zijieapi.com/api/ad/v1/inspire_preload"}},
+            {"request": {"url": "https://ad.zijieapi.com/api/ad/v1/inspire_send"}},
+            {"request": {"url": "https://ad.zijieapi.com/api/incentive/reward"}},
+            {"request": {"url": "https://ad.zijieapi.com/api/ad/v1/other"}},
+            {"request": {"url": "https://ib.snssdk.com/api/other"}},
+        ]
+        results = run_script("DragonReadPure.js", request_scenarios)
+        for index in range(6):
+            self._assert_empty_list_response(results[index])
+        self._assert_empty_list_response(results[6])
+        self.assertRegex(
+            results[6]["logs"][0],
+            r"^\[DragonReadPure v\d+\] 阅读流广告请求本地秒空：",
+        )
+        for index in range(7, 14):
+            self.assertEqual(_done(results[index]), {}, index)
+
+        response_scenarios = [
+            self._response("https://ad.zijieapi.com/api/ad/v1/banner/", {"code": 0, "data": {"ad_data": [{"id": 1}]}}),
+            self._response("https://ib.snssdk.com/api/ad/preload", {"code": 0, "data": {"ad_items": [{"id": 2}]}}),
+            self._response(
+                "https://ad.zijieapi.com/api/ad/v1/banner/",
+                {"code": 0, "data": {"ad_data": [{"id": 1}]}},
+                argument={"debug": 1},
+            ),
+            self._response(
+                "https://ad.zijieapi.com/api/ad/v1/banner/",
+                {"code": 0, "data": {"ad_data": [{"id": 1}]}},
+                argument={"empty_ad_sdk": 0},
+            ),
+            self._response("https://ad.zijieapi.com/api/ad/v1/banner/", ""),
+            {
+                "request": {"url": "https://ad.zijieapi.com/api/ad/v1/banner/"},
+                "response": {"status": 500, "body": '{"code":0}'},
+            },
+            self._response("https://ad.zijieapi.com/api/ad/v1/inspire", {"code": 0, "data": {"ad_data": [{"id": 3}]}}),
+        ]
+        results = run_script("DragonReadPure.js", response_scenarios)
+        for index in (0, 1, 2):
+            done = _done(results[index])
+            self.assertIn("body", done, index)
+            payload = json.loads(done["body"])
+            self.assertEqual(payload["code"], 0)
+            self.assertEqual(payload["data"]["ad_data"], [])
+            self.assertEqual(payload["data"]["banner_list"], [])
+            self.assertEqual(payload["ads"], [])
+        self.assertRegex(
+            results[2]["logs"][0],
+            r"^\[DragonReadPure v\d+\] 阅读流广告响应清空：",
+        )
+        for index in (3, 4, 5, 6):
+            self.assertEqual(_done(results[index]), {}, index)
+
+    def test_reading_promo_endpoints_return_empty_list(self):
+        request_scenarios = [
+            {"request": {"url": "https://reading.snssdk.com/reading/commerceapi/ad/"}},
+            {"request": {"url": "https://reading.snssdk.com/reading/commerceapi/ad/mix_game?x=1"}},
+            {"request": {"url": "https://reading.snssdk.com/reading/commerceapi/chapter_end/resource"}},
+            {"request": {"url": "https://reading.snssdk.com/reading/reader/banner/mget?x=1"}},
+            {"request": {"url": "https://reading.snssdk.com/reading/reader/recommend/item/v1"}},
+            {"request": {"url": "https://reading.snssdk.com/reading/reader/book/lastpage/recommend"}},
+            {
+                "request": {"url": "https://reading.snssdk.com/reading/reader/banner/mget"},
+                "argument": {"debug": 1},
+            },
+            {
+                "request": {"url": "https://reading.snssdk.com/reading/reader/banner/mget"},
+                "argument": {"empty_ad_sdk": 0},
+            },
+            {"request": {"url": "https://reading.snssdk.com/reading/bookapi/book_chapter/v1/"}},
+            {"request": {"url": "https://reading.snssdk.com/reading/reader/bonus/coin"}},
+            {"request": {"url": "https://reading.snssdk.com/reading/commerceapi/game_center/list"}},
+        ]
+        results = run_script("DragonReadPure.js", request_scenarios)
+        for index in range(6):
+            self._assert_empty_list_response(results[index])
+        self._assert_empty_list_response(results[6])
+        self.assertRegex(
+            results[6]["logs"][0],
+            r"^\[DragonReadPure v\d+\] 阅读页推广请求本地秒空：",
+        )
+        for index in range(7, 11):
+            self.assertEqual(_done(results[index]), {}, index)
+
+        body = {
+            "code": 0,
+            "data": {
+                "banner_list": [{"ad_id": "1", "title": "底部 banner"}],
+                "bottom_banner": {"ad_id": "2", "title": "底部广告"},
+                "recommend_list": [{"book_id": "9", "book_name": "推荐书"}],
+            },
+        }
+        response_scenarios = [
+            self._response("https://reading.snssdk.com/reading/reader/banner/mget?x=1", body),
+            self._response(
+                "https://reading.snssdk.com/reading/reader/banner/mget?x=1",
+                body,
+                argument={"debug": 1},
+            ),
+            self._response(
+                "https://reading.snssdk.com/reading/reader/banner/mget?x=1",
+                body,
+                argument={"empty_ad_sdk": 0},
+            ),
+            {
+                "request": {"url": "https://reading.snssdk.com/reading/reader/banner/mget"},
+                "response": {"status": 500, "body": json.dumps(body)},
+            },
+            self._response("https://reading.snssdk.com/reading/reader/banner/mget?x=1", ""),
+        ]
+        results = run_script("DragonReadPure.js", response_scenarios)
+        for index in (0, 1):
+            payload = json.loads(_done(results[index])["body"])
+            self.assertEqual(payload["code"], 0)
+            self.assertEqual(payload["data"]["banner_list"], [])
+            self.assertEqual(payload["data"]["recommend_list"], [])
+            self.assertNotIn("bottom_banner", payload["data"])
+        self.assertRegex(
+            results[1]["logs"][0],
+            r"^\[DragonReadPure v\d+\] 阅读页推广响应清空：",
+        )
+        disabled = _done(results[2])
+        self.assertIn("body", disabled)
+        self.assertIn("bottom_banner", json.loads(disabled["body"])["data"])
+        for index in (3, 4):
+            self.assertEqual(_done(results[index]), {}, index)
+
+    def test_reading_feed_and_promo_ports_exclusions_and_independent_switch(self):
+        request_scenarios = [
+            {"request": {"url": "https://ib.snssdk.com/api/ad/inspire"}},
+            {"request": {"url": "https://ib.snssdk.com/api/ad/v1/inspire_preload"}},
+            {"request": {"url": "https://ib.snssdk.com/api/ad/incentive/reward"}},
+            {"request": {"url": "https://ad.zijieapi.com:8443/api/ad/v1/banner/"}},
+            {"request": {"url": "https://ib.snssdk.com:8443/api/ad/preload"}},
+            {"request": {"url": "https://reading.snssdk.com:8443/reading/reader/banner/mget?x=1"}},
+        ]
+        results = run_script("DragonReadPure.js", request_scenarios)
+        for index in (0, 1, 2):
+            self.assertEqual(_done(results[index]), {}, index)
+        for index in (3, 4, 5):
+            self._assert_empty_list_response(results[index])
+
+        body = {"code": 0, "data": {"banner_list": [{"ad_id": "1"}]}}
+        response_scenarios = [
+            self._response("https://ib.snssdk.com/api/ad/inspire", body),
+            self._response("https://ib.snssdk.com/api/ad/v1/incentive/reward", body),
+            self._response(
+                "https://reading.snssdk.com/reading/reader/banner/mget?x=1",
+                body,
+                argument={"clean_api": 0},
+            ),
+            self._response(
+                "https://reading.snssdk.com:8443/reading/reader/banner/mget?x=1",
+                body,
+                argument={"clean_api": 0},
+            ),
+            self._response(
+                "https://reading.snssdk.com/reading/reader/banner/mget?x=1",
+                body,
+                argument={"clean_api": 0, "empty_ad_sdk": 0},
+            ),
+            self._response(
+                "https://ib.snssdk.com:8443/api/ad/preload",
+                body,
+                argument={"clean_api": 0},
+            ),
+        ]
+        results = run_script("DragonReadPure.js", response_scenarios)
+        for index in (0, 1):
+            self.assertEqual(_done(results[index]), {}, index)
+        for index in (2, 3, 5):
+            payload = json.loads(_done(results[index])["body"])
+            self.assertEqual(payload["code"], 0)
+            self.assertEqual(payload["data"]["banner_list"], [])
+        self.assertEqual(_done(results[4]), {})
+
+    def test_reading_feed_splash_without_trailing_slash_matches(self):
+        body = {"code": 0, "data": {"ad_data": [{"id": 1}]}}
+        results = run_script(
+            "DragonReadPure.js",
+            [
+                {"request": {"url": "https://ad.zijieapi.com/api/ad/splash"}},
+                {"request": {"url": "https://ad.zijieapi.com/api/ad/splash?x=1"}},
+                self._response("https://ad.zijieapi.com/api/ad/splash?x=1", body),
+            ],
+        )
+        for index in (0, 1):
+            self._assert_empty_list_response(results[index])
+        payload = json.loads(_done(results[2])["body"])
+        self.assertEqual(payload["code"], 0)
+        self.assertEqual(payload["data"]["ad_data"], [])
+        self.assertEqual(payload["data"]["banner_list"], [])
+
+    def test_reader_payload_removes_front_banner_text_link_and_disconnected_ads(self):
+        body = {
+            "data": {
+                "chapter_id": "123",
+                "chapter_title": "第一章",
+                "chapter_content": "正文内容",
+                "page_front_ad": {"ad_id": "f1", "title": "页首广告"},
+                "page_middle_ad": {"ad_id": "m1", "title": "页间广告"},
+                "page_end_ad": {"ad_id": "e1", "title": "页尾广告"},
+                "reader_banner": {"ad_id": "b1", "title": "底部 banner"},
+                "reader_text_link_ad": {"ad_id": "t1", "title": "文字链广告"},
+                "reader_disconnected_ad": {"ad_id": "d1", "title": "断章广告"},
+                "reader_ad_for_sati": {"ad_id": "s1", "title": "阅读器广告"},
+                "video_reader_ad": {"ad_id": "v1", "title": "视频广告"},
+                "page_front_ad_info": {"ad_id": "f2"},
+                "reader_text_link_ad_list": [{"ad_id": "t2"}],
+                "reader_disconnected_ad_config": {"ad_id": "d2"},
+                "is_page_front_ad": True,
+                "is_reader_text_link_ad": True,
+                "page_front_ad_id": "f3",
+                "reader_text_link_ad_url": "https://example.com/text-link",
+                "reader_disconnected_ad_id": "d3",
+                "keep": "保留字段",
+            }
+        }
+        results = run_script("DragonReadPure.js", [self._response("https://api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/book_chapter/v1/", body)])
+        data = json.loads(_done(results[0])["body"])["data"]
+        for key in (
+            "page_front_ad", "page_middle_ad", "page_end_ad", "reader_banner",
+            "reader_text_link_ad", "reader_disconnected_ad", "reader_ad_for_sati",
+            "video_reader_ad", "page_front_ad_info", "reader_text_link_ad_list",
+            "reader_disconnected_ad_config", "page_front_ad_id",
+            "reader_text_link_ad_url", "reader_disconnected_ad_id",
+        ):
+            self.assertNotIn(key, data)
+        self.assertIs(data["is_page_front_ad"], False)
+        self.assertIs(data["is_reader_text_link_ad"], False)
+        self.assertEqual(data["chapter_content"], "正文内容")
+        self.assertEqual(data["keep"], "保留字段")
+
+        login_body = {
+            "data": {
+                "chapter_id": "123",
+                "chapter_content": "正文内容",
+                "page_front_ad": {"ad_id": "f1", "title": "请先登录后继续阅读"},
+            }
+        }
+        results = run_script("DragonReadPure.js", [self._response("https://api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/book_chapter/v1/", login_body)])
+        self.assertEqual(_done(results[0]), {})
 
     def test_clean_api_filters_ads_popups_and_drama(self):
         body = {
