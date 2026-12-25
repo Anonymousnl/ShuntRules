@@ -20,30 +20,30 @@
   "dragonread": {
     "name": "DragonRead",
     "plugin": "Plugins/DragonRead_remove_ads.lpx",
-    "plugin_source": "https://kelee.one/Tool/Loon/Lpx/DragonRead_remove_ads.lpx",
-    "date": "2026-12-25 18:47:39",
-    "changed": true,
-    "sha256": "ac72cc976053d9f50c237957c3cbfc711a3420af7db5dcd5fc1642a5a3dfdd07",
-    "size": 53418,
+    "plugin_source": "https://hub.kelee.one/plugins/DragonRead_remove_ads.lpx",
+    "date": "2026-12-26 11:44:32",
+    "changed": false,
+    "sha256": "25af67e791a4428ccc32da01fafb250b96c749f1f45af6d9378e854dc804d4ff",
+    "size": 230790,
     "scripts": [
       {
         "file": "Plugins/Scripts/DragonReadPure.js",
-        "version": "v140",
-        "body_sha256": "3163717d9104df3db652ae321456b167181254e5b508421b93ed6c5af515d1ab",
-        "sha256": "8d2041ea1e82b896214d9d2d4dcfb70fdb60623c5ab81cde1d58c22ea41b569c",
-        "size": 150595
+        "version": "v196",
+        "body_sha256": "00d430c4b4db229952b93c1e932a5c8111901e532b67e350c54097fb3bd26254",
+        "sha256": "23f3ee77a1f342480779f947e2f179683d67cc5d4def0762555a2763ee679454",
+        "size": 348277
       }
     ]
   },
   "taobao": {
     "name": "Taobao",
     "plugin": "Plugins/Taobao_remove_ads.lpx",
-    "plugin_source": "https://kelee.one/Tool/Loon/Lpx/Taobao_remove_ads.lpx",
+    "plugin_source": "https://hub.kelee.one/plugins/Taobao_remove_ads.lpx",
     "upstream": "https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.plugin",
     "date": "2026-12-23 21:23:40",
     "changed": false,
-    "sha256": "506bfe9fd6603e87a3161c01e64e3fd9390bd798336bfec569ad9de3a5e1fcb3",
-    "size": 13959,
+    "sha256": "d6809fb79967ca1368d3bf30820979cffb6fb29a6e8220671b75a2aa85f936c5",
+    "size": 13952,
     "scripts": [
       {
         "file": "Plugins/Scripts/Taobao.js",
@@ -61,6 +61,16 @@
         "size": 9162
       }
     ]
+  },
+  "appleflow": {
+    "name": "AppleFlow",
+    "plugin": "Plugins/AppleFlow-SiriAI-CHA.lpx",
+    "plugin_source": "https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow-SiriAI-CHA.sgmodule",
+    "date": "2026-12-26 11:23:54",
+    "changed": false,
+    "sha256": "bcc22bac8e5f401bd4437d5c0445d03ea6aaee4063b8db6d2c6e65b24e249cc2",
+    "size": 3007,
+    "scripts": []
   },
   "local": [
     {

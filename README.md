@@ -4,7 +4,7 @@
 
 **Loon / Mihomo 规则聚合与去广告插件**
 
-234 个上游来源 · 45 个分类 + `GeoCN` · 每日自动同步 · 5 个本地插件同仓
+234 个上游来源 · 45 个分类 + `GeoCN` · 每日自动同步 · 6 个本地插件同仓
 
 ![Loon](https://img.shields.io/badge/Loon-.lsr-1f6feb?style=flat-square)
 ![Mihomo](https://img.shields.io/badge/Mihomo-.yaml-30a46c?style=flat-square)
@@ -20,8 +20,8 @@
 
 | 产物 | 订阅 / 引用地址 | 规模 |
 | --- | --- | ---: |
-| Loon | `https://raw.githubusercontent.com/{owner}/ShuntRules/main/Dist/Loon/{分类}.lsr` | 57,433 条 / 46 个文件 |
-| Mihomo | `https://raw.githubusercontent.com/{owner}/ShuntRules/main/Dist/Mihomo/{分类}.yaml` | 57,308 条 / 46 个文件 |
+| Loon | `https://raw.githubusercontent.com/{owner}/ShuntRules/main/Dist/Loon/{分类}.lsr` | 57,555 条 / 46 个文件 |
+| Mihomo | `https://raw.githubusercontent.com/{owner}/ShuntRules/main/Dist/Mihomo/{分类}.yaml` | 57,430 条 / 46 个文件 |
 | 清单 | `https://raw.githubusercontent.com/{owner}/ShuntRules/main/Dist/manifest.json` | 分类、顺序、计数与裁剪条数 |
 
 > 条数以 `manifest.json` 的 `grand_totals` 为准（`totals` 不含 `GeoCN`），定时同步会自动刷新上表条数与文件数；加载顺序见[规则顺序](#规则顺序)。
@@ -41,10 +41,11 @@ loon://import?plugin=https://raw.githubusercontent.com/{owner}/ShuntRules/main/P
 | 扫描全能王解锁 | `CamScanner_unlock.lpx` | `CamScanner.js` |
 | 今日水印相机去广告 | `Watermark_remove_ads.lpx` | 无（纯规则 / 重写） |
 | 淘宝去广告（合并版） | `Taobao_remove_ads.lpx` | `Taobao.js`、`TaobaoBadge.js`、`TaobaoGlobal.js` |
+| AppleFlow Siri AI 分流 | `AppleFlow-SiriAI-CHA.lpx` | 无（纯规则） |
 
 - 脚本走 raw 主链接，不附带 `?v=` 版本参数；仍显示旧版时删除插件重新导入。
 - `DragonReadPure.js` / `CamScanner.js` 正文变化自动递增 `VERSION` 并刷新 `#!date`；`JDPure.js` 的 `VERSION` 跟随上游；淘宝三个脚本按上游原文同步、不注入 `VERSION`，插件 `#!date` 取模板与上游最新提交时间中的较晚者。
-- `Dist/`、`Plugins/*manifest.json`、hub 镜像、`JDPure.lpx` / `JDPure.js`、`DragonRead_remove_ads.lpx`、`Taobao_remove_ads.lpx`、`Plugins/Scripts/Taobao*.js` 均为生成物，勿手改；重建失败保留旧镜像并记 `*_error`，规则照常提交。插件不改 App 本体，接口变更后可能失效。
+- `Dist/`、`Plugins/*manifest.json`、hub 镜像、`JDPure.lpx` / `JDPure.js`、`DragonRead_remove_ads.lpx`、`Taobao_remove_ads.lpx`、`AppleFlow-SiriAI-CHA.lpx`、`Plugins/Scripts/Taobao*.js` 均为生成物，勿手改；重建失败保留旧镜像并记 `*_error`，规则照常提交。插件不改 App 本体，接口变更后可能失效。
 
 ### 插件说明
 
@@ -61,9 +62,9 @@ loon://import?plugin=https://raw.githubusercontent.com/{owner}/ShuntRules/main/P
 
 - 由 `Sources/Core/dragonread.py` 以上游优先方式合并：`[Rule]`、`[Argument]`、`[Script]`、`[Mitm]` 保留上游项与顺序并追加本地缺失项；头部除 `#!author` 追加 `Anonymous[https://github.com/Anonymousnl]`、`#!date` 由构建刷新外均沿用上游。
 - `DragonReadPure.js`：
-  - 穿山甲与 `ads*-normal.zijieapi.com` 的 `/api/ad/` 请求回 200 空包并兜底清空响应；`pglstatp-*toutiao*.com`、`ad-sign.byteimg.com` 走同一套 `[Mitm]` + `[Script]` 处理。
-  - `ad.zijieapi.com/api/ad`（含 `/api/ad/...`）阅读流 / 底部 Banner / 开屏 / 联盟广告与 `ib.snssdk.com/api/ad/` 预加载回空列表 JSON（两者路径均排除激励视频 `inspire` / `incentive`）；`reading.snssdk.com` 与 `api*-normal*.fqnovel.com` 的章末卡 / 底部 Banner（含 `bottom_banner`、`page_bottom`、`bottom_adv`、`pageEndBanner`、`bottomBarBanner`、`ad/bottom`、`chapter/end/ad` 路径变体）/ 页脚底栏推广（含 `adv`、`sponsor`、`promoted`）/ 品牌与联盟信息流广告（含 `brand_ad`、`brand/bottom`、`commercial/bottom`、`info_flow/ad`、`infoflow`、`information_flow`、`page/bottom/banner`、`chapter/bottom/ad`、`ecommerce/ad` 等路径变体，及 `brand_splash`、`brand_interstitial`、`brand_task`、`brand_icon`、`brand_sticker`、`commerce_welfare`、`commerce_activity`、`commerce_recommend`、`ecommerce_popup`、`shop_popup`、`mall_popup`、`goods_popup`、`product_popup`、`shop_banner`、`mall_ad`、`goods_welfare`、`product_red_packet`、`shop_nav`、`mall_splash`、`goods_task`、`product_guide` 等形态）/ `download_bar` / `download_entry` / `app_download_bar` / `guide_bar` / `open_app_card` / `open_app_tab` / `open_url_guide` / `deep_link_guide` / `mini_program_card` / `app_jump_card` 等下载、打开 App 与深链引导接口，以及品牌推广浮层 / 卡片 / 模块（`brand_float`、`brand_entry`、`brand_module`、`brand_banner_info`、`brand_ad_info`、`brand_badge`、`brand_tag`）、电商推广（`commerce_ad`、`commerce_banner`、`commerce_popup`、`commerce_nav`、`commerce_red_packet`、`commercial_entry`）、信息流与阅读引导（`info_flow`、`reader_guide`、`reader_guide_bar`、`reader_download`、`bottom_guide`、`guide_bar`、`promotion_popup`）路径变体 / 推荐 / 书末推荐接口请求秒空并由响应脚本兜底清空。
-  - `clean_api` 递归清理阅读接口 JSON 中的广告、推广（含 `adv`、`sponsor`、`promoted`、`brand` / `commercial` / `marketing` / 原生 / 联盟 / 信息流广告及 `ad_pos` / `ad_click` / `ad_report` 埋点）、弹窗、短剧与 AI 互动剧（含互动视频 / 视频短剧 / AI 漫剧 `manju` / 动画短剧 / `reader_`、`page_`、`bottom_` 等前缀配置键，以及抖音 / 红果 / 番茄 / 西瓜等跨端短剧入口和 `tooltip` / 红包 / 抽奖 / 福利 / 角标入口）弹窗 / 卡片 / 气泡 / 浮球 / 胶囊 / 启动器 / 入口按钮 / 组件 / 导航标签 / 小窗 / 悬浮窗 / 画中画入口 / 挂件 / 任务奖励入口、前缀短剧开关及动态开关、推荐 / 同作者 / 更多书籍、横幅、页脚 / 吸底 / 底栏 / 导航栏广告、浮球 / 胶囊 / 按钮广告、下载 / 打开 App 引导条与深链底栏、福利活动、页间 / 翻页插屏、全屏广告及元数据与动态开关（含 `ad_expose` / `ad_log` / `ad_tracking` / `ad_request_id` / `ad_click_id` 等广告埋点与追踪字段、`brand_card` / `brand_float` / `brand_btn` / `brand_tab` / `brand_splash` / `brand_interstitial` / `brand_task` / `brand_icon` / `brand_sticker` / `brand_capsule` / `brand_bubble` / `brand_toast` / `brand_notice` / `brand_badge` / `brand_tag` / `brand_label` 等品牌推广复合字段、电商 / 联盟 / 原生 / 信息流多形态推广（`commerce_nav`、`commerce_welfare`、`commerce_red_packet`、`commerce_recommend`、`ecommerce_welfare`、`ecommerce_activity`、`ecommerce_sticker`、`shop_banner`、`mall_welfare`、`goods_red_packet`、`product_guide`、`native_welfare`、`native_splash`、`union_task`、`pangle_sticker`、`gromore_task`、`infoflow`、`information_flow`、`flow_card`、`stream_card`、`business_card`、`business_nav`、`tooltip_banner`、`task_banner`、`mission_ad`、`lottery_banner`、`red_packet_ad`、`splash_banner`、`launch_banner`、`side_badge`、`corner_ball`、`sticker_ad`、`notice_popup`、`badge_banner`、`icon_ad`、`tag_banner`、`label_ad`、`task_ball`、`shop_ball`、`download_ball`）、`guide_bar` / `guide_tab` / `download_entry` / `app_download_bar` / `open_app_tab` / `open_url_guide` / `jump_app_tab` / `deep_link_guide` / `scheme_entry` / `mini_program_card` 等下载 App / 跳转引导与深链弹窗、`drama_nav` / `drama_tooltip` / `drama_welfare` / `drama_red_packet` / `drama_pendant` / `drama_sticker` / `drama_drawer` / `drama_promo_*` 与 `short_drama_*` / `short_play_*` / `mini_drama_*` / `video_drama_*` 等裸短剧推广字段，以及 AI 互动剧 / 漫剧导航 / 中心 / 蒙层 / 插屏 / 开屏 / 留存 / 互动字段、广告曝光 / 点击 / 关闭 / 播放 / 加载 / 渲染 / 重试 / 竞价与请求耗时统计（`ad_click_time`、`ad_expose_count`、`ad_play_duration`、`ad_load_count`、`ad_impression_count`、`ad_render_time`、`ad_retry_count`、`ad_show_duration`、`ad_ecpm`、`ad_bid_price` 等））；支持嵌套、空壳、根对象 / 根数组（含长章节）及下划线 / camelCase / 连字符 / 复数变体，并识别 `bottom`/`footer` 路径与 `reader_config` / `reader_setting` / `book_config` / `read_setting` / `config` / `settings` 配置接口，或响应内出现 `nav_bar_banner` 等底部配置键；跳过登录 / 鉴权主机、路径、查询参数、非 2xx 响应，保留含登录提示的弹窗与条目及登录敏感键。
+  - 请求空包：穿山甲 / 巨量聚合、`ads*-normal.zijieapi.com`、`pglstatp-*toutiao*.com`、`ad-sign.byteimg.com` 广告请求回 200 空包；`ad.zijieapi.com` / `ib.snssdk.com` 的 `/api/ad` 预加载与阅读流 / 底部 Banner / 开屏 / 联盟广告（排除激励视频 `inspire` / `incentive`），以及 `reading.snssdk.com` 与 `api*-normal*.fqnovel.com` 的章末卡 / 横幅 / 推广 / 打开 App / 深链引导接口回空列表 JSON。新增支持 17 个裸广告位 / 容器路径段（`app_download` / `app_jump` / `bottom_banner` / `top_banner` / `sticky_banner` / `footer_banner` / `header_banner` / `side_banner` / `corner_banner` / `floating_banner` / `float_banner` / `popup_banner` / `lock_screen` / `exit_screen` / `open_screen` / `launch_screen` / `splash_screen`），保留 `app_redirect` 与 `splash-screenshot` / `*_config` 等普通路径边界。同时兼容路径分隔符连字符 / camelCase / 无分隔符变体（如 `lock-screen` / `lockScreen` / `lockscreen`、`appDownload`、`searchLinkedInAd` / `large-image-linked-in-ad` / `nativeGdtAdPopup` 等）及平台别名下划线（`linked_in` / `tik_tok` 等），保留 `app_redirect` / `appRedirect` / `splashScreenshot` / `lockScreenConfig` / `notificationLinkedIn` 等普通路径与配置边界。新增支持 <类别>_<组件> 组合路径段的连字符 / camelCase / 无分隔符变体（如下载 / 打开 App / 引导 / 阅读 / 商城 / 任务 / 福利 / 签到 / 红包 / 会员 / 金币 / 抽奖 / 游戏中心等类别搭配 banner / popup / dialog / modal / float / bar / entry / tab / page / mask / task / welfare / native / video 等组件，如 shopPopup / downloadAppCard / openAppPopup / guideFloat / taskBanner / mallWelfare / welfarePage / miAdsNative）及反向 <广告位>_popup_<平台> 组合（如 exitScreenPopupTikTok / notificationPopupLinkedIn / searchPopupAdMob / exitScreenPopupLinkedInAd），并保护 catalogList / commentList / productCard / sideButton / downloadUrl 等普通列表与卡片路径。新增支持多词类别（book_mall / live_stream / half_screen / insert_screen / brand / commercial / commerce / ecommerce / marketing / info_flow / native / union / pangle / gromore 等）与按钮类路径（welfare_button / reward_button / coin_button / sign_button / checkin_button / shop_button / product_button / gold_coin_button 等）的连字符 / camelCase / 无分隔符变体，并支持 bottom / footer 前缀的 guide_bar / guide_entry / guide_button / task_button / splash_ad 等组合，保持 sideButton / downloadButton / shareButton / feedback_button / bottomButton 等普通按钮与 productCard 等卡片路径不命中。同步补齐阅读页推广 URL 中平台别名连字符 / 下划线变体及平台+ads 复合别名（如 post-xiaomi-ads-ad / live-youku-ads-ad / meta-ads-ad-slider / top-banner-honor-ads-ad / top-banner-douyin-ads-ad / zalo-ads-guide / dou_yin-ads-guide / post-linked_in-ads-ad），脚本固定与扩展 URL 正则、Loon 规则正则保持一致，并清理弹窗格式正则中的空分支。
+  - 接口净化：`clean_api` 递归清理阅读接口 JSON 中的广告、推广、弹窗、短剧 / AI 互动剧、下载引导、福利活动、统计埋点与动态开关；识别 `bottom` / `footer` 路径及阅读配置接口；跳过登录 / 鉴权主机、路径、查询参数与非 2xx 响应，保留登录提示条目和敏感键。新增兼容 camelCase 驼峰平台品牌名归一化（`searchLinkedInAd` / `showSearchTikTokAd` / `backAdLinkedIn` / `popupBannerLinkedIn` / `searchAdMobAd` / `searchInMobiAd` / `searchByteDanceAd` / `searchChartBoostAd` / `searchHarmonyOSAd` / `searchMoPubAd` 等），并将反向弹窗开关（`notification_popup_linkedin_show` / `notificationPopupLinkedInShow` 等）纳入登录提示保护，保留登录引导弹窗开关。广告条目识别同时检查 `ad` / `ads` / `adv` / `advs` / `advert` / `adverts` / `advertisement` / `advertisements` 字段，避免主字段为空时漏删次字段广告条目。新增对阅读页 / 推广 URL 路径做分隔符与平台别名归一化，并同步接入请求秒空、响应清理与阅读页上下文判定。
+  - 分类开关：`popup_clean`、`drama_clean`、`reader_clean` 分别控制弹窗 / 开屏、短剧推荐、阅读页广告与推荐流清理；覆盖优量汇 / 快手 / 百度 / Sigmob / Mintegral / AppLovin MAX / LevelPlay / Unity Ads / Vungle / InMobi / Chartboost / IronSource / AdMob / Pangle / GroMore / TopOn / Meta / 华为 / 小米 / 360 / 搜狐 / 网易 / 微博 / 阿里妈妈 / Pangolin / Kwai / TaurusX / 有道 / 美图 / Mobgi / 鸿蒙 / TT / Meta Audience Network / Facebook Audience Network / TikTok / LinkedIn / Pinterest / Reddit / 抖音 / Soul / 知乎 / 哔哩哔哩 / 爱奇艺 / 优酷 / 芒果 TV / TapTap 等第三方广告平台与聚合的字段、类型、开关，并覆盖图片 / 大图 / Reels / Shorts / feed_video / out_stream / in_line / guess / immersive / drawer / floating / banner_native / banner_image / banner_text / Express / 混合 / 轮播 / 信息流视频 / 贴片 / 开屏图片 / 图文样式 / 宫格组图 / 腰封与底栏 / 试玩 / 原生视频 / 动态 / 模板 / 全屏视频 / 全屏图片 / 横屏视频 / 竖屏视频 / 原生横幅 / 横幅视频 / 信息流横幅 / 奖励视频等广告格式、广告配置与加载生命周期元数据键（含 `ad_param` / `ad_metadata` / `ad_response` / `ad_result` / `ad_policy` / `ad_error_*` / `ad_daily_*` / `ad_template_id` / `ad_network_name` / `ad_platform` / `ad_sdk_version` / `ad_cache_key` / `ad_error_detail` / `ad_cpc` / `ad_floor_price` / `ad_limit` 等及 camelCase 形态）、数字与字符串标量广告字段清理（保留登录提示值）、华为 / 荣耀 / OPPO / vivo / 小米 / 三星 / Meta / Facebook / Google / Amazon / Yandex / Snapchat / Twitter / LINE / Kakao / Naver / Zalo / 倍孜 / 腾讯等平台短别名，以及 `page/`、连字符、`*_popup_modal`、裸格式广告路径与多平台组合路径变体，并覆盖 49 个复合广告位 / 格式 token（`app_download` / `bottom_banner` / `lock_screen` / `exit_ad` / `back_ad` / `hot_ad` 等，含 `ads` 复数）及 `<基础位>_<平台>_ad` 反向组合路径（`search_linkedin_ad` / `linkedin_exit_ad` 等，`splash-screenshot` 等普通路径不命中）；信息流广告卡片字段 `feed_card_ad` / 开关 `feedCardAdEnable` 同步清理并保留 `feed_card` / `feed_card_config`，config / settings / switch 配置路径不命中阅读页推广秒空，新增支持视频横幅 / 图片横幅 / 原生卡片 / 抽屉视频格式与平台组合及裸格式广告路径，补齐 59 项广告元数据键（如 `ad_size` / `ad_width` / `ad_height` / `ad_status` / `ad_state` / `ad_debug` / `ad_token` / `ad_nonce` / `ad_template` / `ad_network` / `ad_sdk` / `ad_geo` / `ad_country` / `ad_city` / `ad_language` / `ad_orientation` / `ad_device` / `ad_model` / `ad_brand` / `ad_maker` / `ad_sdk_name` / `ad_fill_rate` / `ad_cost` / `ad_revenue` / `ad_ctr` / `ad_cvr` / `ad_expire_at` / `ad_raw` / `ad_extra_json` / `ad_media_id` / `ad_publisher_id` / `ad_user_id` / `ad_device_id` / `ad_idfa` / `ad_oaid` / `ad_ip` / `ad_ua` 等及 camelCase 形态）、加载生命周期开关（`load` / `loading` / `preload` / `preloading`）与视频横幅 / 图片横幅 / 原生卡片 / 抽屉视频格式弹窗组合，新增支持文字链 / 大图 / 小图 / 单图 / 三图 / 多图 / GIF / 试玩 / 原生视频 / 竖屏 / 横屏视频 / 横屏 / 竖屏 / 应用安装 / 深链 / 动态 / 模板格式与 short 单数形态、text_link / short 弹窗与路径（如 large_image_popup / linkedin_text_link_popup / short_ad / linkedin_short_ad / short_popup / short_ad_popup 等），补齐 ad_ 前缀及平台正反序组合（如 ad_large_image / ad_linkedin_large_image_enable / ad_large_image_linkedin 等，保留 config / settings / switch 配置键），并补充 148 项广告元数据键（如 ad_latitude / ad_longitude / ad_cpm_rate / ad_bid_amount / ad_budget / ad_cta / ad_skip_enable / ad_refresh_time / ad_response_code 等及 camelCase 形态）；新增支持平台+ad+格式组合的对象、开关、弹窗字段与阅读页路径（如 linkedin_ad_large_image / show_linkedin_ad_text_link / linkedin_ad_native_popup / large_image_linkedin_ad_popup / linkedin_ad_native_popup_enable / large_image_linkedin_ad / linkedin_ad_large_image_popup 等），并补充 159 项广告元数据键（如 ad_auto_close / ad_daily_limit / ad_frequency_limit / ad_gender / ad_cost_type / ad_pkg_name / ad_quality_score 等及 camelCase 形态）；新增支持 49 个广告位 / 广告格式复合 token（`app_download` / `bottom_banner` / `lock_screen` / `exit_ad` / `back_ad` / `hot_ad` 等，含 `ads` 复数与裸 `*_ad` / `*_ad_enable` 开关）、`<基础位>_<平台>_ad` 反向后缀对象与开关（`search_linkedin_ad` / `show_search_linkedin_ad` / `search_linkedin_ad_enable` 等）及对应 URL 路径，并保留 `splash-screenshot` 等普通路径边界保护；弹窗扩充 115 个平台 token 与 25 个类别词（共 140 项），支持平台 + 弹窗类别与 `<类别>_popup_<平台>` 反向形式（`notification_popup_linkedin` / `linkedin_ad_notification_popup` / `exit_popup_meta` / `search_popup_tiktok` 等）及对应开关。并新增支持 17 个裸广告位路径、驼峰平台品牌归一化与反向弹窗登录保护。完整名单与行为见插件 `[Argument]` 说明。
 - 开关：`empty_ad_sdk`（开）、`clean_api`（开）、`popup_clean`（开）、`drama_clean`（开）、`reader_clean`（开）、`debug`（关）。
 - `[Mitm]` 覆盖穿山甲根域通配、`ads0/1/2/4-normal.zijieapi.com`（`ads3/5`、`minigame3/5` 由上游精确规则与本地 `-hl/-lf/-lq` 子域规则拒绝）、`pglstatp` 广告域、`ad-sign.byteimg.com`、`ad.zijieapi.com`、`ib.snssdk.com`，以及 7 个阅读主机（`api5-normal-{sinfonlinea,sinfonlineb,sinfonlinec,sinfnormal,lf,lq}.fqnovel.com` + `reading.snssdk.com`）。本地 `[Rule]` 另封 `-reading-ad.qznovelvod.com`、`-ad-sign` / `mgsdk-sign` / `luckycat` / `orange-sign` 素材域、`httpdns.bytedance.com` / `httpdns.volces.com` 与 `ad.zijieapi.com` / `ib.snssdk.com` / `reading.snssdk.com` 的 QUIC。
 - 注意：`[Mitm]` 始终解密上述主机且不受开关影响；章节空白 / 转圈时先关 `clean_api`，仍异常需移除对应主机或停用插件。上游 `security.snssdk.com,REJECT` 等全局规则可能影响登录或其他字节系 App；底栏「福利」为原生控件，只能清空福利页。
@@ -89,9 +90,17 @@ loon://import?plugin=https://raw.githubusercontent.com/{owner}/ShuntRules/main/P
 <details>
 <summary><strong>淘宝去广告（合并版） · Taobao</strong></summary>
 
-- 由 `Sources/Core/taobao.py` 合并 kelee 模板 `https://kelee.one/Tool/Loon/Lpx/Taobao_remove_ads.lpx`（RuCu6）与 `xingjiu29/Taobao` 的 `Taobao.plugin`；模板头部除 `#!date` 外保持不变，`#!date` 取模板与上游插件 / 三个脚本最新提交时间中的较晚者（北京时间）。
+- 由 `Sources/Core/taobao.py` 合并 kelee 模板 `https://hub.kelee.one/plugins/Taobao_remove_ads.lpx`（RuCu6）与 `xingjiu29/Taobao` 的 `Taobao.plugin`；模板头部除 `#!author` 追加 xingjiu29 上游作者（带仓库链接）、`#!date` 刷新外保持不变，`#!date` 取模板与上游插件 / 三个脚本最新提交时间中的较晚者（北京时间）。
 - 模板优先：规则按身份去重并跳过冲突项，重写去重并跳过模板脚本已处理的冲突项，脚本按整行去重；保留模板脚本与本地 `REJECT` 规则，追加 xingjiu29 的 `[Argument]`、非冲突规则 / 重写 / 脚本与去重后的 `[Mitm]` 主机。
 - xingjiu29 的 8 条脚本地址重写为本仓 `Taobao.js`、`TaobaoBadge.js`、`TaobaoGlobal.js` 并同步上游原文、清理旧 `Taobao*.js`。
+
+</details>
+
+<details>
+<summary><strong>AppleFlow Siri AI 分流 · AppleFlow</strong></summary>
+
+- 由 `Sources/Core/appleflow.py` 从上游 `AppleFlow-SiriAI-CHA.sgmodule` 转换为 Loon `.lpx`：头部按可莉插件顺序（`name` / `desc` / `openUrl` / `author` / `tag` / `system` / `system_version` / `loon_version` / `homepage` / `icon` / `date`），`#!author` 沿用上游 `Kianuni`，`{{{Policy}}}` 占位统一转为 Loon 插件规则 `PROXY`。
+- 仅面向非大陆简体普通话 Siri（繁体台湾 / 英文）或仅改 `RegionCode=LL` 保留 CH/A 后缀的场景；导入后在 Loon 插件配置页「策略选择」绑定支持 UDP/QUIC 的低延迟美国策略组或节点。大陆简体普通话 Siri 请改用上游标准版 `AppleFlow-Full.sgmodule`，且不要同时启用官方 `AppleFlow.plugin`。
 
 </details>
 
@@ -149,7 +158,7 @@ Lan → Speedtest → Download → AppleIntelligence → APNs → AppleMedia →
 
 ### 上游与抓取
 
-上游包括 `rule.kelee.one`（含 `REGION_SPLITTER.lsr`）、`Moli-X/Tool`、`Repcz/Tool`、`blackmatrix7/ios_rule_script`、`SukkaW/ruleset.skk.moe`（GitLab 原文，失败切 `ruleset.skk.moe`）、`fmz200/wool_scripts`、`v2fly/domain-list-community`、`byx020119/Shadowrocket-Siri`、`Kianuni/AppleFlow`。UA 为 `clash.meta`，GitHub raw 超时切 jsDelivr / ghproxy，镜像记入 `.cache/http/*.json`；同一构建内按 URL 复用成功或失败结果并并发抓取。
+上游包括 `rule.kelee.one`、`kelee.one` 的 `REGION_SPLITTER.lsr`、`Moli-X/Tool`、`Repcz/Tool`、`blackmatrix7/ios_rule_script`、`SukkaW/ruleset.skk.moe`（GitLab 原文，失败切 `ruleset.skk.moe`）、`fmz200/wool_scripts`、`v2fly/domain-list-community`、`byx020119/Shadowrocket-Siri`、`Kianuni/AppleFlow`。UA 为 `clash.meta`，GitHub raw 超时切 jsDelivr / ghproxy，镜像记入 `.cache/http/*.json`；同一构建内按 URL 复用成功或失败结果并并发抓取。
 
 </details>
 
@@ -181,9 +190,9 @@ python -m Sources.Core.readme_counts --check      # 校验 README 条数与文�
 <details>
 <summary><strong>插件镜像</strong>：同步命令 · 生成器 · 换 owner</summary>
 
-- hub 的 275 个插件默认原样镜像；`DragonRead_remove_ads.lpx`、`Taobao_remove_ads.lpx` 由生成器整合（`LOCAL_OVERRIDES`），`JDPure` / `CamScanner` / `Watermark` 在 `LOCAL_PLUGINS`，hub 不覆盖。`hub-manifest.json` 记 hub 清单；`manifest.json` 记 `hub_manifest` 指针与 `jdpure` / `dragonread` / `taobao` / `local` 条目（失败时含 `*_error`），哈希 / 体积按实际文件计算。
-- `JDPure` 从 `Hey-sayiwanna/Surge-Modules` 重建并抓取引用 JS；`DragonRead` 从 `kelee.one` 重建并上游优先合并；`Taobao` 从 `kelee.one` 模板与 `xingjiu29/Taobao` 模板合并并同步三个脚本。`DragonReadPure.js` / `CamScanner.js` 清单另记 `version` 与 `body_sha256`。
-- 重建失败保留旧镜像并记 warning；本仓库 raw `script-path` 必须存在。hub 列表或正文使用过期缓存时保留快照并返回非零。`--skip-hub` 跳过 hub 拉取但仍刷新本地插件与生成器，且不因旧快照 `stale` / `errors` 失败；`--skip-jdpure` / `--skip-dragonread` / `--skip-taobao` 跳过对应重建。
+- hub 的 275 个插件默认原样镜像；`DragonRead_remove_ads.lpx`、`Taobao_remove_ads.lpx` 由生成器整合（`LOCAL_OVERRIDES`），`AppleFlow-SiriAI-CHA.lpx` 由 `Sources/Core/appleflow.py` 从上游 sgmodule 转换（`GENERATED_PLUGINS`），`JDPure` / `CamScanner` / `Watermark` 在 `LOCAL_PLUGINS`，hub 不覆盖。`hub-manifest.json` 记 hub 清单；`manifest.json` 记 `hub_manifest` 指针与 `jdpure` / `dragonread` / `taobao` / `appleflow` / `local` 条目（失败时含 `*_error`），哈希 / 体积按实际文件计算。
+- `JDPure` 从 `Hey-sayiwanna/Surge-Modules` 重建并抓取引用 JS；`DragonRead` 从 `hub.kelee.one/plugins/` 重建并上游优先合并；`Taobao` 从 `hub.kelee.one/plugins/` 模板与 `xingjiu29/Taobao` 模板合并并同步三个脚本；`AppleFlow` 从 `Kianuni/AppleFlow` 的 `AppleFlow-SiriAI-CHA.sgmodule` 转换为 Loon `.lpx`（头部顺序与格式参照可莉插件）。插件与规则拉取均保留 `clash.meta` UA，兼容可莉服务器后续的 Cloudflare 检测。`DragonReadPure.js` / `CamScanner.js` 清单另记 `version` 与 `body_sha256`。
+- 重建失败保留旧镜像并记 warning；本仓库 raw `script-path` 必须存在。hub 列表或正文使用过期缓存时保留快照并返回非零。`--skip-hub` 跳过 hub 拉取但仍刷新本地插件与生成器，且不因旧快照 `stale` / `errors` 失败；`--skip-jdpure` / `--skip-dragonread` / `--skip-taobao` / `--skip-appleflow` 跳过对应重建。
 
 ```powershell
 python -m Sources.Core.plugins --base-url https://raw.githubusercontent.com/{owner}/ShuntRules/main --hub-json Plugins/hub-manifest.json
@@ -210,7 +219,7 @@ Sources/                      Core/、Config/{sources,auto-exclude}.yaml、Tests
 
 1. 安装依赖、恢复 / 保存 `.cache/http`，运行 `Sources/Tests` 全量测试。
 2. 备份旧 `Dist/`，以 `--ignore-auto-exclude --out "$RUNNER_TEMP/raw-dist"` 构建原始基线并输出 `audit --strict --json` 报告；`repair` 对照旧 `Dist` 全量对账 `auto-exclude.yaml`，再正常重建并以 `--strict` 复核；`Sources.Core.readme_counts` 刷新 README 条数与文件数。
-3. 镜像 hub 插件并重建 JDPure、DragonRead、Taobao（含 `Plugins/Scripts/Taobao*.js`）；插件重建失败只告警并保留旧镜像。
+3. 镜像 hub 插件并重建 JDPure、DragonRead、Taobao（含 `Plugins/Scripts/Taobao*.js`）与 AppleFlow；插件重建失败只告警并保留旧镜像。
 4. `git add Dist Plugins Sources/Config/auto-exclude.yaml README.md`，提交信息 `chore: sync rules and plugins`；无变化不提交，推送前 `git pull --rebase`。
 
 ## 常见问题
@@ -234,6 +243,7 @@ Sources/                      Core/、Config/{sources,auto-exclude}.yaml、Tests
 | JDPure 补丁 / 标题 / 脚本版本 | `Sources/Core/jdpure.py` | `test_jdpure` + `plugins --skip-hub` |
 | DragonRead 上游合并 / 本地整合段 | `Sources/Core/dragonread.py`、`Plugins/Scripts/DragonReadPure.js` | `test_dragonread` + `plugins --skip-hub`（正文变化自动递增 `VERSION`） |
 | 淘宝模板合并 / 上游补充规则 | `Sources/Core/taobao.py` | `test_taobao` + `plugins --skip-hub`（自动刷新日期与三个脚本） |
+| AppleFlow 上游转换 / 头部顺序 | `Sources/Core/appleflow.py` | `test_appleflow` + `plugins --skip-hub` |
 | 扫描 / 水印插件、本地脚本与插件文件改名 | `Plugins/CamScanner_unlock.lpx`、`Plugins/Watermark_remove_ads.lpx` 与 `Plugins/Scripts/DragonReadPure.js` / `CamScanner.js`；改名同步 `plugins.py` 的 `LOCAL_PLUGINS` / `LOCAL_OVERRIDES` | `test_plugins` + `test_plugin_scripts`（含脚本行为 / `node --check`）+ 客户端重新导入 |
 | 插件清单 | 自动生成 | 不手改 `Plugins/*manifest.json` |
 

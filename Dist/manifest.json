@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-25T18:47:21+08:00",
+  "generated_at": "2026-12-25T22:58:27+08:00",
   "categories": [
     {
       "name": "Speedtest",
@@ -457,12 +457,12 @@
       "name": "China",
       "policy": "DIRECT",
       "local_rules": 1,
-      "Loon": 24792,
+      "Loon": 24914,
       "pruned": {
-        "Loon": 10313,
-        "Mihomo": 10313
+        "Loon": 10308,
+        "Mihomo": 10308
       },
-      "Mihomo": 24793
+      "Mihomo": 24915
     },
     {
       "name": "Direct",
@@ -560,12 +560,12 @@
     "Global"
   ],
   "totals": {
-    "Loon": 57432,
-    "Mihomo": 57307
+    "Loon": 57554,
+    "Mihomo": 57429
   },
   "grand_totals": {
-    "Loon": 57433,
-    "Mihomo": 57308
+    "Loon": 57555,
+    "Mihomo": 57430
   },
   "source_count": 234,
   "source_counts": {
@@ -1238,8 +1238,8 @@
       "Mihomo": 14663
     },
     "repcz:ChinaIP": {
-      "Loon": 5401,
-      "Mihomo": 5401
+      "Loon": 5520,
+      "Mihomo": 5520
     },
     "repcz:Bilibili": {
       "Loon": 21,
@@ -1322,8 +1322,8 @@
       "Mihomo": 3862
     },
     "sukka_ip:china_ip_ipv6": {
-      "Loon": 1536,
-      "Mihomo": 1536
+      "Loon": 1658,
+      "Mihomo": 1658
     },
     "wool_asn:ASN-CN": {
       "Loon": 5139,

@@ -1,13 +1,13 @@
 #!name=淘宝去广告
 #!desc=过滤淘宝开屏广告
 #!openUrl=https://apps.apple.com/app/id387682726
-#!author=RuCu6[https://github.com/RuCu6]
+#!author=RuCu6[https://github.com/RuCu6], 杏九[https://github.com/xingjiu29/Taobao]
 #!tag=去广告
 #!system=
 #!system_version=
 #!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
-#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Taobao.png
+#!icon=https://hub.kelee.one/icons/app/Taobao.png
 #!date=2026-12-23 21:23:40
 
 [Argument]
@@ -95,8 +95,8 @@ request if ${url} ~= /^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(v
 ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.com\.cainiao\.pickup\.user\.queryusergrowthadvertise\/ reject-dict
 
 [Script]
-response if ${url} ~= /^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get)/i then script("https://kelee.one/Resource/JavaScript/Taobao/Taobao_remove_ads.js") with tag="移除淘宝开屏广告", requires_body=true
-response if ${url} ~= /^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json/i then script("https://kelee.one/Resource/JavaScript/Taobao/Taobao_remove_ads.js") with tag="移除淘宝开屏广告", requires_body=true
+response if ${url} ~= /^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get)/i then script("https://hub.kelee.one/plugins/js/Taobao/Taobao_remove_ads.js") with tag="移除淘宝开屏广告", requires_body=true
+response if ${url} ~= /^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json/i then script("https://hub.kelee.one/plugins/js/Taobao/Taobao_remove_ads.js") with tag="移除淘宝开屏广告", requires_body=true
 http-request ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.relationrecommend\.newfacerecommend\.recommend\/ script-path=https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Plugins/Scripts/Taobao.js, requires-body=true, timeout=5, tag=淘宝非首页推荐流0ms拦截
 http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.wireless\.home\.(?:newface\.(?:awesome|stream)\.(?:get|newget)|awesome\.(?:get|recommend|homepage\.recommend|update)|refresh)|relationrecommend\.newfacerecommend\.recommend)\/ script-path=https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Plugins/Scripts/Taobao.js, requires-body=true, timeout=30, argument=[{hide_home_icon_bar},{tab_hide_shangou},{tab_hide_guobu},{tab_hide_double12},{tab_hide_fliggy},{tab_hide_chuanda},{tab_hide_jujia},{tab_hide_meishi},{tab_hide_shuma},{tab_hide_xinpin},{tab_hide_yundong},{tab_hide_meizhuang},{tab_hide_huwai},{tab_hide_muying},{tab_hide_qiche},{tab_hide_yuanchandi},{tab_hide_shepin},{tab_hide_chaowan},{mine_hide_coupon_card},{tab_hide_shuangdan},{tab_hide_chongwu}], tag=淘宝首页精简
 http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.(?:reborn\.mclaren(?:\.(?:async|stream|pageback\.stream))?|mclaren\.menue\.(?:get|general\.view)|volvo\.mytaobao)\/ script-path=https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Plugins/Scripts/Taobao.js, requires-body=true, timeout=10, argument=[{hide_home_icon_bar},{tab_hide_shangou},{tab_hide_guobu},{tab_hide_double12},{tab_hide_fliggy},{tab_hide_chuanda},{tab_hide_jujia},{tab_hide_meishi},{tab_hide_shuma},{tab_hide_xinpin},{tab_hide_yundong},{tab_hide_meizhuang},{tab_hide_huwai},{tab_hide_muying},{tab_hide_qiche},{tab_hide_yuanchandi},{tab_hide_shepin},{tab_hide_chaowan},{mine_hide_coupon_card},{tab_hide_shuangdan},{tab_hide_chongwu}], tag=我的淘宝精简

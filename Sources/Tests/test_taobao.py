@@ -92,14 +92,18 @@ def _cache_files(template: str = TEMPLATE, upstream: str = UPSTREAM) -> dict[str
 
 
 class TaobaoMergeTests(unittest.TestCase):
-    def test_merge_keeps_template_header_except_date_and_orders_sections(self):
+    def test_merge_keeps_template_header_except_date_and_merges_upstream_author(self):
         result = taobao.merge_plugin(
             TEMPLATE,
             UPSTREAM,
             base_url="https://example.com/repo",
             date="2026-12-23 21:23:40",
         )
-        self.assertIn("#!author=RuCu6[https://github.com/RuCu6]", result)
+        self.assertIn(
+            "#!author=RuCu6[https://github.com/RuCu6], "
+            "杏九[https://github.com/xingjiu29/Taobao]",
+            result,
+        )
         self.assertNotIn("#!author = 杏九", result)
         self.assertIn("#!date=2026-12-23 21:23:40", result)
         self.assertNotIn("#!date=2026-10-02 13:57:49", result)
@@ -107,7 +111,8 @@ class TaobaoMergeTests(unittest.TestCase):
         self.assertEqual(headers[:5], [
             "#!name=淘宝去广告",
             "#!desc=过滤淘宝开屏广告",
-            "#!author=RuCu6[https://github.com/RuCu6]",
+            "#!author=RuCu6[https://github.com/RuCu6], "
+            "杏九[https://github.com/xingjiu29/Taobao]",
             "#!loon_version=3.5.1(998)",
             "#!date=2026-12-23 21:23:40",
         ])
@@ -115,6 +120,29 @@ class TaobaoMergeTests(unittest.TestCase):
             "[Argument]", "[Rule]", "[Rewrite]", "[Script]", "[MitM]"
         )]
         self.assertEqual(positions, sorted(positions))
+
+    def test_merge_dedupes_upstream_author(self):
+        template = TEMPLATE.replace(
+            "#!author=RuCu6[https://github.com/RuCu6]",
+            "#!author=RuCu6[https://github.com/RuCu6], "
+            "杏九[https://github.com/xingjiu29/Taobao]",
+        )
+        result = taobao.merge_plugin(
+            template,
+            UPSTREAM,
+            base_url="https://example.com/repo",
+            date="2026-12-23 21:23:40",
+        )
+        author = next(
+            line for line in result.splitlines()
+            if line.startswith("#!author=")
+        )
+        self.assertEqual(
+            author,
+            "#!author=RuCu6[https://github.com/RuCu6], "
+            "杏九[https://github.com/xingjiu29/Taobao]",
+        )
+        self.assertNotIn("杏九", author.replace("杏九[https://github.com/xingjiu29/Taobao]", ""))
 
     def test_merge_strips_bom_from_template_header(self):
         result = taobao.merge_plugin(
@@ -394,6 +422,7 @@ class TaobaoBuildTests(unittest.TestCase):
                     "--skip-hub",
                     "--skip-jdpure",
                     "--skip-dragonread",
+                    "--skip-appleflow",
                 ])
             self.assertEqual(code, 0)
             manifest = json.loads(

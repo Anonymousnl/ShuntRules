@@ -3584,7 +3584,7 @@
       "tag": [
         "去广告"
       ],
-      "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Taobao.png",
+      "icon": "https://hub.kelee.one/icons/app/Taobao.png",
       "date": "2026-12-23 21:23:40",
       "author": [
         {
@@ -3594,8 +3594,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Taobao_remove_ads.lpx",
       "file": "Plugins/Taobao_remove_ads.lpx",
-      "sha256": "506bfe9fd6603e87a3161c01e64e3fd9390bd798336bfec569ad9de3a5e1fcb3",
-      "size": 13959,
+      "sha256": "d6809fb79967ca1368d3bf30820979cffb6fb29a6e8220671b75a2aa85f936c5",
+      "size": 13952,
       "scripts": [
         {
           "file": "Plugins/Scripts/Taobao.js",
@@ -3772,8 +3772,8 @@
       "tag": [
         "去广告"
       ],
-      "icon": "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DragonRead.png",
-      "date": "2026-12-25 18:47:39",
+      "icon": "https://hub.kelee.one/icons/app/DragonRead.png",
+      "date": "2026-12-26 11:44:32",
       "author": [
         {
           "name": "可莉🅥",
@@ -3782,15 +3782,15 @@
       ],
       "source": "https://hub.kelee.one/plugins/DragonRead_remove_ads.lpx",
       "file": "Plugins/DragonRead_remove_ads.lpx",
-      "sha256": "ac72cc976053d9f50c237957c3cbfc711a3420af7db5dcd5fc1642a5a3dfdd07",
-      "size": 53418,
+      "sha256": "25af67e791a4428ccc32da01fafb250b96c749f1f45af6d9378e854dc804d4ff",
+      "size": 230790,
       "scripts": [
         {
           "file": "Plugins/Scripts/DragonReadPure.js",
-          "version": "v140",
-          "body_sha256": "3163717d9104df3db652ae321456b167181254e5b508421b93ed6c5af515d1ab",
-          "sha256": "8d2041ea1e82b896214d9d2d4dcfb70fdb60623c5ab81cde1d58c22ea41b569c",
-          "size": 150595
+          "version": "v196",
+          "body_sha256": "00d430c4b4db229952b93c1e932a5c8111901e532b67e350c54097fb3bd26254",
+          "sha256": "23f3ee77a1f342480779f947e2f179683d67cc5d4def0762555a2763ee679454",
+          "size": 348277
         }
       ]
     },

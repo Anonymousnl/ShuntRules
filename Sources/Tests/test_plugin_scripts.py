@@ -666,7 +666,7 @@ class LocalPluginContractTests(unittest.TestCase):
         self.assertEqual(dragonread["plugin"], "Plugins/DragonRead_remove_ads.lpx")
         self.assertEqual(
             dragonread["plugin_source"],
-            "https://kelee.one/Tool/Loon/Lpx/DragonRead_remove_ads.lpx",
+            "https://hub.kelee.one/plugins/DragonRead_remove_ads.lpx",
         )
         plugin = REPO_ROOT / dragonread["plugin"]
         payload = _lf_bytes(plugin)
@@ -10721,6 +10721,9609 @@ class DragonReadScriptTests(unittest.TestCase):
             ],
         )[0]
         self.assertEqual(_done(result), {})
+
+
+    def test_reading_promo_v141_task_lottery_tooltip_splash_and_interaction_paths_return_empty_list(self):
+        paths = (
+            "task_banner",
+            "mission_banner",
+            "lottery_banner",
+            "red_packet_banner",
+            "tooltip_banner",
+            "sticker_banner",
+            "capsule_banner",
+            "bubble_banner",
+            "toast_banner",
+            "notice_banner",
+            "badge_banner",
+            "icon_banner",
+            "tag_banner",
+            "label_banner",
+            "corner_banner",
+            "side_banner",
+            "shake_banner",
+            "splash_banner",
+            "splash_screen_banner",
+            "cold_start_banner",
+            "launch_banner",
+            "launch_screen_banner",
+        )
+        urls = [
+            prefix + path + "?x=1"
+            for prefix in (
+                "https://reading.snssdk.com/reading/reader/",
+                "https://reading.snssdk.com/reading/commerceapi/",
+            )
+            for path in paths
+        ] + [
+            "https://reading.snssdk.com/reading/reader/page/task_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/lottery_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/side_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/corner_banner?x=1",
+        ]
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": url}} for url in urls]
+        )
+        for result in results:
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"])
+
+        disabled = run_script(
+            "DragonReadPure.js",
+            [
+                {
+                    "request": {"url": urls[index]},
+                    "argument": {"empty_ad_sdk": 0},
+                }
+                for index in (0, len(paths), len(urls) - 1)
+            ],
+        )
+        for result in disabled:
+            self.assertEqual(_done(result), {})
+            self.assertIsNone(result["error"])
+
+        for url in (
+            "https://reading.snssdk.com/reading/reader/task_card",
+            "https://reading.snssdk.com/reading/reader/task_detail",
+            "https://reading.snssdk.com/reading/reader/task_config",
+            "https://reading.snssdk.com/reading/reader/side_button",
+            "https://reading.snssdk.com/reading/reader/corner_info",
+            "https://reading.snssdk.com/reading/reader/label_config",
+            "https://reading.snssdk.com/reading/reader/splash_config",
+            "https://reading.snssdk.com/reading/reader/vip_card",
+            "https://reading.snssdk.com/reading/reader/coupon_config",
+            "https://reading.snssdk.com/reading/reader/stay_card",
+            "https://reading.snssdk.com/reading/reader/retention_detail",
+            "https://reading.snssdk.com/reading/reader/cold_start_config",
+        ):
+            result = run_script("DragonReadPure.js", [{"request": {"url": url}}])[0]
+            self.assertEqual(_done(result), {}, url)
+
+        context_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_name": "书名",
+                        "content": "正常正文",
+                        "brand_name": "作者品牌",
+                        "product_card": {"id": "product-card"},
+                        "task_banner": {"title": "任务横幅广告"},
+                        "coupon_banner": {"title": "优惠券横幅广告"},
+                    },
+                    argument={"clean_api": 1, "empty_ad_sdk": 0},
+                )
+                for url in (
+                    "https://reading.snssdk.com/reading/reader/task_banner",
+                    "https://reading.snssdk.com/reading/commerceapi/lottery_banner",
+                    "https://reading.snssdk.com/reading/reader/page/corner_banner",
+                )
+            ],
+        )
+        for result in context_results:
+            payload = _json_body(_done(result))
+            self.assertNotIn("task_banner", payload)
+            self.assertNotIn("coupon_banner", payload)
+            self.assertEqual(payload["book_name"], "书名")
+            self.assertEqual(payload["content"], "正常正文")
+            self.assertEqual(payload["brand_name"], "作者品牌")
+            self.assertEqual(payload["product_card"], {"id": "product-card"})
+
+    def test_reader_v141_cold_start_interaction_vip_coupon_and_welfare_button_fields_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/reader_config"
+        removed = {
+            key: {"title": "推广"}
+            for key in (
+                "cold_start_ad",
+                "cold_launch_ad",
+                "startup_ad",
+                "boot_ad",
+                "shake_ad",
+                "shake_banner",
+                "shake_ball",
+                "twist_ad",
+                "tilt_ad",
+                "rotate_ad",
+                "gyro_ad",
+                "motion_ad",
+                "swipe_ad",
+                "cold_start_banner",
+                "cold_launch_banner",
+                "startup_banner",
+                "stay_ad",
+                "stay_banner",
+                "retain_ad",
+                "retention_banner",
+                "rebate_ad",
+                "rebate_banner",
+                "cash_ad",
+                "cash_banner",
+                "withdraw_ad",
+                "withdraw_banner",
+                "benefit_banner",
+                "vip_ad",
+                "vip_banner",
+                "coupon_ad",
+                "coupon_banner",
+                "task_button",
+                "mission_button",
+                "lottery_button",
+                "red_packet_button",
+                "sign_button",
+                "checkin_button",
+                "invite_button",
+                "reward_button",
+                "coin_button",
+                "corner_button",
+                "sticker_button",
+                "capsule_button",
+                "bubble_button",
+                "toast_button",
+                "notice_button",
+                "badge_button",
+                "icon_button",
+                "tag_button",
+                "label_button",
+                "tooltip_button",
+                "twist_ball",
+                "tilt_ball",
+                "rotate_ball",
+                "gyro_ball",
+                "motion_ball",
+                "swipe_ball",
+                "vip_ball",
+                "coupon_ball",
+                "rebate_ball",
+                "cash_ball",
+                "withdraw_ball",
+                "benefit_ball",
+                "stay_ball",
+                "retain_ball",
+                "retention_ball",
+                "cold_start_ball",
+                "startup_ball",
+                "boot_ball",
+                "shake_capsule",
+                "vip_capsule",
+                "coupon_capsule",
+                "rebate_sticker",
+                "withdraw_badge",
+                "benefit_icon",
+                "vip_tag",
+                "coupon_label",
+                "shake_banner_url",
+                "vip_banner_id",
+                "coupon_ad_link",
+                "task_button_url",
+                "reward_button_link",
+            )
+        }
+        switches = {
+            "cold_start_banner_show": True,
+            "shake_banner_show": True,
+            "vip_banner_show": True,
+            "coupon_banner_show": True,
+            "task_button_show": True,
+            "reward_button_enable": True,
+            "rebate_ad_switch": True,
+        }
+        preserved = {
+            "brand_name": "作者品牌",
+            "brand_logo": "https://example.com/logo.png",
+            "shop_card": {"id": "shop"},
+            "product_card": {"id": "product"},
+            "vip_card": {"id": "vip"},
+            "coupon_info": {"id": "coupon"},
+            "shake_config": {"id": "shake"},
+            "guide_config": {"id": "guide"},
+            "download_url": "https://example.com/book",
+            "app_open_time": "12:00",
+            "task_id": "t1",
+            "task_name": "正常任务",
+            "task_progress": 3,
+            "task_status": "ok",
+            "task_url": "https://example.com/task-detail",
+            "mission_title": "正常任务",
+            "side_button": {"id": "side-button"},
+            "side_config": {"id": "side-config"},
+            "lottery_info": {"draw": 1},
+            "red_packet_amount": "1.2",
+            "reader_bottom_float_button": {"title": "普通悬浮按钮"},
+            "reader_bottom_widget": {"title": "普通组件"},
+            "reader_bottom_mask": {"title": "普通遮罩"},
+            "bottom_welfare_button": {"title": "底部福利按钮"},
+            "chapter_content": "正文",
+            "book_name": "书名",
+        }
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "paragraphs": [{"type": "paragraph", "text": "正文"}],
+            "elements": [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "shake_banner", "title": "摇一摇横幅"},
+                {"type": "vip_banner", "title": "会员横幅"},
+                {"type": "coupon_banner", "title": "优惠券横幅"},
+                {"type": "reward_button", "title": "奖励按钮"},
+                {"type": "shake_ball", "title": "摇一摇浮球"},
+                {"type": "task_card", "title": "普通任务卡"},
+                {"type": "side_button", "title": "普通侧边按钮"},
+                {"type": "shop_card", "title": "商城卡"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        }
+        body.update(removed)
+        body.update(switches)
+        body.update(preserved)
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in removed:
+            self.assertNotIn(key, payload)
+        for key in switches:
+            self.assertIs(payload.get(key), False)
+        for key, value in preserved.items():
+            self.assertEqual(payload.get(key), value)
+        self.assertEqual(
+            payload["elements"],
+            [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "task_card", "title": "普通任务卡"},
+                {"type": "side_button", "title": "普通侧边按钮"},
+                {"type": "shop_card", "title": "商城卡"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        )
+
+        camel_keys = [
+            "shakeBanner",
+            "vipBanner",
+            "couponBanner",
+            "coldStartBanner",
+            "taskButton",
+            "lotteryButton",
+            "rewardButton",
+            "inviteButton",
+            "signButton",
+            "checkinButton",
+            "coinButton",
+            "shakeBall",
+            "vipBall",
+            "couponCapsule",
+            "shakeBannerId",
+            "couponBannerUrl",
+            "taskButtonLink",
+        ]
+        camel_switch_keys = ["shakeBannerShow", "couponBannerShow"]
+        camel_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        key: (True if key in camel_switch_keys else {"title": "驼峰推广"}),
+                    },
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+                for key in camel_keys + camel_switch_keys
+            ],
+        )
+        for key, result in zip(camel_keys + camel_switch_keys, camel_results):
+            payload = _json_body(_done(result))
+            if key in camel_switch_keys:
+                self.assertIs(payload.get(key), False)
+            else:
+                self.assertNotIn(key, payload)
+
+    def test_dynamic_popup_v141_cold_start_interaction_vip_coupon_and_stay_categories(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        popup_keys = [
+            "coupon_popup",
+            "vip_popup",
+            "rebate_popup",
+            "cash_popup",
+            "withdraw_popup",
+            "shake_popup",
+            "cold_start_popup",
+            "startup_popup",
+            "stay_popup",
+            "retention_popup",
+            "benefit_popup",
+            "mission_popup",
+            "cold_launch_popup",
+            "boot_popup",
+            "twist_popup",
+            "tilt_popup",
+            "rotate_popup",
+            "gyro_popup",
+            "motion_popup",
+            "swipe_popup",
+            "retain_popup",
+            "couponFloat",
+            "vipFloat",
+            "shakeFloat",
+            "rebateFloat",
+            "cashFloat",
+            "withdrawFloat",
+            "shakeFloatBall",
+            "couponFloatBall",
+            "vipPopup",
+            "couponPopup",
+            "vip_splash",
+            "coupon_splash",
+            "vip_dialog",
+        ]
+        body = {key: {"title": "推广弹窗"} for key in popup_keys}
+        body.update(
+            {
+                "coupon_popup_show": True,
+                "vip_popup_show": True,
+                "shake_float_show": True,
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_keys:
+            self.assertNotIn(key, payload)
+        for key in ("coupon_popup_show", "vip_popup_show", "shake_float_show"):
+            self.assertIs(payload.get(key), False)
+
+        preserved_body = {key: {"title": "普通界面"} for key in popup_keys}
+        preserved_body.update(
+            {
+                "coupon_info": {"id": "coupon"},
+                "vip_card": {"id": "vip"},
+                "task_id": "t1",
+                "side_button": {"id": "side"},
+                "bottom_welfare_button": {"title": "底部福利按钮"},
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    preserved_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        self.assertEqual(_done(result), {})
+
+
+    def test_reading_promo_v142_red_envelope_member_gold_voucher_and_hub_paths_return_empty_list(self):
+        paths = (
+            "member_banner",
+            "member_popup",
+            "member_center",
+            "gold_banner",
+            "gold_popup",
+            "gold_button",
+            "red_envelope_banner",
+            "red_envelope_popup",
+            "redenvelope_ball",
+            "hongbao_banner",
+            "voucher_banner",
+            "voucher_popup",
+            "voucher_ball",
+            "wheel_popup",
+            "wheel_banner",
+            "game_center_banner",
+            "preroll_ad",
+            "midroll_banner",
+            "postroll_popup",
+            "warm_start_banner",
+            "landing_page_banner",
+            "landing_page_popup",
+            "new_user_banner",
+            "daily_banner",
+            "task_center",
+            "welfare_center",
+            "welfare_page",
+            "lottery_page",
+            "red_envelope_center",
+            "welfare_banner",
+            "invite_banner",
+            "reward_banner",
+            "coin_banner",
+            "sign_banner",
+            "checkin_banner",
+            "mission_banner",
+        )
+        urls = [
+            prefix + path + "?x=1"
+            for prefix in (
+                "https://reading.snssdk.com/reading/reader/",
+                "https://reading.snssdk.com/reading/commerceapi/",
+            )
+            for path in paths
+        ] + [
+            "https://reading.snssdk.com/reading/reader/page/member_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/gold_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/red_envelope_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/welfare_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/task_center?x=1",
+            "https://reading.snssdk.com/reading/reader/page/welfare_page?x=1",
+        ]
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": url}} for url in urls]
+        )
+        for result in results:
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"])
+
+        disabled = run_script(
+            "DragonReadPure.js",
+            [
+                {
+                    "request": {"url": urls[index]},
+                    "argument": {"empty_ad_sdk": 0},
+                }
+                for index in (0, len(paths), len(urls) - 1)
+            ],
+        )
+        for result in disabled:
+            self.assertEqual(_done(result), {})
+            self.assertIsNone(result["error"])
+
+        for url in (
+            "https://reading.snssdk.com/reading/commerceapi/game_center/",
+            "https://reading.snssdk.com/reading/commerceapi/game_center/list",
+            "https://reading.snssdk.com/reading/reader/activity_center",
+            "https://reading.snssdk.com/reading/reader/member_card",
+            "https://reading.snssdk.com/reading/reader/member_info",
+            "https://reading.snssdk.com/reading/reader/gold_balance",
+            "https://reading.snssdk.com/reading/reader/red_envelope_amount",
+            "https://reading.snssdk.com/reading/reader/voucher_card",
+            "https://reading.snssdk.com/reading/reader/wheel_card",
+            "https://reading.snssdk.com/reading/reader/task_card",
+            "https://reading.snssdk.com/reading/reader/task_detail",
+            "https://reading.snssdk.com/reading/reader/task_config",
+            "https://reading.snssdk.com/reading/reader/side_button",
+            "https://reading.snssdk.com/reading/reader/vip_card",
+            "https://reading.snssdk.com/reading/reader/coupon_config",
+            "https://reading.snssdk.com/reading/reader/product_card",
+            "https://reading.snssdk.com/reading/reader/shop_card",
+            "https://reading.snssdk.com/reading/reader/mall_card",
+        ):
+            result = run_script("DragonReadPure.js", [{"request": {"url": url}}])[0]
+            self.assertEqual(_done(result), {}, url)
+
+        context_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_name": "书名",
+                        "content": "正常正文",
+                        "brand_name": "作者品牌",
+                        "product_card": {"id": "product-card"},
+                        "member_banner": {"title": "会员横幅广告"},
+                        "red_envelope_banner": {"title": "红包横幅广告"},
+                    },
+                    argument={"clean_api": 1, "empty_ad_sdk": 0},
+                )
+                for url in (
+                    "https://reading.snssdk.com/reading/reader/member_banner",
+                    "https://reading.snssdk.com/reading/commerceapi/red_envelope_banner",
+                    "https://reading.snssdk.com/reading/reader/page/welfare_banner",
+                )
+            ],
+        )
+        for result in context_results:
+            payload = _json_body(_done(result))
+            self.assertNotIn("member_banner", payload)
+            self.assertNotIn("red_envelope_banner", payload)
+            self.assertEqual(payload["book_name"], "书名")
+            self.assertEqual(payload["content"], "正常正文")
+            self.assertEqual(payload["brand_name"], "作者品牌")
+            self.assertEqual(payload["product_card"], {"id": "product-card"})
+
+    def test_reader_v142_red_envelope_member_gold_voucher_game_and_hub_fields_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/reader_config"
+        removed = {
+            key: {"title": "推广"}
+            for key in (
+                "member_banner",
+                "member_ball",
+                "member_button",
+                "member_center",
+                "gold_banner",
+                "gold_ball",
+                "gold_button",
+                "gold_coin_banner",
+                "red_envelope_banner",
+                "red_envelope_ball",
+                "red_envelope_button",
+                "redenvelope_banner",
+                "hongbao_banner",
+                "envelope_banner",
+                "voucher_banner",
+                "voucher_ball",
+                "cashback_ad",
+                "discount_banner",
+                "seckill_banner",
+                "group_buy_banner",
+                "game_center_banner",
+                "game_banner",
+                "game_ball",
+                "wheel_banner",
+                "wheel_ball",
+                "turntable_banner",
+                "preroll_ad",
+                "midroll_banner",
+                "postroll_ad",
+                "warm_start_banner",
+                "landing_page_banner",
+                "new_user_banner",
+                "novice_banner",
+                "daily_banner",
+                "daily_ball",
+                "task_center",
+                "welfare_center",
+                "welfare_page",
+                "lottery_center",
+                "wheel_center",
+                "wheel_page",
+                "spin_center",
+                "turntable_page",
+                "welfare_float",
+                "welfare_ball",
+            )
+        }
+        switches = {
+            "member_center_show": True,
+            "gold_center_show": True,
+            "member_banner_show": True,
+            "red_envelope_banner_show": True,
+            "warm_start_banner_show": True,
+        }
+        preserved = {
+            "brand_name": "作者品牌",
+            "brand_logo": "https://example.com/logo.png",
+            "brand_info": {"name": "作者品牌"},
+            "shop_card": {"id": "shop"},
+            "product_card": {"id": "product"},
+            "vip_card": {"id": "vip"},
+            "member_card": {"id": "member"},
+            "member_info": {"id": "member-info"},
+            "member_status": {"level": 1},
+            "voucher_card": {"id": "voucher"},
+            "gold_balance": 12,
+            "gold_info": {"id": "gold"},
+            "red_envelope_amount": "1.2",
+            "red_envelope_id": "r1",
+            "coupon_info": {"id": "coupon"},
+            "vip_info": {"id": "vip-info"},
+            "activity_center": {"title": "普通活动中心"},
+            "task_id": "t1",
+            "task_name": "正常任务",
+            "task_progress": 3,
+            "task_status": "ok",
+            "task_url": "https://example.com/task-detail",
+            "task_card": {"id": "task-card"},
+            "task_detail": {"id": "task-detail"},
+            "task_config": {"id": "task-config"},
+            "side_button": {"id": "side-button"},
+            "side_config": {"id": "side-config"},
+            "bottom_welfare_button": {"title": "底部福利按钮"},
+            "reader_bottom_float_button": {"title": "普通悬浮按钮"},
+            "reader_bottom_widget": {"title": "普通组件"},
+            "reader_bottom_mask": {"title": "普通遮罩"},
+            "guide_config": {"id": "guide"},
+            "download_url": "https://example.com/book",
+            "app_open_time": "12:00",
+            "lottery_info": {"draw": 1},
+            "login_url": "https://example.com/login",
+            "chapter_content": "正文",
+            "book_name": "书名",
+        }
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "paragraphs": [{"type": "paragraph", "text": "正文"}],
+            "elements": [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "member_banner", "title": "会员横幅"},
+                {"type": "gold_button", "title": "金币按钮"},
+                {"type": "red_envelope_ball", "title": "红包浮球"},
+                {"type": "voucher_banner", "title": "优惠券横幅"},
+                {"type": "wheel_banner", "title": "转盘横幅"},
+                {"type": "preroll_ad", "title": "前贴广告"},
+                {"type": "task_card", "title": "普通任务卡"},
+                {"type": "side_button", "title": "普通侧边按钮"},
+                {"type": "shop_card", "title": "商城卡"},
+                {"type": "activity_center", "title": "普通活动中心"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        }
+        body.update(removed)
+        body.update(switches)
+        body.update(preserved)
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in removed:
+            self.assertNotIn(key, payload)
+        for key in switches:
+            self.assertIs(payload.get(key), False)
+        for key, value in preserved.items():
+            self.assertEqual(payload.get(key), value)
+        self.assertEqual(
+            payload["elements"],
+            [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "task_card", "title": "普通任务卡"},
+                {"type": "side_button", "title": "普通侧边按钮"},
+                {"type": "shop_card", "title": "商城卡"},
+                {"type": "activity_center", "title": "普通活动中心"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        )
+
+        camel_keys = [
+            "memberBanner",
+            "goldButton",
+            "redEnvelopeBall",
+            "voucherBanner",
+            "gameCenterBanner",
+            "newUserBanner",
+            "dailyBall",
+            "prerollBannerUrl",
+            "warmStartBanner",
+            "landingPageBanner",
+            "memberCenter",
+            "taskCenter",
+            "welfarePage",
+            "welfareCenter",
+            "welfareFloat",
+            "welfareBall",
+            "wheelCenter",
+            "wheelPage",
+            "spinCenter",
+            "turntablePage",
+        ]
+        camel_switch_keys = ["memberBannerShow", "goldCenterShow"]
+        camel_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        key: (True if key in camel_switch_keys else {"title": "驼峰推广"}),
+                    },
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+                for key in camel_keys + camel_switch_keys
+            ],
+        )
+        for key, result in zip(camel_keys + camel_switch_keys, camel_results):
+            payload = _json_body(_done(result))
+            if key in camel_switch_keys:
+                self.assertIs(payload.get(key), False)
+            else:
+                self.assertNotIn(key, payload)
+
+        standalone_removed = [
+            "welfare_center",
+            "welfare_page",
+            "wheel_center",
+            "wheel_page",
+            "spin_center",
+            "turntable_page",
+            "welfare_float",
+            "welfare_ball",
+            "welfarePage",
+            "welfareCenter",
+            "welfareFloat",
+            "welfareBall",
+            "wheelCenter",
+            "wheelPage",
+            "spinCenter",
+            "turntablePage",
+        ]
+        standalone_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        key: {"title": "单独推广"},
+                    },
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+                for key in standalone_removed
+            ],
+        )
+        for key, result in zip(standalone_removed, standalone_results):
+            payload = _json_body(_done(result))
+            self.assertNotIn(key, payload, key)
+            self.assertEqual(payload["content"], "正文")
+
+
+        protected_solo = [
+            "activity_center",
+            "bottom_welfare_button",
+            "member_card",
+            "gold_balance",
+            "task_card",
+            "side_button",
+        ]
+        protected_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        key: {"title": "受保护字段"},
+                    },
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+                for key in protected_solo
+            ],
+        )
+        for key, result in zip(protected_solo, protected_results):
+            self.assertEqual(_done(result), {}, key)
+
+    def test_dynamic_popup_v142_red_envelope_member_gold_voucher_wheel_and_new_user_categories(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        popup_keys = [
+            "member_popup",
+            "gold_popup",
+            "red_envelope_popup",
+            "voucher_popup",
+            "wheel_popup",
+            "game_center_popup",
+            "new_user_popup",
+            "daily_popup",
+            "preroll_popup",
+            "warm_start_popup",
+            "landing_page_popup",
+            "memberFloat",
+            "goldFloatBall",
+            "redEnvelopeFloat",
+            "voucherFloat",
+            "wheelFloat",
+            "gameCenterFloat",
+            "newUserFloat",
+            "dailyFloat",
+            "landingPagePopup",
+            "hotStartPopup",
+        ]
+        body = {key: {"title": "推广弹窗"} for key in popup_keys}
+        body.update(
+            {
+                "memberPopupShow": True,
+                "goldFloatShow": True,
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_keys:
+            self.assertNotIn(key, payload)
+        for key in ("memberPopupShow", "goldFloatShow"):
+            self.assertIs(payload.get(key), False)
+
+        preserved_body = {key: {"title": "普通界面"} for key in popup_keys}
+        preserved_body.update(
+            {
+                "activity_center": {"title": "普通活动中心"},
+                "member_info": {"id": "member-info"},
+                "vip_card": {"id": "vip"},
+                "task_card": {"id": "task"},
+                "side_button": {"id": "side"},
+                "bottom_welfare_button": {"title": "底部福利按钮"},
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    preserved_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        self.assertEqual(_done(result), {})
+
+    def test_reading_promo_v144_listen_audio_tts_voice_player_and_share_paths_return_empty_list(self):
+        paths = (
+            "listen_banner",
+            "listen_ad",
+            "listen_popup",
+            "listen_float",
+            "listen_ball",
+            "listen_task",
+            "listen_reward",
+            "listen_lottery",
+            "listen_red_packet",
+            "listen_guide",
+            "listen_download",
+            "listen_splash",
+            "listen_interstitial",
+            "listen_tooltip",
+            "listen_sticker",
+            "listen_badge",
+            "listen_toast",
+            "listen_notice",
+            "listen_pill",
+            "listen_chip",
+            "listen_orb",
+            "listen_capsule",
+            "listen_bubble",
+            "audio_banner",
+            "audio_ad",
+            "audio_popup",
+            "audio_float",
+            "audio_ball",
+            "audio_task",
+            "audio_book_banner",
+            "audioBookBanner",
+            "listenBookBanner",
+            "listenBanner",
+            "tts_banner",
+            "tts_popup",
+            "tts_ball",
+            "player_banner",
+            "player_ad",
+            "player_popup",
+            "player_float",
+            "voice_banner",
+            "voice_popup",
+            "voice_float",
+            "audiobook_banner",
+            "audiobook_popup",
+            "share_banner",
+            "share_ad",
+            "share_popup",
+            "share_float",
+            "share_task",
+            "share_reward",
+            "share_lottery",
+            "share_guide",
+            "share_splash",
+            "share_sticker",
+            "shareBanner",
+            "sharePopup",
+        )
+        urls = [
+            prefix + path + "?x=1"
+            for prefix in (
+                "https://reading.snssdk.com/reading/reader/",
+                "https://reading.snssdk.com/reading/commerceapi/",
+            )
+            for path in paths
+        ] + [
+            "https://reading.snssdk.com/reading/reader/page/listen_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/audio_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/share_popup?x=1",
+        ]
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": url}} for url in urls]
+        )
+        for result in results:
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"])
+
+        disabled = run_script(
+            "DragonReadPure.js",
+            [
+                {
+                    "request": {"url": urls[index]},
+                    "argument": {"empty_ad_sdk": 0},
+                }
+                for index in (0, len(paths), len(urls) - 1)
+            ],
+        )
+        for result in disabled:
+            self.assertEqual(_done(result), {})
+            self.assertIsNone(result["error"])
+
+        for url in (
+            "https://reading.snssdk.com/reading/reader/listen_config",
+            "https://reading.snssdk.com/reading/reader/listen_page",
+            "https://reading.snssdk.com/reading/reader/listen_center",
+            "https://reading.snssdk.com/reading/reader/listen_player",
+            "https://reading.snssdk.com/reading/reader/listen_card",
+            "https://reading.snssdk.com/reading/reader/listen_entry",
+            "https://reading.snssdk.com/reading/reader/audio_config",
+            "https://reading.snssdk.com/reading/reader/audio_card",
+            "https://reading.snssdk.com/reading/reader/player_config",
+            "https://reading.snssdk.com/reading/reader/player_page",
+            "https://reading.snssdk.com/reading/reader/voice_config",
+            "https://reading.snssdk.com/reading/reader/voice_pack",
+            "https://reading.snssdk.com/reading/reader/share_config",
+            "https://reading.snssdk.com/reading/reader/share_card",
+            "https://reading.snssdk.com/reading/reader/share_info",
+            "https://reading.snssdk.com/reading/reader/invite_friend",
+            "https://reading.snssdk.com/reading/commerceapi/game_center/",
+            "https://reading.snssdk.com/reading/commerceapi/game_center/list",
+            "https://reading.snssdk.com/reading/reader/activity_center",
+            "https://reading.snssdk.com/reading/reader/member_card",
+            "https://reading.snssdk.com/reading/reader/gold_balance",
+            "https://reading.snssdk.com/reading/reader/task_card",
+            "https://reading.snssdk.com/reading/reader/side_button",
+        ):
+            result = run_script("DragonReadPure.js", [{"request": {"url": url}}])[0]
+            self.assertEqual(_done(result), {}, url)
+
+        context_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_name": "书名",
+                        "content": "正常正文",
+                        "audio_content": {"title": "正常音频内容"},
+                        "player_status": {"playing": False},
+                        "share_card": {"title": "普通分享卡片"},
+                        "invite_friend": {"title": "普通邀请"},
+                        "audio_banner": {"title": "音频横幅广告"},
+                        "share_popup": {"title": "分享弹窗广告"},
+                    },
+                    argument={"clean_api": 1, "empty_ad_sdk": 0},
+                )
+                for url in (
+                    "https://reading.snssdk.com/reading/reader/audio_banner",
+                    "https://reading.snssdk.com/reading/commerceapi/share_popup",
+                    "https://reading.snssdk.com/reading/reader/page/listen_banner",
+                )
+            ],
+        )
+        for result in context_results:
+            payload = _json_body(_done(result))
+            self.assertNotIn("audio_banner", payload)
+            self.assertNotIn("share_popup", payload)
+            self.assertEqual(payload["book_name"], "书名")
+            self.assertEqual(payload["content"], "正常正文")
+            self.assertEqual(payload["audio_content"], {"title": "正常音频内容"})
+            self.assertEqual(payload["player_status"], {"playing": False})
+            self.assertEqual(payload["share_card"], {"title": "普通分享卡片"})
+            self.assertEqual(payload["invite_friend"], {"title": "普通邀请"})
+
+    def test_reader_v144_listen_audio_tts_voice_player_and_share_fields_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/reader_config"
+        removed = {
+            key: {"title": "推广"}
+            for key in (
+                "listen_banner",
+                "listen_ad",
+                "listen_popup",
+                "listen_float",
+                "listen_ball",
+                "listen_task",
+                "listen_reward",
+                "listen_lottery",
+                "listen_red_packet",
+                "listen_guide",
+                "listen_download",
+                "listen_splash",
+                "listen_interstitial",
+                "listen_tooltip",
+                "listen_sticker",
+                "listen_badge",
+                "listen_toast",
+                "listen_notice",
+                "listen_pill",
+                "listen_chip",
+                "listen_orb",
+                "listen_capsule",
+                "listen_bubble",
+                "audio_banner",
+                "audio_ad",
+                "audio_popup",
+                "audio_float",
+                "audio_ball",
+                "audio_task",
+                "audio_book_banner",
+                "tts_banner",
+                "tts_popup",
+                "player_banner",
+                "player_ad",
+                "player_popup",
+                "player_float",
+                "voice_banner",
+                "voice_popup",
+                "audiobook_banner",
+                "audiobook_popup",
+                "share_banner",
+                "share_ad",
+                "share_popup",
+                "share_float",
+                "share_task",
+                "share_reward",
+                "share_lottery",
+                "share_guide",
+                "share_splash",
+                "share_sticker",
+            )
+        }
+        switches = {
+            "listen_banner_show": True,
+            "audio_popup_show": True,
+            "share_banner_show": True,
+            "tts_ball_show": True,
+            "player_banner_show": True,
+        }
+        preserved = {
+            "brand_name": "作者品牌",
+            "product_card": {"id": "product"},
+            "shop_card": {"id": "shop"},
+            "member_card": {"id": "member"},
+            "gold_balance": 12,
+            "red_envelope_amount": "1.2",
+            "task_card": {"id": "task"},
+            "side_button": {"id": "side"},
+            "vip_card": {"id": "vip"},
+            "coupon_info": {"id": "coupon"},
+            "activity_center": {"title": "普通活动中心"},
+            "audio_content": {"title": "正常音频内容"},
+            "listen_config": {"id": "listen-config"},
+            "listen_page": {"id": "listen-page"},
+            "listen_center": {"id": "listen-center"},
+            "listen_player": {"id": "listen-player"},
+            "listen_card": {"id": "listen-card"},
+            "listen_info": {"id": "listen-info"},
+            "listen_url": "https://example.com/listen",
+            "listen_module": {"id": "listen-module"},
+            "listen_entry": {"id": "listen-entry"},
+            "audio_config": {"id": "audio-config"},
+            "audio_page": {"id": "audio-page"},
+            "audio_card": {"id": "audio-card"},
+            "audio_module": {"id": "audio-module"},
+            "player_config": {"id": "player-config"},
+            "player_status": {"playing": False},
+            "player_card": {"id": "player-card"},
+            "voice_config": {"id": "voice-config"},
+            "voice_pack": {"id": "voice-pack"},
+            "share_config": {"id": "share-config"},
+            "share_info": {"id": "share-info"},
+            "share_url": "https://example.com/share",
+            "share_text": "分享好友",
+            "share_card": {"id": "share-card"},
+            "share_entry": {"id": "share-entry"},
+            "invite_friend": {"title": "普通邀请"},
+            "chapter_content": "正文",
+            "book_name": "书名",
+        }
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "paragraphs": [{"type": "paragraph", "text": "正文"}],
+            "elements": [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "listen_banner", "title": "听书横幅广告"},
+                {"type": "audio_float", "title": "音频浮层广告"},
+                {"type": "tts_ball", "title": "朗读浮球广告"},
+                {"type": "share_popup", "title": "分享弹窗广告"},
+                {"type": "player_ad", "title": "播放器广告"},
+                {"type": "audio_content", "title": "正常音频内容"},
+                {"type": "player_status", "title": "正常播放状态"},
+                {"type": "share_card", "title": "普通分享卡片"},
+                {"type": "activity_center", "title": "普通活动中心"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        }
+        body.update(removed)
+        body.update(switches)
+        body.update(preserved)
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in removed:
+            self.assertNotIn(key, payload)
+        for key in switches:
+            self.assertIs(payload.get(key), False)
+        for key, value in preserved.items():
+            self.assertEqual(payload.get(key), value)
+        self.assertEqual(
+            payload["elements"],
+            [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "audio_content", "title": "正常音频内容"},
+                {"type": "player_status", "title": "正常播放状态"},
+                {"type": "share_card", "title": "普通分享卡片"},
+                {"type": "activity_center", "title": "普通活动中心"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        )
+
+        standalone_removed = [
+            "listen_banner",
+            "listen_ball",
+            "listen_task",
+            "audio_popup",
+            "audio_float",
+            "audio_book_banner",
+            "audioBookBanner",
+            "listenBookBanner",
+            "listenBanner",
+            "tts_popup",
+            "ttsFloat",
+            "player_ad",
+            "playerBanner",
+            "voice_popup",
+            "voiceBanner",
+            "audiobook_banner",
+            "share_popup",
+            "share_float",
+            "shareBanner",
+            "sharePopup",
+        ]
+        standalone_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        key: {"title": "单独推广"},
+                    },
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+                for key in standalone_removed
+            ],
+        )
+        for key, result in zip(standalone_removed, standalone_results):
+            payload = _json_body(_done(result))
+            self.assertNotIn(key, payload, key)
+            self.assertEqual(payload["content"], "正文")
+
+        protected_solo = [
+            "audio_content",
+            "listen_config",
+            "listen_page",
+            "listen_center",
+            "listen_player",
+            "listen_card",
+            "audio_config",
+            "audio_card",
+            "player_config",
+            "player_status",
+            "voice_config",
+            "voice_pack",
+            "share_config",
+            "share_card",
+            "share_info",
+            "invite_friend",
+            "activity_center",
+        ]
+        protected_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        key: {"title": "功能字段"},
+                    },
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+                for key in protected_solo
+            ],
+        )
+        for key, result in zip(protected_solo, protected_results):
+            self.assertEqual(_done(result), {}, key)
+
+    def test_dynamic_popup_v144_listen_audio_tts_voice_player_and_share_categories(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        popup_keys = [
+            "listen_popup",
+            "listenPopup",
+            "audioDialog",
+            "audioFloat",
+            "listenFloatBall",
+            "sharePopup",
+            "shareDialog",
+            "shareFloat",
+            "voicePopup",
+            "playerPopup",
+            "ttsPopup",
+            "ttsFloat",
+            "audio_popup_config",
+        ]
+        body = {key: {"title": "推广弹窗"} for key in popup_keys}
+        body.update(
+            {
+                "listen_popup_show": True,
+                "listenPopupShow": True,
+                "sharePopupShow": True,
+                "audioFloatShow": True,
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_keys:
+            self.assertNotIn(key, payload)
+        for key in (
+            "listen_popup_show",
+            "listenPopupShow",
+            "sharePopupShow",
+            "audioFloatShow",
+        ):
+            self.assertIs(payload.get(key), False)
+
+        preserved_body = {key: {"title": "普通界面"} for key in popup_keys}
+        preserved_body.update(
+            {
+                "audio_content": {"title": "正常音频内容"},
+                "audio_config": {"id": "audio-config"},
+                "listen_page": {"id": "listen-page"},
+                "player_config": {"id": "player-config"},
+                "share_card": {"id": "share-card"},
+                "share_info": {"id": "share-info"},
+                "invite_friend": {"title": "普通邀请"},
+                "activity_center": {"title": "普通活动中心"},
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    preserved_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        self.assertEqual(_done(result), {})
+
+    def test_reading_promo_v145_search_bookshelf_bookstore_rank_detail_and_comment_paths_return_empty_list(self):
+        paths = (
+            "search_banner",
+            "search_ad",
+            "search_popup",
+            "search_float",
+            "search_ball",
+            "search_task",
+            "search_reward",
+            "search_lottery",
+            "search_guide",
+            "search_splash",
+            "hot_search_ad",
+            "hot_search_banner",
+            "search_hot_banner",
+            "search_word_ad",
+            "search_suggest_banner",
+            "search_sug_ad",
+            "sug_banner",
+            "bookshelf_ad",
+            "bookshelf_banner",
+            "bookshelf_popup",
+            "bookshelf_float",
+            "bookshelf_ball",
+            "bookshelf_task",
+            "bookshelf_recommend",
+            "book_shelf_banner",
+            "shelf_ad",
+            "shelf_banner",
+            "shelf_popup",
+            "shelf_float",
+            "shelf_ball",
+            "shelf_recommend",
+            "bookstore_ad",
+            "bookstore_banner",
+            "bookstore_popup",
+            "bookstore_float",
+            "bookstore_recommend",
+            "book_store_banner",
+            "book_mall_banner",
+            "book_mall_ad",
+            "bookmall_banner",
+            "store_ad",
+            "store_banner",
+            "rank_ad",
+            "rank_banner",
+            "rank_popup",
+            "rank_float",
+            "ranking_ad",
+            "ranking_banner",
+            "book_rank_banner",
+            "hot_rank_banner",
+            "rank_list_ad",
+            "book_detail_ad",
+            "book_detail_banner",
+            "book_detail_popup",
+            "book_detail_float",
+            "detail_banner",
+            "detail_ad",
+            "detail_popup",
+            "comment_ad",
+            "comment_banner",
+            "comment_popup",
+            "comment_float",
+            "comment_task",
+            "book_comment_banner",
+            "comments_banner",
+            "review_ad",
+            "review_banner",
+            "book_review_ad",
+            "book_reviews_popup",
+            "discussion_banner",
+            "discuss_ad",
+        )
+        prefixes = (
+            "https://reading.snssdk.com/reading/reader/",
+            "https://reading.snssdk.com/reading/commerceapi/",
+            "https://reading.snssdk.com/reading/",
+            "https://reading.snssdk.com/reading/reader/page/",
+        )
+        urls = [prefix + path + "?x=1" for prefix in prefixes for path in paths]
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": url}} for url in urls]
+        )
+        for result in results:
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"])
+
+        disabled = run_script(
+            "DragonReadPure.js",
+            [
+                {"request": {"url": urls[index]}, "argument": {"empty_ad_sdk": 0}}
+                for index in (0, len(paths), len(paths) * 2, len(urls) - 1)
+            ],
+        )
+        for result in disabled:
+            self.assertEqual(_done(result), {})
+            self.assertIsNone(result["error"])
+
+        for path in (
+            "search_config",
+            "search_page",
+            "search_card",
+            "search_word",
+            "search_suggest",
+            "search_history",
+            "bookshelf_config",
+            "bookshelf_page",
+            "shelf_book",
+            "shelf_list",
+            "bookstore_config",
+            "book_store_page",
+            "store_config",
+            "rank_config",
+            "rank_list",
+            "book_detail",
+            "book_detail_config",
+            "detail_config",
+            "detail_page",
+            "comment_config",
+            "review_list",
+            "review_config",
+            "activity_center",
+            "listen_config",
+            "listen_page",
+            "share_config",
+            "invite_friend",
+            "game_center/list",
+        ):
+            url = "https://reading.snssdk.com/reading/reader/" + path
+            result = run_script("DragonReadPure.js", [{"request": {"url": url}}])[0]
+            self.assertEqual(_done(result), {}, url)
+
+        context_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正常正文",
+                        "search_config": {"id": "search-config"},
+                        "shelf_book": {"id": "shelf-book"},
+                        "book_detail": {"id": "book-detail"},
+                        "review_list": [{"title": "正常书评"}],
+                        "activity_center": {"title": "普通活动中心"},
+                        "search_banner": {"title": "搜索横幅广告"},
+                        "bookshelf_float": {"title": "书架浮层广告"},
+                        "book_detail_popup": {"title": "详情弹窗广告"},
+                        "comment_ad": {"title": "评论广告"},
+                    },
+                    argument={
+                        "clean_api": 1,
+                        "empty_ad_sdk": 0,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                    },
+                )
+                for url in (
+                    "https://reading.snssdk.com/reading/reader/search_banner",
+                    "https://reading.snssdk.com/reading/commerceapi/bookstore_popup",
+                    "https://reading.snssdk.com/reading/reader/page/detail_banner",
+                )
+            ],
+        )
+        for result in context_results:
+            payload = _json_body(_done(result))
+            self.assertNotIn("search_banner", payload)
+            self.assertNotIn("bookshelf_float", payload)
+            self.assertNotIn("book_detail_popup", payload)
+            self.assertNotIn("comment_ad", payload)
+            self.assertEqual(payload["content"], "正常正文")
+            self.assertEqual(payload["search_config"], {"id": "search-config"})
+            self.assertEqual(payload["shelf_book"], {"id": "shelf-book"})
+            self.assertEqual(payload["book_detail"], {"id": "book-detail"})
+            self.assertEqual(payload["review_list"], [{"title": "正常书评"}])
+            self.assertEqual(payload["activity_center"], {"title": "普通活动中心"})
+
+    def test_reader_v145_search_bookshelf_bookstore_rank_detail_and_comment_fields_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/reader_config"
+        removed_keys = (
+            "search_banner",
+            "search_ad",
+            "search_popup",
+            "search_float",
+            "search_ball",
+            "search_task",
+            "search_reward",
+            "search_lottery",
+            "search_guide",
+            "search_splash",
+            "hot_search_ad",
+            "hot_search_banner",
+            "search_hot_banner",
+            "search_word_ad",
+            "search_suggest_banner",
+            "search_sug_ad",
+            "sug_ad",
+            "bookshelf_ad",
+            "bookshelf_banner",
+            "bookshelf_popup",
+            "bookshelf_float",
+            "bookshelf_ball",
+            "bookshelf_task",
+            "bookshelf_recommend",
+            "book_shelf_banner",
+            "shelf_ad",
+            "shelf_banner",
+            "shelf_popup",
+            "shelf_float",
+            "shelf_ball",
+            "shelf_recommend",
+            "bookstore_ad",
+            "bookstore_banner",
+            "bookstore_popup",
+            "bookstore_float",
+            "bookstore_recommend",
+            "book_store_banner",
+            "book_mall_banner",
+            "book_mall_ad",
+            "bookmall_banner",
+            "store_ad",
+            "store_banner",
+            "rank_ad",
+            "rank_banner",
+            "rank_popup",
+            "rank_float",
+            "ranking_ad",
+            "ranking_banner",
+            "book_rank_banner",
+            "hot_rank_banner",
+            "rank_list_ad",
+            "book_detail_ad",
+            "book_detail_banner",
+            "book_detail_popup",
+            "book_detail_float",
+            "detail_banner",
+            "detail_ad",
+            "detail_popup",
+            "comment_ad",
+            "comment_banner",
+            "comment_popup",
+            "comment_float",
+            "comment_task",
+            "book_comment_banner",
+            "comments_banner",
+            "review_ad",
+            "review_banner",
+            "book_review_ad",
+            "book_reviews_popup",
+            "discussion_banner",
+            "discuss_ad",
+        )
+        removed = {key: {"title": "推广"} for key in removed_keys}
+        switches = {
+            "search_banner_show": True,
+            "searchPopupShow": True,
+            "bookshelf_popup_show": True,
+            "book_detail_banner_show": True,
+            "comment_float_show": True,
+        }
+        preserved = {
+            "search_config": {"id": "search-config"},
+            "search_page": {"id": "search-page"},
+            "search_card": {"id": "search-card"},
+            "search_word": "搜索词",
+            "search_suggest": {"word": "搜索建议"},
+            "search_history": ["搜索历史"],
+            "bookshelf_config": {"id": "bookshelf-config"},
+            "bookshelf_page": {"id": "bookshelf-page"},
+            "shelf_book": {"id": "shelf-book"},
+            "shelf_list": [{"title": "书架书籍"}],
+            "bookstore_config": {"id": "bookstore-config"},
+            "book_store_config": {"id": "book-store-config"},
+            "store_config": {"id": "store-config"},
+            "rank_config": {"id": "rank-config"},
+            "rank_list": [{"title": "榜单书籍"}],
+            "ranking_page": {"id": "ranking-page"},
+            "book_detail": {"id": "book-detail"},
+            "book_detail_config": {"id": "book-detail-config"},
+            "detail_config": {"id": "detail-config"},
+            "detail_page": {"id": "detail-page"},
+            "comment_config": {"id": "comment-config"},
+            "comment_list": [{"title": "评论列表"}],
+            "review_list": [{"title": "书评列表"}],
+            "review_config": {"id": "review-config"},
+            "activity_center": {"title": "普通活动中心"},
+            "audio_content": {"title": "正常音频内容"},
+            "listen_config": {"id": "listen-config"},
+            "share_config": {"id": "share-config"},
+            "invite_friend": {"title": "普通邀请"},
+            "brand_name": "作者品牌",
+            "product_card": {"id": "product"},
+            "shop_card": {"id": "shop"},
+            "member_card": {"id": "member"},
+            "gold_balance": 12,
+            "red_envelope_amount": "1.2",
+            "task_card": {"id": "task"},
+            "side_button": {"id": "side"},
+            "vip_card": {"id": "vip"},
+            "coupon_info": {"id": "coupon"},
+        }
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "paragraphs": [{"type": "paragraph", "text": "正文"}],
+            "elements": [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "search_banner", "title": "搜索横幅广告"},
+                {"type": "bookshelf_float", "title": "书架浮层广告"},
+                {"type": "bookstore_popup", "title": "书城弹窗广告"},
+                {"type": "ranking_ad", "title": "榜单广告"},
+                {"type": "book_detail_banner", "title": "详情横幅广告"},
+                {"type": "comment_popup", "title": "评论弹窗广告"},
+                {"type": "search_card", "title": "搜索卡片"},
+                {"type": "shelf_book", "title": "书架书籍"},
+                {"type": "book_detail", "title": "书籍详情"},
+                {"type": "review_list", "title": "书评列表"},
+                {"type": "activity_center", "title": "普通活动中心"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        }
+        body.update(removed)
+        body.update(switches)
+        body.update(preserved)
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in removed_keys:
+            self.assertNotIn(key, payload)
+        for key in switches:
+            self.assertIs(payload.get(key), False)
+        for key, value in preserved.items():
+            self.assertEqual(payload.get(key), value)
+        self.assertEqual(
+            payload["elements"],
+            [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "search_card", "title": "搜索卡片"},
+                {"type": "shelf_book", "title": "书架书籍"},
+                {"type": "book_detail", "title": "书籍详情"},
+                {"type": "review_list", "title": "书评列表"},
+                {"type": "activity_center", "title": "普通活动中心"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        )
+
+        standalone_removed = [
+            "search_banner",
+            "searchSuggestPopup",
+            "hotSearchAd",
+            "bookshelfFloat",
+            "bookShelfPopup",
+            "bookStoreBanner",
+            "bookMallPopup",
+            "rankingFloat",
+            "rankListBanner",
+            "bookDetailBanner",
+            "detailPopup",
+            "commentPopup",
+            "commentFloat",
+            "bookReviewAd",
+            "discussFloat",
+        ]
+        standalone_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        key: {"title": "单独推广"},
+                    },
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+                for key in standalone_removed
+            ],
+        )
+        for key, result in zip(standalone_removed, standalone_results):
+            payload = _json_body(_done(result))
+            self.assertNotIn(key, payload, key)
+            self.assertEqual(payload["content"], "正文")
+
+        protected_solo = [
+            "search_config",
+            "search_page",
+            "search_card",
+            "search_word",
+            "search_suggest",
+            "search_history",
+            "bookshelf_config",
+            "shelf_book",
+            "shelf_list",
+            "bookstore_config",
+            "book_store_config",
+            "store_config",
+            "rank_config",
+            "rank_list",
+            "ranking_page",
+            "book_detail",
+            "book_detail_config",
+            "detail_config",
+            "detail_page",
+            "comment_config",
+            "comment_list",
+            "review_list",
+            "review_config",
+            "activity_center",
+            "invite_friend",
+        ]
+        protected_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        key: {"title": "功能字段"},
+                    },
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+                for key in protected_solo
+            ],
+        )
+        for key, result in zip(protected_solo, protected_results):
+            self.assertEqual(_done(result), {}, key)
+
+    def test_dynamic_popup_v145_search_bookshelf_bookstore_rank_detail_and_comment_categories(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        popup_keys = [
+            "searchPopup",
+            "searchDialog",
+            "searchFloat",
+            "searchFloatBall",
+            "hotSearchFloat",
+            "bookshelfPopup",
+            "bookshelfFloat",
+            "shelfPopup",
+            "shelfFloat",
+            "bookstorePopup",
+            "bookStoreDialog",
+            "book_mall_popup",
+            "bookMallFloat",
+            "storePopup",
+            "rankPopup",
+            "rankFloat",
+            "rankingDialog",
+            "book_detail_popup",
+            "bookDetailPopup",
+            "detailPopup",
+            "detailFloat",
+            "commentPopup",
+            "commentDialog",
+            "commentFloat",
+            "commentFloatBall",
+            "bookReviewPopup",
+            "reviewPopup",
+            "reviewFloat",
+            "discussPopup",
+        ]
+        body = {key: {"title": "推广弹窗"} for key in popup_keys}
+        body.update(
+            {
+                "search_popup_show": True,
+                "searchPopupShow": True,
+                "bookshelfFloatShow": True,
+                "bookDetailPopupShow": True,
+                "commentPopupShow": True,
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_keys:
+            self.assertNotIn(key, payload)
+        for key in (
+            "search_popup_show",
+            "searchPopupShow",
+            "bookshelfFloatShow",
+            "bookDetailPopupShow",
+            "commentPopupShow",
+        ):
+            self.assertIs(payload.get(key), False)
+
+        preserved_body = {key: {"title": "普通界面"} for key in popup_keys}
+        preserved_body.update(
+            {
+                "search_config": {"id": "search-config"},
+                "shelf_book": {"id": "shelf-book"},
+                "book_detail": {"id": "book-detail"},
+                "review_list": [{"title": "正常书评"}],
+                "activity_center": {"title": "普通活动中心"},
+                "invite_friend": {"title": "普通邀请"},
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    preserved_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        self.assertEqual(_done(result), {})
+
+    def test_reading_promo_v146_discover_profile_message_and_video_paths_return_empty_list(self):
+        paths = (
+            "discover_ad",
+            "discover_banner",
+            "discover_popup",
+            "discover_float",
+            "discover_ball",
+            "discover_task",
+            "discover_guide",
+            "feed_banner",
+            "feed_popup",
+            "feed_float",
+            "feed_recommend",
+            "feed_task",
+            "feed_reward",
+            "feed_guide",
+            "home_banner",
+            "home_popup",
+            "home_float",
+            "profile_ad",
+            "profile_banner",
+            "profile_popup",
+            "profile_float",
+            "profile_task",
+            "mine_banner",
+            "mine_ad",
+            "mine_popup",
+            "mine_float",
+            "personal_banner",
+            "personal_popup",
+            "user_profile_banner",
+            "user_profile_popup",
+            "message_ad",
+            "message_banner",
+            "message_popup",
+            "message_float",
+            "message_task",
+            "notification_ad",
+            "notification_banner",
+            "notification_popup",
+            "push_ad",
+            "push_popup",
+            "push_banner",
+            "msg_ad",
+            "msg_banner",
+            "inbox_ad",
+            "system_message_ad",
+            "video_popup",
+            "video_float",
+            "video_task",
+            "video_recommend",
+            "live_popup",
+            "live_float",
+            "live_task",
+            "live_recommend",
+            "live_stream_banner",
+            "live_stream_popup",
+            "livestream_ad",
+            "livestream_popup",
+            "broadcast_ad",
+            "broadcast_banner",
+            "broadcast_popup",
+            "short_video_ad",
+            "short_video_popup",
+        )
+        prefixes = (
+            "https://reading.snssdk.com/reading/reader/",
+            "https://reading.snssdk.com/reading/commerceapi/",
+            "https://reading.snssdk.com/reading/",
+            "https://reading.snssdk.com/reading/reader/page/",
+        )
+        urls = [prefix + path + "?x=1" for prefix in prefixes for path in paths]
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": url}} for url in urls]
+        )
+        for result in results:
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"])
+
+        disabled = run_script(
+            "DragonReadPure.js",
+            [
+                {"request": {"url": urls[index]}, "argument": {"empty_ad_sdk": 0}}
+                for index in (0, len(paths), len(paths) * 2, len(urls) - 1)
+            ],
+        )
+        for result in disabled:
+            self.assertEqual(_done(result), {})
+            self.assertIsNone(result["error"])
+
+        for path in (
+            "discover_config",
+            "discover_page",
+            "discover_card",
+            "feed_config",
+            "feed_list",
+            "home_config",
+            "home_page",
+            "profile_config",
+            "profile_info",
+            "mine_config",
+            "mine_info",
+            "personal_config",
+            "user_profile",
+            "user_info",
+            "message_config",
+            "message_list",
+            "notification_config",
+            "notification_list",
+            "push_config",
+            "push_token",
+            "msg_config",
+            "inbox_list",
+            "system_message",
+            "video_config",
+            "video_page",
+            "live_config",
+            "live_room",
+            "live_stream",
+            "activity_center",
+            "search_config",
+            "book_detail",
+        ):
+            url = "https://reading.snssdk.com/reading/reader/" + path
+            result = run_script("DragonReadPure.js", [{"request": {"url": url}}])[0]
+            self.assertEqual(_done(result), {}, url)
+
+        context_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正常正文",
+                        "discover_config": {"id": "discover-config"},
+                        "message_list": [{"title": "正常消息"}],
+                        "profile_info": {"id": "profile-info"},
+                        "live_room": {"id": "live-room"},
+                        "book_detail": {"id": "book-detail"},
+                        "discover_banner": {"title": "发现横幅广告"},
+                        "message_ad": {"title": "消息广告"},
+                        "live_stream_ad": {"title": "直播广告"},
+                        "shortVideoBanner": {"title": "短视频广告"},
+                    },
+                    argument={
+                        "clean_api": 1,
+                        "empty_ad_sdk": 0,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                    },
+                )
+                for url in (
+                    "https://reading.snssdk.com/reading/reader/page/discover_banner",
+                    "https://reading.snssdk.com/reading/commerceapi/message_popup",
+                    "https://reading.snssdk.com/reading/reader/live_banner",
+                )
+            ],
+        )
+        for result in context_results:
+            payload = _json_body(_done(result))
+            for key in (
+                "discover_banner",
+                "message_ad",
+                "live_stream_ad",
+                "shortVideoBanner",
+            ):
+                self.assertNotIn(key, payload)
+            self.assertEqual(payload["content"], "正常正文")
+            self.assertEqual(payload["discover_config"], {"id": "discover-config"})
+            self.assertEqual(payload["message_list"], [{"title": "正常消息"}])
+            self.assertEqual(payload["profile_info"], {"id": "profile-info"})
+            self.assertEqual(payload["live_room"], {"id": "live-room"})
+            self.assertEqual(payload["book_detail"], {"id": "book-detail"})
+
+    def test_reader_v146_discover_profile_message_and_video_fields_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/reader_config"
+        removed_keys = (
+            "discover_ad",
+            "discover_banner",
+            "discover_popup",
+            "discover_float",
+            "discover_ball",
+            "discover_task",
+            "discover_guide",
+            "feed_banner",
+            "feed_popup",
+            "feed_float",
+            "feed_recommend",
+            "feed_task",
+            "feed_reward",
+            "feed_guide",
+            "home_banner",
+            "home_popup",
+            "home_float",
+            "profile_ad",
+            "profile_banner",
+            "profile_popup",
+            "profile_float",
+            "profile_task",
+            "mine_banner",
+            "mine_ad",
+            "mine_popup",
+            "mine_float",
+            "personal_banner",
+            "personal_popup",
+            "user_profile_banner",
+            "user_profile_popup",
+            "message_ad",
+            "message_banner",
+            "message_popup",
+            "message_float",
+            "message_task",
+            "notification_ad",
+            "notification_banner",
+            "notification_popup",
+            "push_ad",
+            "push_popup",
+            "push_banner",
+            "msg_ad",
+            "msg_banner",
+            "inbox_ad",
+            "system_message_ad",
+            "video_popup",
+            "video_float",
+            "video_task",
+            "video_recommend",
+            "live_popup",
+            "live_float",
+            "live_task",
+            "live_recommend",
+            "live_stream_banner",
+            "live_stream_popup",
+            "livestream_ad",
+            "livestream_popup",
+            "broadcast_ad",
+            "broadcast_banner",
+            "broadcast_popup",
+            "short_video_ad",
+            "short_video_popup",
+        )
+        removed = {key: {"title": "推广"} for key in removed_keys}
+        switches = {
+            "discover_banner_show": True,
+            "discoverPopupShow": True,
+            "message_popup_show": True,
+            "profile_float_show": True,
+            "live_banner_show": True,
+            "shortVideoPopupShow": True,
+        }
+        preserved = {
+            "discover_config": {"id": "discover-config"},
+            "discover_page": {"id": "discover-page"},
+            "discover_card": {"id": "discover-card"},
+            "feed_config": {"id": "feed-config"},
+            "feed_page": {"id": "feed-page"},
+            "feed_list": [{"title": "内容列表"}],
+            "feed_card": {"id": "feed-card"},
+            "home_config": {"id": "home-config"},
+            "profile_config": {"id": "profile-config"},
+            "profile_info": {"id": "profile-info"},
+            "mine_config": {"id": "mine-config"},
+            "mine_info": {"id": "mine-info"},
+            "personal_config": {"id": "personal-config"},
+            "user_profile": {"id": "user-profile"},
+            "user_info": {"id": "user-info"},
+            "message_config": {"id": "message-config"},
+            "message_page": {"id": "message-page"},
+            "message_list": [{"title": "消息列表"}],
+            "notification_config": {"id": "notification-config"},
+            "push_config": {"id": "push-config"},
+            "push_token": "token",
+            "msg_config": {"id": "msg-config"},
+            "inbox_list": [{"title": "收件箱"}],
+            "system_message": {"title": "系统消息"},
+            "video_config": {"id": "video-config"},
+            "video_info": {"id": "video-info"},
+            "video_page": {"id": "video-page"},
+            "live_config": {"id": "live-config"},
+            "live_info": {"id": "live-info"},
+            "live_page": {"id": "live-page"},
+            "live_room": {"id": "live-room"},
+            "live_stream": {"id": "live-stream"},
+            "activity_center": {"title": "普通活动中心"},
+            "search_config": {"id": "search-config"},
+            "book_detail": {"id": "book-detail"},
+            "audio_content": {"title": "正常音频内容"},
+            "listen_config": {"id": "listen-config"},
+            "share_config": {"id": "share-config"},
+            "invite_friend": {"title": "普通邀请"},
+            "brand_name": "作者品牌",
+            "product_card": {"id": "product"},
+            "shop_card": {"id": "shop"},
+            "member_card": {"id": "member"},
+            "gold_balance": 12,
+            "red_envelope_amount": "1.2",
+            "task_card": {"id": "task"},
+            "side_button": {"id": "side"},
+            "vip_card": {"id": "vip"},
+            "coupon_info": {"id": "coupon"},
+        }
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "paragraphs": [{"type": "paragraph", "text": "正文"}],
+            "elements": [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "discover_banner", "title": "发现横幅广告"},
+                {"type": "message_popup", "title": "消息弹窗广告"},
+                {"type": "profile_float", "title": "我的页面浮层广告"},
+                {"type": "live_stream_ad", "title": "直播广告"},
+                {"type": "shortVideoPopup", "title": "短视频弹窗广告"},
+                {"type": "discover_card", "title": "发现卡片"},
+                {"type": "feed_list", "title": "内容列表"},
+                {"type": "profile_info", "title": "资料"},
+                {"type": "message_list", "title": "消息列表"},
+                {"type": "video_config", "title": "配置"},
+                {"type": "live_room", "title": "直播间"},
+                {"type": "activity_center", "title": "普通活动中心"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        }
+        body.update(removed)
+        body.update(switches)
+        body.update(preserved)
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in removed_keys:
+            self.assertNotIn(key, payload)
+        for key in switches:
+            self.assertIs(payload.get(key), False)
+        for key, value in preserved.items():
+            self.assertEqual(payload.get(key), value)
+        self.assertEqual(
+            payload["elements"],
+            [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "discover_card", "title": "发现卡片"},
+                {"type": "feed_list", "title": "内容列表"},
+                {"type": "profile_info", "title": "资料"},
+                {"type": "message_list", "title": "消息列表"},
+                {"type": "video_config", "title": "配置"},
+                {"type": "live_room", "title": "直播间"},
+                {"type": "activity_center", "title": "普通活动中心"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        )
+
+        standalone_removed = [
+            "discoverBanner",
+            "feedFloat",
+            "homePopup",
+            "profilePopup",
+            "mineBanner",
+            "personalFloat",
+            "userProfileBanner",
+            "messageBanner",
+            "notificationFloat",
+            "pushDialog",
+            "msgPopup",
+            "inboxAd",
+            "systemMessagePopup",
+            "videoFloat",
+            "livePopup",
+            "liveStreamBanner",
+            "livestreamAd",
+            "broadcastFloat",
+            "shortVideoBanner",
+        ]
+        standalone_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        key: {"title": "单独推广"},
+                    },
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+                for key in standalone_removed
+            ],
+        )
+        for key, result in zip(standalone_removed, standalone_results):
+            payload = _json_body(_done(result))
+            self.assertNotIn(key, payload, key)
+            self.assertEqual(payload["content"], "正文")
+
+        protected_solo = [
+            "discover_config",
+            "discover_page",
+            "discover_card",
+            "feed_config",
+            "feed_list",
+            "home_config",
+            "profile_config",
+            "profile_info",
+            "mine_config",
+            "mine_info",
+            "personal_config",
+            "user_profile",
+            "user_info",
+            "message_config",
+            "message_list",
+            "notification_config",
+            "push_config",
+            "push_token",
+            "msg_config",
+            "inbox_list",
+            "system_message",
+            "video_config",
+            "video_info",
+            "video_page",
+            "live_config",
+            "live_room",
+            "live_stream",
+            "activity_center",
+            "search_config",
+            "book_detail",
+        ]
+        protected_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        key: {"title": "功能字段"},
+                    },
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+                for key in protected_solo
+            ],
+        )
+        for key, result in zip(protected_solo, protected_results):
+            self.assertEqual(_done(result), {}, key)
+
+    def test_dynamic_popup_v146_discover_profile_message_and_video_categories(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        popup_keys = [
+            "discoverPopup",
+            "discoverFloat",
+            "feedPopup",
+            "feedFloat",
+            "homePopup",
+            "profilePopup",
+            "profileFloat",
+            "minePopup",
+            "mineFloat",
+            "personalFloat",
+            "userProfilePopup",
+            "messagePopup",
+            "messageDialog",
+            "messageFloat",
+            "notificationPopup",
+            "notificationFloat",
+            "pushPopup",
+            "pushDialog",
+            "msgPopup",
+            "inboxPopup",
+            "systemMessagePopup",
+            "videoPopup",
+            "videoFloat",
+            "livePopup",
+            "liveFloat",
+            "liveStreamPopup",
+            "livestreamPopup",
+            "broadcastPopup",
+            "shortVideoPopup",
+            "shortVideoFloat",
+        ]
+        body = {key: {"title": "推广弹窗"} for key in popup_keys}
+        body.update(
+            {
+                "discover_popup_show": True,
+                "discoverPopupShow": True,
+                "messagePopupShow": True,
+                "profileFloatShow": True,
+                "livePopupShow": True,
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_keys:
+            self.assertNotIn(key, payload)
+        for key in (
+            "discover_popup_show",
+            "discoverPopupShow",
+            "messagePopupShow",
+            "profileFloatShow",
+            "livePopupShow",
+        ):
+            self.assertIs(payload.get(key), False)
+
+        preserved_body = {key: {"title": "普通界面"} for key in popup_keys}
+        preserved_body.update(
+            {
+                "discover_config": {"id": "discover-config"},
+                "message_list": [{"title": "正常消息"}],
+                "profile_info": {"id": "profile-info"},
+                "live_room": {"id": "live-room"},
+                "book_detail": {"id": "book-detail"},
+                "activity_center": {"title": "普通活动中心"},
+                "invite_friend": {"title": "普通邀请"},
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    preserved_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        self.assertEqual(_done(result), {})
+
+    def test_reading_promo_v148_operations_reading_tools_system_and_author_paths_return_empty_list(self):
+        categories = (
+            "campaign",
+            "operation",
+            "ops",
+            "event",
+            "growth",
+            "festival",
+            "holiday",
+            "annual_report",
+            "reading_report",
+            "speech",
+            "read_aloud",
+            "translate",
+            "dictionary",
+            "note",
+            "bookmark",
+            "highlight",
+            "annotation",
+            "catalog",
+            "toc",
+            "contents",
+            "offline",
+            "cache",
+            "preload",
+            "widget",
+            "launcher",
+            "desktop",
+            "calendar",
+            "author",
+            "writer",
+            "book_info",
+        )
+        suffixes = ("ad", "banner", "popup", "float", "task", "ball")
+        paths = [
+            category + "_" + suffix
+            for category in categories
+            for suffix in suffixes
+        ]
+        prefixes = (
+            "https://reading.snssdk.com/reading/reader/",
+            "https://reading.snssdk.com/reading/commerceapi/",
+            "https://reading.snssdk.com/reading/",
+            "https://reading.snssdk.com/reading/reader/page/",
+        )
+        urls = [prefix + path + "?x=1" for prefix in prefixes for path in paths]
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": url}} for url in urls]
+        )
+        for result in results:
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"])
+
+        disabled = run_script(
+            "DragonReadPure.js",
+            [
+                {"request": {"url": urls[index]}, "argument": {"empty_ad_sdk": 0}}
+                for index in (0, len(paths), len(paths) * 2, len(urls) - 1)
+            ],
+        )
+        for result in disabled:
+            self.assertEqual(_done(result), {})
+            self.assertIsNone(result["error"])
+
+        protected_paths = (
+            "campaign_config",
+            "campaign_list",
+            "operation_config",
+            "operation_page",
+            "event_config",
+            "event_list",
+            "festival_config",
+            "annual_report_config",
+            "reading_report_config",
+            "speech_config",
+            "translate_config",
+            "dictionary_config",
+            "note_list",
+            "bookmark_list",
+            "highlight_list",
+            "annotation_list",
+            "catalog_list",
+            "contents_list",
+            "offline_config",
+            "offline_list",
+            "cache_config",
+            "preload_config",
+            "widget_config",
+            "launcher_config",
+            "desktop_config",
+            "calendar_list",
+            "author_info",
+            "author_page",
+            "writer_info",
+            "book_info",
+            "comment_list",
+            "discover_config",
+            "feed_list",
+            "message_list",
+            "live_room",
+            "search_config",
+            "book_detail",
+            "listen_config",
+            "activity_center",
+            "invite_friend",
+        )
+        protected_results = run_script(
+            "DragonReadPure.js",
+            [
+                {"request": {"url": "https://reading.snssdk.com/reading/reader/" + path}}
+                for path in protected_paths
+            ],
+        )
+        for path, result in zip(protected_paths, protected_results):
+            self.assertEqual(_done(result), {}, path)
+
+        context_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正常正文",
+                        "campaign_config": {"id": "campaign-config"},
+                        "event_list": [{"title": "正常活动"}],
+                        "catalog_list": [{"title": "目录"}],
+                        "comment_list": [{"title": "评论"}],
+                        "author_info": {"id": "author-info"},
+                        "book_info": {"id": "book-info"},
+                        "widget_config": {"id": "widget-config"},
+                        "campaign_banner": {"title": "运营横幅广告"},
+                        "bookmark_popup": {"title": "书签弹窗广告"},
+                        "author_popup": {"title": "作者弹窗广告"},
+                        "bookInfoPopup": {"title": "书籍信息弹窗广告"},
+                    },
+                    argument={
+                        "clean_api": 1,
+                        "empty_ad_sdk": 0,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                    },
+                )
+                for url in (
+                    "https://reading.snssdk.com/reading/reader/page/campaign_banner",
+                    "https://reading.snssdk.com/reading/commerceapi/event_popup",
+                    "https://reading.snssdk.com/reading/reader/author_popup",
+                )
+            ],
+        )
+        for result in context_results:
+            payload = _json_body(_done(result))
+            for key in (
+                "campaign_banner",
+                "bookmark_popup",
+                "author_popup",
+                "bookInfoPopup",
+            ):
+                self.assertNotIn(key, payload)
+            self.assertEqual(payload["content"], "正常正文")
+            self.assertEqual(payload["campaign_config"], {"id": "campaign-config"})
+            self.assertEqual(payload["event_list"], [{"title": "正常活动"}])
+            self.assertEqual(payload["catalog_list"], [{"title": "目录"}])
+            self.assertEqual(payload["comment_list"], [{"title": "评论"}])
+            self.assertEqual(payload["author_info"], {"id": "author-info"})
+            self.assertEqual(payload["book_info"], {"id": "book-info"})
+            self.assertEqual(payload["widget_config"], {"id": "widget-config"})
+
+    def test_reader_v148_operations_reading_tools_system_and_author_fields_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/reader_config"
+        categories = (
+            "campaign",
+            "operation",
+            "ops",
+            "event",
+            "growth",
+            "festival",
+            "holiday",
+            "annual_report",
+            "reading_report",
+            "speech",
+            "read_aloud",
+            "translate",
+            "dictionary",
+            "note",
+            "bookmark",
+            "highlight",
+            "annotation",
+            "catalog",
+            "toc",
+            "contents",
+            "offline",
+            "cache",
+            "preload",
+            "widget",
+            "launcher",
+            "desktop",
+            "calendar",
+            "author",
+            "writer",
+            "book_info",
+        )
+        removed_keys = [
+            category + "_" + suffix
+            for category in categories
+            for suffix in ("ad", "banner", "popup", "float", "task", "ball")
+        ]
+        removed_keys += [
+            "campaignBanner",
+            "operationPopup",
+            "eventFloat",
+            "festivalAd",
+            "annualReportPopup",
+            "readingReportBanner",
+            "speechPopup",
+            "readAloudFloat",
+            "translateAd",
+            "dictionaryBanner",
+            "bookmarkPopup",
+            "offlineFloat",
+            "cacheAd",
+            "widgetBanner",
+            "launcherAd",
+            "authorPopup",
+            "writerBanner",
+            "bookInfoPopup",
+            "calendarPopup",
+            "desktopBanner",
+        ]
+        removed = {key: {"title": "推广"} for key in removed_keys}
+        switches = {
+            "campaign_banner_show": True,
+            "campaignPopupShow": True,
+            "operation_popup_show": True,
+            "eventFloatShow": True,
+            "bookmark_banner_show": True,
+            "authorPopupShow": True,
+            "bookInfoPopupShow": True,
+        }
+        preserved = {
+            "campaign_config": {"id": "campaign-config"},
+            "campaign_list": [{"title": "运营列表"}],
+            "operation_config": {"id": "operation-config"},
+            "operation_page": {"id": "operation-page"},
+            "event_config": {"id": "event-config"},
+            "event_list": [{"title": "正常活动"}],
+            "festival_config": {"id": "festival-config"},
+            "annual_report_config": {"id": "annual-report-config"},
+            "reading_report_config": {"id": "reading-report-config"},
+            "speech_config": {"id": "speech-config"},
+            "translate_config": {"id": "translate-config"},
+            "dictionary_config": {"id": "dictionary-config"},
+            "note_list": [{"title": "笔记"}],
+            "bookmark_list": [{"title": "书签"}],
+            "highlight_list": [{"title": "划线"}],
+            "annotation_list": [{"title": "批注"}],
+            "catalog_list": [{"title": "目录"}],
+            "contents_list": [{"title": "目录内容"}],
+            "offline_config": {"id": "offline-config"},
+            "offline_list": [{"title": "离线缓存"}],
+            "cache_config": {"id": "cache-config"},
+            "preload_config": {"id": "preload-config"},
+            "widget_config": {"id": "widget-config"},
+            "launcher_config": {"id": "launcher-config"},
+            "desktop_config": {"id": "desktop-config"},
+            "calendar_list": [{"title": "日历"}],
+            "author_info": {"id": "author-info"},
+            "author_page": {"id": "author-page"},
+            "writer_info": {"id": "writer-info"},
+            "book_info": {"id": "book-info"},
+            "comment_list": [{"title": "评论"}],
+            "activity_center": {"title": "普通活动中心"},
+            "invite_friend": {"title": "普通邀请"},
+            "listen_config": {"id": "listen-config"},
+            "share_config": {"id": "share-config"},
+            "product_card": {"id": "product"},
+            "member_card": {"id": "member"},
+            "gold_balance": 12,
+            "task_card": {"id": "task"},
+            "vip_card": {"id": "vip"},
+            "brand_name": "作者品牌",
+        }
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "paragraphs": [{"type": "paragraph", "text": "正文"}],
+            "elements": [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "campaign_banner", "title": "运营横幅广告"},
+                {"type": "bookmark_popup", "title": "书签弹窗广告"},
+                {"type": "author_popup", "title": "作者弹窗广告"},
+                {"type": "book_info_popup", "title": "书籍信息弹窗广告"},
+                {"type": "author_info", "title": "作者信息"},
+                {"type": "book_info", "title": "书籍信息"},
+                {"type": "contents_list", "title": "目录"},
+                {"type": "note_list", "title": "笔记"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        }
+        body.update(removed)
+        body.update(switches)
+        body.update(preserved)
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in removed_keys:
+            self.assertNotIn(key, payload)
+        for key in switches:
+            self.assertIs(payload.get(key), False)
+        for key, value in preserved.items():
+            self.assertEqual(payload.get(key), value)
+        self.assertEqual(
+            payload["elements"],
+            [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "author_info", "title": "作者信息"},
+                {"type": "book_info", "title": "书籍信息"},
+                {"type": "contents_list", "title": "目录"},
+                {"type": "note_list", "title": "笔记"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        )
+
+        protected_solo = [
+            "campaign_config",
+            "campaign_list",
+            "operation_config",
+            "event_config",
+            "event_list",
+            "festival_config",
+            "annual_report_config",
+            "reading_report_config",
+            "speech_config",
+            "translate_config",
+            "dictionary_config",
+            "note_list",
+            "bookmark_list",
+            "highlight_list",
+            "annotation_list",
+            "catalog_list",
+            "contents_list",
+            "offline_config",
+            "offline_list",
+            "cache_config",
+            "preload_config",
+            "widget_config",
+            "launcher_config",
+            "desktop_config",
+            "calendar_list",
+            "author_info",
+            "author_page",
+            "writer_info",
+            "book_info",
+            "comment_list",
+            "activity_center",
+            "invite_friend",
+        ]
+        protected_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        key: {"title": "功能字段"},
+                    },
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+                for key in protected_solo
+            ],
+        )
+        for key, result in zip(protected_solo, protected_results):
+            self.assertEqual(_done(result), {}, key)
+
+    def test_dynamic_popup_v148_operations_reading_tools_system_and_author_categories(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        popup_keys = [
+            "campaignPopup",
+            "campaignFloat",
+            "operationDialog",
+            "eventPopup",
+            "festivalFloat",
+            "annualReportPopup",
+            "readingReportFloat",
+            "speechPopup",
+            "readAloudDialog",
+            "translatePopup",
+            "dictionaryFloat",
+            "bookmarkPopup",
+            "offlineFloat",
+            "cachePopup",
+            "widgetPopup",
+            "launcherFloat",
+            "desktopPopup",
+            "calendarFloat",
+            "authorPopup",
+            "writerFloat",
+            "bookInfoPopup",
+        ]
+        body = {key: {"title": "推广弹窗"} for key in popup_keys}
+        body.update(
+            {
+                "campaignPopupShow": True,
+                "campaign_popup_show": True,
+                "operationDialogShow": True,
+                "bookInfoPopupShow": True,
+                "authorFloatShow": True,
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_keys:
+            self.assertNotIn(key, payload)
+        for key in (
+            "campaignPopupShow",
+            "campaign_popup_show",
+            "operationDialogShow",
+            "bookInfoPopupShow",
+            "authorFloatShow",
+        ):
+            self.assertIs(payload.get(key), False)
+
+        preserved_body = {key: {"title": "普通界面"} for key in popup_keys}
+        preserved_body.update(
+            {
+                "campaign_config": {"id": "campaign-config"},
+                "event_list": [{"title": "活动"}],
+                "catalog_list": [{"title": "目录"}],
+                "comment_list": [{"title": "评论"}],
+                "author_info": {"id": "author-info"},
+                "book_info": {"id": "book-info"},
+                "widget_config": {"id": "widget-config"},
+                "activity_center": {"title": "普通活动中心"},
+                "invite_friend": {"title": "普通邀请"},
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    preserved_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        self.assertEqual(_done(result), {})
+
+    def test_reading_promo_v149_teen_service_external_and_entertainment_paths_return_empty_list(self):
+        categories = (
+            "teen",
+            "teenager",
+            "youth",
+            "minor",
+            "student",
+            "parent",
+            "guardian",
+            "setting",
+            "settings",
+            "feedback",
+            "service",
+            "customer",
+            "help",
+            "about",
+            "contact",
+            "update",
+            "upgrade",
+            "rating",
+            "webview",
+            "web_view",
+            "h5",
+            "browser",
+            "external",
+            "sdk",
+            "mini_program",
+            "miniprogram",
+            "interactive",
+            "full_screen",
+            "fullscreen",
+            "theater",
+            "cinema",
+            "movie",
+            "film",
+            "tv",
+            "episode",
+            "series",
+            "playlet",
+            "category",
+            "channel",
+            "tab",
+            "nav",
+            "navigation",
+            "menu",
+            "keyword",
+            "query",
+            "shortcut",
+            "shortcuts",
+            "app_icon",
+            "icon_badge",
+        )
+        suffixes = ("ad", "banner", "popup", "float", "task", "ball")
+        paths = [
+            category + "_" + suffix
+            for category in categories
+            for suffix in suffixes
+        ]
+        prefixes = (
+            "https://reading.snssdk.com/reading/reader/",
+            "https://reading.snssdk.com/reading/commerceapi/",
+            "https://reading.snssdk.com/reading/",
+            "https://reading.snssdk.com/reading/reader/page/",
+        )
+        urls = [prefix + path + "?x=1" for prefix in prefixes for path in paths]
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": url}} for url in urls]
+        )
+        for result in results:
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"])
+
+        disabled = run_script(
+            "DragonReadPure.js",
+            [
+                {"request": {"url": urls[index]}, "argument": {"empty_ad_sdk": 0}}
+                for index in (0, len(paths), len(paths) * 2, len(urls) - 1)
+            ],
+        )
+        for result in disabled:
+            self.assertEqual(_done(result), {})
+            self.assertIsNone(result["error"])
+
+        protected_paths = (
+            "teen_config",
+            "teen_mode",
+            "teen_mode_config",
+            "minor_config",
+            "student_info",
+            "parent_info",
+            "guardian_info",
+            "setting_config",
+            "settings_config",
+            "settings_list",
+            "feedback_config",
+            "feedback_list",
+            "service_config",
+            "service_page",
+            "customer_config",
+            "help_config",
+            "help_page",
+            "about_config",
+            "about_page",
+            "contact_config",
+            "update_config",
+            "update_info",
+            "upgrade_config",
+            "rating_config",
+            "webview_config",
+            "web_view_config",
+            "h5_config",
+            "browser_config",
+            "external_config",
+            "sdk_config",
+            "mini_program_config",
+            "miniprogram_config",
+            "interactive_config",
+            "full_screen_config",
+            "theater_config",
+            "cinema_config",
+            "movie_config",
+            "film_config",
+            "tv_config",
+            "episode_list",
+            "series_list",
+            "playlet_config",
+            "category_list",
+            "category_config",
+            "channel_list",
+            "channel_config",
+            "tab_list",
+            "tab_config",
+            "nav_list",
+            "nav_config",
+            "navigation_list",
+            "menu_list",
+            "menu_config",
+            "keyword_config",
+            "keyword_list",
+            "query_config",
+            "shortcut_list",
+            "shortcut_config",
+            "app_icon_config",
+            "icon_badge_config",
+            "pay_config",
+            "payment_config",
+            "order_config",
+            "order_list",
+            "wallet_config",
+            "recharge_config",
+            "cashier_config",
+            "subscription_config",
+            "campaign_config",
+            "catalog_list",
+            "comment_list",
+        )
+        protected_results = run_script(
+            "DragonReadPure.js",
+            [
+                {"request": {"url": "https://reading.snssdk.com/reading/reader/" + path}}
+                for path in protected_paths
+            ],
+        )
+        for path, result in zip(protected_paths, protected_results):
+            self.assertEqual(_done(result), {}, path)
+
+        context_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正常正文",
+                        "teen_config": {"id": "teen-config"},
+                        "teen_mode_config": {"id": "teen-mode-config"},
+                        "setting_config": {"id": "setting-config"},
+                        "service_page": {"id": "service-page"},
+                        "update_info": {"id": "update-info"},
+                        "webview_config": {"id": "webview-config"},
+                        "category_list": [{"title": "分类"}],
+                        "episode_list": [{"title": "剧集"}],
+                        "pay_config": {"id": "pay-config"},
+                        "teen_banner": {"title": "青少年横幅广告"},
+                        "movie_popup": {"title": "电影弹窗广告"},
+                        "tab_popup": {"title": "标签弹窗广告"},
+                        "iconBadgeBanner": {"title": "角标广告"},
+                    },
+                    argument={
+                        "clean_api": 1,
+                        "empty_ad_sdk": 0,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                    },
+                )
+                for url in (
+                    "https://reading.snssdk.com/reading/reader/page/teen_banner",
+                    "https://reading.snssdk.com/reading/commerceapi/category_popup",
+                    "https://reading.snssdk.com/reading/reader/movie_popup",
+                )
+            ],
+        )
+        for result in context_results:
+            payload = _json_body(_done(result))
+            for key in (
+                "teen_banner",
+                "movie_popup",
+                "tab_popup",
+                "iconBadgeBanner",
+            ):
+                self.assertNotIn(key, payload)
+            self.assertEqual(payload["content"], "正常正文")
+            self.assertEqual(payload["teen_config"], {"id": "teen-config"})
+            self.assertEqual(payload["teen_mode_config"], {"id": "teen-mode-config"})
+            self.assertEqual(payload["setting_config"], {"id": "setting-config"})
+            self.assertEqual(payload["service_page"], {"id": "service-page"})
+            self.assertEqual(payload["update_info"], {"id": "update-info"})
+            self.assertEqual(payload["webview_config"], {"id": "webview-config"})
+            self.assertEqual(payload["category_list"], [{"title": "分类"}])
+            self.assertEqual(payload["episode_list"], [{"title": "剧集"}])
+            self.assertEqual(payload["pay_config"], {"id": "pay-config"})
+
+    def test_reader_v149_teen_service_external_and_entertainment_fields_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/reader_config"
+        categories = (
+            "teen",
+            "teenager",
+            "youth",
+            "minor",
+            "student",
+            "parent",
+            "guardian",
+            "setting",
+            "settings",
+            "feedback",
+            "service",
+            "customer",
+            "help",
+            "about",
+            "contact",
+            "update",
+            "upgrade",
+            "rating",
+            "webview",
+            "web_view",
+            "h5",
+            "browser",
+            "external",
+            "sdk",
+            "mini_program",
+            "miniprogram",
+            "interactive",
+            "full_screen",
+            "fullscreen",
+            "theater",
+            "cinema",
+            "movie",
+            "film",
+            "tv",
+            "episode",
+            "series",
+            "playlet",
+            "category",
+            "channel",
+            "tab",
+            "nav",
+            "navigation",
+            "menu",
+            "keyword",
+            "query",
+            "shortcut",
+            "shortcuts",
+            "app_icon",
+            "icon_badge",
+        )
+        removed_keys = [
+            category + "_" + suffix
+            for category in categories
+            for suffix in ("ad", "banner", "popup", "float", "task", "ball")
+        ]
+        removed_keys += [
+            "teenBanner",
+            "minorPopup",
+            "settingFloat",
+            "serviceAd",
+            "updatePopup",
+            "webviewBanner",
+            "miniProgramPopup",
+            "fullScreenBanner",
+            "theaterAd",
+            "moviePopup",
+            "episodeFloat",
+            "categoryBanner",
+            "tabPopup",
+            "shortcutAd",
+            "iconBadgeBanner",
+            "SDKPopup",
+            "H5Banner",
+            "webViewPopup",
+        ]
+        removed = {key: {"title": "推广"} for key in removed_keys}
+        switches = {
+            "teen_banner_show": True,
+            "teenPopupShow": True,
+            "minor_popup_show": True,
+            "updateFloatShow": True,
+            "moviePopupShow": True,
+            "webview_banner_show": True,
+            "tabPopupShow": True,
+        }
+        preserved = {
+            "teen_config": {"id": "teen-config"},
+            "teen_mode": {"id": "teen-mode"},
+            "teen_mode_config": {"id": "teen-mode-config"},
+            "minor_config": {"id": "minor-config"},
+            "student_info": {"id": "student-info"},
+            "parent_info": {"id": "parent-info"},
+            "guardian_info": {"id": "guardian-info"},
+            "setting_config": {"id": "setting-config"},
+            "settings_config": {"id": "settings-config"},
+            "settings_list": [{"title": "设置项"}],
+            "feedback_config": {"id": "feedback-config"},
+            "feedback_list": [{"title": "反馈"}],
+            "service_config": {"id": "service-config"},
+            "service_page": {"id": "service-page"},
+            "customer_config": {"id": "customer-config"},
+            "help_config": {"id": "help-config"},
+            "help_page": {"id": "help-page"},
+            "about_config": {"id": "about-config"},
+            "about_page": {"id": "about-page"},
+            "contact_config": {"id": "contact-config"},
+            "update_config": {"id": "update-config"},
+            "update_info": {"id": "update-info"},
+            "upgrade_config": {"id": "upgrade-config"},
+            "rating_config": {"id": "rating-config"},
+            "webview_config": {"id": "webview-config"},
+            "web_view_config": {"id": "web-view-config"},
+            "h5_config": {"id": "h5-config"},
+            "browser_config": {"id": "browser-config"},
+            "external_config": {"id": "external-config"},
+            "sdk_config": {"id": "sdk-config"},
+            "mini_program_config": {"id": "mini-program-config"},
+            "miniprogram_config": {"id": "miniprogram-config"},
+            "interactive_config": {"id": "interactive-config"},
+            "full_screen_config": {"id": "full-screen-config"},
+            "theater_config": {"id": "theater-config"},
+            "cinema_config": {"id": "cinema-config"},
+            "movie_config": {"id": "movie-config"},
+            "film_config": {"id": "film-config"},
+            "tv_config": {"id": "tv-config"},
+            "episode_list": [{"title": "剧集"}],
+            "series_list": [{"title": "系列"}],
+            "playlet_config": {"id": "playlet-config"},
+            "category_list": [{"title": "分类"}],
+            "category_config": {"id": "category-config"},
+            "channel_list": [{"title": "频道"}],
+            "channel_config": {"id": "channel-config"},
+            "tab_list": [{"title": "标签"}],
+            "tab_config": {"id": "tab-config"},
+            "nav_list": [{"title": "导航"}],
+            "nav_config": {"id": "nav-config"},
+            "navigation_list": [{"title": "导航列表"}],
+            "menu_list": [{"title": "菜单"}],
+            "menu_config": {"id": "menu-config"},
+            "keyword_config": {"id": "keyword-config"},
+            "keyword_list": [{"title": "关键词"}],
+            "query_config": {"id": "query-config"},
+            "shortcut_list": [{"title": "快捷方式"}],
+            "shortcut_config": {"id": "shortcut-config"},
+            "app_icon_config": {"id": "app-icon-config"},
+            "icon_badge_config": {"id": "icon-badge-config"},
+            "pay_config": {"id": "pay-config"},
+            "payment_config": {"id": "payment-config"},
+            "order_config": {"id": "order-config"},
+            "order_list": [{"title": "订单"}],
+            "wallet_config": {"id": "wallet-config"},
+            "recharge_config": {"id": "recharge-config"},
+            "cashier_config": {"id": "cashier-config"},
+            "subscription_config": {"id": "subscription-config"},
+            "category_list": [{"title": "分类"}],
+            "activity_center": {"title": "普通活动中心"},
+            "invite_friend": {"title": "普通邀请"},
+            "listen_config": {"id": "listen-config"},
+            "share_config": {"id": "share-config"},
+            "product_card": {"id": "product"},
+            "member_card": {"id": "member"},
+            "gold_balance": 12,
+            "task_card": {"id": "task"},
+            "vip_card": {"id": "vip"},
+        }
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "paragraphs": [{"type": "paragraph", "text": "正文"}],
+            "elements": [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "teen_banner", "title": "青少年横幅广告"},
+                {"type": "movie_popup", "title": "电影弹窗广告"},
+                {"type": "tab_popup", "title": "标签弹窗广告"},
+                {"type": "category_list", "title": "分类列表"},
+                {"type": "episode_list", "title": "剧集列表"},
+                {"type": "teen_mode", "title": "青少年模式"},
+                {"type": "setting_config", "title": "设置"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        }
+        body.update(removed)
+        body.update(switches)
+        body.update(preserved)
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in removed_keys:
+            self.assertNotIn(key, payload)
+        for key in switches:
+            self.assertIs(payload.get(key), False)
+        for key, value in preserved.items():
+            self.assertEqual(payload.get(key), value)
+        self.assertEqual(
+            payload["elements"],
+            [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "category_list", "title": "分类列表"},
+                {"type": "episode_list", "title": "剧集列表"},
+                {"type": "teen_mode", "title": "青少年模式"},
+                {"type": "setting_config", "title": "设置"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        )
+
+        protected_solo = [
+            "teen_config",
+            "teen_mode",
+            "teen_mode_config",
+            "minor_config",
+            "setting_config",
+            "service_config",
+            "service_page",
+            "update_config",
+            "update_info",
+            "webview_config",
+            "category_list",
+            "episode_list",
+            "tab_config",
+            "menu_config",
+            "shortcut_list",
+            "icon_badge_config",
+            "pay_config",
+            "payment_config",
+            "order_list",
+            "wallet_config",
+            "activity_center",
+            "invite_friend",
+        ]
+        protected_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        key: {"title": "功能字段"},
+                    },
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+                for key in protected_solo
+            ],
+        )
+        for key, result in zip(protected_solo, protected_results):
+            self.assertEqual(_done(result), {}, key)
+
+    def test_dynamic_popup_v149_teen_service_external_and_entertainment_categories(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        popup_keys = [
+            "teenPopup",
+            "teenFloat",
+            "minorDialog",
+            "settingPopup",
+            "serviceFloat",
+            "updatePopup",
+            "updateFloat",
+            "webViewPopup",
+            "webviewPopup",
+            "h5Popup",
+            "browserFloat",
+            "sdkPopup",
+            "miniProgramPopup",
+            "fullScreenPopup",
+            "theaterPopup",
+            "movieFloat",
+            "episodePopup",
+            "categoryFloat",
+            "tabPopup",
+            "shortcutFloat",
+            "iconBadgePopup",
+        ]
+        body = {key: {"title": "推广弹窗"} for key in popup_keys}
+        body.update(
+            {
+                "teenPopupShow": True,
+                "teen_popup_show": True,
+                "updateFloatShow": True,
+                "moviePopupShow": True,
+                "categoryPopupShow": True,
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_keys:
+            self.assertNotIn(key, payload)
+        for key in (
+            "teenPopupShow",
+            "teen_popup_show",
+            "updateFloatShow",
+            "moviePopupShow",
+            "categoryPopupShow",
+        ):
+            self.assertIs(payload.get(key), False)
+
+        preserved_body = {key: {"title": "普通界面"} for key in popup_keys}
+        preserved_body.update(
+            {
+                "teen_config": {"id": "teen-config"},
+                "teen_mode": {"id": "teen-mode"},
+                "setting_config": {"id": "setting-config"},
+                "service_page": {"id": "service-page"},
+                "update_info": {"id": "update-info"},
+                "webview_config": {"id": "webview-config"},
+                "category_list": [{"title": "分类"}],
+                "episode_list": [{"title": "剧集"}],
+                "pay_config": {"id": "pay-config"},
+                "activity_center": {"title": "普通活动中心"},
+                "invite_friend": {"title": "普通邀请"},
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    preserved_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        self.assertEqual(_done(result), {})
+
+    def test_reading_promo_v150_floating_reader_ai_entertainment_and_game_paths_return_empty_list(self):
+        categories = (
+            "shake",
+            "twist",
+            "tilt",
+            "rotate",
+            "gyro",
+            "motion",
+            "swipe",
+            "insert_screen",
+            "insert",
+            "startup",
+            "launch",
+            "boot",
+            "cold_start",
+            "warm_start",
+            "hot_start",
+            "open_screen",
+            "half_screen",
+            "pip",
+            "mini_player",
+            "floating_button",
+            "floating_ball",
+            "float_button",
+            "font",
+            "fonts",
+            "theme",
+            "skin",
+            "background",
+            "brightness",
+            "night_mode",
+            "eye_care",
+            "reader_theme",
+            "reading_theme",
+            "page_turn",
+            "turn_page",
+            "chapter_comment",
+            "paragraph_comment",
+            "chapter_recommend",
+            "end_recommend",
+            "music",
+            "song",
+            "radio",
+            "fm",
+            "mv",
+            "playlist",
+            "album",
+            "comic",
+            "comics",
+            "manhua",
+            "manga",
+            "animation",
+            "cartoon",
+            "story",
+            "stories",
+            "ai",
+            "ai_assistant",
+            "ai_chat",
+            "ai_ask",
+            "ai_summary",
+            "ai_search",
+            "ai_voice",
+            "ai_writer",
+            "ai_creation",
+            "ai_tool",
+            "game",
+            "games",
+            "mini_game",
+            "mini_games",
+            "cloud_game",
+            "cloud_play",
+            "kids",
+            "children",
+            "child",
+            "elder",
+            "senior",
+            "sports",
+            "news",
+            "history",
+            "science",
+            "education",
+            "knowledge",
+            "course",
+            "class",
+            "learn",
+            "study",
+            "plugin",
+            "extension",
+        )
+        suffixes = ("ad", "banner", "popup", "float", "task", "ball")
+        paths = [
+            category + "_" + suffix
+            for category in categories
+            for suffix in suffixes
+        ]
+        prefixes = (
+            "https://reading.snssdk.com/reading/reader/",
+            "https://reading.snssdk.com/reading/commerceapi/",
+            "https://reading.snssdk.com/reading/",
+            "https://reading.snssdk.com/reading/reader/page/",
+        )
+        urls = [prefix + path + "?x=1" for prefix in prefixes for path in paths]
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": url}} for url in urls]
+        )
+        for result in results:
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"])
+
+        disabled = run_script(
+            "DragonReadPure.js",
+            [
+                {"request": {"url": urls[index]}, "argument": {"empty_ad_sdk": 0}}
+                for index in (0, len(paths), len(paths) * 2, len(urls) - 1)
+            ],
+        )
+        for result in disabled:
+            self.assertEqual(_done(result), {})
+            self.assertIsNone(result["error"])
+
+        protected_paths = (
+            "shake_config",
+            "sensor_config",
+            "half_screen_config",
+            "pip_config",
+            "mini_player_config",
+            "floating_button_config",
+            "font_config",
+            "fonts_config",
+            "theme_config",
+            "theme_list",
+            "skin_config",
+            "background_config",
+            "brightness_config",
+            "night_mode_config",
+            "eye_care_config",
+            "page_turn_config",
+            "chapter_comment_config",
+            "paragraph_comment_config",
+            "chapter_comment_list",
+            "paragraph_comment_list",
+            "ai_config",
+            "ai_assistant_config",
+            "ai_chat_config",
+            "ai_summary_config",
+            "ai_search_config",
+            "ai_voice_config",
+            "ai_writer_config",
+            "music_config",
+            "music_list",
+            "song_list",
+            "playlist_config",
+            "album_list",
+            "comic_config",
+            "comics_config",
+            "manhua_config",
+            "story_config",
+            "story_list",
+            "game_config",
+            "mini_game_config",
+            "cloud_game_config",
+            "kids_config",
+            "elder_config",
+            "sports_config",
+            "news_config",
+            "education_config",
+            "course_list",
+            "class_list",
+            "study_config",
+            "plugin_config",
+            "extension_config",
+            "pay_config",
+            "payment_config",
+            "order_config",
+            "order_list",
+            "wallet_config",
+            "recharge_config",
+            "cashier_config",
+            "subscription_config",
+            "activity_center",
+            "invite_friend",
+        )
+        protected_results = run_script(
+            "DragonReadPure.js",
+            [
+                {"request": {"url": "https://reading.snssdk.com/reading/reader/" + path}}
+                for path in protected_paths
+            ],
+        )
+        for path, result in zip(protected_paths, protected_results):
+            self.assertEqual(_done(result), {}, path)
+
+        context_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正常正文",
+                        "theme_config": {"id": "theme-config"},
+                        "ai_search_config": {"id": "ai-search-config"},
+                        "game_config": {"id": "game-config"},
+                        "pay_config": {"id": "pay-config"},
+                        "shake_banner": {"title": "摇一摇广告"},
+                        "half_screen_popup": {"title": "半屏弹窗广告"},
+                        "aiChatPopup": {"title": "AI 对话弹窗"},
+                        "musicPopup": {"title": "音乐推广弹窗"},
+                        "gameBanner": {"title": "游戏横幅广告"},
+                        "studyPopup": {"title": "学习弹窗广告"},
+                    },
+                    argument={
+                        "clean_api": 1,
+                        "empty_ad_sdk": 0,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                    },
+                )
+                for url in (
+                    "https://reading.snssdk.com/reading/reader/page/shake_banner",
+                    "https://reading.snssdk.com/reading/commerceapi/music_popup",
+                    "https://reading.snssdk.com/reading/reader/ai_chat_popup",
+                )
+            ],
+        )
+        for result in context_results:
+            payload = _json_body(_done(result))
+            for key in (
+                "shake_banner",
+                "half_screen_popup",
+                "aiChatPopup",
+                "musicPopup",
+                "gameBanner",
+                "studyPopup",
+            ):
+                self.assertNotIn(key, payload)
+            self.assertEqual(payload["content"], "正常正文")
+            self.assertEqual(payload["theme_config"], {"id": "theme-config"})
+            self.assertEqual(payload["ai_search_config"], {"id": "ai-search-config"})
+            self.assertEqual(payload["game_config"], {"id": "game-config"})
+            self.assertEqual(payload["pay_config"], {"id": "pay-config"})
+
+    def test_reader_v150_floating_reader_ai_entertainment_and_game_fields_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/reader_config"
+        categories = (
+            "shake",
+            "twist",
+            "tilt",
+            "rotate",
+            "gyro",
+            "motion",
+            "swipe",
+            "insert_screen",
+            "insert",
+            "startup",
+            "launch",
+            "boot",
+            "cold_start",
+            "warm_start",
+            "hot_start",
+            "open_screen",
+            "half_screen",
+            "pip",
+            "mini_player",
+            "floating_button",
+            "floating_ball",
+            "float_button",
+            "font",
+            "fonts",
+            "theme",
+            "skin",
+            "background",
+            "brightness",
+            "night_mode",
+            "eye_care",
+            "reader_theme",
+            "reading_theme",
+            "page_turn",
+            "turn_page",
+            "chapter_comment",
+            "paragraph_comment",
+            "chapter_recommend",
+            "end_recommend",
+            "music",
+            "song",
+            "radio",
+            "fm",
+            "mv",
+            "playlist",
+            "album",
+            "comic",
+            "comics",
+            "manhua",
+            "manga",
+            "animation",
+            "cartoon",
+            "story",
+            "stories",
+            "ai",
+            "ai_assistant",
+            "ai_chat",
+            "ai_ask",
+            "ai_summary",
+            "ai_search",
+            "ai_voice",
+            "ai_writer",
+            "ai_creation",
+            "ai_tool",
+            "game",
+            "games",
+            "mini_game",
+            "mini_games",
+            "cloud_game",
+            "cloud_play",
+            "kids",
+            "children",
+            "child",
+            "elder",
+            "senior",
+            "sports",
+            "news",
+            "history",
+            "science",
+            "education",
+            "knowledge",
+            "course",
+            "class",
+            "learn",
+            "study",
+            "plugin",
+            "extension",
+        )
+        suffixes = ("ad", "banner", "popup", "float", "task", "ball")
+        removed_keys = [
+            category + "_" + suffix
+            for category in categories
+            for suffix in suffixes
+        ] + [
+            "shakeBanner",
+            "insertScreenPopup",
+            "halfScreenBanner",
+            "miniPlayerFloat",
+            "pageTurnPopup",
+            "chapterCommentBanner",
+            "aiAssistantBanner",
+            "aiChatPopup",
+            "AIAssistantBanner",
+            "musicPopup",
+            "comicBanner",
+            "storyPopup",
+            "gameBanner",
+            "miniGamePopup",
+            "sportsBanner",
+            "studyPopup",
+            "pluginBanner",
+            "readerThemeBanner",
+            "floatingButtonBanner",
+        ]
+        removed = {key: {"title": "推广"} for key in removed_keys}
+        switches = {
+            "shake_banner_show": True,
+            "shakePopupShow": True,
+            "ai_chat_popup_show": True,
+            "musicPopupShow": True,
+            "gameBannerShow": True,
+            "studyPopupShow": True,
+        }
+        preserved = {
+            "shake_config": {"title": "功能字段"},
+            "sensor_config": {"title": "功能字段"},
+            "half_screen_config": {"title": "功能字段"},
+            "pip_config": {"title": "功能字段"},
+            "mini_player_config": {"title": "功能字段"},
+            "floating_button_config": {"title": "功能字段"},
+            "font_config": {"title": "功能字段"},
+            "fonts_config": {"title": "功能字段"},
+            "theme_config": {"title": "功能字段"},
+            "theme_list": {"title": "功能字段"},
+            "skin_config": {"title": "功能字段"},
+            "background_config": {"title": "功能字段"},
+            "brightness_config": {"title": "功能字段"},
+            "night_mode_config": {"title": "功能字段"},
+            "eye_care_config": {"title": "功能字段"},
+            "page_turn_config": {"title": "功能字段"},
+            "chapter_comment_config": {"title": "功能字段"},
+            "paragraph_comment_config": {"title": "功能字段"},
+            "chapter_comment_list": {"title": "功能字段"},
+            "paragraph_comment_list": {"title": "功能字段"},
+            "ai_config": {"title": "功能字段"},
+            "ai_assistant_config": {"title": "功能字段"},
+            "ai_chat_config": {"title": "功能字段"},
+            "ai_summary_config": {"title": "功能字段"},
+            "ai_search_config": {"title": "功能字段"},
+            "ai_voice_config": {"title": "功能字段"},
+            "ai_writer_config": {"title": "功能字段"},
+            "music_config": {"title": "功能字段"},
+            "music_list": {"title": "功能字段"},
+            "song_list": {"title": "功能字段"},
+            "playlist_config": {"title": "功能字段"},
+            "album_list": {"title": "功能字段"},
+            "comic_config": {"title": "功能字段"},
+            "comics_config": {"title": "功能字段"},
+            "manhua_config": {"title": "功能字段"},
+            "story_config": {"title": "功能字段"},
+            "story_list": {"title": "功能字段"},
+            "game_config": {"title": "功能字段"},
+            "mini_game_config": {"title": "功能字段"},
+            "cloud_game_config": {"title": "功能字段"},
+            "kids_config": {"title": "功能字段"},
+            "elder_config": {"title": "功能字段"},
+            "sports_config": {"title": "功能字段"},
+            "news_config": {"title": "功能字段"},
+            "education_config": {"title": "功能字段"},
+            "course_list": {"title": "功能字段"},
+            "class_list": {"title": "功能字段"},
+            "study_config": {"title": "功能字段"},
+            "plugin_config": {"title": "功能字段"},
+            "extension_config": {"title": "功能字段"},
+        }
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "paragraphs": [{"type": "paragraph", "text": "正文"}],
+            "elements": [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "shake_ad", "title": "摇一摇广告"},
+                {"type": "ai_chat_popup", "title": "AI 对话弹窗"},
+                {"type": "music_popup", "title": "音乐弹窗"},
+                {"type": "page_turn_config", "title": "翻页设置"},
+                {"type": "theme_config", "title": "阅读主题"},
+                {"type": "ai_search_config", "title": "AI 搜索"},
+                {"type": "game_config", "title": "游戏功能"},
+                {"type": "paragraph_comment_list", "title": "段评列表"},
+                {"type": "story_list", "title": "故事列表"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        }
+        body.update(removed)
+        body.update(switches)
+        body.update(preserved)
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in removed_keys:
+            self.assertNotIn(key, payload)
+        for key in switches:
+            self.assertIs(payload.get(key), False)
+        for key, value in preserved.items():
+            self.assertEqual(payload.get(key), value)
+        self.assertEqual(
+            payload["elements"],
+            [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "page_turn_config", "title": "翻页设置"},
+                {"type": "theme_config", "title": "阅读主题"},
+                {"type": "ai_search_config", "title": "AI 搜索"},
+                {"type": "game_config", "title": "游戏功能"},
+                {"type": "paragraph_comment_list", "title": "段评列表"},
+                {"type": "story_list", "title": "故事列表"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        )
+
+        protected_solo = [
+            "shake_config",
+            "sensor_config",
+            "half_screen_config",
+            "pip_config",
+            "mini_player_config",
+            "floating_button_config",
+            "font_config",
+            "fonts_config",
+            "theme_config",
+            "theme_list",
+            "skin_config",
+            "background_config",
+            "brightness_config",
+            "night_mode_config",
+            "eye_care_config",
+            "page_turn_config",
+            "chapter_comment_config",
+            "paragraph_comment_config",
+            "chapter_comment_list",
+            "paragraph_comment_list",
+            "ai_config",
+            "ai_assistant_config",
+            "ai_chat_config",
+            "ai_summary_config",
+            "ai_search_config",
+            "ai_voice_config",
+            "ai_writer_config",
+            "music_config",
+            "music_list",
+            "song_list",
+            "playlist_config",
+            "album_list",
+            "comic_config",
+            "comics_config",
+            "manhua_config",
+            "story_config",
+            "story_list",
+            "game_config",
+            "mini_game_config",
+            "cloud_game_config",
+            "kids_config",
+            "elder_config",
+            "sports_config",
+            "news_config",
+            "education_config",
+            "course_list",
+            "class_list",
+            "study_config",
+            "plugin_config",
+            "extension_config",
+            "pay_config",
+            "payment_config",
+            "order_list",
+            "wallet_config",
+            "activity_center",
+            "invite_friend",
+        ]
+        protected_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        key: {"title": "功能字段"},
+                    },
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+                for key in protected_solo
+            ],
+        )
+        for key, result in zip(protected_solo, protected_results):
+            self.assertEqual(_done(result), {}, key)
+
+    def test_dynamic_popup_v150_floating_reader_ai_entertainment_and_game_categories(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        popup_keys = [
+            "shakePopup",
+            "themeFloat",
+            "floatingButtonPopup",
+            "insertScreenPopup",
+            "miniPlayerPopup",
+            "pageTurnPopup",
+            "chapterCommentPopup",
+            "aiAssistantPopup",
+            "AIAssistantPopup",
+            "aiChatPopup",
+            "musicPopup",
+            "comicPopup",
+            "storyPopup",
+            "gamePopup",
+            "miniGamePopup",
+            "kidsPopup",
+            "sportsPopup",
+            "studyPopup",
+            "pluginPopup",
+        ]
+        body = {key: {"title": "推广弹窗"} for key in popup_keys}
+        body.update(
+            {
+                "shakePopupShow": True,
+                "shake_popup_show": True,
+                "aiChatPopupShow": True,
+                "musicPopupShow": True,
+                "pageTurnPopupShow": True,
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_keys:
+            self.assertNotIn(key, payload)
+        for key in (
+            "shakePopupShow",
+            "shake_popup_show",
+            "aiChatPopupShow",
+            "musicPopupShow",
+            "pageTurnPopupShow",
+        ):
+            self.assertIs(payload.get(key), False)
+
+        preserved_body = {key: {"title": "普通界面"} for key in popup_keys}
+        preserved_body.update(
+            {
+                "theme_config": {"id": "theme-config"},
+                "ai_search_config": {"id": "ai-search-config"},
+                "story_list": [{"title": "故事"}],
+                "game_config": {"id": "game-config"},
+                "pay_config": {"id": "pay-config"},
+                "activity_center": {"title": "普通活动中心"},
+                "invite_friend": {"title": "普通邀请"},
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    preserved_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        self.assertEqual(_done(result), {})
+
+    def test_reading_promo_v151_ad_platform_paths_return_empty_list(self):
+        categories = (
+            "gdt",
+            "ks",
+            "kuaishou",
+            "baidu",
+            "mobads",
+            "mob_ads",
+            "sigmob",
+            "mintegral",
+            "applovin",
+            "app_lovin",
+            "unity",
+            "unityads",
+            "unity_ads",
+            "vungle",
+            "inmobi",
+            "chartboost",
+            "ironsource",
+            "iron_source",
+            "fyber",
+            "adcolony",
+            "tapjoy",
+            "admob",
+            "doubleclick",
+            "double_click",
+            "adsense",
+            "ad_sense",
+            "admanager",
+            "ad_manager",
+            "adx",
+            "ssp",
+            "dsp",
+            "rtb",
+            "mediation",
+            "waterfall",
+            "bidding",
+            "adnetwork",
+            "ad_network",
+            "ad_channel",
+            "bytedance",
+            "toutiao",
+        )
+        suffixes = ("ad", "banner", "popup", "float", "task", "ball")
+        paths = [
+            category + "_" + suffix
+            for category in categories
+            for suffix in suffixes
+        ]
+        prefixes = (
+            "https://reading.snssdk.com/reading/reader/",
+            "https://reading.snssdk.com/reading/commerceapi/",
+            "https://reading.snssdk.com/reading/",
+            "https://reading.snssdk.com/reading/reader/page/",
+        )
+        urls = [prefix + path + "?x=1" for prefix in prefixes for path in paths]
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": url}} for url in urls]
+        )
+        for result in results:
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"])
+
+        disabled = run_script(
+            "DragonReadPure.js",
+            [
+                {"request": {"url": urls[index]}, "argument": {"empty_ad_sdk": 0}}
+                for index in (0, len(paths), len(paths) * 2, len(urls) - 1)
+            ],
+        )
+        for result in disabled:
+            self.assertEqual(_done(result), {})
+            self.assertIsNone(result["error"])
+
+        protected_paths = (
+            "gdt_config",
+            "ks_config",
+            "kuaishou_config",
+            "baidu_config",
+            "mobads_config",
+            "mob_ads_config",
+            "sigmob_config",
+            "mintegral_config",
+            "applovin_config",
+            "app_lovin_config",
+            "unity_config",
+            "unityads_config",
+            "vungle_config",
+            "inmobi_config",
+            "chartboost_config",
+            "ironsource_config",
+            "iron_source_config",
+            "fyber_config",
+            "adcolony_config",
+            "tapjoy_config",
+            "admob_config",
+            "doubleclick_config",
+            "double_click_config",
+            "adsense_config",
+            "ad_sense_config",
+            "admanager_config",
+            "ad_manager_config",
+            "adx_config",
+            "ssp_config",
+            "dsp_config",
+            "rtb_config",
+            "mediation_config",
+            "waterfall_config",
+            "bidding_config",
+            "adnetwork_config",
+            "ad_network_config",
+            "bytedance_config",
+            "toutiao_config",
+            "pay_config",
+            "payment_config",
+            "order_config",
+            "order_list",
+            "wallet_config",
+            "recharge_config",
+            "cashier_config",
+            "subscription_config",
+            "activity_center",
+            "invite_friend",
+        )
+        protected_results = run_script(
+            "DragonReadPure.js",
+            [
+                {"request": {"url": "https://reading.snssdk.com/reading/reader/" + path}}
+                for path in protected_paths
+            ],
+        )
+        for path, result in zip(protected_paths, protected_results):
+            self.assertEqual(_done(result), {}, path)
+
+        context_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正常正文",
+                        "gdt_config": {"id": "gdt-config"},
+                        "app_lovin_config": {"id": "app-lovin-config"},
+                        "pay_config": {"id": "pay-config"},
+                        "gdt_banner": {"title": "优量汇横幅广告"},
+                        "ksPopup": {"title": "快手联盟弹窗"},
+                        "mintegral_float": {"title": "Mintegral 浮层广告"},
+                        "appLovinPopup": {"title": "AppLovin 弹窗"},
+                        "unityAdsPopup": {"title": "Unity Ads 弹窗"},
+                        "ironSourceBanner": {"title": "IronSource 横幅广告"},
+                        "doubleClickPopup": {"title": "DoubleClick 弹窗"},
+                        "bytedanceBanner": {"title": "字节广告"},
+                        "toutiaoPopup": {"title": "头条广告"},
+                    },
+                    argument={
+                        "clean_api": 1,
+                        "empty_ad_sdk": 0,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                    },
+                )
+                for url in (
+                    "https://reading.snssdk.com/reading/reader/page/gdt_banner",
+                    "https://reading.snssdk.com/reading/commerceapi/ks_popup",
+                    "https://reading.snssdk.com/reading/reader/appLovinPopup",
+                )
+            ],
+        )
+        for result in context_results:
+            payload = _json_body(_done(result))
+            for key in (
+                "gdt_banner",
+                "ksPopup",
+                "mintegral_float",
+                "appLovinPopup",
+                "unityAdsPopup",
+                "ironSourceBanner",
+                "doubleClickPopup",
+                "bytedanceBanner",
+                "toutiaoPopup",
+            ):
+                self.assertNotIn(key, payload)
+            self.assertEqual(payload["content"], "正常正文")
+            self.assertEqual(payload["gdt_config"], {"id": "gdt-config"})
+            self.assertEqual(payload["app_lovin_config"], {"id": "app-lovin-config"})
+            self.assertEqual(payload["pay_config"], {"id": "pay-config"})
+
+        camel_only = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正常正文",
+            "gdtBanner": {"title": "优量汇横幅广告"},
+            "ksPopup": {"title": "快手联盟弹窗"},
+            "mintegralFloat": {"title": "Mintegral 浮层广告"},
+            "appLovinPopup": {"title": "AppLovin 弹窗"},
+            "unityAdsPopup": {"title": "Unity Ads 弹窗"},
+            "ironSourceFloat": {"title": "IronSource 浮层广告"},
+            "doubleClickPopup": {"title": "DoubleClick 弹窗"},
+            "adNetworkBanner": {"title": "广告网络横幅"},
+            "bytedancePopup": {"title": "字节广告"},
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    "https://api5-normal-lf.fqnovel.com/reading/bookapi/reader_config",
+                    camel_only,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in camel_only:
+            if key not in ("book_id", "chapter_id", "content"):
+                self.assertNotIn(key, payload)
+        self.assertEqual(payload["content"], "正常正文")
+
+    def test_reader_v151_ad_platform_fields_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/reader_config"
+        categories = (
+            "gdt",
+            "ks",
+            "kuaishou",
+            "baidu",
+            "mobads",
+            "mob_ads",
+            "sigmob",
+            "mintegral",
+            "applovin",
+            "app_lovin",
+            "unity",
+            "unityads",
+            "unity_ads",
+            "vungle",
+            "inmobi",
+            "chartboost",
+            "ironsource",
+            "iron_source",
+            "fyber",
+            "adcolony",
+            "tapjoy",
+            "admob",
+            "doubleclick",
+            "double_click",
+            "adsense",
+            "ad_sense",
+            "admanager",
+            "ad_manager",
+            "adx",
+            "ssp",
+            "dsp",
+            "rtb",
+            "mediation",
+            "waterfall",
+            "bidding",
+            "adnetwork",
+            "ad_network",
+            "ad_channel",
+            "bytedance",
+            "toutiao",
+        )
+        suffixes = ("ad", "banner", "popup", "float", "task", "ball")
+        removed_keys = [
+            category + "_" + suffix
+            for category in categories
+            for suffix in suffixes
+        ] + [
+            "gdtBanner",
+            "ksPopup",
+            "mintegralFloat",
+            "appLovinPopup",
+            "unityAdsPopup",
+            "ironSourceBanner",
+            "doubleClickPopup",
+            "adsenseBanner",
+            "adManagerPopup",
+            "adNetworkBanner",
+            "bytedancePopup",
+            "toutiaoFloat",
+            "mobAdsPopup",
+        ]
+        removed = {key: {"title": "推广"} for key in removed_keys}
+        switches = {
+            "gdtPopupShow": True,
+            "ks_popup_show": True,
+            "mintegral_banner_show": True,
+            "appLovinPopupShow": True,
+            "bytedanceBannerShow": True,
+            "toutiaoPopupShow": True,
+        }
+        preserved = {
+            "gdt_config": {"title": "功能字段"},
+            "ks_config": {"title": "功能字段"},
+            "kuaishou_config": {"title": "功能字段"},
+            "baidu_config": {"title": "功能字段"},
+            "mobads_config": {"title": "功能字段"},
+            "mob_ads_config": {"title": "功能字段"},
+            "sigmob_config": {"title": "功能字段"},
+            "mintegral_config": {"title": "功能字段"},
+            "applovin_config": {"title": "功能字段"},
+            "app_lovin_config": {"title": "功能字段"},
+            "unity_config": {"title": "功能字段"},
+            "unityads_config": {"title": "功能字段"},
+            "vungle_config": {"title": "功能字段"},
+            "inmobi_config": {"title": "功能字段"},
+            "chartboost_config": {"title": "功能字段"},
+            "ironsource_config": {"title": "功能字段"},
+            "iron_source_config": {"title": "功能字段"},
+            "fyber_config": {"title": "功能字段"},
+            "adcolony_config": {"title": "功能字段"},
+            "tapjoy_config": {"title": "功能字段"},
+            "admob_config": {"title": "功能字段"},
+            "doubleclick_config": {"title": "功能字段"},
+            "double_click_config": {"title": "功能字段"},
+            "adsense_config": {"title": "功能字段"},
+            "ad_sense_config": {"title": "功能字段"},
+            "admanager_config": {"title": "功能字段"},
+            "ad_manager_config": {"title": "功能字段"},
+            "adx_config": {"title": "功能字段"},
+            "ssp_config": {"title": "功能字段"},
+            "dsp_config": {"title": "功能字段"},
+            "rtb_config": {"title": "功能字段"},
+            "mediation_config": {"title": "功能字段"},
+            "waterfall_config": {"title": "功能字段"},
+            "bidding_config": {"title": "功能字段"},
+            "adnetwork_config": {"title": "功能字段"},
+            "ad_network_config": {"title": "功能字段"},
+            "bytedance_config": {"title": "功能字段"},
+            "toutiao_config": {"title": "功能字段"},
+            "pay_config": {"id": "pay-config"},
+            "activity_center": {"title": "普通活动中心"},
+            "invite_friend": {"title": "普通邀请"},
+        }
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "paragraphs": [{"type": "paragraph", "text": "正文"}],
+            "elements": [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "gdt_banner", "title": "优量汇横幅广告"},
+                {"type": "appLovinPopup", "title": "AppLovin 弹窗"},
+                {"type": "gdt_config", "title": "优量汇配置"},
+                {"type": "app_lovin_config", "title": "AppLovin 配置"},
+                {"type": "pay_config", "title": "支付配置"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        }
+        body.update(removed)
+        body.update(switches)
+        body.update(preserved)
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in removed_keys:
+            self.assertNotIn(key, payload)
+        for key in switches:
+            self.assertIs(payload.get(key), False)
+        for key, value in preserved.items():
+            self.assertEqual(payload.get(key), value)
+        self.assertEqual(
+            payload["elements"],
+            [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "gdt_config", "title": "优量汇配置"},
+                {"type": "app_lovin_config", "title": "AppLovin 配置"},
+                {"type": "pay_config", "title": "支付配置"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        )
+
+        protected_solo = [
+            "gdt_config",
+            "ks_config",
+            "kuaishou_config",
+            "baidu_config",
+            "mobads_config",
+            "mob_ads_config",
+            "sigmob_config",
+            "mintegral_config",
+            "applovin_config",
+            "app_lovin_config",
+            "unity_config",
+            "unityads_config",
+            "vungle_config",
+            "inmobi_config",
+            "chartboost_config",
+            "ironsource_config",
+            "iron_source_config",
+            "fyber_config",
+            "adcolony_config",
+            "tapjoy_config",
+            "admob_config",
+            "doubleclick_config",
+            "double_click_config",
+            "adsense_config",
+            "ad_sense_config",
+            "admanager_config",
+            "ad_manager_config",
+            "adx_config",
+            "ssp_config",
+            "dsp_config",
+            "rtb_config",
+            "mediation_config",
+            "waterfall_config",
+            "bidding_config",
+            "adnetwork_config",
+            "ad_network_config",
+            "bytedance_config",
+            "toutiao_config",
+            "pay_config",
+            "payment_config",
+            "order_list",
+            "wallet_config",
+            "activity_center",
+            "invite_friend",
+        ]
+        protected_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        key: {"title": "功能字段"},
+                    },
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+                for key in protected_solo
+            ],
+        )
+        for key, result in zip(protected_solo, protected_results):
+            self.assertEqual(_done(result), {}, key)
+
+    def test_dynamic_popup_v151_ad_platform_categories(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        popup_keys = [
+            "gdtPopup",
+            "ksFloat",
+            "kuaishouDialog",
+            "baiduPopup",
+            "mobAdsFloat",
+            "sigmobPopup",
+            "mintegralFloat",
+            "appLovinPopup",
+            "unityAdsPopup",
+            "vunglePopup",
+            "inmobiFloat",
+            "chartboostPopup",
+            "ironSourceFloat",
+            "fyberPopup",
+            "adcolonyFloat",
+            "tapjoyPopup",
+            "admobPopup",
+            "doubleClickPopup",
+            "adsenseFloat",
+            "adManagerPopup",
+            "adxFloat",
+            "mediationPopup",
+            "waterfallFloat",
+            "biddingPopup",
+            "adNetworkPopup",
+            "bytedancePopup",
+            "toutiaoFloat",
+        ]
+        body = {key: {"title": "推广弹窗"} for key in popup_keys}
+        body.update(
+            {
+                "gdtPopupShow": True,
+                "ks_popup_show": True,
+                "appLovinPopupShow": True,
+                "bytedancePopupShow": True,
+                "toutiaoFloatShow": True,
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_keys:
+            self.assertNotIn(key, payload)
+        for key in (
+            "gdtPopupShow",
+            "ks_popup_show",
+            "appLovinPopupShow",
+            "bytedancePopupShow",
+            "toutiaoFloatShow",
+        ):
+            self.assertIs(payload.get(key), False)
+
+        preserved_body = {key: {"title": "普通界面"} for key in popup_keys}
+        preserved_body.update(
+            {
+                "gdt_config": {"id": "gdt-config"},
+                "app_lovin_config": {"id": "app-lovin-config"},
+                "pay_config": {"id": "pay-config"},
+                "activity_center": {"title": "普通活动中心"},
+                "invite_friend": {"title": "普通邀请"},
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    preserved_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        self.assertEqual(_done(result), {})
+
+    def test_reader_v152_non_reader_ad_platform_fields_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/splash_config"
+        categories = (
+            "gdt",
+            "ks",
+            "kuaishou",
+            "baidu",
+            "mobads",
+            "mob_ads",
+            "sigmob",
+            "mintegral",
+            "applovin",
+            "app_lovin",
+            "unity",
+            "unityads",
+            "unity_ads",
+            "vungle",
+            "inmobi",
+            "chartboost",
+            "ironsource",
+            "iron_source",
+            "fyber",
+            "adcolony",
+            "tapjoy",
+            "admob",
+            "doubleclick",
+            "double_click",
+            "adsense",
+            "ad_sense",
+            "admanager",
+            "ad_manager",
+            "adx",
+            "ssp",
+            "dsp",
+            "rtb",
+            "mediation",
+            "waterfall",
+            "bidding",
+            "adnetwork",
+            "ad_network",
+            "ad_channel",
+            "bytedance",
+            "toutiao",
+        )
+        suffixes = ("ad", "banner", "card", "task")
+        removed = {
+            category + "_" + suffix: {"title": "推广"}
+            for category in categories
+            for suffix in suffixes
+        }
+        switches = {
+            "gdtPopupShow": True,
+            "ks_popup_show": True,
+            "mintegral_banner_show": True,
+            "appLovinPopupShow": True,
+            "bytedanceBannerShow": True,
+            "toutiaoPopupShow": True,
+        }
+        preserved = {
+            "gdt_config": {"id": "gdt-config"},
+            "ks_config": {"id": "ks-config"},
+            "kuaishou_config": {"id": "kuaishou-config"},
+            "unityads_config": {"id": "unityads-config"},
+            "app_lovin_config": {"id": "app-lovin-config"},
+            "pay_config": {"id": "pay-config"},
+            "activity_center": {"title": "普通活动中心"},
+            "invite_friend": {"title": "普通邀请"},
+            "gdt_login_popup": {
+                "title": "登录弹窗",
+                "login_url": "https://example.com/login",
+            },
+            "gdtPopup": {"title": "优量汇弹窗"},
+            "ksPopup": {"title": "快手联盟弹窗"},
+            "mintegralFloat": {"title": "Mintegral 浮层"},
+        }
+        body = {"code": 0, "title": "正常内容"}
+        body.update(removed)
+        body.update(switches)
+        body.update(preserved)
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in removed:
+            self.assertNotIn(key, payload)
+        for key in switches:
+            self.assertIs(payload.get(key), False)
+        for key, value in preserved.items():
+            self.assertEqual(payload.get(key), value)
+
+        camel_url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/feed_config"
+        camel_body = {
+            "code": 0,
+            "gdtBanner": {"title": "优量汇横幅"},
+            "baiduTask": {"title": "百度任务"},
+            "ksPopup": {"title": "快手联盟弹窗"},
+            "mintegralFloat": {"title": "Mintegral 浮层"},
+            "appLovinPopup": {"title": "AppLovin 弹窗"},
+            "bytedancePopup": {"title": "字节弹窗"},
+            "toutiaoFloatShow": True,
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    camel_url,
+                    camel_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in ("gdtBanner", "baiduTask"):
+            self.assertNotIn(key, payload)
+        for key in ("ksPopup", "mintegralFloat", "appLovinPopup", "bytedancePopup"):
+            self.assertEqual(payload.get(key), camel_body[key])
+        self.assertIs(payload.get("toutiaoFloatShow"), False)
+
+        popup_result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    camel_url,
+                    camel_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        popup_payload = _json_body(_done(popup_result))
+        for key in camel_body:
+            if key == "code":
+                continue
+            if key == "toutiaoFloatShow":
+                self.assertIs(popup_payload.get(key), False)
+            else:
+                self.assertNotIn(key, popup_payload)
+
+        protected_keys = (
+            "gdt_config",
+            "ks_config",
+            "kuaishou_config",
+            "unityads_config",
+            "app_lovin_config",
+            "pay_config",
+            "activity_center",
+            "invite_friend",
+        )
+        results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    camel_url,
+                    {"code": 0, key: {"id": "keep"}},
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+                for key in protected_keys
+            ],
+        )
+        for key, result in zip(protected_keys, results):
+            self.assertEqual(_done(result), {}, key)
+
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    camel_url,
+                    camel_body,
+                    argument={
+                        "clean_api": 0,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        self.assertEqual(_done(result), {})
+
+    def test_reader_v154_ad_platform_type_items_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/feed_config"
+        base_items = [
+            {"type": "gdt_banner", "title": "优量汇广告"},
+            {"type": "baiduTask", "title": "百度任务"},
+            {"type": "appLovinPopup", "title": "AppLovin 弹窗"},
+            {"type": "gdtSplash", "title": "优量汇开屏"},
+            {"type": "paragraph", "text": "正文"},
+            {
+                "type": "gdt_banner",
+                "title": "登录弹窗",
+                "login_url": "https://example.com/login",
+            },
+            {"type": "app_lovin_config", "id": "keep"},
+            {"itemType": "ks_banner", "title": "快手横幅"},
+            {"cardType": "appLovinPopup", "title": "AppLovin 卡片弹窗"},
+            {"renderType": "adsenseFloat", "title": "AdSense 浮层"},
+        ]
+        body = {"code": 0, "list": base_items}
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertEqual(
+            payload["list"],
+            [
+                {"type": "appLovinPopup", "title": "AppLovin 弹窗"},
+                {"type": "gdtSplash", "title": "优量汇开屏"},
+                {"type": "paragraph", "text": "正文"},
+                {
+                    "type": "gdt_banner",
+                    "title": "登录弹窗",
+                    "login_url": "https://example.com/login",
+                },
+                {"type": "app_lovin_config", "id": "keep"},
+                {"cardType": "appLovinPopup", "title": "AppLovin 卡片弹窗"},
+                {"renderType": "adsenseFloat", "title": "AdSense 浮层"},
+            ],
+        )
+
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertEqual(
+            payload["list"],
+            [
+                {"type": "paragraph", "text": "正文"},
+                {
+                    "type": "gdt_banner",
+                    "title": "登录弹窗",
+                    "login_url": "https://example.com/login",
+                },
+                {"type": "app_lovin_config", "id": "keep"},
+            ],
+        )
+
+        root_items = [
+            {"type": "gdt_banner", "title": "优量汇广告"},
+            {"type": "paragraph", "text": "正文"},
+            {"type": "baiduTask", "title": "百度任务"},
+        ]
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    root_items,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        self.assertEqual(
+            _json_body(_done(result)),
+            [
+                {"type": "paragraph", "text": "正文"},
+            ],
+        )
+
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 0,
+                        "popup_clean": 1,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        self.assertEqual(_done(result), {})
+
+    def test_reader_v155_aggregation_platform_tokens_and_extended_type_keys(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/feed_config"
+        body = {
+            "code": 0,
+            "pangle_banner": {"title": "穿山甲横幅"},
+            "gromore_ad": {"title": "GroMore 广告"},
+            "toponBanner": {"title": "TopOn 横幅"},
+            "takuTask": {"title": "Taku 任务"},
+            "anythinkPopup": {"title": "AnyThink 弹窗"},
+            "mbridge_ad": {"title": "MBridge 广告"},
+            "mobvistaAd": {"title": "Mobvista 广告"},
+            "klevinFloat": {"title": "Klevin 浮层"},
+            "mobtech_ad": {"title": "MobTech 广告"},
+            "gdt_config": {"id": "gdt-config"},
+            "pay_config": {"id": "pay-config"},
+            "activity_center": {"title": "普通活动中心"},
+            "invite_friend": {"title": "普通邀请"},
+            "unityads_config": {"id": "unityads-config"},
+            "list": [
+                {"elementType": "gdt_banner", "title": "元素广告"},
+                {"moduleType": "topon_banner", "title": "模块广告"},
+                {"styleType": "pangleBanner", "title": "样式广告"},
+                {"subType": "anythinkFloat", "title": "子类浮层"},
+                {"contentType": "appLovinPopup", "title": "内容弹窗"},
+                {"type": "paragraph", "text": "正文"},
+            ],
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in (
+            "pangle_banner",
+            "gromore_ad",
+            "toponBanner",
+            "takuTask",
+            "mbridge_ad",
+            "mobvistaAd",
+            "mobtech_ad",
+        ):
+            self.assertNotIn(key, payload)
+        for key in ("anythinkPopup", "klevinFloat"):
+            self.assertEqual(payload.get(key), body[key])
+        for key in (
+            "gdt_config",
+            "pay_config",
+            "activity_center",
+            "invite_friend",
+            "unityads_config",
+        ):
+            self.assertEqual(payload.get(key), body[key])
+        self.assertEqual(
+            payload["list"],
+            [
+                {"subType": "anythinkFloat", "title": "子类浮层"},
+                {"contentType": "appLovinPopup", "title": "内容弹窗"},
+                {"type": "paragraph", "text": "正文"},
+            ],
+        )
+
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in body:
+            if key in ("code", "gdt_config", "pay_config", "activity_center", "invite_friend", "unityads_config"):
+                continue
+            if key == "list":
+                self.assertEqual(payload["list"], [{"type": "paragraph", "text": "正文"}])
+            else:
+                self.assertNotIn(key, payload)
+        for key in ("gdt_config", "pay_config", "activity_center", "invite_friend", "unityads_config"):
+            self.assertEqual(payload.get(key), body[key])
+
+        urls = (
+            "https://reading.snssdk.com/reading/reader/pangle_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/gromore_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/topon_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/taku_task?x=1",
+            "https://reading.snssdk.com/reading/reader/anythink_float?x=1",
+            "https://reading.snssdk.com/reading/reader/mbridge_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/mobvista_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/klevin_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/mobtech_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/topon_banner?x=1",
+            "https://reading.snssdk.com/reading/commerceapi/gromore_popup?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in urls]
+        )
+        for target, result in zip(urls, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+
+        protected_urls = (
+            "https://reading.snssdk.com/reading/reader/pangle_config?x=1",
+            "https://reading.snssdk.com/reading/reader/gromore_config?x=1",
+            "https://reading.snssdk.com/reading/reader/topon_config?x=1",
+            "https://reading.snssdk.com/reading/reader/taku_config?x=1",
+            "https://reading.snssdk.com/reading/reader/anythink_config?x=1",
+            "https://reading.snssdk.com/reading/reader/mbridge_config?x=1",
+            "https://reading.snssdk.com/reading/reader/mobvista_config?x=1",
+            "https://reading.snssdk.com/reading/reader/klevin_config?x=1",
+            "https://reading.snssdk.com/reading/reader/mobtech_config?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in protected_urls]
+        )
+        for target, result in zip(protected_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+
+    def test_reader_v156_ad_formats_and_extended_platform_tokens(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/feed_config"
+        body = {
+            "code": 0,
+            "appodeal_native": {"title": "Appodeal 原生"},
+            "huaweiads_banner": {"title": "华为联盟横幅"},
+            "criteo_reward_video": {"title": "Criteo 激励视频"},
+            "taboola_banner": {"title": "Taboola 横幅"},
+            "huawei_ads_fullscreen": {"title": "华为全屏"},
+            "honorads_native": {"title": "荣耀原生"},
+            "oppoads_reward_video": {"title": "OPPO 激励视频"},
+            "vivoads_fullscreen": {"title": "vivo 全屏"},
+            "xiaomiads_banner": {"title": "小米横幅"},
+            "mi_ads_rewarded": {"title": "小米激励"},
+            "samsungads_video": {"title": "三星视频"},
+            "yandex_ads_ad": {"title": "Yandex 广告"},
+            "popup_topon": {"title": "TopOn 弹窗"},
+            "dialog_criteo": {"title": "Criteo 弹窗"},
+            "topon_popup": {"title": "TopOn 弹窗后缀"},
+            "pangle_fullscreen": {"title": "穿山甲全屏"},
+            "huawei_account_config": {"id": "huawei-account"},
+            "vivo_pay_config": {"id": "vivo-pay"},
+            "xiaomi_login_config": {"id": "xiaomi-login"},
+            "amazon_order_config": {"id": "amazon-order"},
+            "yandex_auth_config": {"id": "yandex-auth"},
+            "samsung_config": {"id": "samsung-config"},
+            "pay_config": {"id": "pay"},
+            "activity_center": {"title": "普通活动中心"},
+            "list": [
+                {"type": "appodeal_native", "title": "原生类型"},
+                {"type": "huawei_ads_banner", "title": "横幅类型"},
+                {"type": "topon_reward_video", "title": "激励类型"},
+                {"type": "pangle_fullscreen", "title": "全屏类型"},
+                {"type": "popup_topon", "title": "弹窗类型"},
+                {"type": "paragraph", "text": "正文"},
+            ],
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in (
+            "appodeal_native",
+            "huaweiads_banner",
+            "criteo_reward_video",
+            "taboola_banner",
+            "huawei_ads_fullscreen",
+            "honorads_native",
+            "oppoads_reward_video",
+            "vivoads_fullscreen",
+            "xiaomiads_banner",
+            "mi_ads_rewarded",
+            "samsungads_video",
+            "yandex_ads_ad",
+            "pangle_fullscreen",
+        ):
+            self.assertNotIn(key, payload)
+        for key in ("popup_topon", "dialog_criteo", "topon_popup"):
+            self.assertEqual(payload.get(key), body[key])
+        for key in (
+            "huawei_account_config",
+            "vivo_pay_config",
+            "xiaomi_login_config",
+            "amazon_order_config",
+            "yandex_auth_config",
+            "samsung_config",
+            "pay_config",
+            "activity_center",
+        ):
+            self.assertEqual(payload.get(key), body[key])
+        self.assertEqual(
+            payload["list"],
+            [
+                {"type": "popup_topon", "title": "弹窗类型"},
+                {"type": "paragraph", "text": "正文"},
+            ],
+        )
+
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in body:
+            if key in ("code", "pay_config", "activity_center", "huawei_account_config", "vivo_pay_config", "xiaomi_login_config", "amazon_order_config", "yandex_auth_config", "samsung_config"):
+                continue
+            if key == "list":
+                self.assertEqual(payload["list"], [{"type": "paragraph", "text": "正文"}])
+            else:
+                self.assertNotIn(key, payload)
+        for key in ("pay_config", "activity_center", "huawei_account_config", "vivo_pay_config", "xiaomi_login_config", "amazon_order_config", "yandex_auth_config", "samsung_config"):
+            self.assertEqual(payload.get(key), body[key])
+
+        urls = (
+            "https://reading.snssdk.com/reading/reader/appodeal_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/pubmatic_native?x=1",
+            "https://reading.snssdk.com/reading/reader/criteo_reward_video?x=1",
+            "https://reading.snssdk.com/reading/reader/taboola_fullscreen?x=1",
+            "https://reading.snssdk.com/reading/reader/outbrain_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/loopme_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/smaato_native?x=1",
+            "https://reading.snssdk.com/reading/reader/teads_video?x=1",
+            "https://reading.snssdk.com/reading/reader/xandr_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/appnexus_rewarded?x=1",
+            "https://reading.snssdk.com/reading/reader/magnite_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/sharethrough_video?x=1",
+            "https://reading.snssdk.com/reading/reader/startio_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/bidmachine_native?x=1",
+            "https://reading.snssdk.com/reading/reader/smartyads_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/huawei_ads_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/honorads_native?x=1",
+            "https://reading.snssdk.com/reading/reader/oppoads_reward_video?x=1",
+            "https://reading.snssdk.com/reading/reader/vivoads_fullscreen?x=1",
+            "https://reading.snssdk.com/reading/reader/xiaomiads_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/mi_ads_native?x=1",
+            "https://reading.snssdk.com/reading/reader/samsungads_rewarded?x=1",
+            "https://reading.snssdk.com/reading/reader/amazonads_video?x=1",
+            "https://reading.snssdk.com/reading/reader/yandex_ads_fullscreen?x=1",
+            "https://reading.snssdk.com/reading/reader/popup_topon?x=1",
+            "https://reading.snssdk.com/reading/commerceapi/dialog_criteo?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in urls]
+        )
+        for target, result in zip(urls, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+
+        protected_urls = (
+            "https://reading.snssdk.com/reading/reader/appodeal_config?x=1",
+            "https://reading.snssdk.com/reading/reader/criteo_native_config?x=1",
+            "https://reading.snssdk.com/reading/reader/huawei_account_config?x=1",
+            "https://reading.snssdk.com/reading/reader/vivo_pay_config?x=1",
+            "https://reading.snssdk.com/reading/reader/xiaomi_login_config?x=1",
+            "https://reading.snssdk.com/reading/reader/amazon_order_config?x=1",
+            "https://reading.snssdk.com/reading/reader/yandex_auth_config?x=1",
+            "https://reading.snssdk.com/reading/reader/samsung_config?x=1",
+            "https://reading.snssdk.com/reading/reader/mi_ads_config?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in protected_urls]
+        )
+        for target, result in zip(protected_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+
+    def test_reader_v157_ads_suffix_platform_popup_items_respect_popup_switch(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/feed_config"
+        body = {
+            "code": 0,
+            "popup_huawei_ads": {"title": "华为弹窗对象"},
+            "mi_ads_popup": {"title": "小米弹窗对象"},
+            "pay_config": {"id": "pay"},
+            "list": [
+                {"type": "popup_huawei_ads", "title": "华为弹窗前缀条目"},
+                {"type": "huawei_ads_popup", "title": "华为弹窗后缀条目"},
+                {"type": "popup_mi_ads", "title": "小米弹窗前缀条目"},
+                {"type": "mi_ads_popup", "title": "小米弹窗后缀条目"},
+                {"type": "popup_topon", "title": "TopOn 弹窗条目"},
+                {"type": "huawei_ads_banner", "title": "华为横幅条目"},
+                {"type": "popup_huawei_ads", "login_hint": "登录后查看"},
+                {"type": "paragraph", "text": "正文"},
+            ],
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertEqual(payload.get("popup_huawei_ads"), body["popup_huawei_ads"])
+        self.assertEqual(payload.get("mi_ads_popup"), body["mi_ads_popup"])
+        self.assertEqual(payload.get("pay_config"), body["pay_config"])
+        self.assertEqual(
+            payload["list"],
+            [
+                {"type": "popup_huawei_ads", "title": "华为弹窗前缀条目"},
+                {"type": "huawei_ads_popup", "title": "华为弹窗后缀条目"},
+                {"type": "popup_mi_ads", "title": "小米弹窗前缀条目"},
+                {"type": "mi_ads_popup", "title": "小米弹窗后缀条目"},
+                {"type": "popup_topon", "title": "TopOn 弹窗条目"},
+                {"type": "popup_huawei_ads", "login_hint": "登录后查看"},
+                {"type": "paragraph", "text": "正文"},
+            ],
+        )
+
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertNotIn("popup_huawei_ads", payload)
+        self.assertNotIn("mi_ads_popup", payload)
+        self.assertEqual(payload.get("pay_config"), body["pay_config"])
+        self.assertEqual(
+            payload["list"],
+            [
+                {"type": "popup_huawei_ads", "login_hint": "登录后查看"},
+                {"type": "paragraph", "text": "正文"},
+            ],
+        )
+
+
+    def test_reader_v159_reverse_order_platform_formats_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/feed_config"
+        body = {
+            "code": 0,
+            "native_gdt": {"title": "GDT 原生"},
+            "banner_pangle": {"title": "穿山甲横幅"},
+            "reward_video_topon": {"title": "TopOn 激励视频"},
+            "fullscreen_huawei_ads": {"title": "华为全屏"},
+            "ad_gdt": {"title": "GDT 广告"},
+            "rewarded_mi_ads": {"title": "小米激励"},
+            "native_gdt_popup": {"title": "GDT 原生弹窗"},
+            "banner_gdt_popup": {"title": "GDT 横幅弹窗"},
+            "popup_huawei_ads": {"title": "华为弹窗"},
+            "gdt_config": {"id": "gdt-config"},
+            "native_config": {"id": "native-config"},
+            "pay_config": {"id": "pay"},
+            "activity_center": {"title": "普通活动中心"},
+            "native_gdt_show": True,
+            "show_banner_pangle": True,
+            "banner_pangle_enabled": True,
+            "is_reward_video_topon": True,
+            "list": [
+                {"type": "native_gdt", "title": "原生类型"},
+                {"type": "reward_video_topon", "title": "激励视频类型"},
+                {"type": "fullscreen_huawei_ads", "title": "全屏类型"},
+                {"type": "banner_pangle", "title": "横幅类型"},
+                {"type": "native_gdt_popup", "title": "原生弹窗类型"},
+                {"type": "banner_gdt_popup", "title": "横幅弹窗类型"},
+                {"type": "gdt_native", "title": "既有正向类型"},
+                {"type": "native_gdt", "login_hint": "登录后查看"},
+                {"type": "paragraph", "text": "正文"},
+            ],
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in (
+            "native_gdt",
+            "banner_pangle",
+            "reward_video_topon",
+            "fullscreen_huawei_ads",
+            "ad_gdt",
+            "rewarded_mi_ads",
+        ):
+            self.assertNotIn(key, payload)
+        for key in ("native_gdt_popup", "banner_gdt_popup", "popup_huawei_ads"):
+            self.assertEqual(payload.get(key), body[key])
+        for key in ("gdt_config", "native_config", "pay_config", "activity_center"):
+            self.assertEqual(payload.get(key), body[key])
+        for key in (
+            "native_gdt_show",
+            "show_banner_pangle",
+            "banner_pangle_enabled",
+            "is_reward_video_topon",
+        ):
+            self.assertIs(payload.get(key), False)
+        self.assertEqual(
+            payload["list"],
+            [
+                {"type": "native_gdt_popup", "title": "原生弹窗类型"},
+                {"type": "banner_gdt_popup", "title": "横幅弹窗类型"},
+                {"type": "native_gdt", "login_hint": "登录后查看"},
+                {"type": "paragraph", "text": "正文"},
+            ],
+        )
+
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in body:
+            if key in (
+                "code",
+                "gdt_config",
+                "native_config",
+                "pay_config",
+                "activity_center",
+                "native_gdt_show",
+                "show_banner_pangle",
+                "banner_pangle_enabled",
+                "is_reward_video_topon",
+            ):
+                continue
+            if key == "list":
+                self.assertEqual(
+                    payload["list"],
+                    [
+                        {"type": "native_gdt", "login_hint": "登录后查看"},
+                        {"type": "paragraph", "text": "正文"},
+                    ],
+                )
+            else:
+                self.assertNotIn(key, payload)
+        for key in ("gdt_config", "native_config", "pay_config", "activity_center"):
+            self.assertEqual(payload.get(key), body[key])
+        for key in (
+            "native_gdt_show",
+            "show_banner_pangle",
+            "banner_pangle_enabled",
+            "is_reward_video_topon",
+        ):
+            self.assertIs(payload.get(key), False)
+
+        camel_url = "https://reading.snssdk.com/reading/reader/config"
+        camel_body = {
+            "nativeGdt": {"title": "camel"},
+            "rewardVideoTopon": {"title": "camel"},
+            "nativeGdtShow": True,
+            "isBannerPangle": True,
+            "list": [
+                {"type": "nativeGdt"},
+                {"type": "rewardVideoTopon"},
+                {"type": "nativeGdtPopup"},
+            ],
+            "pay_config": {"id": "pay"},
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    camel_url,
+                    camel_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertNotIn("nativeGdt", payload)
+        self.assertNotIn("rewardVideoTopon", payload)
+        self.assertIs(payload.get("nativeGdtShow"), False)
+        self.assertIs(payload.get("isBannerPangle"), False)
+        self.assertEqual(payload.get("list"), [{"type": "nativeGdtPopup"}])
+        self.assertEqual(payload.get("pay_config"), {"id": "pay"})
+
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    camel_url,
+                    camel_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertEqual(payload.get("list"), [])
+        self.assertEqual(payload.get("pay_config"), {"id": "pay"})
+
+        urls = (
+            "https://reading.snssdk.com/reading/reader/native_gdt?x=1",
+            "https://reading.snssdk.com/reading/reader/reward_video_topon?x=1",
+            "https://reading.snssdk.com/reading/reader/fullscreen_huawei_ads?x=1",
+            "https://reading.snssdk.com/reading/reader/banner_pangle?x=1",
+            "https://reading.snssdk.com/reading/reader/ad_gdt?x=1",
+            "https://reading.snssdk.com/reading/reader/card_criteo?x=1",
+            "https://reading.snssdk.com/reading/reader/rewarded_mi_ads?x=1",
+            "https://reading.snssdk.com/reading/reader/module_gromore?x=1",
+            "https://reading.snssdk.com/reading/reader/page/native_gdt?x=1",
+            "https://reading.snssdk.com/reading/commerceapi/reward_video_topon?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in urls]
+        )
+        for target, result in zip(urls, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+
+        protected_urls = (
+            "https://reading.snssdk.com/reading/reader/native_config?x=1",
+            "https://reading.snssdk.com/reading/reader/native_gdt_config?x=1",
+            "https://reading.snssdk.com/reading/reader/gdt_config?x=1",
+            "https://reading.snssdk.com/reading/reader/banner_placeholder?x=1",
+            "https://reading.snssdk.com/reading/reader/native_paragraph?x=1",
+            "https://reading.snssdk.com/reading/reader/native_gdt_placeholder?x=1",
+            "https://reading.snssdk.com/reading/reader/pay_config?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in protected_urls]
+        )
+        for target, result in zip(protected_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+
+    def test_reader_v160_extended_soc_platforms_and_feed_formats(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/feed_config"
+        removed_objects = (
+            "meta_ads_banner",
+            "facebookads_native",
+            "moloco_video",
+            "liftoff_reward_video",
+            "digitalturbine_fullscreen",
+            "dt_exchange_native",
+            "snapchat_ads_video",
+            "twitter_ads_banner",
+            "x_ads_native",
+            "line_ads_banner",
+            "kakao_ads_reward_video",
+            "naver_ads_banner",
+            "zalo_ads_fullscreen",
+            "adform_banner",
+            "flurry_banner",
+            "adfit_banner",
+            "verizon_ads_video",
+            "yahoo_ads_native",
+            "appier_reward_video",
+            "zucks_banner",
+            "gdt_feed",
+            "feed_gdt",
+            "topon_draw_feed",
+            "draw_feed_topon",
+            "pangle_infeed",
+            "infeed_pangle",
+            "moloco_stream",
+            "stream_moloco",
+        )
+        popup_objects = (
+            "popup_meta_ads",
+            "meta_ads_popup",
+            "feed_gdt_popup",
+            "mopub_interstitial",
+        )
+        protected_objects = (
+            "meta_account_config",
+            "facebook_login_config",
+            "twitter_auth_config",
+            "line_pay_config",
+            "snapchat_config",
+            "x_ads_config",
+            "feed_config",
+            "draw_config",
+            "infeed_config",
+            "mopub_config",
+            "moloco_config",
+            "liftoff_config",
+            "appier_config",
+            "zucks_config",
+            "pay_config",
+            "activity_center",
+        )
+        switch_keys = (
+            "meta_ads_show",
+            "show_facebookads_banner",
+            "feed_gdt_enable",
+            "gdt_feed_enable",
+            "draw_feed_topon_show",
+            "pangle_infeed_enable",
+        )
+        body = {"code": 0}
+        for key in removed_objects + popup_objects + protected_objects:
+            body[key] = {"title": key}
+        for key in switch_keys:
+            body[key] = True
+        body["list"] = [
+            {"type": "meta_ads_native", "title": "Meta 原生"},
+            {"type": "feed_gdt", "title": "GDT 信息流"},
+            {"type": "gdt_feed", "title": "GDT 信息流正向"},
+            {"type": "moloco_video", "title": "Moloco 视频"},
+            {"type": "infeed_pangle", "title": "穿山甲反序信息流"},
+            {"type": "pangle_infeed", "title": "穿山甲信息流"},
+            {"type": "popup_meta_ads", "title": "Meta 弹窗"},
+            {"type": "meta_ads_popup", "title": "Meta 弹窗正向"},
+            {"type": "feed_gdt_popup", "title": "GDT 信息流弹窗"},
+            {"type": "meta_ads_native", "login_hint": "登录后查看"},
+            {"type": "paragraph", "text": "正文"},
+        ]
+
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in removed_objects:
+            self.assertNotIn(key, payload)
+        for key in popup_objects:
+            self.assertEqual(payload.get(key), body[key])
+        for key in protected_objects:
+            self.assertEqual(payload.get(key), body[key])
+        for key in switch_keys:
+            self.assertIs(payload.get(key), False)
+        self.assertEqual(
+            payload["list"],
+            [
+                {"type": "popup_meta_ads", "title": "Meta 弹窗"},
+                {"type": "meta_ads_popup", "title": "Meta 弹窗正向"},
+                {"type": "feed_gdt_popup", "title": "GDT 信息流弹窗"},
+                {"type": "meta_ads_native", "login_hint": "登录后查看"},
+                {"type": "paragraph", "text": "正文"},
+            ],
+        )
+
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in removed_objects + popup_objects:
+            self.assertNotIn(key, payload)
+        for key in protected_objects:
+            self.assertEqual(payload.get(key), body[key])
+        for key in switch_keys:
+            self.assertIs(payload.get(key), False)
+        self.assertEqual(
+            payload["list"],
+            [
+                {"type": "meta_ads_native", "login_hint": "登录后查看"},
+                {"type": "paragraph", "text": "正文"},
+            ],
+        )
+
+        urls = (
+            "https://reading.snssdk.com/reading/reader/meta_ads_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/facebookads_native?x=1",
+            "https://reading.snssdk.com/reading/reader/moloco_video?x=1",
+            "https://reading.snssdk.com/reading/reader/popup_meta_ads?x=1",
+            "https://reading.snssdk.com/reading/reader/moloco_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/native_meta_ads?x=1",
+            "https://reading.snssdk.com/reading/reader/liftoff_reward_video?x=1",
+            "https://reading.snssdk.com/reading/reader/snapchat_ads_video?x=1",
+            "https://reading.snssdk.com/reading/reader/kakao_ads_reward_video?x=1",
+            "https://reading.snssdk.com/reading/reader/adform_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/zucks_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/gdt_feed?x=1",
+            "https://reading.snssdk.com/reading/reader/feed_gdt?x=1",
+            "https://reading.snssdk.com/reading/reader/topon_draw_feed?x=1",
+            "https://reading.snssdk.com/reading/reader/draw_feed_topon?x=1",
+            "https://reading.snssdk.com/reading/reader/pangle_infeed?x=1",
+            "https://reading.snssdk.com/reading/reader/infeed_pangle?x=1",
+            "https://reading.snssdk.com/reading/reader/moloco_stream?x=1",
+            "https://reading.snssdk.com/reading/reader/stream_moloco?x=1",
+            "https://reading.snssdk.com/reading/reader/page/meta_ads_native?x=1",
+            "https://reading.snssdk.com/reading/commerceapi/feed_gdt?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in urls]
+        )
+        for target, result in zip(urls, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+
+        protected_urls = (
+            "https://reading.snssdk.com/reading/reader/meta_ads_config?x=1",
+            "https://reading.snssdk.com/reading/reader/meta_account_config?x=1",
+            "https://reading.snssdk.com/reading/reader/facebook_login_config?x=1",
+            "https://reading.snssdk.com/reading/reader/twitter_auth_config?x=1",
+            "https://reading.snssdk.com/reading/reader/line_pay_config?x=1",
+            "https://reading.snssdk.com/reading/reader/snapchat_config?x=1",
+            "https://reading.snssdk.com/reading/reader/x_ads_config?x=1",
+            "https://reading.snssdk.com/reading/reader/feed_config?x=1",
+            "https://reading.snssdk.com/reading/reader/draw_config?x=1",
+            "https://reading.snssdk.com/reading/reader/infeed_config?x=1",
+            "https://reading.snssdk.com/reading/reader/mopub_config?x=1",
+            "https://reading.snssdk.com/reading/reader/moloco_config?x=1",
+            "https://reading.snssdk.com/reading/reader/liftoff_config?x=1",
+            "https://reading.snssdk.com/reading/reader/appier_config?x=1",
+            "https://reading.snssdk.com/reading/reader/zucks_config?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in protected_urls]
+        )
+        for target, result in zip(protected_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+
+    def test_reader_v161_url_ad_suffix_and_format_prefixed_popups(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/feed_config"
+        removed_objects = (
+            "native_ad_gdt",
+            "banner_ad_pangle",
+            "rewarded_video_ad_topon",
+            "feed_ad_gdt",
+            "gdt_native_ad",
+            "meta_ads_native_ad",
+            "pangle_feed_ad",
+            "topon_draw_feed_ad",
+        )
+        popup_objects = (
+            "native_gdt_popup",
+            "native_meta_ads_popup",
+            "banner_popup_meta_ads",
+            "native_ad_gdt_popup",
+        )
+        protected_objects = (
+            "gdt_config",
+            "native_config",
+            "meta_ads_config",
+            "feed_config",
+            "pay_config",
+            "activity_center",
+        )
+        switch_keys = (
+            "native_ad_gdt_show",
+            "banner_ad_pangle_enable",
+            "rewarded_video_ad_topon_show",
+            "feed_ad_gdt_enable",
+            "gdt_native_ad_enable",
+            "meta_ads_native_ad_show",
+            "pangle_feed_ad_enable",
+            "topon_draw_feed_ad_show",
+            "native_gdt_popup_show",
+            "native_meta_ads_popup_enable",
+            "popup_meta_ads_enable",
+            "banner_popup_meta_ads_enable",
+            "native_ad_gdt_popup_show",
+        )
+        body = {"code": 0}
+        for key in removed_objects + popup_objects + protected_objects:
+            body[key] = {"title": key}
+        for key in switch_keys:
+            body[key] = True
+        body["list"] = [
+            {"type": "native_ad_gdt", "title": "反序 ad 原生"},
+            {"type": "banner_ad_pangle", "title": "反序 ad 横幅"},
+            {"type": "rewarded_video_ad_topon", "title": "反序 ad 激励视频"},
+            {"type": "feed_ad_gdt", "title": "反序 ad 信息流"},
+            {"type": "gdt_native_ad", "title": "正向 ad 原生"},
+            {"type": "meta_ads_native_ad", "title": "Meta 正向 ad 原生"},
+            {"type": "pangle_feed_ad", "title": "穿山甲信息流 ad"},
+            {"type": "topon_draw_feed_ad", "title": "TopOn draw feed ad"},
+            {"type": "native_gdt_popup", "title": "格式前缀弹窗"},
+            {"type": "native_meta_ads_popup", "title": "Meta 格式前缀弹窗"},
+            {"type": "banner_popup_meta_ads", "title": "banner 前缀弹窗"},
+            {"type": "native_ad_gdt_popup", "title": "ad 后缀前缀弹窗"},
+            {"type": "paragraph", "text": "正文"},
+        ]
+
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in removed_objects:
+            self.assertNotIn(key, payload)
+        for key in popup_objects + protected_objects:
+            self.assertEqual(payload.get(key), body[key])
+        for key in switch_keys:
+            self.assertIs(payload.get(key), False)
+        self.assertEqual(
+            payload["list"],
+            [
+                {"type": "native_gdt_popup", "title": "格式前缀弹窗"},
+                {"type": "native_meta_ads_popup", "title": "Meta 格式前缀弹窗"},
+                {"type": "banner_popup_meta_ads", "title": "banner 前缀弹窗"},
+                {"type": "native_ad_gdt_popup", "title": "ad 后缀前缀弹窗"},
+                {"type": "paragraph", "text": "正文"},
+            ],
+        )
+
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in removed_objects + popup_objects:
+            self.assertNotIn(key, payload)
+        for key in protected_objects:
+            self.assertEqual(payload.get(key), body[key])
+        for key in switch_keys:
+            self.assertIs(payload.get(key), False)
+        self.assertEqual(payload["list"], [{"type": "paragraph", "text": "正文"}])
+
+        login_body = {
+            "code": 0,
+            "list": [
+                {"type": "native_ad_gdt", "login_hint": "登录后查看"},
+                {"type": "banner_popup_meta_ads", "login_hint": "登录后查看"},
+                {"type": "native_ad_gdt", "title": "广告"},
+                {"type": "banner_popup_meta_ads", "title": "弹窗"},
+            ],
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    login_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertEqual(
+            payload["list"],
+            [
+                {"type": "native_ad_gdt", "login_hint": "登录后查看"},
+                {"type": "banner_popup_meta_ads", "login_hint": "登录后查看"},
+            ],
+        )
+
+        urls = (
+            "https://reading.snssdk.com/reading/reader/native_ad_gdt?x=1",
+            "https://reading.snssdk.com/reading/reader/banner_ad_pangle?x=1",
+            "https://reading.snssdk.com/reading/reader/rewarded_video_ad_topon?x=1",
+            "https://reading.snssdk.com/reading/reader/feed_ad_gdt?x=1",
+            "https://reading.snssdk.com/reading/reader/gdt_native_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/meta_ads_native_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/pangle_feed_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/topon_draw_feed_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/native_gdt_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/native_meta_ads_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/banner_popup_meta_ads?x=1",
+            "https://reading.snssdk.com/reading/reader/native_ad_gdt_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/page/native_ad_gdt?x=1",
+            "https://reading.snssdk.com/reading/commerceapi/banner_ad_pangle?x=1",
+            "https://reading.snssdk.com/reading/commerceapi/rewarded_video_ad_topon?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in urls]
+        )
+        for target, result in zip(urls, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+
+        protected_urls = (
+            "https://reading.snssdk.com/reading/reader/gdt_config?x=1",
+            "https://reading.snssdk.com/reading/reader/native_config?x=1",
+            "https://reading.snssdk.com/reading/reader/meta_ads_config?x=1",
+            "https://reading.snssdk.com/reading/reader/feed_config?x=1",
+            "https://reading.snssdk.com/reading/reader/pay_config?x=1",
+            "https://reading.snssdk.com/reading/reader/banner_popup_meta_ads_config?x=1",
+            "https://reading.snssdk.com/reading/reader/native_ad_gdt_config?x=1",
+            "https://reading.snssdk.com/reading/reader/gdt_native_config?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in protected_urls]
+        )
+        for target, result in zip(protected_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+    def test_reader_v162_platform_format_popup_permutations(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/feed_config"
+        popup_objects = (
+            "gdt_native_popup",
+            "gdt_native_ad_popup",
+            "meta_ads_feed_ad_popup",
+            "pangle_banner_ad_splash",
+            "topon_video_ad_modal",
+            "gdt_popup_native",
+            "popup_native_gdt",
+            "popup_gdt_native",
+            "popup_native_ad_gdt",
+            "splash_gdt_native",
+            "interstitial_native_ad_gdt",
+            "floating_banner_meta_ads",
+            "gdt_open_screen",
+            "open_screen_gdt",
+            "gdt_launch_ad",
+            "launch_ad_gdt",
+            "gdt_floating_banner",
+            "floating_banner_gdt",
+            "native_floating_banner_gdt",
+        )
+        protected_objects = (
+            "gdt_config",
+            "native_config",
+            "meta_ads_config",
+            "feed_config",
+            "pay_config",
+            "payment_config",
+            "order_config",
+            "wallet_config",
+            "recharge_config",
+            "cashier_config",
+            "subscription_config",
+            "activity_center",
+            "invite_friend",
+            "member_card",
+            "gold_balance",
+            "task_card",
+            "vip_card",
+            "product_card",
+            "side_button",
+            "coupon_config",
+        )
+        switch_keys = (
+            "gdt_native_popup_show",
+            "gdt_native_ad_popup_enable",
+            "meta_ads_feed_ad_popup_show",
+            "pangle_banner_ad_splash_enable",
+            "topon_video_ad_modal_show",
+            "gdt_popup_native_show",
+            "popup_native_gdt_enable",
+            "popup_gdt_native_show",
+            "popup_native_ad_gdt_show",
+            "splash_gdt_native_enable",
+            "interstitial_native_ad_gdt_show",
+            "floating_banner_meta_ads_show",
+            "gdt_open_screen_enable",
+            "open_screen_gdt_show",
+            "gdt_launch_ad_enable",
+            "launch_ad_gdt_show",
+            "gdt_floating_banner_show",
+            "floating_banner_gdt_enable",
+            "native_floating_banner_gdt_show",
+        )
+        body = {"code": 0, "paragraph": "正文"}
+        for key in popup_objects + protected_objects:
+            body[key] = {"title": key}
+        for key in switch_keys:
+            body[key] = True
+        body["list"] = [
+            {"type": "gdt_native_popup", "title": "平台+格式弹窗"},
+            {"type": "meta_ads_feed_ad_popup", "title": "Meta feed ad 弹窗"},
+            {"type": "popup_native_gdt", "title": "弹窗+格式+平台"},
+            {"type": "interstitial_native_ad_gdt", "title": "插屏原生 ad 弹窗"},
+            {"type": "gdt_launch_ad", "title": "启动广告"},
+            {"type": "floating_banner_meta_ads", "title": "悬浮 Banner"},
+            {"type": "paragraph", "text": "正文"},
+        ]
+
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_objects + protected_objects:
+            self.assertEqual(payload.get(key), body[key], key)
+        for key in switch_keys:
+            self.assertIs(payload.get(key), False, key)
+        self.assertEqual(payload["list"], body["list"])
+
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_objects:
+            self.assertNotIn(key, payload)
+        for key in protected_objects:
+            self.assertEqual(payload.get(key), body[key], key)
+        for key in switch_keys:
+            self.assertIs(payload.get(key), False, key)
+        self.assertEqual(payload["list"], [{"type": "paragraph", "text": "正文"}])
+
+        login_body = {
+            "code": 0,
+            "popup_native_gdt": {"title": "登录弹窗", "login_hint": "登录后查看"},
+            "gdt_launch_ad": {"title": "登录启动广告", "login_hint": "登录后查看"},
+            "list": [
+                {"type": "gdt_native_popup", "login_hint": "登录后查看"},
+                {"type": "meta_ads_feed_ad_popup", "login_hint": "登录后查看"},
+                {"type": "interstitial_native_ad_gdt", "login_hint": "登录后查看"},
+                {"type": "gdt_native_popup", "title": "广告"},
+                {"type": "meta_ads_feed_ad_popup", "title": "弹窗"},
+                {"type": "gdt_launch_ad", "title": "启动广告"},
+            ],
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    login_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertEqual(payload["popup_native_gdt"], login_body["popup_native_gdt"])
+        self.assertEqual(payload["gdt_launch_ad"], login_body["gdt_launch_ad"])
+        self.assertEqual(
+            payload["list"],
+            [
+                {"type": "gdt_native_popup", "login_hint": "登录后查看"},
+                {"type": "meta_ads_feed_ad_popup", "login_hint": "登录后查看"},
+                {"type": "interstitial_native_ad_gdt", "login_hint": "登录后查看"},
+            ],
+        )
+
+        urls = (
+            "https://reading.snssdk.com/reading/reader/gdt_native_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/gdt_native_ad_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/meta_ads_feed_ad_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/pangle_banner_ad_splash?x=1",
+            "https://reading.snssdk.com/reading/reader/topon_video_ad_modal?x=1",
+            "https://reading.snssdk.com/reading/reader/gdt_popup_native?x=1",
+            "https://reading.snssdk.com/reading/reader/popup_native_gdt?x=1",
+            "https://reading.snssdk.com/reading/reader/popup_gdt_native?x=1",
+            "https://reading.snssdk.com/reading/reader/popup_native_ad_gdt?x=1",
+            "https://reading.snssdk.com/reading/reader/splash_gdt_native?x=1",
+            "https://reading.snssdk.com/reading/reader/interstitial_native_ad_gdt?x=1",
+            "https://reading.snssdk.com/reading/reader/floating_banner_meta_ads?x=1",
+            "https://reading.snssdk.com/reading/reader/page/native_gdt_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/page/native_ad_gdt_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/page_gdt_native_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/page/gdt_native_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/native-ad-gdt?x=1",
+            "https://reading.snssdk.com/reading/reader/banner-ad-pangle?x=1",
+            "https://reading.snssdk.com/reading/reader/gdt-native-ad?x=1",
+            "https://reading.snssdk.com/reading/reader/gdt-native-popup?x=1",
+            "https://reading.snssdk.com/reading/reader/native-ad-gdt-popup?x=1",
+            "https://reading.snssdk.com/reading/reader/gdt_open_screen?x=1",
+            "https://reading.snssdk.com/reading/reader/open_screen_gdt?x=1",
+            "https://reading.snssdk.com/reading/reader/gdt_launch_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/launch_ad_gdt?x=1",
+            "https://reading.snssdk.com/reading/reader/gdt_floating_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/floating_banner_gdt?x=1",
+            "https://reading.snssdk.com/reading/reader/native_floating_banner_gdt?x=1",
+            "https://reading.snssdk.com/reading/commerceapi/gdt_native_ad_popup?x=1",
+            "https://reading.snssdk.com/reading/bookapi/popup_native_gdt?x=1",
+            "https://reading.snssdk.com/reading/reader/rewarded-video-ad-topon?x=1",
+            "https://reading.snssdk.com/reading/reader/in-feed-gdt?x=1",
+            "https://reading.snssdk.com/reading/reader/banner-popup-meta-ads?x=1",
+            "https://reading.snssdk.com/reading/reader/meta-ads-feed-ad-popup?x=1",
+            "https://reading.snssdk.com/reading/reader/page/popup-native-gdt?x=1",
+            "https://reading.snssdk.com/reading/reader/launch_screen?x=1",
+            "https://reading.snssdk.com/reading/reader/launch_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/floating_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/open_screen?x=1",
+            "https://reading.snssdk.com/reading/reader/popup_native?x=1",
+            "https://reading.snssdk.com/reading/reader/native_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/banner_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/float_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/launch_screen_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/splash_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/interstitial_ad?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in urls]
+        )
+        for target, result in zip(urls, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+
+        protected_urls = (
+            "https://reading.snssdk.com/reading/reader/gdt_native_popup_config?x=1",
+            "https://reading.snssdk.com/reading/reader/rewarded-video-ad-topon-config?x=1",
+            "https://reading.snssdk.com/reading/reader/in-feed-gdt_placeholder?x=1",
+            "https://reading.snssdk.com/reading/reader/banner-popup-meta-ads_config?x=1",
+            "https://reading.snssdk.com/reading/reader/meta-ads-feed-ad-popup-config?x=1",
+            "https://reading.snssdk.com/reading/reader/meta_ads_feed_ad_popup_config?x=1",
+            "https://reading.snssdk.com/reading/reader/popup_native_gdt_config?x=1",
+            "https://reading.snssdk.com/reading/reader/gdt_launch_config?x=1",
+            "https://reading.snssdk.com/reading/reader/floating_banner_config?x=1",
+            "https://reading.snssdk.com/reading/reader/open_screen_gdt_config?x=1",
+            "https://reading.snssdk.com/reading/reader/native-ad-gdt_config?x=1",
+            "https://reading.snssdk.com/reading/reader/gdt-native-ad-config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/native_gdt_popup_config?x=1",
+            "https://reading.snssdk.com/reading/reader/gdt_native_popup_placeholder?x=1",
+            "https://reading.snssdk.com/reading/reader/launch_screen_config?x=1",
+            "https://reading.snssdk.com/reading/reader/launch_ad_config?x=1",
+            "https://reading.snssdk.com/reading/reader/open_screen_config?x=1",
+            "https://reading.snssdk.com/reading/reader/popup_native_config?x=1",
+            "https://reading.snssdk.com/reading/reader/banner_popup_config?x=1",
+            "https://reading.snssdk.com/reading/reader/launch_placeholder?x=1",
+            "https://reading.snssdk.com/reading/reader/floating_placeholder?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in protected_urls]
+        )
+        for target, result in zip(protected_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+    def test_reader_non_platform_launch_and_floating_popup(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/feed_config"
+        popup_objects = (
+            "launch_screen_config",
+            "launch_screen",
+            "reader_launch_screen",
+            "launch_ad_config",
+            "reader_launch_ad",
+            "launch_ads",
+            "launch_screen_ad",
+            "floating_banner_config",
+            "float_banner",
+            "reader_floating_banner",
+            "reader_float_banner",
+            "native_popup",
+            "banner_popup",
+            "popup_native",
+            "launch_screen_popup",
+            "floating_banner_popup",
+            "native_ad_popup",
+            "popup_native_ad",
+            "banner_popup_config",
+        )
+        protected_objects = (
+            "pay_config",
+            "payment_config",
+            "order_config",
+            "order_list",
+            "wallet_config",
+            "recharge_config",
+            "cashier_config",
+            "subscription_config",
+            "activity_center",
+            "invite_friend",
+        )
+        switch_keys = (
+            "launch_screen_enable",
+            "reader_launch_screen_enable",
+            "show_launch_screen",
+            "launch_screen_show",
+            "reader_launch_ad_enable",
+            "floating_banner_enable",
+            "float_banner_enable",
+            "reader_floating_banner_enable",
+            "floating_banner_switch",
+            "show_floating_banner",
+            "banner_popup_enable",
+            "popup_native_show",
+            "native_ad_popup_enable",
+            "show_banner_popup",
+        )
+        body = {"code": 0, "paragraph": "正文", "gdt_native_popup_show": True}
+        for key in popup_objects + protected_objects:
+            body[key] = {"title": key}
+        for key in switch_keys:
+            body[key] = True
+        body["list"] = [
+            {"type": "banner_popup", "title": "banner 弹窗"},
+            {"type": "popup_native", "title": "原生弹窗"},
+            {"type": "launch_screen", "title": "启动屏"},
+            {"type": "floating_banner", "title": "悬浮横幅"},
+            {"type": "paragraph", "text": "正文"},
+        ]
+
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_objects:
+            self.assertNotIn(key, payload)
+        for key in protected_objects:
+            self.assertEqual(payload.get(key), body[key], key)
+        for key in switch_keys:
+            self.assertIs(payload.get(key), False, key)
+        self.assertEqual(payload["list"], [{"type": "paragraph", "text": "正文"}])
+
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_objects + protected_objects:
+            self.assertEqual(payload.get(key), body[key], key)
+        for key in switch_keys:
+            self.assertIs(payload.get(key), True, key)
+        self.assertEqual(payload["list"], body["list"])
+
+        for key, value in (
+            ("launch_screen_config", {"title": "启动屏配置"}),
+            ("floating_banner_config", {"title": "悬浮 Banner 配置"}),
+            ("banner_popup", {"title": "Banner 弹窗"}),
+            ("popup_native", {"title": "原生弹窗"}),
+            ("launch_screen_enable", True),
+            ("floating_banner_enable", True),
+            ("banner_popup_enable", True),
+            ("popup_native_show", True),
+        ):
+            result = run_script(
+                "DragonReadPure.js",
+                [
+                    self._response(
+                        url,
+                        {"code": 0, key: value},
+                        argument={
+                            "clean_api": 1,
+                            "popup_clean": 1,
+                            "reader_clean": 0,
+                            "drama_clean": 0,
+                            "empty_ad_sdk": 0,
+                        },
+                    )
+                ],
+            )[0]
+            payload = _json_body(_done(result))
+            if isinstance(value, bool):
+                self.assertIs(payload.get(key), False, key)
+            else:
+                self.assertNotIn(key, payload)
+
+        login_body = {
+            "code": 0,
+            "floating_banner_login_popup": {"title": "登录弹窗", "login_hint": "登录后查看"},
+            "launch_screen_login_popup": {"title": "登录启动广告", "login_hint": "登录后查看"},
+            "floating_banner_config": {"title": "悬浮 Banner 配置"},
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    login_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertEqual(payload["floating_banner_login_popup"], login_body["floating_banner_login_popup"])
+        self.assertEqual(payload["launch_screen_login_popup"], login_body["launch_screen_login_popup"])
+        self.assertNotIn("floating_banner_config", payload)
+
+
+    def test_reader_page_prefixed_non_platform_and_popup_modal_variants(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/feed_config"
+        urls = (
+            "https://reading.snssdk.com/reading/reader/page/launch_screen?x=1",
+            "https://reading.snssdk.com/reading/reader/page/floating_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/popup_native?x=1",
+            "https://reading.snssdk.com/reading/bookapi/page/native_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/page_banner_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/page_popup_native?x=1",
+            "https://reading.snssdk.com/reading/reader/page-banner_popup?x=1",
+            "https://reading.snssdk.com/reading/commerceapi/page/launch_screen?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in urls]
+        )
+        for target, result in zip(urls, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+
+        protected_urls = (
+            "https://reading.snssdk.com/reading/reader/page/launch_screen_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/floating_banner_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/banner_popup_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page_popup_native_config?x=1",
+            "https://reading.snssdk.com/reading/page/native_popup?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in protected_urls]
+        )
+        for target, result in zip(protected_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+        popup_objects = (
+            "native_popup_modal",
+            "banner_popup_modal",
+            "banner_popup_log",
+            "native_popup_log",
+            "popup_native_modal",
+            "popup_modal",
+            "floating_banner_modal",
+            "nativePopupModal",
+            "bannerPopupModal",
+            "popupNativeModal",
+            "page_native_popup",
+            "page_launch_screen",
+            "page_banner_popup",
+        )
+        protected_objects = (
+            "pay_config",
+            "payment_config",
+            "order_config",
+            "order_list",
+            "wallet_config",
+            "recharge_config",
+            "cashier_config",
+            "subscription_config",
+            "activity_center",
+            "invite_friend",
+            "vip_card",
+            "member_card",
+            "reader_bottom_float_button",
+            "floating_button_config",
+        )
+        switch_keys = (
+            "native_popup_modal_enable",
+            "banner_popup_modal_show",
+            "banner_popup_log_enable",
+            "native_popup_log_show",
+            "popup_native_modal_switch",
+            "nativePopupModalEnable",
+            "bannerPopupModalShow",
+            "page_launch_screen_enable",
+            "page_native_popup_show",
+        )
+        body = {"code": 0, "paragraph": "正文"}
+        for key in popup_objects + protected_objects:
+            body[key] = {"title": key}
+        for key in switch_keys:
+            body[key] = True
+        body["list"] = [
+            {"type": "native_popup_modal", "title": "原生弹窗"},
+            {"type": "bannerPopupModal", "title": "横幅弹窗"},
+            {"type": "popup_native_modal", "title": "反序弹窗"},
+            {"type": "paragraph", "text": "正文"},
+        ]
+
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_objects:
+            self.assertNotIn(key, payload)
+        for key in protected_objects:
+            self.assertEqual(payload.get(key), body[key], key)
+        for key in switch_keys:
+            self.assertIs(payload.get(key), False, key)
+        self.assertEqual(payload["list"], [{"type": "paragraph", "text": "正文"}])
+
+        for key, value in (
+            ("native_popup_modal", {"title": "原生弹窗"}),
+            ("bannerPopupModal", {"title": "横幅弹窗"}),
+            ("popup_native_modal_switch", True),
+            ("bannerPopupModalShow", True),
+        ):
+            result = run_script(
+                "DragonReadPure.js",
+                [
+                    self._response(
+                        url,
+                        {"code": 0, key: value},
+                        argument={
+                            "clean_api": 1,
+                            "popup_clean": 1,
+                            "reader_clean": 0,
+                            "drama_clean": 0,
+                            "empty_ad_sdk": 0,
+                        },
+                    )
+                ],
+            )[0]
+            payload = _json_body(_done(result))
+            if isinstance(value, bool):
+                self.assertIs(payload.get(key), False, key)
+            else:
+                self.assertNotIn(key, payload)
+
+        pc0_body = {
+            "code": 0,
+            "paragraph": "正文",
+            "ad_config": {"title": "普通广告配置"},
+            "native_popup_modal": {"title": "原生弹窗"},
+            "native_popup_modal_enable": True,
+            "banner_popup_modal_show": True,
+            "reader_bottom_float_button": {"title": "正常悬浮按钮"},
+            "floating_button_config": {"title": "正常悬浮按钮配置"},
+            "pay_config": {"title": "支付配置"},
+            "vip_card": {"title": "会员卡"},
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    pc0_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertNotIn("ad_config", payload)
+        for key in (
+            "native_popup_modal",
+            "native_popup_modal_enable",
+            "banner_popup_modal_show",
+            "reader_bottom_float_button",
+            "floating_button_config",
+            "pay_config",
+            "vip_card",
+        ):
+            self.assertEqual(payload.get(key), pc0_body[key], key)
+
+    def test_reader_rewarded_video_splash_and_page_type_variants(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/feed_config"
+        urls = (
+            "https://reading.snssdk.com/reading/bookapi/native_popup_modal?x=1",
+            "https://reading.snssdk.com/reading/bookapi/page/native_popup_modal?x=1",
+            "https://reading.snssdk.com/reading/bookapi/native_popup_log?x=1",
+            "https://reading.snssdk.com/reading/bookapi/splash_screen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/page/splash_screen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/warm_launch_screen?x=1",
+            "https://reading.snssdk.com/reading/reader/hot_splash?x=1",
+            "https://reading.snssdk.com/reading/reader/pre_splash?x=1",
+            "https://reading.snssdk.com/reading/reader/post_splash?x=1",
+            "https://reading.snssdk.com/reading/reader/page/hot_splash?x=1",
+            "https://reading.snssdk.com/reading/bookapi/splash-screen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/hot-splash-screen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/warm-launch-screen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/native-popup-modal?x=1",
+            "https://reading.snssdk.com/reading/bookapi/native-popup-log?x=1",
+            "https://reading.snssdk.com/reading/bookapi/splashscreen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/page/splash-screen?x=1",
+            "https://reading.snssdk.com/reading/reader/gdt-native-popup-modal?x=1",
+            "https://reading.snssdk.com/reading/reader/splash-screen-ad?x=1",
+            "https://reading.snssdk.com/reading/bookapi/insert-screen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/interstitial-screen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/interstitial_screen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/interstitial_ad_screen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/interstitial-screen-ad?x=1",
+            "https://reading.snssdk.com/reading/bookapi/popover?x=1",
+            "https://reading.snssdk.com/reading/bookapi/splash-screen-popup?x=1",
+            "https://reading.snssdk.com/reading/bookapi/page/splash-screen-popup?x=1",
+            "https://reading.snssdk.com/reading/bookapi/native-popup-dialog?x=1",
+            "https://reading.snssdk.com/reading/bookapi/cold-start-screen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/start_screen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/boot-screen?x=1",
+            "https://reading.snssdk.com/reading/reader/hot-start-screen?x=1",
+            "https://reading.snssdk.com/reading/reader/interstitial_screen?x=1",
+            "https://reading.snssdk.com/reading/reader/gdt-interstitial-screen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/ad-screen?x=1",
+            "https://reading.snssdk.com/reading/reader/ad_screen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/ads-screen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/splash-ad-screen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/launch_ad_screen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/open-ad-screen?x=1",
+            "https://reading.snssdk.com/reading/reader/reward-screen?x=1",
+            "https://reading.snssdk.com/reading/reader/rewarded_screen?x=1",
+            "https://reading.snssdk.com/reading/reader/reward-video-screen?x=1",
+            "https://reading.snssdk.com/reading/reader/rewarded_video_screen?x=1",
+            "https://reading.snssdk.com/reading/reader/video-ad-screen?x=1",
+            "https://reading.snssdk.com/reading/reader/interstitial-video-screen?x=1",
+            "https://reading.snssdk.com/reading/reader/interstitial-video-ad-screen?x=1",
+            "https://reading.snssdk.com/reading/reader/open-ad?x=1",
+            "https://reading.snssdk.com/reading/bookapi/open_ads?x=1",
+            "https://reading.snssdk.com/reading/reader/cold-start-ad?x=1",
+            "https://reading.snssdk.com/reading/bookapi/cold-start-splash?x=1",
+            "https://reading.snssdk.com/reading/bookapi/reward-ad-screen-log?x=1",
+            "https://reading.snssdk.com/reading/bookapi/splash-ad-screen-popup?x=1",
+            "https://reading.snssdk.com/reading/reader/gdt",
+            "https://reading.snssdk.com/reading/reader/pangle",
+            "https://reading.snssdk.com/reading/reader/topon",
+            "https://reading.snssdk.com/reading/reader/page/gdt",
+            "https://reading.snssdk.com/reading/bookapi/page/pangle",
+            "https://reading.snssdk.com/reading/reader/meta-ads",
+            "https://reading.snssdk.com/reading/reader/page/mi-ads",
+            "https://reading.snssdk.com/reading/reader/digital_turbine",
+            "https://reading.snssdk.com/reading/reader/gdt?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in urls]
+        )
+        for target, result in zip(urls, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+
+        protected_urls = (
+            "https://reading.snssdk.com/reading/bookapi/page/native_popup_config?x=1",
+            "https://reading.snssdk.com/reading/bookapi/splash_screen_config?x=1",
+            "https://reading.snssdk.com/reading/bookapi/hot_splash_config?x=1",
+            "https://reading.snssdk.com/reading/reader/pre_splash_config?x=1",
+            "https://reading.snssdk.com/reading/bookapi/native_popup_modal_config?x=1",
+            "https://reading.snssdk.com/reading/reader/hot_splash_config?x=1",
+            "https://reading.snssdk.com/reading/bookapi/splash-screen-config?x=1",
+            "https://reading.snssdk.com/reading/bookapi/splashscreen_config?x=1",
+            "https://reading.snssdk.com/reading/bookapi/native-popup-modal-config?x=1",
+            "https://reading.snssdk.com/reading/bookapi/splash-screenshot?x=1",
+            "https://reading.snssdk.com/reading/bookapi/interstitial-screen-config?x=1",
+            "https://reading.snssdk.com/reading/bookapi/interstitial_screen_config?x=1",
+            "https://reading.snssdk.com/reading/bookapi/popover-config?x=1",
+            "https://reading.snssdk.com/reading/bookapi/start_screen_config?x=1",
+            "https://reading.snssdk.com/reading/bookapi/cold-start-screen-config?x=1",
+            "https://reading.snssdk.com/reading/bookapi/splash-screen-popup-config?x=1",
+            "https://reading.snssdk.com/reading/bookapi/interstitial-screen-placeholder?x=1",
+            "https://reading.snssdk.com/reading/bookapi/ad-screenshot?x=1",
+            "https://reading.snssdk.com/reading/bookapi/ad-screen-config?x=1",
+            "https://reading.snssdk.com/reading/bookapi/splash-ad-screen-config?x=1",
+            "https://reading.snssdk.com/reading/bookapi/open-ad-config?x=1",
+            "https://reading.snssdk.com/reading/bookapi/reward-screen-config?x=1",
+            "https://reading.snssdk.com/reading/reader/video-screen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/launch-ad-config?x=1",
+            "https://reading.snssdk.com/reading/bookapi/cold-start-ad-config?x=1",
+            "https://reading.snssdk.com/reading/bookapi/splash-screen-duration-config?x=1",
+            "https://reading.snssdk.com/reading/reader/gdt/config",
+            "https://reading.snssdk.com/reading/reader/gdt_config",
+            "https://reading.snssdk.com/reading/reader/pangle-placeholder",
+            "https://reading.snssdk.com/reading/reader/gdt-screenshot",
+            "https://reading.snssdk.com/reading/reader/video",
+            "https://reading.snssdk.com/reading/bookapi/gdt/extra",
+            "https://reading.snssdk.com/reading/reader/gdt?login=1",
+            "https://reading.snssdk.com/reading/reader/gdt?authorization=abc",
+            "https://reading.snssdk.com/reading/reader/gdt?authToken=abc",
+            "https://reading.snssdk.com/reading/reader/gdt?verifyCode=123",
+            "https://reading.snssdk.com/reading/reader/gdt?foo=1&login_type=2",
+            "https://reading.snssdk.com/reading/reader/gdt?need_login=1",
+            "https://reading.snssdk.com/reading/reader/gdt?isNeedLogin=1",
+            "https://reading.snssdk.com/reading/reader/gdt?login-token=abc",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in protected_urls]
+        )
+        for target, result in zip(protected_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+        ad_objects = (
+            "rewarded_video_ad",
+            "rewarded_video_ad_config",
+            "full_screen_rewarded_video_ad",
+            "rewarded_full_screen_ad",
+            "full_screen_ad_video",
+            "ad_full_screen_video",
+            "full_screen_ad_interval",
+            "rewarded_video_config",
+            "reward_video_config",
+            "draw_ad",
+            "draw_ad_config",
+            "splash_screen",
+            "splash_screen_config",
+            "hot_splash",
+            "warm_splash",
+            "pre_splash",
+            "post_splash",
+            "warm_launch_screen",
+            "hot_launch_screen",
+            "page_launch_screen",
+            "page_native_popup",
+            "pageLaunchScreen",
+            "page_gdt_native_popup",
+            "page_gdt_launch_screen",
+            "interstitial_screen",
+            "interstitial_ad_screen",
+            "interstitialScreen",
+            "cold_start_screen",
+            "start_screen",
+            "boot_screen",
+            "popover",
+            "splash_screen_popup",
+            "reward_ad_video",
+            "reward_ad_video_config",
+            "rewarded_ad_video",
+            "ad_screen",
+            "ads_screen",
+            "ad_screen_config",
+            "splash_ad_screen",
+            "splash_ads_screen",
+            "launch_ad_screen",
+            "open_ad_screen",
+            "interstitial_video_screen",
+            "interstitial_video_ad_screen",
+            "video_ad_screen",
+            "reward_screen",
+            "rewarded_screen",
+            "rewarded_ad_screen",
+            "reward_ad_screen",
+            "reward_video_screen",
+            "rewarded_video_screen",
+            "splash_screen_interval",
+            "splash_screen_duration",
+            "splash_screen_delay",
+            "splash_interval",
+            "splash_duration",
+            "splash_delay",
+            "launch_screen_interval",
+            "launch_screen_duration",
+            "launch_screen_delay",
+            "open_screen_interval",
+            "open_screen_duration",
+            "open_screen_delay",
+            "splash_wait",
+            "splash_wait_time",
+            "splash_timeout",
+            "splash_cooldown",
+            "splash_frequency",
+            "splash_screen_show_time",
+            "launch_screen_display_duration",
+            "open_screen_close_delay",
+            "splash_screen_count",
+        )
+        fullscreen_reward_objects = (
+            "full_screen_reward_video",
+            "full_screen_rewarded_video",
+            "ad_fullscreen_reward_video",
+            "ad_full_screen_rewarded_video",
+        )
+        protected_objects = (
+            "pay_config",
+            "payment_config",
+            "order_config",
+            "order_list",
+            "wallet_config",
+            "recharge_config",
+            "cashier_config",
+            "subscription_config",
+            "activity_center",
+            "invite_friend",
+            "vip_card",
+            "member_card",
+            "task_card",
+            "gold_balance",
+            "product_card",
+            "side_button",
+            "coupon_config",
+            "gdt_config",
+            "native_config",
+            "meta_ads_config",
+            "feed_config",
+            "draw_config",
+            "infeed_config",
+            "mopub_config",
+            "moloco_config",
+            "liftoff_config",
+            "appier_config",
+            "zucks_config",
+            "reader_bottom_float_button",
+            "floating_button_config",
+            "full_screen_config",
+            "fullscreen_video_config",
+            "reward_config",
+            "reward_list",
+            "reward_info",
+        )
+        switch_keys = (
+            "rewarded_video_ad_enable",
+            "rewarded_video_ad_show",
+            "full_screen_rewarded_video_ad_show",
+            "splash_screen_enable",
+            "splash_screen_show",
+            "hot_splash_enable",
+            "hot_splash_show",
+            "warm_splash_enable",
+            "warm_launch_screen_enable",
+            "ad_video_enable",
+            "reward_video_enable",
+            "interstitial_screen_enable",
+            "cold_start_screen_enable",
+            "reward_ad_video_enable",
+            "reward_ad_video_show",
+            "rewarded_ad_video_is_open",
+            "has_rewarded_ad_video",
+            "full_screen_ad_video_is_open",
+            "has_full_screen_ad_video",
+            "rewarded_video_is_open",
+            "ad_screen_enable",
+            "ad_screen_show",
+            "reward_screen_enable",
+            "reward_screen_show",
+            "splash_ad_screen_enable",
+            "launch_ad_screen_show",
+            "rewarded_screen_switch",
+            "video_ad_screen_enable",
+        )
+        fullscreen_reward_switches = ("full_screen_rewarded_video_show",)
+        body = {"code": 0, "paragraph": "正文", "list": [{"type": "paragraph", "text": "正文"}]}
+        for key in ad_objects + fullscreen_reward_objects + protected_objects:
+            body[key] = {"title": key}
+        for key in switch_keys + fullscreen_reward_switches:
+            body[key] = True
+        for item_type in (
+            "page_launch_screen",
+            "page_native_popup",
+            "pageLaunchScreen",
+            "page_gdt_native_popup",
+            "page_gdt_launch_screen",
+            "splash_screen",
+            "warm_launch_screen",
+        ):
+            body["list"].append({"type": item_type, "title": item_type})
+
+        default_args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 1,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        for target in protected_urls[-8:]:
+            guarded = run_script(
+                "DragonReadPure.js",
+                [
+                    self._response(
+                        target,
+                        {"code": 0, "paragraph": "正文", "gdt_ad": {"title": "平台广告"}},
+                        argument=default_args,
+                    )
+                ],
+            )[0]
+            self.assertEqual(_done(guarded), {}, target)
+
+        result = run_script(
+            "DragonReadPure.js", [self._response(url, body, argument=default_args)]
+        )[0]
+        payload = _json_body(_done(result))
+        for key in ad_objects + fullscreen_reward_objects:
+            self.assertNotIn(key, payload, key)
+        for key in protected_objects:
+            self.assertEqual(payload.get(key), body[key], key)
+        for key in switch_keys + fullscreen_reward_switches:
+            self.assertIs(payload.get(key), False, key)
+        self.assertEqual(payload["list"], [{"type": "paragraph", "text": "正文"}])
+
+        for key, value in (
+            ("rewarded_video_ad", {"title": "激励视频"}),
+            ("rewarded_video_ad_enable", True),
+            ("full_screen_ad_video", {"title": "全屏视频"}),
+            ("draw_ad_config", {"title": "抽奖广告"}),
+            ("full_screen_reward_video", {"title": "全屏激励视频"}),
+            ("ad_fullscreen_reward_video", {"title": "ad 前缀全屏奖励视频"}),
+            ("rewarded_video_config", {"title": "激励视频配置"}),
+            ("rewarded_video_enable", True),
+            ("splash_screen", {"title": "开屏"}),
+            ("hot_splash_enable", True),
+            ("interstitial_screen", {"title": "插屏"}),
+            ("interstitial_screen_enable", True),
+            ("cold_start_screen", {"title": "冷启开屏"}),
+            ("reward_ad_video", {"title": "奖励视频"}),
+            ("reward_ad_video_enable", True),
+            ("has_rewarded_ad_video", True),
+            ("full_screen_ad_video_is_open", True),
+            ("popover", {"title": "浮层"}),
+            ("splash_screen_popup", {"title": "开屏弹窗"}),
+            ("ad_screen", {"title": "广告屏"}),
+            ("ad_screen_enable", True),
+            ("reward_screen", {"title": "奖励屏"}),
+            ("splash_ad_screen", {"title": "开屏广告屏"}),
+            ("reward_video_screen", {"title": "奖励视频屏"}),
+            ("splash_screen_interval", {"seconds": 30}),
+        ):
+            result = run_script(
+                "DragonReadPure.js",
+                [
+                    self._response(
+                        url,
+                        {"code": 0, "paragraph": "正文", key: value},
+                        argument=default_args,
+                    )
+                ],
+            )[0]
+            payload = _json_body(_done(result))
+            if isinstance(value, bool):
+                self.assertIs(payload.get(key), False, key)
+            else:
+                self.assertNotIn(key, payload, key)
+
+        off_args = dict(default_args, popup_clean=0, reader_clean=0)
+        off_body = {"code": 0, "paragraph": "正文"}
+        for key in ad_objects:
+            off_body[key] = {"title": key}
+        for key in switch_keys:
+            off_body[key] = True
+        result = run_script(
+            "DragonReadPure.js", [self._response(url, off_body, argument=off_args)]
+        )[0]
+        done = _done(result)
+        payload = off_body if done == {} else _json_body(done)
+        for key in ad_objects + switch_keys:
+            self.assertEqual(payload.get(key), off_body[key], key)
+
+    def test_reader_image_video_formats_config_lifecycle_and_new_platforms(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/feed_config"
+        default_args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 1,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        ad_objects = (
+            "large_image_ad",
+            "big_image_ad",
+            "small_image_ad",
+            "single_image_ad",
+            "three_image_ad",
+            "multi_image_ad",
+            "image_ad",
+            "picture_ad",
+            "pic_ad",
+            "gif_ad",
+            "text_ad",
+            "native_video_ad",
+            "vertical_video_ad",
+            "horizontal_video_ad",
+            "landscape_ad",
+            "portrait_ad",
+            "playable_ad",
+            "app_install_ad",
+            "deep_link_ad",
+            "dynamic_ad",
+            "template_ad",
+            "large_image_ad_config",
+            "ad_auction",
+            "ad_auction_config",
+            "ad_load_config",
+            "ad_show_config",
+            "ad_display_config",
+            "ad_cache_config",
+            "playable_ad_popup",
+            "large_image_ad_popup",
+        )
+        platform_objects = (
+            "applovin_max_ad",
+            "applovin_max_banner",
+            "max_ad",
+            "max_banner",
+            "max_interstitial",
+            "levelplay_ad",
+            "levelplay_banner",
+            "level_play_ad",
+            "360_ad",
+            "360ads",
+            "sohu_ad",
+            "netease_ad",
+            "weibo_ad",
+            "alimama_ad",
+            "applovin_max_popup",
+            "levelplay_popup",
+            "sohu_popup",
+        )
+        protected = (
+            "book_card",
+            "book_list_card",
+            "discover_book_card",
+            "book_feed",
+            "book_guide",
+            "book_promo",
+            "book_promotion",
+            "book_reward",
+            "book_welfare",
+            "book_activity",
+            "book_red_packet",
+            "reader_bottom_widget",
+            "pay_config",
+            "activity_center",
+        )
+        switches = (
+            "large_image_ad_enable",
+            "native_video_ad_enable",
+            "playable_ad_enable",
+            "ad_load_enable",
+            "ad_show_enable",
+            "levelplay_ad_enable",
+            "max_ad_enable",
+            "applovin_max_ad_enable",
+        )
+        body = {"code": 0, "book_id": "1", "chapter_id": "1", "paragraph": "正文"}
+        for key in ad_objects + platform_objects + protected:
+            body[key] = {"title": key}
+        for key in switches:
+            body[key] = True
+        body["list"] = [
+            {"type": "large_image_ad", "title": "大图广告类型"},
+            {"type": "image_ad", "title": "图片广告类型"},
+            {"type": "playable_ad_popup", "title": "试玩弹窗类型"},
+            {"type": "applovin_max_banner", "title": "MAX 横幅类型"},
+            {"type": "paragraph", "text": "正文"},
+        ]
+        result = run_script(
+            "DragonReadPure.js", [self._response(url, body, argument=default_args)]
+        )[0]
+        payload = _json_body(_done(result))
+        for key in ad_objects + platform_objects:
+            self.assertNotIn(key, payload, key)
+        for key in protected:
+            self.assertEqual(payload.get(key), body[key], key)
+        for key in switches:
+            self.assertIs(payload.get(key), False, key)
+        self.assertEqual(payload["list"], [{"type": "paragraph", "text": "正文"}])
+
+        popup_only_body = {
+            "code": 0,
+            "playable_ad_popup": {"title": "试玩弹窗"},
+            "large_image_ad_popup": {"title": "大图弹窗"},
+            "applovin_max_popup": {"title": "MAX 弹窗"},
+            "levelplay_popup": {"title": "LevelPlay 弹窗"},
+            "image_popup": {"title": "普通图片弹窗"},
+            "reader_bottom_widget": {"title": "普通组件"},
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    popup_only_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in (
+            "image_popup",
+            "playable_ad_popup",
+            "large_image_ad_popup",
+            "applovin_max_popup",
+            "levelplay_popup",
+        ):
+            self.assertNotIn(key, payload, key)
+        self.assertEqual(payload.get("reader_bottom_widget"), popup_only_body["reader_bottom_widget"])
+
+        off_body = {
+            "code": 0,
+            "book_id": "1",
+            "chapter_id": "1",
+            "paragraph": "正文",
+            "large_image_ad": {"title": "大图广告"},
+            "ad_load_config": {"title": "加载配置"},
+            "ad_load_enable": True,
+            "book_promo": {"title": "书籍推广"},
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    off_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        done = _done(result)
+        payload = off_body if done == {} else _json_body(done)
+        for key in ("large_image_ad", "ad_load_config", "ad_load_enable", "book_promo"):
+            self.assertEqual(payload.get(key), off_body[key], key)
+
+        login_body = {
+            "code": 0,
+            "book_id": "1",
+            "chapter_id": "1",
+            "paragraph": "正文",
+            "large_image_ad": {"login_hint": "登录后查看"},
+            "book_promo": {"is_login": True, "title": "登录"},
+            "ad_load_config": {"login_required": True, "title": "登录配置"},
+            "playable_ad": {"title": "普通试玩广告"},
+        }
+        result = run_script(
+            "DragonReadPure.js", [self._response(url, login_body, argument=default_args)]
+        )[0]
+        payload = _json_body(_done(result))
+        for key in ("large_image_ad", "book_promo", "ad_load_config"):
+            self.assertEqual(payload.get(key), login_body[key], key)
+        self.assertNotIn("playable_ad", payload)
+
+        config_only = {
+            "layout": "vertical",
+            "ad_load_config": {"title": "加载配置"},
+            "large_image_ad_config": {"title": "大图配置"},
+            "applovin_max_banner": {"title": "MAX 横幅"},
+            "book_promo": {"title": "书籍推广"},
+            "book_activity": {"title": "活动"},
+            "reader_bottom_widget": {"title": "普通组件"},
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    "https://api5-normal-lf.fqnovel.com/reading/bookapi/get",
+                    config_only,
+                    argument=default_args,
+                )
+            ],
+        )[0]
+        self.assertEqual(
+            _json_body(_done(result)),
+            {
+                "layout": "vertical",
+                "book_promo": {"title": "书籍推广"},
+                "book_activity": {"title": "活动"},
+                "reader_bottom_widget": {"title": "普通组件"},
+            },
+        )
+
+        urls = (
+            "https://reading.snssdk.com/reading/reader/page/image_ad_gdt?x=1",
+            "https://reading.snssdk.com/reading/reader/page/large_image_ad_pangle?x=1",
+            "https://reading.snssdk.com/reading/reader/page/playable_ad_gdt_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/page/large_image_ad_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/page/applovin_max_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/levelplay_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/sohu_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/360_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/alimama_ad?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in urls]
+        )
+        for target, result in zip(urls, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+
+        protected_urls = (
+            "https://reading.snssdk.com/reading/reader/page/large_image_ad_config?x=1",
+            "https://reading.snssdk.com/reading/reader/applovin_max_config?x=1",
+            "https://reading.snssdk.com/reading/reader/levelplay_config?x=1",
+            "https://reading.snssdk.com/reading/reader/sohu_config?x=1",
+            "https://reading.snssdk.com/reading/reader/max_config?x=1",
+            "https://reading.snssdk.com/reading/reader/max_ad?need_login=1",
+            "https://reading.snssdk.com/reading/reader/login_max_ad?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in protected_urls]
+        )
+        for target, result in zip(protected_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+    def test_reader_reels_shorts_platforms_configs_and_bare_format_paths(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/feed_config"
+        default_args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 1,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        ad_objects = (
+            "reel_ad",
+            "reels_ad",
+            "shorts_ad",
+            "feed_video_ad",
+            "out_stream_ad",
+            "outstream_ad",
+            "in_line_ad",
+            "inline_ad",
+            "guess_ad",
+            "immersive_ad",
+            "drawer_ad",
+            "floating_ad",
+            "banner_native_ad",
+            "banner_image_ad",
+            "banner_text_ad",
+        )
+        config_objects = (
+            "ad_configs",
+            "adConfigs",
+            "ad_settings",
+            "ad_options",
+            "ad_rules",
+            "ad_config_map",
+            "ad_policy_config",
+            "ad_size_config",
+            "ad_frequency_config",
+            "ad_skip_config",
+            "ad_report_config",
+            "ad_theme_config",
+            "ad_template_config",
+            "ad_response_config",
+            "ad_init_config",
+            "ad_sdk_config",
+            "adInitConfig",
+            "adSdkConfig",
+            "ad_service_config",
+            "ad_timeout_config",
+            "ad_retry_config",
+            "ad_fail_config",
+            "ad_error_config",
+            "ad_limit_config",
+            "ad_frequency_limit",
+            "adFrequencyLimit",
+            "ad_daily_limit",
+            "adDailyLimit",
+            "ad_auction_result",
+            "adAuctionResult",
+        )
+        platform_objects = (
+            "pangolin_ad",
+            "pangolin_banner",
+            "kwai_ad",
+            "kwai_banner",
+            "taurusx_ad",
+            "taurusx_banner",
+            "taurus_x_ad",
+            "youdao_ad",
+            "meitu_ad",
+            "mobgi_ad",
+            "harmony_ad",
+            "harmonyos_ad",
+            "ttads_ad",
+            "tt_ads_ad",
+            "ttad_ad",
+            "gro_more_ad",
+            "top_on_ad",
+            "any_think_ad",
+            "mob_vista_ad",
+            "mob_tech_ad",
+            "meta_audience_ad",
+            "facebook_audience_network_ad",
+        )
+        protected = (
+            "pay_config",
+            "activity_center",
+            "samsung_config",
+            "mi_ads_config",
+            "reader_config",
+            "reader_bottom_widget",
+            "book_promo",
+            "book_activity",
+        )
+        switches = (
+            "reel_ad_enable",
+            "shorts_ad_enable",
+            "feed_video_ad_enable",
+            "immersive_ad_enable",
+            "floating_ad_enable",
+            "kwai_ad_enable",
+            "pangolin_ad_enable",
+        )
+        body = {"code": 0, "book_id": "1", "chapter_id": "1", "paragraph": "正文"}
+        for key in ad_objects + config_objects + platform_objects + protected:
+            body[key] = {"title": key}
+        for key in switches:
+            body[key] = True
+        body["list"] = [
+            {"type": "reel_ad", "title": "Reels 广告类型"},
+            {"type": "shorts_ad", "title": "Shorts 广告类型"},
+            {"type": "banner_native_ad", "title": "原生横幅类型"},
+            {"type": "kwai_banner", "title": "快手横幅类型"},
+            {"type": "paragraph", "text": "正文"},
+        ]
+        result = run_script(
+            "DragonReadPure.js", [self._response(url, body, argument=default_args)]
+        )[0]
+        payload = _json_body(_done(result))
+        for key in ad_objects + config_objects + platform_objects:
+            self.assertNotIn(key, payload, key)
+        for key in protected:
+            self.assertEqual(payload.get(key), body[key], key)
+        for key in switches:
+            self.assertIs(payload.get(key), False, key)
+        self.assertEqual(payload["list"], [{"type": "paragraph", "text": "正文"}])
+
+        popup_only_body = {
+            "code": 0,
+            "reel_ad_popup": {"title": "Reels 弹窗"},
+            "floating_ad_popup": {"title": "浮层弹窗"},
+            "kwai_popup": {"title": "快手弹窗"},
+            "pangolin_popup": {"title": "穿山甲弹窗"},
+            "reel_ad_gdt_popup": {"title": "Reels 广点通弹窗"},
+            "reader_config": {"title": "阅读器配置"},
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    popup_only_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in (
+            "reel_ad_popup",
+            "floating_ad_popup",
+            "kwai_popup",
+            "pangolin_popup",
+            "reel_ad_gdt_popup",
+        ):
+            self.assertNotIn(key, payload, key)
+        self.assertEqual(payload.get("reader_config"), popup_only_body["reader_config"])
+
+        login_body = {
+            "code": 0,
+            "book_id": "1",
+            "chapter_id": "1",
+            "paragraph": "正文",
+            "ad_sdk_config": {"login_required": True, "title": "登录配置"},
+            "kwai_ad": {"login_hint": "登录后查看"},
+            "reel_ad": {"title": "普通 Reels 广告"},
+        }
+        result = run_script(
+            "DragonReadPure.js", [self._response(url, login_body, argument=default_args)]
+        )[0]
+        payload = _json_body(_done(result))
+        for key in ("ad_sdk_config", "kwai_ad"):
+            self.assertEqual(payload.get(key), login_body[key], key)
+        self.assertNotIn("reel_ad", payload)
+
+        urls = (
+            "https://reading.snssdk.com/reading/reader/page/reel_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/shorts_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/feed_video_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/immersive_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/drawer_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/banner_image_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/reel_ad_gdt?x=1",
+            "https://reading.snssdk.com/reading/reader/shorts_ad_pangle?x=1",
+            "https://reading.snssdk.com/reading/reader/kwai_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/pangolin_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/taurus_x_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/meta_audience_ad?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in urls]
+        )
+        for target, result in zip(urls, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+
+        response_url = urls[0]
+        response_body = {
+            "code": 0,
+            "data": {
+                "reel_ad": {"ad_id": "1"},
+                "floating_ad": {"ad_id": "2"},
+                "book_promo": {"book_id": "9"},
+                "chapter_title": "正文",
+            },
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [self._response(response_url, response_body, argument=default_args)],
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertNotIn("reel_ad", payload["data"])
+        self.assertNotIn("floating_ad", payload["data"])
+        self.assertEqual(payload["data"]["book_promo"], response_body["data"]["book_promo"])
+        self.assertEqual(payload["data"]["chapter_title"], "正文")
+
+        protected_urls = (
+            "https://reading.snssdk.com/reading/reader/page/reel_ad_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/large_image_ad_config?x=1",
+            "https://reading.snssdk.com/reading/reader/kwai_config?x=1",
+            "https://reading.snssdk.com/reading/reader/pangolin_config?x=1",
+            "https://reading.snssdk.com/reading/reader/tt_ads_config?x=1",
+            "https://reading.snssdk.com/reading/reader/meta_audience_config?x=1",
+            "https://reading.snssdk.com/reading/reader/login_kwai_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/kwai_ad?need_login=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in protected_urls]
+        )
+        for target, result in zip(protected_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+    def test_reader_more_formats_brand_aliases_metadata_and_scalar_ad_fields(self):
+        generic_url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        reader_url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/feed_config"
+        default_args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 1,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        reader_base = {
+            "code": 0,
+            "book_id": "1",
+            "chapter_id": "2",
+            "chapter_title": "t",
+            "paragraph": "正文",
+            "layout": "vertical",
+        }
+        formats = (
+            "express_ad",
+            "native_express_ad",
+            "feed_express_ad",
+            "mixed_ad",
+            "hybrid_ad",
+            "carousel_ad",
+            "slider_ad",
+            "infeed_ad",
+            "instream_ad",
+            "video_feed_ad",
+            "preroll_ad",
+            "midroll_ad",
+            "postroll_ad",
+            "splash_image_ad",
+            "appopen_ad",
+            "left_image_ad",
+            "right_image_ad",
+            "left_text_ad",
+            "right_text_ad",
+            "square_ad",
+            "square_image_ad",
+            "one_image_ad",
+            "two_image_ad",
+            "four_image_ad",
+            "six_image_ad",
+            "nine_image_ad",
+            "grid_image_ad",
+            "vertical_image_ad",
+            "horizontal_image_ad",
+            "big_video_ad",
+            "large_video_ad",
+            "small_video_ad",
+            "draw_card_ad",
+            "banner_slide_ad",
+            "banner_swiper_ad",
+            "banner_carousel_ad",
+            "bottom_sheet_ad",
+            "interstitial_video_ad",
+            "video_interstitial_ad",
+            "half_screen_ad",
+        )
+        brands = (
+            "huawei_ad",
+            "huawei_banner",
+            "oppo_ad",
+            "vivo_ad",
+            "xiaomi_ad",
+            "honor_ad",
+            "samsung_ad",
+            "meta_ad",
+            "facebook_ad",
+            "google_ad",
+            "google_ads",
+            "amazon_ad",
+            "yandex_ad",
+            "snapchat_ad",
+            "twitter_ad",
+            "line_ad",
+            "kakao_ad",
+            "naver_ad",
+            "zalo_ad",
+            "beizi_ad",
+            "tencent_ad",
+            "google_banner",
+            "huawei_popup",
+            "google_ad_popup",
+            "huawei_ad_popup",
+        )
+        metadata = (
+            "ad_param",
+            "ad_metadata",
+            "ad_meta_info",
+            "ad_cache_time",
+            "ad_response",
+            "ad_response_data",
+            "ad_result",
+            "ad_result_info",
+            "ad_ecpm_info",
+            "ad_policy",
+            "ad_policy_info",
+            "ad_control",
+            "ad_control_config",
+            "ad_switch_config",
+            "ad_global_config",
+            "ad_common_config",
+            "ad_default_config",
+            "ad_local_config",
+            "ad_remote_config",
+            "ad_server_config",
+            "ad_load_error",
+            "ad_fill_status",
+            "ad_no_fill_reason",
+            "ad_error_code",
+            "ad_error_msg",
+            "ad_error_info",
+            "ad_result_code",
+            "ad_ttl",
+            "ad_create_time",
+            "ad_update_time",
+            "ad_version",
+            "ad_reason",
+            "ad_code",
+            "ad_message",
+            "ad_msg",
+            "ad_show_limit",
+            "ad_count_limit",
+            "ad_impression_limit",
+            "ad_daily_frequency",
+            "ad_daily_count",
+            "ad_daily_show_count",
+            "ad_click_limit",
+            "ad_preload_time",
+            "ad_ready",
+            "ad_ready_status",
+            "ad_response_id",
+            "ad_network_id",
+            "ad_app_id",
+            "ad_advertiser_id",
+            "ad_campaign_id",
+        )
+        protected = (
+            "pay_config",
+            "activity_center",
+            "samsung_config",
+            "mi_ads_config",
+            "reader_config",
+            "reader_bottom_widget",
+            "book_promo",
+            "book_activity",
+            "kwai_config",
+            "gdt_config",
+            "ad_network_config",
+            "meta_ads_config",
+            "feed_card",
+        )
+        switches = (
+            "express_ad_enable",
+            "show_express_ad",
+            "express_ad_show",
+            "express_ad_is_open",
+            "square_banner_enabled",
+        )
+        scalar_fields = {
+            "ad_msg": "no fill",
+            "ad_code": 404,
+            "ad_source": "pangle",
+            "ad_url": "https://ad.example/x",
+        }
+        for base_url in (generic_url, reader_url):
+            body = dict(reader_base)
+            for key in formats + brands + metadata + protected:
+                body[key] = {"title": key}
+            body.update(scalar_fields)
+            for key in switches:
+                body[key] = True
+            body["request_ad_enabled"] = True
+            body["ad_disabled"] = True
+            result = run_script(
+                "DragonReadPure.js", [self._response(base_url, body, argument=default_args)]
+            )[0]
+            payload = _json_body(_done(result))
+            for key in formats + brands + metadata + tuple(scalar_fields):
+                self.assertNotIn(key, payload, f"{base_url} {key}")
+            for key in protected:
+                self.assertEqual(payload.get(key), body[key], f"{base_url} {key}")
+            for key in switches:
+                self.assertIs(payload.get(key), False, f"{base_url} {key}")
+            self.assertIs(payload.get("ad_disabled"), True)
+            self.assertIs(payload.get("request_ad_enabled"), True)
+
+        login_scalars = {
+            "code": 0,
+            "layout": "vertical",
+            "ad_url": "https://example.com/login",
+            "ad_source": "pangle",
+            "ad_sdk_config": {"login_required": True, "title": "登录配置"},
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [self._response(generic_url, login_scalars, argument=default_args)],
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertEqual(payload.get("ad_url"), login_scalars["ad_url"])
+        self.assertEqual(payload.get("ad_sdk_config"), login_scalars["ad_sdk_config"])
+        self.assertNotIn("ad_source", payload)
+
+        popup_body = {
+            "code": 0,
+            "express_ad_popup": {"title": "Express 弹窗"},
+            "square_popup": {"title": "方格弹窗"},
+            "bottom_sheet_ad_popup": {"title": "底栏弹窗"},
+            "huawei_popup": {"title": "华为弹窗"},
+            "google_ad_popup": {"title": "Google 弹窗"},
+            "request_ad_popup": {"title": "请求弹窗"},
+            "reader_config": {"title": "阅读器配置"},
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    reader_url,
+                    popup_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in (
+            "express_ad_popup",
+            "square_popup",
+            "bottom_sheet_ad_popup",
+            "huawei_popup",
+            "google_ad_popup",
+        ):
+            self.assertNotIn(key, payload, key)
+        self.assertEqual(payload.get("request_ad_popup"), popup_body["request_ad_popup"])
+        self.assertEqual(payload.get("reader_config"), popup_body["reader_config"])
+
+        urls = (
+            "https://reading.snssdk.com/reading/reader/page/express_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/square_image_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/bottom_sheet_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/huawei_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/google_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/express_ad_kwai?x=1",
+            "https://reading.snssdk.com/reading/reader/reel_ad_pangolin?x=1",
+            "https://reading.snssdk.com/reading/reader/express_kwai_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/huawei_ad?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in urls]
+        )
+        for target, result in zip(urls, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+
+        protected_urls = (
+            "https://reading.snssdk.com/reading/reader/page/express_ad_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/huawei_config?x=1",
+            "https://reading.snssdk.com/reading/reader/google_config?x=1",
+            "https://reading.snssdk.com/reading/reader/login_huawei_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/huawei_ad?need_login=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in protected_urls]
+        )
+        for target, result in zip(protected_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+    def test_reader_more_formats_platforms_metadata_and_feed_card_ad(self):
+        generic_url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        reader_url = "https://reading.snssdk.com/reading/reader/page/splash_ad?x=1"
+        reader_base = {
+            "code": 0,
+            "book_id": "book-1",
+            "chapter_id": "chapter-2",
+            "layout": "vertical",
+            "paragraphs": [{"content": "正文内容"}],
+            "content": "正文内容",
+        }
+        args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 1,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        formats = (
+            "full_screen_video_ad",
+            "fullScreenVideoAd",
+            "full_screen_image_ad",
+            "landscape_video_ad",
+            "portrait_video_ad",
+            "native_banner_ad",
+            "nativeBannerAd",
+            "banner_video_ad",
+            "feed_banner_ad",
+            "video_reward_ad",
+        )
+        brands = (
+            "tiktok_ad",
+            "tiktok_banner",
+            "tiktok_ads",
+            "tiktokads_banner",
+            "linkedin_ad",
+            "linkedin_ads",
+            "pinterest_ad",
+            "reddit_ad",
+            "douyin_ad",
+            "douyin_banner",
+            "soul_ad",
+            "zhihu_ad",
+            "bilibili_ad",
+            "bilibili_banner",
+            "iqiyi_ad",
+            "youku_ad",
+            "mgtv_ad",
+            "taptap_ad",
+            "tiktokPopup",
+            "tiktok_ad_popup",
+            "linkedinPopup",
+            "linkedin_popup",
+        )
+        metadata = (
+            "ad_template_id",
+            "ad_network_name",
+            "ad_platform",
+            "ad_sdk_version",
+            "ad_app_version",
+            "ad_cache_key",
+            "ad_filled",
+            "ad_error",
+            "ad_error_detail",
+            "ad_cpc",
+            "ad_floor_price",
+            "ad_limit",
+            "adTemplateId",
+            "adNetworkName",
+            "adPlatform",
+            "adSdkVersion",
+            "adAppVersion",
+            "adCacheKey",
+            "adFilled",
+            "adError",
+            "adErrorDetail",
+            "adCpc",
+            "adFloorPrice",
+            "adLimit",
+        )
+        protected = (
+            "feed_card",
+            "feed_card_config",
+            "tiktok_config",
+            "linkedin_config",
+            "tiktok_ad_config",
+            "tiktok_ads_config",
+            "linkedin_ad_config",
+            "bilibili_ads_config",
+            "ad_platform_config",
+            "ad_network_config",
+            "meta_ads_config",
+        )
+        switches = (
+            "feedCardAdEnable",
+            "showFeedCardAd",
+            "fullScreenVideoAdEnable",
+            "showFullScreenVideoAd",
+            "landscapeVideoAdShow",
+            "nativeBannerAdEnable",
+            "bannerVideoAdSwitch",
+            "feedBannerAdShow",
+            "videoRewardAdEnable",
+        )
+        body = dict(reader_base)
+        body["feed_card_ad"] = {"title": "信息流广告卡片"}
+        for key in formats + brands + metadata + protected:
+            body[key] = {"title": key}
+        for key in switches:
+            body[key] = True
+        result = run_script(
+            "DragonReadPure.js", [self._response(reader_url, body, argument=args)]
+        )[0]
+        payload = _json_body(_done(result))
+        for key in formats + brands + metadata:
+            self.assertNotIn(key, payload, key)
+        for key in protected:
+            self.assertEqual(payload.get(key), body[key], key)
+        for key in switches:
+            self.assertIs(payload.get(key), False, key)
+        self.assertNotIn("feed_card_ad", payload)
+
+        scalar_body = dict(reader_base)
+        scalar_body.update(
+            {
+                "ad_cpc": 12,
+                "ad_error_detail": "timeout",
+                "ad_platform": "pangle",
+                "ad_filled": 1,
+                "ad_limit": "3",
+                "ad_floor_price": 0.5,
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js", [self._response(generic_url, scalar_body, argument=args)]
+        )[0]
+        payload = _json_body(_done(result))
+        for key in (
+            "ad_cpc",
+            "ad_error_detail",
+            "ad_platform",
+            "ad_filled",
+            "ad_limit",
+            "ad_floor_price",
+        ):
+            self.assertNotIn(key, payload, key)
+
+        login_body = dict(reader_base)
+        login_body.update(
+            {
+                "ad_platform": {"login_required": True},
+                "ad_error_detail": "timeout",
+                "tiktok_ad": {"login_url": "https://example.com/login"},
+                "feed_card_ad": {"login_hint": "登录后查看"},
+                "adTemplateId": {"need_login": True},
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js", [self._response(reader_url, login_body, argument=args)]
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertEqual(payload.get("ad_platform"), {"login_required": True})
+        self.assertEqual(payload.get("tiktok_ad"), {"login_url": "https://example.com/login"})
+        self.assertEqual(payload.get("feed_card_ad"), {"login_hint": "登录后查看"})
+        self.assertEqual(payload.get("adTemplateId"), {"need_login": True})
+        self.assertNotIn("ad_error_detail", payload)
+
+        off_args = {
+            "clean_api": 1,
+            "popup_clean": 0,
+            "reader_clean": 0,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        off_body = dict(reader_base)
+        off_body.update(
+            {
+                "full_screen_video_ad": {"title": "全屏视频"},
+                "nativeBannerAd": {"title": "原生横幅"},
+                "feed_card_ad": {"title": "广告卡片"},
+                "fullScreenVideoAdEnable": True,
+                "feedCardAdEnable": True,
+                "feed_card": {"id": "ok"},
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js", [self._response(generic_url, off_body, argument=off_args)]
+        )[0]
+        self.assertEqual(_done(result), {})
+
+        urls = (
+            "full_screen_video_ad",
+            "full_screen_video_ad_popup",
+            "full-screen-video-ad",
+            "full_screen_image_ad",
+            "landscape_video_ad",
+            "portrait_video_ad",
+            "native_banner_ad",
+            "banner_video_ad",
+            "feed_banner_ad",
+            "video_reward_ad",
+            "tiktok_ad",
+            "tiktok_banner",
+            "tiktok_popup",
+            "linkedin_ad",
+            "pinterest_ad",
+            "reddit_ad",
+            "douyin_ad",
+            "douyin_banner",
+            "soul_ad",
+            "zhihu_ad",
+            "bilibili_ad",
+            "iqiyi_ad",
+            "youku_ad",
+            "mgtv_ad",
+            "taptap_ad",
+            "express_ad_tiktok",
+            "express_ad_linkedin",
+            "square_tiktok",
+            "square_linkedin",
+            "express_tiktok_popup",
+            "native_express_ad_pinterest",
+            "full_screen_video_ad_kwai",
+            "native_banner_ad_pangle",
+            "tiktokads_banner",
+            "tiktokads_ad",
+        )
+        targets = [
+            f"https://reading.snssdk.com/reading/reader/page/{name}?x=1"
+            for name in urls
+        ]
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in targets]
+        )
+        for target, result in zip(targets, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+
+        protected_urls = (
+            "https://reading.snssdk.com/reading/reader/page/native_banner_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/tiktok_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/linkedin_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/douyin_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/express_ad_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/full_screen_video_ad_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/full_screen_video_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/login_tiktok_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/tiktok_ad?need_login=1",
+            "https://reading.snssdk.com/reading/reader/page/login_express_ad_kwai?x=1",
+            "https://reading.snssdk.com/reading/reader/page/feed_card?x=1",
+            "https://reading.snssdk.com/reading/reader/page/feed_card_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/feed_card_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/ad_platform_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/ad_template_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/tiktok_ad_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/tiktok_ads_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/bilibili_config?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in protected_urls]
+        )
+        for target, result in zip(protected_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+        config_args = dict(args)
+        config_args["empty_ad_sdk"] = 1
+        config_result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    "https://reading.snssdk.com/reading/reader/page/native_banner_config?x=1",
+                    {"code": 0, "native_banner_config": {"title": "配置"}},
+                    argument=config_args,
+                )
+            ],
+        )[0]
+        self.assertEqual(_json_body(_done(config_result)), {"code": 0})
+
+    def test_reader_more_metadata_load_states_popup_formats_and_url_tokens(self):
+        generic_url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        reader_url = "https://reading.snssdk.com/reading/reader/page/splash_ad?x=1"
+        reader_base = {
+            "code": 0,
+            "book_id": "book-1",
+            "chapter_id": "chapter-2",
+            "layout": "vertical",
+            "paragraphs": [{"content": "正文内容"}],
+            "content": "正文内容",
+        }
+        args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 1,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        meta_names = (
+            "size",
+            "width",
+            "height",
+            "status",
+            "state",
+            "ctype",
+            "debug",
+            "token",
+            "nonce",
+            "response_type",
+            "template_name",
+            "geo",
+            "country",
+            "city",
+            "language",
+            "orientation",
+            "os",
+            "device",
+            "model",
+            "brand",
+            "maker",
+            "network_version",
+            "sdk_name",
+            "load_status",
+            "load_state",
+            "fill_rate",
+            "cost",
+            "revenue",
+            "income",
+            "click_rate",
+            "ctr",
+            "cvr",
+            "expire_at",
+            "start_time",
+            "end_time",
+            "publish_time",
+            "update_timestamp",
+            "raw",
+            "extra_json",
+            "json",
+            "content_json",
+            "meta_json",
+            "debug_info",
+            "template",
+            "network",
+            "sdk",
+            "version_name",
+            "sub_channel",
+            "media_id",
+            "publisher_id",
+            "account_id",
+            "user_id",
+            "device_id",
+            "idfa",
+            "oaid",
+            "imei",
+            "android_id",
+            "ip",
+            "ua",
+        )
+        meta_keys = []
+        for name in meta_names:
+            meta_keys.append("ad_" + name)
+            meta_keys.append("ad" + "".join(part.title() for part in name.split("_")))
+        meta_body = dict(reader_base)
+        for key in meta_keys:
+            meta_body[key] = "meta-value"
+        result = run_script(
+            "DragonReadPure.js", [self._response(reader_url, meta_body, argument=args)]
+        )[0]
+        payload = _json_body(_done(result))
+        for key in meta_keys:
+            self.assertNotIn(key, payload, key)
+
+        login_body = dict(reader_base)
+        login_body.update(
+            {
+                "ad_template": {"login_required": True},
+                "ad_sdk": "login_required",
+                "ad_network": {"need_login": True},
+                "ad_geo": "请登录后查看",
+                "ad_size": "x",
+                "ad_state": "timeout",
+            }
+        )
+        result = run_script(
+            "DragonReadPure.js", [self._response(reader_url, login_body, argument=args)]
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertEqual(payload.get("ad_template"), {"login_required": True})
+        self.assertEqual(payload.get("ad_sdk"), "login_required")
+        self.assertEqual(payload.get("ad_network"), {"need_login": True})
+        self.assertEqual(payload.get("ad_geo"), "请登录后查看")
+        self.assertNotIn("ad_size", payload)
+        self.assertNotIn("ad_state", payload)
+
+        switch_keys = (
+            "banner_video_ad_load",
+            "banner_video_ad_loading",
+            "banner_video_ad_preload",
+            "banner_video_ad_preloading",
+            "loadBannerVideoAd",
+            "preloadBannerVideoAd",
+            "showNativeCardAdLoading",
+            "full_screen_video_ad_preload",
+            "video_banner_ad_load",
+            "native_card_ad_preload",
+            "draw_video_ad_loading",
+            "showVideoBannerAdPreload",
+            "imageBannerAdLoading",
+        )
+        switch_body = dict(reader_base)
+        switch_body["ad_size"] = "x"
+        for key in switch_keys:
+            switch_body[key] = True
+        result = run_script(
+            "DragonReadPure.js", [self._response(reader_url, switch_body, argument=args)]
+        )[0]
+        payload = _json_body(_done(result))
+        for key in switch_keys:
+            self.assertIs(payload.get(key), False, key)
+        self.assertNotIn("ad_size", payload)
+
+        popup_args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 0,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        popup_keys = (
+            "banner_video_popup",
+            "banner_video_dialog",
+            "banner_video_ad_popup",
+            "banner_video_ad_dialog",
+            "linkedin_banner_video_popup",
+            "tiktok_full_screen_video_popup",
+            "pinterest_native_banner_popup",
+            "full_screen_video_ad_linkedin_popup",
+            "video_banner_popup",
+            "image_banner_dialog",
+            "native_card_popup",
+            "draw_video_ad_dialog",
+            "linkedin_native_card_popup",
+            "tiktok_video_banner_popup",
+        )
+        popup_switches = (
+            "show_banner_video_popup",
+            "banner_video_popup_enable",
+            "video_banner_popup_enable",
+            "native_card_dialog_enable",
+            "image_banner_popup_enable",
+            "draw_video_popup_enable",
+            "linkedin_native_card_popup_enable",
+        )
+        popup_body = {"code": 0, "layout": "vertical"}
+        for key in popup_keys:
+            popup_body[key] = {"title": key}
+        for key in popup_switches:
+            popup_body[key] = True
+        result = run_script(
+            "DragonReadPure.js",
+            [self._response(generic_url, popup_body, argument=popup_args)],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_keys:
+            self.assertNotIn(key, payload, key)
+        for key in popup_switches:
+            self.assertIs(payload.get(key), False, key)
+
+        url_names = (
+            "video_banner_ad",
+            "video_banner_ad_linkedin",
+            "video-banner-ad-tiktok",
+            "image_banner_ad",
+            "image_banner_ad_tiktok",
+            "native_card_ad",
+            "native_card_ad_pangle",
+            "draw_video_ad",
+            "draw_video_ad_linkedin",
+            "draw-video-ad",
+        )
+        targets = [
+            f"https://reading.snssdk.com/reading/reader/page/{name}?x=1"
+            for name in url_names
+        ]
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in targets]
+        )
+        for target, result in zip(targets, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+
+        protected_urls = (
+            "https://reading.snssdk.com/reading/reader/page/video_banner_ad_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/image_banner_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/native_card_ad_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/draw_video_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/login_video_banner_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/native_card_ad?need_login=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in protected_urls]
+        )
+        for target, result in zip(protected_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+
+    def test_reader_more_prefix_platform_formats_short_metadata_and_text_link(self):
+        generic_url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        reader_url = "https://reading.snssdk.com/reading/reader/page/splash_ad?x=1"
+        reader_base = {
+            "code": 0,
+            "book_id": "book-1",
+            "chapter_id": "chapter-2",
+            "layout": "vertical",
+            "paragraphs": [{"content": "正文内容"}],
+            "content": "正文内容",
+        }
+        args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 1,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        formats = (
+            "large_image",
+            "gif",
+            "text_link",
+            "short",
+            "native_video",
+            "vertical_video",
+            "horizontal_video",
+            "landscape",
+            "portrait",
+            "app_install",
+            "deep_link",
+            "dynamic",
+            "template",
+            "image",
+            "playable",
+        )
+        object_keys = []
+        for fmt in formats:
+            object_keys.extend(
+                (
+                    f"{fmt}_ad",
+                    f"ad_{fmt}",
+                    f"ads_{fmt}",
+                    f"adv_{fmt}",
+                    f"{fmt}_ad_linkedin",
+                    f"linkedin_{fmt}_ad",
+                    f"ad_{fmt}_linkedin",
+                    f"ad_linkedin_{fmt}",
+                    f"ad_{fmt}_linkedin_ad",
+                    f"ad_linkedin_{fmt}_ad",
+                )
+            )
+        protected_config_keys = [
+            "ad_large_image_config",
+            "ad_text_link_config",
+            "ad_short_config",
+        ]
+        for fmt in formats:
+            protected_config_keys.extend(
+                (
+                    f"linkedin_{fmt}_config",
+                    f"{fmt}_ad_linkedin_config",
+                )
+            )
+        object_body = dict(reader_base)
+        for key in object_keys:
+            object_body[key] = {"title": key}
+        for key in protected_config_keys:
+            object_body[key] = {"enabled": True}
+        result = run_script(
+            "DragonReadPure.js", [self._response(reader_url, object_body, argument=args)]
+        )[0]
+        payload = _json_body(_done(result))
+        for key in object_keys:
+            self.assertNotIn(key, payload, key)
+        for key in protected_config_keys:
+            self.assertEqual(payload.get(key), {"enabled": True}, key)
+
+        login_keys = (
+            "ad_large_image",
+            "ad_large_image_title",
+            "linkedin_large_image_ad",
+            "ad_large_image_linkedin",
+            "ad_linkedin_large_image",
+            "show_linkedin_large_image_ad",
+            "ad_short_linkedin",
+        )
+        login_body = dict(reader_base)
+        login_body["ad_size"] = "x"
+        for key in login_keys:
+            login_body[key] = "请登录后查看"
+        result = run_script(
+            "DragonReadPure.js", [self._response(reader_url, login_body, argument=args)]
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertNotIn("ad_size", payload)
+        for key in login_keys:
+            self.assertEqual(payload.get(key), "请登录后查看", key)
+
+        switch_keys = []
+        for fmt in formats:
+            switch_keys.extend(
+                (
+                    f"ad_{fmt}_enable",
+                    f"show_ad_{fmt}",
+                    f"is_ad_{fmt}_loading",
+                    f"ad_{fmt}_linkedin_enable",
+                    f"ad_linkedin_{fmt}_enable",
+                    f"show_ad_linkedin_{fmt}",
+                    f"is_ad_{fmt}_linkedin_loading",
+                    f"ad_{fmt}_linkedin_ad_enable",
+                )
+            )
+        switch_body = dict(reader_base)
+        for key in switch_keys:
+            switch_body[key] = True
+        result = run_script(
+            "DragonReadPure.js", [self._response(reader_url, switch_body, argument=args)]
+        )[0]
+        payload = _json_body(_done(result))
+        for key in switch_keys:
+            self.assertIs(payload.get(key), False, key)
+
+        meta_names = (
+            "ad_code ad_flag ad_format ad_key ad_keyword ad_size advertiser advertiser_name app_version_name aspect_ratio audio auto_refresh "
+            "bid_amount bidfloor_price brand_name budget caid campaign_name carrier category channel_name client_time close_enable close_seconds "
+            "config_json copywriting cpm_rate create_at creative_name cta cta_button currency daily_budget data_json debug_mode density "
+            "desc_str device_brand device_model display_time district ecpm_rate end end_at end_timestamp exchange_rate expire_timestamp expired "
+            "ext extension extension_json format freq freq_cap gaid headline height_px imei_md5 imp_id is_ad "
+            "is_ads is_advert is_test json_data json_json json_str keyword keywords lat latitude lat_lng lng "
+            "location longitude mac media_name meta metadata_json mock modify_time net_type network_type oaid_md5 openudid "
+            "os_version params params_json payload payload_json provider province publisher_name px quality query ratio "
+            "refresh_enable refresh_time region render_timeout request_timestamp response_code response_json response_msg response_timestamp result_json risk risk_level "
+            "score screen_height screen_orientation screen_width sdk_ver sdk_version_name search_query server_time show_timeout signature sim_operator skip_duration "
+            "skip_enable skip_seconds skip_time slogan start start_at start_timestamp status_code sub_category sub_channel_name system_version template_version "
+            "test_mode time timestamp title_str total_budget ts udid update_at user_agent vendor version_code video_duration "
+            "width_px wifi wifi_bssid wifi_ssid "
+        ).split()
+        self.assertEqual(len(meta_names), 148)
+        meta_body = dict(reader_base)
+        meta_keys = []
+        for name in meta_names:
+            meta_keys.append("ad_" + name)
+            meta_keys.append("ad" + "".join(part.title() for part in name.split("_")))
+        for key in meta_keys:
+            meta_body[key] = "meta-value"
+        result = run_script(
+            "DragonReadPure.js", [self._response(reader_url, meta_body, argument=args)]
+        )[0]
+        payload = _json_body(_done(result))
+        for key in meta_keys:
+            self.assertNotIn(key, payload, key)
+
+        popup_args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 0,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        popup_keys = (
+            "large_image_popup",
+            "small_image_dialog",
+            "single_image_popup",
+            "three_image_popup",
+            "multi_image_popup",
+            "image_popup",
+            "gif_popup",
+            "text_link_popup",
+            "text_link_dialog",
+            "linkedin_large_image_popup",
+            "tiktok_text_link_popup",
+            "linkedin_text_link_popup",
+            "large_image_linkedin_popup",
+            "short_popup",
+            "linkedin_short_popup",
+            "short_ad_popup",
+            "short_ad_dialog",
+            "linkedin_gif_popup",
+            "playable_popup",
+            "native_video_popup",
+            "vertical_video_popup",
+            "horizontal_video_popup",
+            "landscape_popup",
+            "portrait_popup",
+            "app_install_popup",
+            "deep_link_popup",
+            "dynamic_popup",
+            "template_popup",
+            "popup_large_image",
+            "popup_text_link",
+            "popup_short",
+            "dialog_large_image",
+            "dialog_text_link",
+        )
+        popup_switches = (
+            "text_link_popup_enable",
+            "show_text_link_popup",
+            "large_image_popup_enable",
+            "show_large_image_popup",
+            "short_popup_enable",
+            "show_short_popup",
+            "linkedin_text_link_popup_enable",
+            "show_linkedin_large_image_popup",
+            "show_linkedin_text_link_popup",
+            "short_ad_popup_enable",
+            "gif_popup_enable",
+            "show_tiktok_large_image_popup",
+            "linkedin_large_image_popup_enable",
+        )
+        popup_body = {"code": 0, "layout": "vertical"}
+        for key in popup_keys:
+            popup_body[key] = {"title": key}
+        for key in popup_switches:
+            popup_body[key] = True
+        result = run_script(
+            "DragonReadPure.js",
+            [self._response(generic_url, popup_body, argument=popup_args)],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_keys:
+            self.assertNotIn(key, payload, key)
+        for key in popup_switches:
+            self.assertIs(payload.get(key), False, key)
+
+        popup_login_body = {"code": 0, "layout": "vertical"}
+        for key in (
+            "large_image_popup",
+            "text_link_popup",
+            "linkedin_large_image_popup",
+            "short_popup",
+            "ad_large_image_popup",
+        ):
+            popup_login_body[key] = "请登录后查看"
+        result = run_script(
+            "DragonReadPure.js",
+            [self._response(generic_url, popup_login_body, argument=popup_args)],
+        )[0]
+        self.assertEqual(_done(result), {})
+
+        url_names = (
+            "short_ad",
+            "linkedin_short_ad",
+            "short_ad_linkedin",
+            "short_popup",
+            "linkedin_short_popup",
+            "short_ad_popup",
+            "text_link_popup",
+            "text_link_dialog",
+            "linkedin_text_link_popup",
+            "large_image_popup",
+            "linkedin_large_image_popup",
+            "large_image_linkedin_popup",
+            "large_image_ad_linkedin",
+            "linkedin_large_image_ad",
+            "gif_ad_linkedin",
+            "playable_popup",
+            "native_video_popup",
+            "vertical_video_popup",
+            "horizontal_video_popup",
+            "landscape_popup",
+            "portrait_popup",
+            "app_install_popup",
+            "deep_link_popup",
+            "dynamic_popup",
+            "template_popup",
+            "image_ad",
+            "small_image_dialog",
+            "short_ad_dialog",
+        )
+        targets = [
+            f"https://reading.snssdk.com/reading/reader/page/{name}?x=1"
+            for name in url_names
+        ]
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in targets]
+        )
+        for target, result in zip(targets, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+
+        protected_urls = (
+            "https://reading.snssdk.com/reading/reader/page/text_link_popup_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/linkedin_large_image_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/short_ad_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/short_popup_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/login_text_link_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/page/long_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/page/feed_card?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in protected_urls]
+        )
+        for target, result in zip(protected_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+
+    def test_reader_platform_ad_format_urls_popup_metadata_and_extra_fields(self):
+        generic_url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        reader_url = "https://reading.snssdk.com/reading/reader/page/splash_ad?x=1"
+        reader_base = {
+            "code": 0,
+            "book_id": "book-1",
+            "chapter_id": "chapter-2",
+            "layout": "vertical",
+            "paragraphs": [{"content": "正文内容"}],
+            "content": "正文内容",
+        }
+        args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 1,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        formats = (
+            "large_image",
+            "text_link",
+            "short",
+            "native",
+            "video",
+            "gif",
+            "image",
+            "banner_native",
+            "feed_video",
+            "splash_image",
+            "rewarded_video",
+            "native_video",
+            "vertical_video",
+            "horizontal_video",
+            "landscape",
+            "portrait",
+            "app_install",
+            "deep_link",
+            "dynamic",
+            "template",
+            "playable",
+        )
+        object_keys = []
+        switch_keys = []
+        for fmt in formats:
+            object_keys.extend(
+                (
+                    f"linkedin_ad_{fmt}",
+                    f"linkedin_ad_{fmt}_card",
+                    f"meta_ad_{fmt}",
+                )
+            )
+            switch_keys.extend(
+                (
+                    f"linkedin_ad_{fmt}_enable",
+                    f"show_linkedin_ad_{fmt}",
+                    f"is_linkedin_ad_{fmt}_loading",
+                    f"linkedin_ad_{fmt}_popup_enable",
+                )
+            )
+        protected_config_keys = (
+            "linkedin_ad_large_image_config",
+            "linkedin_ad_text_link_setting",
+            "large_image_linkedin_ad_config",
+            "meta_ad_native_config",
+        )
+        object_body = dict(reader_base)
+        for key in object_keys:
+            object_body[key] = {"title": key}
+        for key in switch_keys:
+            object_body[key] = True
+        for key in protected_config_keys:
+            object_body[key] = {"enabled": True}
+        result = run_script(
+            "DragonReadPure.js", [self._response(reader_url, object_body, argument=args)]
+        )[0]
+        payload = _json_body(_done(result))
+        for key in object_keys:
+            self.assertNotIn(key, payload, key)
+        for key in switch_keys:
+            self.assertIs(payload.get(key), False, key)
+        for key in protected_config_keys:
+            self.assertEqual(payload.get(key), {"enabled": True}, key)
+
+        login_keys = (
+            "linkedin_ad_large_image",
+            "linkedin_ad_text_link_title",
+            "show_linkedin_ad_native",
+            "linkedin_ad_gif_enable",
+        )
+        login_body = dict(reader_base)
+        login_body["ad_size"] = "x"
+        for key in login_keys:
+            login_body[key] = "请登录后查看"
+        result = run_script(
+            "DragonReadPure.js", [self._response(reader_url, login_body, argument=args)]
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertNotIn("ad_size", payload)
+        for key in login_keys:
+            self.assertEqual(payload.get(key), "请登录后查看", key)
+
+        popup_args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 0,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        popup_keys = (
+            "linkedin_ad_native_popup",
+            "linkedin_ad_large_image_dialog",
+            "linkedin_ad_text_link_ad_popup",
+            "meta_ad_large_image_popup",
+            "linkedin_ad_large_image_modal",
+            "large_image_linkedin_ad_popup",
+            "text_link_meta_ad_popup",
+            "popup_linkedin_ad_native",
+            "dialog_text_link_linkedin_ad",
+            "large_image_linkedin_ad_popup_enable",
+            "linkedin_ad_large_image_popup_enable",
+            "show_linkedin_ad_native_popup",
+        )
+        popup_body = {"code": 0, "layout": "vertical"}
+        for key in popup_keys:
+            popup_body[key] = True if ("_enable" in key or key.startswith("show_")) else {"title": key}
+        result = run_script(
+            "DragonReadPure.js",
+            [self._response(generic_url, popup_body, argument=popup_args)],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_keys:
+            if "_enable" in key or key.startswith("show_"):
+                self.assertIs(payload.get(key), False, key)
+            else:
+                self.assertNotIn(key, payload, key)
+
+        popup_login_body = {"code": 0, "layout": "vertical"}
+        for key in (
+            "linkedin_ad_native_popup",
+            "linkedin_ad_large_image_dialog",
+            "large_image_linkedin_ad_popup",
+        ):
+            popup_login_body[key] = "请登录后查看"
+        result = run_script(
+            "DragonReadPure.js",
+            [self._response(generic_url, popup_login_body, argument=popup_args)],
+        )[0]
+        self.assertEqual(_done(result), {})
+
+        url_names = (
+            "large_image_linkedin_ad",
+            "text_link_meta_ad",
+            "large_image_linkedin_ads",
+            "large_image_linkedin_ad_popup",
+            "linkedin_ad_large_image",
+            "linkedin_ad_text_link_popup",
+            "linkedin_ad_text_link_dialog",
+            "linkedin_ads_native",
+            "linkedin_ad_large_image_ad",
+            "linkedin_ad_gif_popup",
+            "short_ad",
+            "linkedin_large_image",
+        )
+        targets = [
+            f"https://reading.snssdk.com/reading/reader/page/{name}?x=1"
+            for name in url_names
+        ]
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in targets]
+        )
+        for target, result in zip(targets, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+
+        protected_urls = (
+            "https://reading.snssdk.com/reading/reader/page/large_image_linkedin_ad_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/linkedin_ad_large_image_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/linkedin_ad_large_image?login=1",
+            "https://reading.snssdk.com/reading/reader/page/login_short_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/long_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/page/feed_card?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": target}} for target in protected_urls]
+        )
+        for target, result in zip(protected_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+        meta_names = (
+            "activity_name age age_range album_id author author_id auto_close auto_close_time bg_color book_name brand_id browser "
+            "business category_id chapter_id classify client client_ip color comment company cost_type crowd_id currency_code "
+            "daily_limit day_limit delivery delivery_type device_type discount district_id download draw effect end_date enter "
+            "episode_id event_name exchange expire_days fall feedback fill finish flag font font_size frequency_limit "
+            "from gender grade has_ad hide history home hour_limit identifier init installed keyword_list "
+            "launch level like limit_count local location_id lock mark max_age media min_age money "
+            "month_limit multi name name_id new next night note notify number offer offer_id "
+            "operator order_id origin other owner page_id partner pattern pkg_name place play player "
+            "plugin post pre preview priority_level product product_id progress provider_id public push quality_score "
+            "rank rate record redirect region_id register release remain repeat reset resource_id reward "
+            "rule rule_id sale save screen search select send server service set share "
+            "sort stop store sub_type summary support system term test theme tool trade "
+            "traffic uid union update upgrade upload use user valid value wait web "
+            "week_limit win year_limit "
+        ).split()
+        self.assertEqual(len(meta_names), 159)
+        meta_body = dict(reader_base)
+        meta_keys = []
+        for name in meta_names:
+            meta_keys.append("ad_" + name)
+            meta_keys.append("ad" + "".join(part.title() for part in name.split("_")))
+        for key in meta_keys:
+            meta_body[key] = "meta-value"
+        result = run_script(
+            "DragonReadPure.js", [self._response(reader_url, meta_body, argument=args)]
+        )[0]
+        payload = _json_body(_done(result))
+        for key in meta_keys:
+            self.assertNotIn(key, payload, key)
+
+    def test_reader_placement_formats_platform_popups_and_url_boundaries(self):
+        reader_url = "https://reading.snssdk.com/reading/reader/page/content?x=1"
+        generic_url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        reader_base = {
+            "code": 0,
+            "book_id": "book-1",
+            "chapter_id": "chapter-2",
+            "layout": "vertical",
+            "paragraphs": [{"content": "正文内容"}],
+            "content": "正文内容",
+        }
+        reader_args = {
+            "clean_api": 1,
+            "popup_clean": 0,
+            "reader_clean": 1,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        new_formats = (
+            "app_download app_jump app_redirect bottom_banner top_banner sticky_banner "
+            "footer_banner header_banner side_banner corner_banner floating_banner float_banner "
+            "popup_banner lock_screen exit_screen open_screen launch_screen splash_screen"
+        ).split()
+        ad_names = (
+            "exit back pause resume welcome lock guide notification push inbox message search rank "
+            "detail book chapter page reader widget startup boot pre mid post warm cold hot live audio "
+            "home online"
+        ).split()
+        base_bases = (
+            "app_download app_jump app_redirect bottom_banner top_banner sticky_banner footer_banner "
+            "header_banner side_banner corner_banner floating_banner float_banner popup_banner lock_screen "
+            "exit_screen open_screen launch_screen splash_screen notification push inbox message search rank "
+            "detail book chapter page reader widget live audio home online exit back pause resume welcome lock "
+            "startup boot pre mid post warm cold hot guide start"
+        ).split()
+        platforms = ("linkedin", "meta", "tiktok")
+        object_keys = []
+        switch_keys = []
+        for fmt in new_formats:
+            object_keys.extend((
+                f"linkedin_{fmt}",
+                f"{fmt}_meta",
+                f"linkedin_ad_{fmt}",
+                f"ad_{fmt}",
+            ))
+            switch_keys.extend((
+                f"linkedin_{fmt}_enable",
+                f"show_linkedin_ad_{fmt}",
+                f"show_{fmt}_linkedin",
+                f"show_ad_{fmt}",
+            ))
+        for name in ad_names:
+            object_keys.extend((
+                f"{name}_ad",
+                f"{name}_ads",
+                f"linkedin_{name}_ad",
+                f"{name}_meta_ad",
+                f"linkedin_ad_{name}_ad",
+                f"ad_{name}_ad",
+            ))
+            switch_keys.extend((
+                f"{name}_ad_enable",
+                f"show_{name}_ad",
+                f"show_{name}_linkedin_ad",
+                f"{name}_linkedin_ad_enable",
+            ))
+        for base in base_bases:
+            for platform in platforms:
+                object_keys.extend((f"{base}_{platform}_ad", f"{base}_{platform}_ads"))
+                switch_keys.extend((f"show_{base}_{platform}_ad", f"{base}_{platform}_ad_enable"))
+        protected = {
+            "audio_card": {"id": "audio-card"},
+            "share_card": {"id": "share-card"},
+            "product_card": {"id": "product-card"},
+            "search_card": {"id": "search-card"},
+            "book_name": "书名",
+            "chapter_content": "正文",
+            "side_button": {"id": "side-button"},
+            "task_card": {"id": "task-card"},
+            "member_card": {"id": "member-card"},
+        }
+        body = dict(reader_base)
+        for key in object_keys:
+            body[key] = {"id": key}
+        for key in switch_keys:
+            body[key] = True
+        for key, value in protected.items():
+            body[key] = value
+        result = run_script(
+            "DragonReadPure.js", [self._response(reader_url, body, argument=reader_args)]
+        )[0]
+        payload = _json_body(_done(result))
+        for key in object_keys:
+            self.assertNotIn(key, payload, key)
+        for key in switch_keys:
+            self.assertIs(payload.get(key), False, key)
+        for key, value in protected.items():
+            self.assertEqual(payload.get(key), value, key)
+
+        url_targets = (
+            "https://reading.snssdk.com/reading/reader/page/lock_screen_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/bottom_banner_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/linkedin_exit_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/search_linkedin_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/back_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/hot_ad?x=1",
+        )
+        url_args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 1,
+            "drama_clean": 0,
+            "empty_ad_sdk": 1,
+        }
+        results = run_script(
+            "DragonReadPure.js",
+            [{"request": {"url": target}, "argument": url_args} for target in url_targets],
+        )
+        for target, result in zip(url_targets, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+        protected_urls = (
+            "https://reading.snssdk.com/reading/bookapi/splash-screenshot",
+            "https://reading.snssdk.com/reading/reader/page/audio_card?x=1",
+        )
+        results = run_script(
+            "DragonReadPure.js",
+            [{"request": {"url": target}, "argument": url_args} for target in protected_urls],
+        )
+        for target, result in zip(protected_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+        popup_args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 0,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        popup_objects = (
+            "exit_popup",
+            "back_popup",
+            "pause_popup",
+            "resume_popup",
+            "lock_popup",
+            "lock_screen_popup",
+            "welcome_popup",
+            "pre_popup",
+            "post_popup",
+            "online_popup",
+            "linkedin_notification_popup",
+            "linkedin_ad_notification_popup",
+            "douyin_search_popup",
+            "meta_exit_popup",
+            "pinterest_guide_popup",
+            "reddit_book_popup",
+            "notification_popup_linkedin",
+            "exit_popup_meta",
+            "search_popup_tiktok",
+            "book_popup_douyin",
+        )
+        popup_switches = (
+            "tiktok_notification_popup_enable",
+            "linkedin_notification_popup_show",
+            "show_exit_popup",
+            "exit_popup_enable",
+            "show_back_popup",
+            "back_popup_enable",
+            "notification_popup_linkedin_show",
+            "show_notification_popup_linkedin",
+            "exit_popup_meta_enable",
+            "show_exit_popup_meta",
+            "search_popup_tiktok_show",
+            "show_search_popup_tiktok",
+        )
+        popup_body = {"code": 0, "layout": "vertical"}
+        for key in popup_objects:
+            popup_body[key] = {"title": key}
+        for key in popup_switches:
+            popup_body[key] = True
+        result = run_script(
+            "DragonReadPure.js",
+            [self._response(generic_url, popup_body, argument=popup_args)],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_objects:
+            self.assertNotIn(key, payload, key)
+        for key in popup_switches:
+            self.assertIs(payload.get(key), False, key)
+
+        login_body = {"code": 0, "layout": "vertical"}
+        for key in (
+            "linkedin_exit_popup",
+            "notification_popup_linkedin",
+            "linkedin_notification_popup_show",
+        ):
+            login_body[key] = "请登录后查看"
+        result = run_script(
+            "DragonReadPure.js",
+            [self._response(generic_url, login_body, argument=popup_args)],
+        )[0]
+        self.assertEqual(_done(result), {})
+
+        gate_body = dict(reader_base)
+        for key in (
+            "exit_popup",
+            "linkedin_notification_popup",
+            "back_ad",
+            "search_linkedin_ad",
+            "linkedin_exit_ad",
+            "hot_ad",
+            "floating_banner_meta_ads",
+        ):
+            gate_body[key] = {"id": key}
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    reader_url,
+                    gate_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                        "empty_ad_sdk": 0,
+                    },
+                )
+            ],
+        )[0]
+        self.assertEqual(_done(result), {})
+
+
+    def test_reader_bare_placement_urls_camel_platforms_and_reverse_popup_login_guard(self):
+        bare_urls = (
+            "https://reading.snssdk.com/reading/reader/page/app_download?x=1",
+            "https://reading.snssdk.com/reading/reader/page/app_jump?x=1",
+            "https://reading.snssdk.com/reading/reader/page/bottom_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/top_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/sticky_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/footer_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/header_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/side_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/corner_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/floating_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/float_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/popup_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/lock_screen?x=1",
+            "https://reading.snssdk.com/reading/reader/page/exit_screen?x=1",
+            "https://reading.snssdk.com/reading/reader/page/open_screen?x=1",
+            "https://reading.snssdk.com/reading/reader/page/launch_screen?x=1",
+            "https://reading.snssdk.com/reading/reader/page/splash_screen?x=1",
+            "https://reading.snssdk.com/reading/bookapi/app_download?x=1",
+        )
+        url_args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 1,
+            "drama_clean": 0,
+            "empty_ad_sdk": 1,
+        }
+        results = run_script(
+            "DragonReadPure.js",
+            [{"request": {"url": target}, "argument": url_args} for target in bare_urls],
+        )
+        for target, result in zip(bare_urls, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+        for token in (
+            "app_download",
+            "app_jump",
+            "top_banner",
+            "sticky_banner",
+            "header_banner",
+            "side_banner",
+            "corner_banner",
+            "lock_screen",
+            "exit_screen",
+        ):
+            parts = token.split("_")
+            camel = parts[0] + "".join(part.capitalize() for part in parts[1:])
+            variant_urls = [
+                f"https://reading.snssdk.com/reading/reader/page/{variant}?x=1"
+                for variant in (token, token.replace("_", "-"), camel, token.replace("_", ""))
+            ]
+            variant_results = run_script(
+                "DragonReadPure.js",
+                [{"request": {"url": target}, "argument": url_args} for target in variant_urls],
+            )
+            for target, result in zip(variant_urls, variant_results):
+                self._assert_empty_list_response(result)
+                self.assertIsNone(result["error"], target)
+        variant_urls = [
+            f"https://reading.snssdk.com/reading/reader/page/{variant}?x=1"
+            for variant in (
+                "largeImageLinkedInAd",
+                "large_image_linked_in_ad",
+                "large-image-linked-in-ad",
+                "linkedinAdLargeImage",
+                "linkedin-ad-large-image",
+                "linkedinadlargeimage",
+                "nativeGdtAdPopup",
+                "native_gdt_ad_popup",
+                "native-gdt-ad-popup",
+                "searchLinkedInAd",
+                "search_linked_in_ad",
+                "search-linkedin-ad",
+                "searchlinkedinad",
+                "bottomBannerLinkedInAd",
+                "bottom_banner_linked_in_ad",
+                "bottom-banner-linkedin-ad",
+                "lockScreenLinkedInAd",
+                "lock_screen_linked_in_ad",
+                "lock-screen-linked-in-ad",
+                "appDownloadAd",
+                "app-download-ad",
+                "lockScreenAd",
+                "backAd",
+                "hot-ad",
+            )
+        ]
+        variant_results = run_script(
+            "DragonReadPure.js",
+            [{"request": {"url": target}, "argument": url_args} for target in variant_urls],
+        )
+        for target, result in zip(variant_urls, variant_results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+        for target in (
+            "https://reading.snssdk.com/reading/bookapi/splash-screenshot?x=1",
+            "https://reading.snssdk.com/reading/reader/page/lock_screen_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/app_download_config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/appRedirect?x=1",
+            "https://reading.snssdk.com/reading/reader/page/app-redirect?x=1",
+            "https://reading.snssdk.com/reading/reader/page/lockScreenConfig?x=1",
+            "https://reading.snssdk.com/reading/reader/page/lock-screen-config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/appDownloadConfig?x=1",
+            "https://reading.snssdk.com/reading/reader/page/app-download-config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/splashScreenshot?x=1",
+            "https://reading.snssdk.com/reading/reader/page/splash-screenshot?x=1",
+            "https://reading.snssdk.com/reading/reader/page/notificationLinkedIn?x=1",
+            "https://reading.snssdk.com/reading/reader/page/notification-linkedin?x=1",
+            "https://reading.snssdk.com/reading/reader/page/backAdConfig?x=1",
+            "https://reading.snssdk.com/reading/reader/page/hot-ad-config?x=1",
+        ):
+            result = run_script(
+                "DragonReadPure.js", [{"request": {"url": target}, "argument": url_args}]
+            )[0]
+            self.assertEqual(_done(result), {}, target)
+
+        reader_url = "https://reading.snssdk.com/reading/reader/page/content?x=1"
+        reader_args = {
+            "clean_api": 1,
+            "popup_clean": 0,
+            "reader_clean": 1,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        camel_objects = (
+            "searchLinkedInAd",
+            "backAdLinkedIn",
+            "popupBannerLinkedIn",
+            "searchTikTokAd",
+            "searchTapTapAd",
+            "searchAdMobAd",
+            "searchInMobiAd",
+            "searchAdColonyAd",
+            "searchAppNexusAd",
+            "searchBidMachineAd",
+            "searchPubMaticAd",
+            "searchSmartyAdsAd",
+            "searchStartIOAd",
+            "searchMBridgeAd",
+            "searchAdFitAd",
+            "searchAdFormAd",
+            "searchLoopMeAd",
+            "searchIQiyiAd",
+        )
+        camel_switches = (
+            "showSearchLinkedInAd",
+            "searchLinkedInAdEnable",
+            "showSearchTikTokAd",
+            "searchTikTokAdEnable",
+            "searchAdMobAdEnable",
+            "showSearchInMobiAd",
+        )
+        body = {
+            "code": 0,
+            "book_id": "book-1",
+            "chapter_id": "chapter-2",
+            "layout": "vertical",
+            "paragraphs": [{"content": "正文内容"}],
+            "content": "正文内容",
+        }
+        for key in camel_objects:
+            body[key] = {"id": key}
+        for key in camel_switches:
+            body[key] = True
+        protected = {
+            "audio_card": {"id": "audio-card"},
+            "share_card": {"id": "share-card"},
+            "search_card": {"id": "search-card"},
+            "book_name": "书名",
+            "chapter_content": "正文",
+        }
+        body.update(protected)
+        result = run_script(
+            "DragonReadPure.js",
+            [self._response(reader_url, body, argument=reader_args)],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in camel_objects:
+            self.assertNotIn(key, payload, key)
+        for key in camel_switches:
+            self.assertIs(payload.get(key), False, key)
+        for key, value in protected.items():
+            self.assertEqual(payload.get(key), value, key)
+
+        generic_url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        popup_args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 0,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        popup_body = {
+            "code": 0,
+            "layout": "vertical",
+            "notificationPopupLinkedIn": {"title": "弹窗"},
+            "exitPopupAdMob": {"title": "弹窗"},
+            "notificationPopupTikTokShow": True,
+            "searchPopupInMobiShow": True,
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [self._response(generic_url, popup_body, argument=popup_args)],
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertEqual(set(payload), {"code", "layout", "notificationPopupTikTokShow", "searchPopupInMobiShow"})
+        self.assertIs(payload.get("notificationPopupTikTokShow"), False)
+        self.assertIs(payload.get("searchPopupInMobiShow"), False)
+
+        for switch_key in (
+            "notification_popup_linkedin_show",
+            "notificationPopupLinkedInShow",
+        ):
+            login_body = {
+                "book_id": "b",
+                switch_key: True,
+                "title": "请登录后继续阅读",
+                "linkedin_notification_popup": {"id": 1},
+                "ad_info": {"x": 1},
+            }
+            result = run_script(
+                "DragonReadPure.js",
+                [self._response(generic_url, login_body, argument=popup_args)],
+            )[0]
+            payload = _json_body(_done(result))
+            self.assertIs(payload.get(switch_key), True, switch_key)
+            self.assertEqual(payload.get("title"), "请登录后继续阅读")
+            self.assertNotIn("linkedin_notification_popup", payload)
+            self.assertNotIn("ad_info", payload)
+
+
+    def test_reader_category_widget_and_reverse_popup_url_variants(self):
+        url_args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 1,
+            "drama_clean": 0,
+            "empty_ad_sdk": 1,
+        }
+        positive_urls = [
+            "https://reading.snssdk.com/reading/reader/page/shop_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/page/shopPopup?x=1",
+            "https://reading.snssdk.com/reading/reader/page/shoppopup?x=1",
+            "https://reading.snssdk.com/reading/reader/page/downloadAppCard?x=1",
+            "https://reading.snssdk.com/reading/reader/page/downloadappcard?x=1",
+            "https://reading.snssdk.com/reading/reader/bottom/downloadBar",
+            "https://reading.snssdk.com/reading/reader/bottom/downloadbar",
+            "https://reading.snssdk.com/reading/reader/page/bottom/downloadAppCard?x=1",
+            "https://reading.snssdk.com/reading/reader/page/bottom/downloadappcard?x=1",
+            "https://reading.snssdk.com/reading/reader/page/openAppPopup?x=1",
+            "https://reading.snssdk.com/reading/reader/page/guideFloat?x=1",
+            "https://reading.snssdk.com/reading/reader/page/taskBanner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/mallWelfare?x=1",
+            "https://reading.snssdk.com/reading/reader/page/welfarePage?x=1",
+            "https://reading.snssdk.com/reading/reader/page/miAdsNative?x=1",
+            "https://reading.snssdk.com/reading/reader/page/exitScreenPopupTikTok?x=1",
+            "https://reading.snssdk.com/reading/reader/page/exit-screen-popup-tiktok?x=1",
+            "https://reading.snssdk.com/reading/reader/page/exitScreenPopupLinkedIn?x=1",
+            "https://reading.snssdk.com/reading/reader/page/notificationPopupLinkedIn?x=1",
+            "https://reading.snssdk.com/reading/reader/page/notification-popup-linkedin?x=1",
+            "https://reading.snssdk.com/reading/reader/page/searchPopupTikTok?x=1",
+            "https://reading.snssdk.com/reading/reader/page/searchPopupAdMob?x=1",
+            "https://reading.snssdk.com/reading/reader/page/exitScreenPopupLinkedInAd?x=1",
+        ]
+        results = run_script(
+            "DragonReadPure.js",
+            [{"request": {"url": target}, "argument": url_args} for target in positive_urls],
+        )
+        for target, result in zip(positive_urls, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+        negative_urls = [
+            "https://reading.snssdk.com/reading/reader/catalogList",
+            "https://reading.snssdk.com/reading/reader/cataloglist",
+            "https://reading.snssdk.com/reading/reader/commentList",
+            "https://reading.snssdk.com/reading/reader/commentlist",
+            "https://reading.snssdk.com/reading/reader/page/productCard?x=1",
+            "https://reading.snssdk.com/reading/reader/page/productcard?x=1",
+            "https://reading.snssdk.com/reading/reader/page/shopCard?x=1",
+            "https://reading.snssdk.com/reading/reader/page/mallCard?x=1",
+            "https://reading.snssdk.com/reading/reader/page/goodsCard?x=1",
+            "https://reading.snssdk.com/reading/reader/page/taskCard?x=1",
+            "https://reading.snssdk.com/reading/reader/page/sideButton?x=1",
+            "https://reading.snssdk.com/reading/reader/page/vipCard?x=1",
+            "https://reading.snssdk.com/reading/reader/page/stayCard?x=1",
+            "https://reading.snssdk.com/reading/reader/page/memberCard?x=1",
+            "https://reading.snssdk.com/reading/reader/page/voucherCard?x=1",
+            "https://reading.snssdk.com/reading/reader/page/wheelCard?x=1",
+            "https://reading.snssdk.com/reading/reader/page/downloadUrl?x=1",
+            "https://reading.snssdk.com/reading/reader/page/downloadurl?x=1",
+            "https://reading.snssdk.com/reading/reader/page/exitScreenPopupConfig?x=1",
+        ]
+        results = run_script(
+            "DragonReadPure.js",
+            [{"request": {"url": target}, "argument": url_args} for target in negative_urls],
+        )
+        for target, result in zip(negative_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+
+    def test_reader_multitoken_category_button_and_bottom_footer_url_variants(self):
+        url_args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 1,
+            "drama_clean": 0,
+            "empty_ad_sdk": 1,
+        }
+        positive_urls = [
+            "https://reading.snssdk.com/reading/reader/page/book_mall_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/book-mall-ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/bookMallAd?x=1",
+            "https://reading.snssdk.com/reading/reader/page/bookmallad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/live-stream-ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/liveStreamBanner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/half-screen-banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/halfScreenFloat?x=1",
+            "https://reading.snssdk.com/reading/reader/page/insert-screen-float?x=1",
+            "https://reading.snssdk.com/reading/reader/page/insertScreenGuides?x=1",
+            "https://reading.snssdk.com/reading/reader/page/brand-check-in?x=1",
+            "https://reading.snssdk.com/reading/reader/page/infoFlowCheckIn?x=1",
+            "https://reading.snssdk.com/reading/reader/page/pangle-check-in?x=1",
+            "https://reading.snssdk.com/reading/reader/page/welfare-button?x=1",
+            "https://reading.snssdk.com/reading/reader/page/welfareButton?x=1",
+            "https://reading.snssdk.com/reading/reader/page/shopButton?x=1",
+            "https://reading.snssdk.com/reading/reader/page/product-button?x=1",
+            "https://reading.snssdk.com/reading/reader/page/gold_coin_button?x=1",
+            "https://reading.snssdk.com/reading/reader/page/goldCoinButton?x=1",
+            "https://reading.snssdk.com/reading/reader/page/bottom-guide-bar?x=1",
+            "https://reading.snssdk.com/reading/reader/page/bottomGuideBar?x=1",
+            "https://reading.snssdk.com/reading/reader/page/footerTaskButton?x=1",
+            "https://reading.snssdk.com/reading/reader/page/bottom-welfare-button?x=1",
+            "https://reading.snssdk.com/reading/reader/page/bottomSplashAd?x=1",
+            "https://reading.snssdk.com/reading/reader/page/footer-guide-button?x=1",
+        ]
+        results = run_script(
+            "DragonReadPure.js",
+            [{"request": {"url": target}, "argument": url_args} for target in positive_urls],
+        )
+        for target, result in zip(positive_urls, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+        negative_urls = [
+            "https://reading.snssdk.com/reading/reader/page/sideButton?x=1",
+            "https://reading.snssdk.com/reading/reader/page/side-button?x=1",
+            "https://reading.snssdk.com/reading/reader/page/downloadButton?x=1",
+            "https://reading.snssdk.com/reading/reader/page/shareButton?x=1",
+            "https://reading.snssdk.com/reading/reader/page/feedbackButton?x=1",
+            "https://reading.snssdk.com/reading/reader/page/search-button?x=1",
+            "https://reading.snssdk.com/reading/reader/page/settingButton?x=1",
+            "https://reading.snssdk.com/reading/reader/page/bottom-button?x=1",
+            "https://reading.snssdk.com/reading/reader/page/footerShareButton?x=1",
+        ]
+        results = run_script(
+            "DragonReadPure.js",
+            [{"request": {"url": target}, "argument": url_args} for target in negative_urls],
+        )
+        for target, result in zip(negative_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+    def test_reader_hyphen_platform_alias_url_variants(self):
+        url_args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 1,
+            "drama_clean": 0,
+            "empty_ad_sdk": 1,
+        }
+        positive_urls = [
+            "https://reading.snssdk.com/reading/commerceapi/page/post-xiaomi-ads-ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/live-youku-ads-ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/meta-ads-ad-slider?x=1",
+            "https://reading.snssdk.com/reading/commerceapi/page/top-banner-honor-ads-ad?x=1",
+            "https://reading.snssdk.com/reading/commerceapi/page/top-banner-douyin-ads-ad?x=1",
+            "https://api5-normal.fqnovel.com:8080/reading/reader/zalo-ads-guide?x=1",
+            "https://reading.snssdk.com/reading/reader/page/post_honor_ads_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/meta_ads_ad_slider?x=1",
+            "https://reading.snssdk.com/reading/reader/page/dou_yin-ads-guide?x=1",
+            "https://reading.snssdk.com/reading/reader/page/dou-yin-ads-guide?x=1",
+            "https://reading.snssdk.com/reading/reader/page/i_qiyi-ads-guide?x=1",
+            "https://reading.snssdk.com/reading/reader/page/linked_in-ads-guide?x=1",
+            "https://reading.snssdk.com/reading/reader/page/snap_chat-ads-guide?x=1",
+            "https://reading.snssdk.com/reading/reader/page/tap_tap-ads-guide?x=1",
+            "https://reading.snssdk.com/reading/reader/page/tik_tok-ads-guide?x=1",
+            "https://reading.snssdk.com/reading/reader/page/post-dou_yin-ads-ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/post-i_qiyi-ads-ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/post-linked_in-ads-ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/post-snap_chat-ads-ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/post-tap_tap-ads-ad?x=1",
+            "https://reading.snssdk.com/reading/reader/page/post-tik_tok-ads-ad?x=1",
+        ]
+        results = run_script(
+            "DragonReadPure.js",
+            [{"request": {"url": target}, "argument": url_args} for target in positive_urls],
+        )
+        for target, result in zip(positive_urls, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+        negative_urls = [
+            "https://reading.snssdk.com/reading/reader/page/meta-ads-config?x=1",
+            "https://reading.snssdk.com/reading/reader/page/side-button?x=1",
+            "https://reading.snssdk.com/reading/reader/page/product-card?x=1",
+        ]
+        results = run_script(
+            "DragonReadPure.js",
+            [{"request": {"url": target}, "argument": url_args} for target in negative_urls],
+        )
+        for target, result in zip(negative_urls, results):
+            self.assertEqual(_done(result), {}, target)
+
+    def test_reader_extended_camel_platform_aliases(self):
+        url_args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 1,
+            "drama_clean": 0,
+            "empty_ad_sdk": 1,
+        }
+        platforms = (
+            ("byte_dance", "ByteDance"),
+            ("net_ease", "NetEase"),
+            ("harmony_os", "HarmonyOS"),
+            ("mo_pub", "MoPub"),
+            ("chart_boost", "ChartBoost"),
+            ("tap_joy", "TapJoy"),
+            ("snap_chat", "SnapChat"),
+            ("kuai_shou", "KuaiShou"),
+            ("you_dao", "YouDao"),
+            ("dou_yin", "DouYin"),
+            ("tou_tiao", "TouTiao"),
+        )
+        positive_urls = []
+        for snake, camel in platforms:
+            variants = (
+                f"search_{snake}_ad",
+                f"search-{snake.replace('_', '-')}-ad",
+                f"search{camel}Ad",
+                f"search{snake.replace('_', '')}ad",
+            )
+            positive_urls.extend(
+                f"https://reading.snssdk.com/reading/reader/page/{variant}?x=1" for variant in variants
+            )
+            positive_urls.append(f"https://reading.snssdk.com/reading/reader/page/notificationPopup{camel}?x=1")
+        results = run_script(
+            "DragonReadPure.js",
+            [{"request": {"url": target}, "argument": url_args} for target in positive_urls],
+        )
+        for target, result in zip(positive_urls, results):
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"], target)
+
+        reader_url = "https://reading.snssdk.com/reading/reader/page/content?x=1"
+        reader_args = {
+            "clean_api": 1,
+            "popup_clean": 0,
+            "reader_clean": 1,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        objects = [f"search{camel}Ad" for _, camel in platforms]
+        switches = [f"showSearch{camel}Ad" for _, camel in platforms]
+        switches += [f"search{camel}AdEnable" for _, camel in platforms[:3]]
+        body = {
+            "code": 0,
+            "book_id": "book-1",
+            "chapter_id": "chapter-2",
+            "layout": "vertical",
+            "paragraphs": [{"content": "正文内容"}],
+            "content": "正文内容",
+            "book_name": "书名",
+        }
+        for key in objects:
+            body[key] = {"id": key}
+        for key in switches:
+            body[key] = True
+        result = run_script(
+            "DragonReadPure.js",
+            [self._response(reader_url, body, argument=reader_args)],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in objects:
+            self.assertNotIn(key, payload, key)
+        for key in switches:
+            self.assertIs(payload.get(key), False, key)
+        self.assertEqual(payload.get("book_name"), "书名")
+        self.assertEqual(payload.get("chapter_id"), "chapter-2")
+
+        generic_url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        popup_args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 0,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        popup_body = {
+            "code": 0,
+            "layout": "vertical",
+            "notificationPopupByteDance": {"title": "弹窗"},
+            "notificationPopupHarmonyOS": {"title": "弹窗"},
+            "notificationPopupMoPubShow": True,
+            "searchPopupChartBoostShow": True,
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [self._response(generic_url, popup_body, argument=popup_args)],
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertEqual(
+            set(payload),
+            {"code", "layout", "notificationPopupMoPubShow", "searchPopupChartBoostShow"},
+        )
+        self.assertIs(payload.get("notificationPopupMoPubShow"), False)
+        self.assertIs(payload.get("searchPopupChartBoostShow"), False)
+
+    def test_reader_feed_ad_item_detection_with_coalesced_ad_fields(self):
+        url = "https://reading.snssdk.com/reading/reader/page/feed"
+        args = {
+            "clean_api": 1,
+            "popup_clean": 1,
+            "reader_clean": 1,
+            "drama_clean": 0,
+            "empty_ad_sdk": 1,
+        }
+        ad_items = [
+            {"ad": None, "ads": [{"id": "1"}], "title": "广告卡片"},
+            {"ad": False, "ads": True, "title": "广告卡片"},
+            {"ad": {}, "advs": [{"id": "2"}], "title": "广告卡片"},
+            {"adv": True, "title": "广告卡片"},
+            {"advert": {"id": "3"}, "title": "广告卡片"},
+            {"ad": None, "advertisements": [{"id": "4"}], "title": "广告卡片"},
+        ]
+        kept_items = [
+            {"ad": {}, "title": "空占位"},
+            {"ad": None, "ads": [{"id": "login"}], "title": "请登录后继续阅读"},
+            {"id": "2", "title": "正文", "content": "正文内容"},
+        ]
+        body = {"code": 0, "items": ad_items + kept_items}
+        result = run_script(
+            "DragonReadPure.js",
+            [self._response(url, body, argument=args)],
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertEqual(payload.get("items"), kept_items)
 
 
 if __name__ == "__main__":

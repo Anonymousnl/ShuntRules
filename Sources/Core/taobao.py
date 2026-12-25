@@ -20,8 +20,9 @@ from .plugin_utils import (
 from .script_version import version_fields
 
 PLUGIN_FILE = "Plugins/Taobao_remove_ads.lpx"
-TEMPLATE_URL = "https://kelee.one/Tool/Loon/Lpx/Taobao_remove_ads.lpx"
+TEMPLATE_URL = "https://hub.kelee.one/plugins/Taobao_remove_ads.lpx"
 UPSTREAM_URL = "https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.plugin"
+UPSTREAM_REPO_URL = "https://github.com/xingjiu29/Taobao"
 UPSTREAM_SCRIPT_BASE = "https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main"
 UPSTREAM_ATOM_BASE = "https://github.com/xingjiu29/Taobao/commits/main"
 UPSTREAM_API_URL = "https://api.github.com/repos/xingjiu29/Taobao/commits"
@@ -65,15 +66,45 @@ def _split_header(text: str, label: str) -> tuple[list[str], str]:
     return header, "\n".join(lines[index:])
 
 
-def _render_header(header: list[str], date: str) -> str:
+def _header_value(header: list[str], key: str) -> str:
+    pattern = re.compile(rf"^#!{re.escape(key)}\s*=\s*(.*)$")
+    for line in header:
+        match = pattern.match(line)
+        if match:
+            return match.group(1).strip()
+    return ""
+
+
+def _merge_author(template_header: list[str], upstream_header: list[str]) -> str:
+    names: list[str] = []
+    for index, header in enumerate((template_header, upstream_header)):
+        for part in re.split(r"[,，]\s*", _header_value(header, "author")):
+            part = part.strip()
+            if index and part and "[" not in part:
+                part = f"{part}[{UPSTREAM_REPO_URL}]"
+            if part and part not in names:
+                names.append(part)
+    return ", ".join(names)
+
+
+def _render_header(
+    header: list[str], date: str, upstream_header: list[str] | None = None
+) -> str:
+    author = _merge_author(header, upstream_header or [])
     rendered: list[str] = []
     found = False
+    wrote_author = False
     for line in header:
         if re.match(r"^#!date\s*=", line):
             rendered.append(f"#!date={date}")
             found = True
+        elif author and re.match(r"^#!author\s*=", line):
+            rendered.append(f"#!author={author}")
+            wrote_author = True
         else:
             rendered.append(line)
+    if author and not wrote_author:
+        rendered.insert(0, f"#!author={author}")
     if not found:
         rendered.append(f"#!date={date}")
     return "\n".join(rendered)
@@ -254,7 +285,7 @@ def merge_plugin(
 ) -> str:
     """Merge the local RuCu6 template with xingjiu29 supplements, template first."""
     template_header, template_body = _split_header(template_text, "template")
-    _, upstream_body = _split_header(upstream_text, "upstream")
+    upstream_header, upstream_body = _split_header(upstream_text, "upstream")
     _, template_sections = _parse_sections(template_body)
     _, upstream_sections = _parse_sections(upstream_body)
 
@@ -282,7 +313,7 @@ def merge_plugin(
         _section_lines(upstream_sections, "Mitm"),
     )
 
-    blocks = [_render_header(template_header, date)]
+    blocks = [_render_header(template_header, date, upstream_header)]
     if arguments:
         blocks.append("\n".join(["[Argument]", *arguments]))
     if rules:

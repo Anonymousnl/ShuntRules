@@ -1,4 +1,4 @@
-"""Mirror the kelee plugin hub and build the JDPure / DragonRead / Taobao mirrors."""
+"""Mirror the kelee plugin hub and build the JDPure / DragonRead / Taobao / AppleFlow mirrors."""
 from __future__ import annotations
 
 import argparse
@@ -12,6 +12,8 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
 from .build import now_beijing
+from .appleflow import PLUGIN_FILENAME as APPLEFLOW_PLUGIN_FILENAME
+from .appleflow import build_appleflow_mirror
 from .dragonread import build_dragonread_mirror
 from .fetch import USER_AGENT, HttpCache
 from .plugin_utils import (
@@ -44,8 +46,11 @@ LOCAL_PLUGINS = {
 # The mirror keeps the local file (and reports its hash) instead of overwriting
 # it with the upstream copy.
 LOCAL_OVERRIDES = {"DragonRead_remove_ads.lpx", "Taobao_remove_ads.lpx"}
+# Standalone upstream plugins converted by a local builder (not present in the
+# kelee hub list, so they are neither hub rows nor local plugin table rows).
+GENERATED_PLUGINS = {APPLEFLOW_PLUGIN_FILENAME}
 # Every plugin whose local copy outranks the hub.
-LOCAL_FILES = LOCAL_PLUGINS | LOCAL_OVERRIDES
+LOCAL_FILES = LOCAL_PLUGINS | LOCAL_OVERRIDES | GENERATED_PLUGINS
 LOCAL_FILE_CASEFOLD = {name.casefold(): name for name in LOCAL_FILES}
 LOCAL_SCRIPT_RE = re.compile(r"Plugins/Scripts/([A-Za-z0-9._-]+\.js)")
 # The hub list is written to its own file; manifest.json only points at it so
@@ -609,6 +614,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skip-jdpure", action="store_true")
     parser.add_argument("--skip-dragonread", action="store_true")
     parser.add_argument("--skip-taobao", action="store_true")
+    parser.add_argument("--skip-appleflow", action="store_true")
     parser.add_argument("--hub-json", type=Path, help="local fallback copy of hub list.json")
     args = parser.parse_args(argv)
     root = args.root.resolve()
@@ -617,6 +623,8 @@ def main(argv: list[str] | None = None) -> int:
     def get_cache() -> HttpCache:
         nonlocal cache
         if cache is None:
+            # Keep clash.meta as the UA for plugin/upstream fetches so the
+            # kelee hosts continue to accept builds if Cloudflare checks tighten.
             cache = HttpCache(
                 root / ".cache" / "http",
                 timeout=30,
@@ -636,6 +644,7 @@ def main(argv: list[str] | None = None) -> int:
         "jdpure": previous_manifest.get("jdpure"),
         "dragonread": previous_manifest.get("dragonread"),
         "taobao": previous_manifest.get("taobao"),
+        "appleflow": previous_manifest.get("appleflow"),
         "local": [],
     }
     hub = None
@@ -689,6 +698,18 @@ def main(argv: list[str] | None = None) -> int:
             print(
                 f"Taobao: {taobao['plugin']} date={taobao['date']} "
                 f"changed={taobao['changed']}"
+            )
+    if not args.skip_appleflow:
+        appleflow = _run_builder(
+            manifest,
+            "appleflow",
+            "AppleFlow",
+            lambda: build_appleflow_mirror(root, get_cache(), args.base_url),
+        )
+        if appleflow is not None:
+            print(
+                f"AppleFlow: {appleflow['plugin']} date={appleflow['date']} "
+                f"changed={appleflow['changed']}"
             )
     try:
         script_updates = sync_local_plugin_scripts(root, previous_manifest)
