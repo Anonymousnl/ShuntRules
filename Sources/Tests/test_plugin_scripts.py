@@ -2208,16 +2208,20 @@ class DragonReadScriptTests(unittest.TestCase):
             {"request": {"url": "https://ad.zijieapi.com/api/incentive/reward"}},
             {"request": {"url": "https://ad.zijieapi.com/api/ad/v1/other"}},
             {"request": {"url": "https://ib.snssdk.com/api/other"}},
+            {"request": {"url": "https://ad.zijieapi.com/api/ad"}},
+            {"request": {"url": "https://ad.zijieapi.com/api/ad?x=1"}},
+            {"request": {"url": "https://ib.snssdk.com/api/ad?x=1"}},
+            {"request": {"url": "https://ad.zijieapi.com/api/adfoo"}},
         ]
         results = run_script("DragonReadPure.js", request_scenarios)
-        for index in range(6):
+        for index in list(range(7)) + [12, 14, 15, 16]:
             self._assert_empty_list_response(results[index])
         self._assert_empty_list_response(results[6])
         self.assertRegex(
             results[6]["logs"][0],
             r"^\[DragonReadPure v\d+\] 阅读流广告请求本地秒空：",
         )
-        for index in range(7, 14):
+        for index in (7, 8, 9, 10, 11, 13, 17):
             self.assertEqual(_done(results[index]), {}, index)
 
         response_scenarios = [
@@ -2239,9 +2243,11 @@ class DragonReadScriptTests(unittest.TestCase):
                 "response": {"status": 500, "body": '{"code":0}'},
             },
             self._response("https://ad.zijieapi.com/api/ad/v1/inspire", {"code": 0, "data": {"ad_data": [{"id": 3}]}}),
+            self._response("https://ad.zijieapi.com/api/ad?x=1", {"code": 0, "data": {"ad_data": [{"id": 4}]}}),
+            self._response("https://ib.snssdk.com/api/ad/v1/banner?x=1", {"code": 0, "data": {"banner_list": [{"id": 5}]}}),
         ]
         results = run_script("DragonReadPure.js", response_scenarios)
-        for index in (0, 1, 2):
+        for index in (0, 1, 2, 7, 8):
             done = _done(results[index])
             self.assertIn("body", done, index)
             payload = json.loads(done["body"])
@@ -2275,6 +2281,19 @@ class DragonReadScriptTests(unittest.TestCase):
             {"request": {"url": "https://reading.snssdk.com/reading/bookapi/book_chapter/v1/"}},
             {"request": {"url": "https://reading.snssdk.com/reading/reader/bonus/coin"}},
             {"request": {"url": "https://reading.snssdk.com/reading/commerceapi/game_center/list"}},
+            {"request": {"url": "https://api5-normal-lf.fqnovel.com/reading/reader/bottom/banner?x=1"}},
+            {"request": {"url": "https://api5-normal-lf.fqnovel.com/reading/commerceapi/footer/ad/mix_game"}},
+            {"request": {"url": "https://reading.snssdk.com/reading/reader/book/last_page/recommend"}},
+            {"request": {"url": "https://reading.snssdk.com/reading/commerceapi/chapter_end/recommend"}},
+            {"request": {"url": "https://api5-normal-lf.fqnovel.com/reading/reader/bottom/paragraph"}},
+            {"request": {"url": "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"}},
+            {"request": {"url": "https://reading.snssdk.com/reading/commerceapi/chapter_end/banner"}},
+            {"request": {"url": "https://reading.snssdk.com/reading/reader/chapter_end/recommend"}},
+            {"request": {"url": "https://api5-normal-lf.fqnovel.com/reading/reader/chapterEnd/card"}},
+            {"request": {"url": "https://api5-normal-lf.fqnovel.com/reading/reader/chapter_end/paragraph"}},
+            {"request": {"url": "https://api5-normal-lf.fqnovel.com/reading/reader/bottom_banner?x=1"}},
+            {"request": {"url": "https://reading.snssdk.com/reading/reader/page_bottom/banner?x=1"}},
+            {"request": {"url": "https://api5-normal-lf.fqnovel.com/reading/commerceapi/footer_ad?x=1"}},
         ]
         results = run_script("DragonReadPure.js", request_scenarios)
         for index in range(6):
@@ -2286,6 +2305,14 @@ class DragonReadScriptTests(unittest.TestCase):
         )
         for index in range(7, 11):
             self.assertEqual(_done(results[index]), {}, index)
+        for index in range(11, 15):
+            self._assert_empty_list_response(results[index])
+        for index in (15, 16, 20):
+            self.assertEqual(_done(results[index]), {}, index)
+        for index in (17, 18, 19):
+            self._assert_empty_list_response(results[index])
+        for index in range(21, 24):
+            self._assert_empty_list_response(results[index])
 
         body = {
             "code": 0,
@@ -2312,9 +2339,16 @@ class DragonReadScriptTests(unittest.TestCase):
                 "response": {"status": 500, "body": json.dumps(body)},
             },
             self._response("https://reading.snssdk.com/reading/reader/banner/mget?x=1", ""),
+            self._response("https://api5-normal-lf.fqnovel.com/reading/reader/bottom/banner?x=1", body),
+            self._response("https://api5-normal-lf.fqnovel.com/reading/commerceapi/footer/ad/mix_game", body),
+            self._response("https://reading.snssdk.com/reading/reader/chapter_end/recommend", body),
+            self._response("https://api5-normal-lf.fqnovel.com/reading/commerceapi/chapterEnd/banner", body),
+            self._response("https://api5-normal-lf.fqnovel.com/reading/reader/bottom_banner?x=1", body),
+            self._response("https://reading.snssdk.com/reading/reader/page_bottom/banner?x=1", body),
+            self._response("https://api5-normal-lf.fqnovel.com/reading/commerceapi/footer_ad?x=1", body),
         ]
         results = run_script("DragonReadPure.js", response_scenarios)
-        for index in (0, 1):
+        for index in (0, 1, 5, 6, 7, 8, 9, 10, 11):
             payload = json.loads(_done(results[index])["body"])
             self.assertEqual(payload["code"], 0)
             self.assertEqual(payload["data"]["banner_list"], [])
@@ -2329,6 +2363,30 @@ class DragonReadScriptTests(unittest.TestCase):
         self.assertIn("bottom_banner", json.loads(disabled["body"])["data"])
         for index in (3, 4):
             self.assertEqual(_done(results[index]), {}, index)
+
+    def test_auth_hosts_paths_and_queries_skip_ad_and_promo_handlers(self):
+        request_urls = [
+            "https://ad.zijieapi.com/api/ad/v1/banner?login=1",
+            "https://ib.snssdk.com/api/ad/preload?need_login=1",
+            "https://ad.zijieapi.com/api/ad/v1/login",
+            "https://reading.snssdk.com/reading/reader/banner/mget?isNeedLogin=1",
+            "https://api5-normal-lf.fqnovel.com/reading/reader/bottom/banner?foo=1&authToken=x",
+            "https://reading.snssdk.com/reading/reader/recommend?login_url=https%3A%2F%2Fexample.com%2Flogin",
+        ]
+        request_results = run_script(
+            "DragonReadPure.js",
+            [{"request": {"url": url}} for url in request_urls],
+        )
+        for index, url in enumerate(request_urls):
+            self.assertEqual(_done(request_results[index]), {}, url)
+
+        body = {"code": 0, "data": {"banner_list": [{"ad_id": "1"}]}}
+        response_results = run_script(
+            "DragonReadPure.js",
+            [self._response(url, body) for url in request_urls],
+        )
+        for index, url in enumerate(request_urls):
+            self.assertEqual(_done(response_results[index]), {}, url)
 
     def test_reading_feed_and_promo_ports_exclusions_and_independent_switch(self):
         request_scenarios = [
@@ -7015,6 +7073,12 @@ class DragonReadScriptTests(unittest.TestCase):
             "pageInterstitials": {"id": 5, "title": "插屏"},
             "bottomOpenScreens": {"id": 6},
             "readerSplashes": {"id": 7},
+            "bookAiDramaPopup": {"id": 8},
+            "bookDetailPopup": {"id": 9},
+            "readerPopover": {"id": 10},
+            "aiGcPopup": {"id": 11},
+            "openAppPopup": {"id": 12, "title": "打开 App 弹窗"},
+            "downloadAppPopup": {"id": 13, "title": "下载 App 弹窗"},
             "isReaderPopup": True,
             "hasPageDialog": "1",
             "needChapterModal": True,
@@ -7026,6 +7090,7 @@ class DragonReadScriptTests(unittest.TestCase):
             "readerPopupEnableFlag": "true",
             "showReaderPopupVisible": "1",
             "isShowReaderPopup": "1",
+            "showBookDetailPopup": True,
             "readerPopupsCount": 3,
             "readerConfig": {"title": "普通配置"},
             "floatValue": 1.5,
@@ -7049,7 +7114,9 @@ class DragonReadScriptTests(unittest.TestCase):
             self._response(url, reader_body, argument={"clean_api": 1}),
             self._response(url, login_body, argument={"clean_api": 1}),
             self._response(
-                url, reader_body, argument={"clean_api": 1, "popup_clean": 0}
+                url,
+                reader_body,
+                argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
             ),
             self._response(
                 url,
@@ -7076,6 +7143,7 @@ class DragonReadScriptTests(unittest.TestCase):
                 "readerPopupEnableFlag": "false",
                 "showReaderPopupVisible": "0",
                 "isShowReaderPopup": "0",
+                "showBookDetailPopup": False,
                 "readerPopupsCount": 3,
                 "readerConfig": {"title": "普通配置"},
                 "floatValue": 1.5,
@@ -8375,6 +8443,2285 @@ class DragonReadScriptTests(unittest.TestCase):
                 ],
             },
         )
+
+    def test_ai_interactive_drama_popups_cards_switches_and_login_hints(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "ai_drama_popup": {"ai_drama_id": "ad1", "title": "AI互动剧", "cover": "x"},
+            "aiInteractiveDramaPopup": {"title": "AI真人互动剧", "cover": "y"},
+            "ai_real_interactive_drama_popup": {"title": "AI真人互动剧弹窗", "cover": "y2"},
+            "short_ai_drama_card": {"title": "AI短剧卡片", "cover": "y3"},
+            "interactive_drama_guide": {"title": "互动剧引导", "cover": "z"},
+            "ai_recommend_popup": {"title": "AI 推荐弹窗"},
+            "ai_story_show": True,
+            "real_ai_drama_show": True,
+            "show_ai_drama_popup": True,
+            "enable_ai_interactive_drama": True,
+            "reader_config": {
+                "ai_drama_popup_enabled": True,
+                "reading_bottom_footer_banner": {"ad_id": "1"},
+            },
+            "elements": [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "ai_interactive_drama", "title": "AI互动剧卡片", "cover": "x"},
+                {"type": "real_ai_drama_popup", "title": "AI真人互动剧弹窗"},
+                {"item_id": "i1", "item_type": "ai_short_play", "title": "带 item_id 的 AI 短剧"},
+                {"item_id": "keep", "type": "short_drama_card", "title": "普通带 item_id 短剧"},
+                {"type": "interactive_drama_popup", "title": "互动剧弹窗条目"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        }
+        login_body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "ai_drama_info": {
+                "ai_drama_id": "login1",
+                "title": "登录后观看 AI 互动剧",
+                "login_url": "https://example.com/login",
+            },
+            "ai_drama_popup": {"title": "登录后查看 AI 互动剧", "need_login": True},
+        }
+        scenarios = [
+            self._response(url, body, argument={"clean_api": 1}),
+            self._response(url, body, argument={"clean_api": 1, "popup_clean": 0}),
+            self._response(url, login_body, argument={"clean_api": 1}),
+            self._response(url, body, argument={"clean_api": 1, "drama_clean": 0, "popup_clean": 0, "reader_clean": 0}),
+        ]
+        results = run_script("DragonReadPure.js", scenarios)
+        expected = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "ai_story_show": False,
+            "real_ai_drama_show": False,
+            "show_ai_drama_popup": False,
+            "enable_ai_interactive_drama": False,
+            "reader_config": {"ai_drama_popup_enabled": False},
+            "elements": [
+                {"type": "paragraph", "text": "正文一"},
+                {"item_id": "keep", "type": "short_drama_card", "title": "普通带 item_id 短剧"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        }
+        self.assertEqual(_json_body(_done(results[0])), expected)
+        self.assertEqual(_json_body(_done(results[1])), expected)
+        self.assertEqual(_done(results[2]), {})
+        self.assertEqual(_done(results[3]), {})
+
+    def test_bottom_footer_sticky_dock_bar_ads_and_url_context_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "footer_banner": {"ad_id": "1"},
+            "reader_footer_ad": {"ad_id": "2"},
+            "bottom_footer_banner": {"ad_id": "3"},
+            "page_footer_ad": {"ad_id": "4"},
+            "sticky_bottom_ad": {"ad_id": "5"},
+            "dock_banner": {"ad_id": "6"},
+            "bottom_bar_ad": {"ad_id": "7"},
+            "bottom_bar_banner_label": "底栏广告",
+            "bar_banner": {"ad_id": "11"},
+            "pageFooterBanner": {"ad_id": "8"},
+            "bottom_anchor_ad": {"ad_id": "9"},
+            "bottom_footer_recommend": [{"book_id": "r", "title": "底栏推荐"}],
+            "bottom_bar_card": {"title": "底栏", "footer_ad": {"ad_id": "10"}},
+            "footer_banner_show": True,
+            "bottom_footer_ad_enable": True,
+            "is_footer_banner": True,
+            "elements": [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "footer_banner", "title": "页脚广告"},
+                {"type": "bottom_sticky_ad", "title": "吸底广告"},
+                {"type": "bottom_bar", "title": "底栏"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        }
+        non_reader_body = {
+            "book_id": "b",
+            "footer_banner": {"ad_id": "1"},
+            "bottom_footer_ad": {"ad_id": "2"},
+            "bottom_recommend": [{"book_id": "r", "title": "推荐"}],
+        }
+        url_context_body = {
+            "code": 0,
+            "data": {
+                "bottom_banner": {"ad_id": "1"},
+                "footer_banner": {"ad_id": "2"},
+                "bottom_recommend": [{"book_id": "r", "title": "推荐"}],
+            },
+        }
+        scenarios = [
+            self._response(url, body, argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0}),
+            self._response(url, non_reader_body, argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0}),
+            self._response(
+                "https://reading.snssdk.com/reading/reader/bottom/banner",
+                url_context_body,
+                argument={"clean_api": 1, "empty_ad_sdk": 0, "popup_clean": 0, "drama_clean": 0},
+            ),
+        ]
+        results = run_script("DragonReadPure.js", scenarios)
+        self.assertEqual(
+            _json_body(_done(results[0])),
+            {
+                "book_id": "b",
+                "chapter_id": "c",
+                "content": "正文",
+                "footer_banner_show": False,
+                "bottom_footer_ad_enable": False,
+                "is_footer_banner": False,
+                "bottom_bar_card": {"title": "底栏"},
+                "elements": [
+                    {"type": "paragraph", "text": "正文一"},
+                    {"type": "bottom_bar", "title": "底栏"},
+                    {"type": "paragraph", "text": "正文二"},
+                ],
+            },
+        )
+        self.assertEqual(
+            _json_body(_done(results[1])),
+            {
+                "book_id": "b",
+                "bottom_recommend": [{"book_id": "r", "title": "推荐"}],
+            },
+        )
+        self.assertEqual(_json_body(_done(results[2])), {"code": 0, "data": {}})
+
+    def test_ai_interactive_drama_prefixed_video_and_config_variants_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "reader_ai_drama_card": {"title": "AI互动剧卡片", "cover": "x"},
+            "page_ai_interactive_drama_info": {"title": "AI互动剧信息", "cover": "y"},
+            "bottom_ai_drama_banner": {"title": "底部AI互动剧", "cover": "z"},
+            "reader_ai_drama_enable": True,
+            "reader_ai_drama_popup": {"title": "AI互动剧弹窗", "cover": "p"},
+            "ai_video_popup": {"title": "AI视频弹窗"},
+            "interactive_video_card": {"title": "互动视频卡片"},
+            "ai_short_video_card": {"title": "AI短视频卡片"},
+            "short_video_ai": {"title": "短视频AI"},
+            "ai_gc_drama": {"title": "AI GC 短剧"},
+            "reader_short_drama_card": {"title": "前缀短剧卡片", "short_play_id": "sp1"},
+            "bottom_short_play_list": [{"title": "底部短剧", "short_play_id": "sp2"}],
+            "page_short_drama_enable": True,
+            "reader_short_video_card": {"title": "前缀视频短剧卡片"},
+            "bottom_short_video_list": [{"title": "底部视频短剧"}],
+            "page_short_video_enable": True,
+            "reader_interactive_ai_drama_popup": {"title": "互动 AI 短剧弹窗"},
+            "ai_gc_short_video_card": {"title": "AI GC 短视频卡片"},
+            "reader_ai_short_video_card": {"title": "AI 短视频卡片"},
+            "book_detail_ai_drama_card": {"title": "书籍详情 AI 互动剧"},
+            "reader_ai_drama_widget": {"title": "AI 互动剧组件"},
+            "bottom_ai_drama_popover": {"title": "AI 互动剧气泡"},
+            "reader_ai_drama_ball": {"title": "AI 互动剧球"},
+            "ai_drama_fab": {"title": "AI互动剧悬浮按钮"},
+            "ai_drama_orb": {"title": "AI互动剧浮球"},
+            "ai_drama_launcher": {"title": "AI互动剧启动器"},
+            "ai_drama_full_screen": {"title": "AI互动剧全屏"},
+            "reader_ai_drama_entry_button": {"title": "AI互动剧入口按钮"},
+            "book_detail_ai_drama_float_button": {"title": "AI互动剧详情浮窗"},
+            "ai_manhua_drama_popup": {"title": "AI漫剧弹窗"},
+            "ai_animation_drama_card": {"title": "AI动画剧卡片"},
+            "manhua_ai_drama_ball": {"title": "漫剧AI互动剧球"},
+            "comic_ai_drama_popup": {"title": "漫画AI互动剧弹窗"},
+            "ai_manhua_popup": {"title": "AI漫剧"},
+            "ai_manga_card": {"title": "AI漫画剧卡"},
+            "nav_ai_drama": {"title": "导航AI互动剧"},
+            "tab_ai_drama": {"title": "标签AI互动剧"},
+            "menu_ai_drama": {"title": "菜单AI互动剧"},
+            "underbar_ai_drama": {"title": "底栏AI互动剧"},
+            "sidebar_ai_drama": {"title": "侧栏AI互动剧"},
+            "corner_ai_drama": {"title": "角标AI互动剧"},
+            "fab_ai_drama": {"title": "按钮AI互动剧"},
+            "float_ball_ai_drama": {"title": "浮球AI互动剧"},
+            "floating_ball_ai_drama": {"title": "浮球AI互动剧"},
+            "float_button_ai_drama": {"title": "浮窗按钮AI互动剧"},
+            "ai_drama_pip": {"title": "AI互动剧画中画"},
+            "ai_drama_mini_window": {"title": "AI互动剧小窗"},
+            "show_reader_ai_drama_fab": True,
+            "ai_drama_fab_visible": True,
+            "manhua_card": {"title": "普通漫画卡"},
+            "ai_tool_card": {"title": "普通 AI 工具卡"},
+            "ai_tool_fab": {"title": "普通 AI 工具悬浮按钮"},
+            "reader_bottom_widget": {"title": "普通底部组件"},
+            "elements": [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "reader_ai_drama", "title": "AI互动剧"},
+                {"type": "ai_video", "title": "AI视频"},
+                {"type": "short_video", "title": "短视频短剧"},
+                {"scene_type": "interactive_ai_drama_popup", "title": "场景互动剧"},
+                {"short_video_id": "sv1", "title": "短视频条目", "image_url": "x"},
+                {"ai_video_id": "av1", "image_url": "y"},
+                {"book_id": "b2", "title": "书内视频", "short_video_id": "sv9"},
+                {"type": "ai_tool", "title": "普通 AI 工具"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        }
+        short_video_body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "reader_short_video_card": {"title": "前缀视频短剧卡片"},
+            "page_short_video_enable": True,
+            "reader_bottom_widget": {"title": "普通底部组件"},
+        }
+        login_body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "reader_ai_drama_card": {
+                "title": "登录后观看 AI 互动剧",
+                "login_url": "https://example.com/login",
+            },
+            "reader_short_drama_card": {
+                "title": "登录后观看短剧",
+                "need_login": True,
+            },
+        }
+        scenarios = [
+            self._response(url, body, argument={"clean_api": 1}),
+            self._response(url, body, argument={"clean_api": 1, "popup_clean": 0}),
+            self._response(url, short_video_body, argument={"clean_api": 1}),
+            self._response(url, login_body, argument={"clean_api": 1}),
+        ]
+        results = run_script("DragonReadPure.js", scenarios)
+        expected = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "reader_ai_drama_enable": False,
+            "page_short_drama_enable": False,
+            "page_short_video_enable": False,
+            "show_reader_ai_drama_fab": False,
+            "ai_drama_fab_visible": False,
+            "manhua_card": {"title": "普通漫画卡"},
+            "ai_tool_card": {"title": "普通 AI 工具卡"},
+            "ai_tool_fab": {"title": "普通 AI 工具悬浮按钮"},
+            "reader_bottom_widget": {"title": "普通底部组件"},
+            "elements": [
+                {"type": "paragraph", "text": "正文一"},
+                {"book_id": "b2", "title": "书内视频", "short_video_id": "sv9"},
+                {"type": "ai_tool", "title": "普通 AI 工具"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        }
+        self.assertEqual(_json_body(_done(results[0])), expected)
+        self.assertEqual(_json_body(_done(results[1])), expected)
+        self.assertEqual(
+            _json_body(_done(results[2])),
+            {
+                "book_id": "b",
+                "chapter_id": "c",
+                "content": "正文",
+                "page_short_video_enable": False,
+                "reader_bottom_widget": {"title": "普通底部组件"},
+            },
+        )
+        self.assertEqual(_done(results[3]), {})
+
+    def test_reader_config_and_bottom_dynamic_prefix_ads_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/reader_config"
+        body = {
+            "layout": "vertical",
+            "bottom_bar_banner_config": {"ad_id": "1"},
+            "nav_bar_banner": {"ad_id": "2"},
+            "read_bottom_ad": {"ad_id": "3"},
+            "ad_footer": {"ad_id": "4"},
+            "ad_footer_show": True,
+            "reader_bottom_ad": {"ad_id": "5"},
+            "bottom_tips_ad": {"ad_id": "6"},
+            "bottom_reward_banner": {"ad_id": "7"},
+            "footer_toast_ad_config": {"ad_id": "8"},
+            "bottom_ad_tip": {"ad_id": "9"},
+            "bottom_promo_overlay": {"ad_id": "10"},
+            "reader_bottom_overlay_ad": {"ad_id": "11"},
+            "bottom_banners": {"ad_id": "13"},
+            "footer_advertisements": {"ad_id": "14"},
+            "reader_promos": {"ad_id": "15"},
+            "bottom_recommendations": [{"book_id": "r2", "title": "推荐"}],
+            "bottom_banners_show": True,
+            "bottom_ad_capsule": {"ad_id": "16"},
+            "reader_bottom_ad_orb": {"ad_id": "17"},
+            "reader_bottom_ad_button": {"ad_id": "18"},
+            "bottom_reward_bubble": {"ad_id": "19"},
+            "float_ball_ad": {"ad_id": "20"},
+            "reader_orb_ad": {"ad_id": "21"},
+            "reader_bottom_float_button_ad": {"ad_id": "22"},
+            "bottom_button_ad": {"ad_id": "23"},
+            "reader_bottom_reward_orb": {"ad_id": "24"},
+            "bottom_reward_capsule": {"ad_id": "25"},
+            "readerPromoBall": {"ad_id": "26"},
+            "reader_bottom_mask": {"title": "普通遮罩"},
+            "reader_bottom_float_button": {"title": "普通悬浮按钮"},
+            "reader_ai_drama_card": {"title": "AI互动剧卡片"},
+            "bottom_recommend": [{"book_id": "r", "title": "推荐"}],
+            "reader_bottom_widget": {"title": "普通底部组件"},
+        }
+        results = run_script(
+            "DragonReadPure.js",
+            [self._response(url, body, argument={"clean_api": 1, "popup_clean": 0})],
+        )
+        self.assertEqual(
+            _json_body(_done(results[0])),
+            {
+                "layout": "vertical",
+                "ad_footer_show": False,
+                "bottom_banners_show": False,
+                "reader_bottom_mask": {"title": "普通遮罩"},
+                "reader_bottom_float_button": {"title": "普通悬浮按钮"},
+                "reader_bottom_widget": {"title": "普通底部组件"},
+            },
+        )
+
+        generic_config_url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        generic_config_body = {
+            "book_id": "b",
+            "bottom_bar_banner_config": {"ad_id": "1"},
+            "nav_bar_banner": {"ad_id": "2"},
+            "read_bottom_ad": {"ad_id": "3"},
+            "ad_footer": {"ad_id": "4"},
+            "ad_footer_show": True,
+            "reader_bottom_widget": {"title": "普通底部组件"},
+        }
+        reader_config_path_body = {
+            "bottom_banner": {"ad_id": "5"},
+            "bottom_banner_switch": True,
+            "reader_bottom_widget": {"title": "普通底部组件"},
+        }
+        bare_bottom_banner_body = {
+            "book_id": "b",
+            "bottom_bar_banner": {"ad_id": "12"},
+            "reader_bottom_widget": {"title": "普通底部组件"},
+        }
+        extra_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(generic_config_url, generic_config_body, argument={"clean_api": 1, "popup_clean": 0}),
+                self._response(
+                    "https://api5-normal-lf.fqnovel.com/reading/reader/config",
+                    reader_config_path_body,
+                    argument={"clean_api": 1, "popup_clean": 0},
+                ),
+                self._response(generic_config_url, bare_bottom_banner_body, argument={"clean_api": 1, "popup_clean": 0}),
+                self._response(
+                    "https://api5-normal-lf.fqnovel.com/reading/bookapi/book_config",
+                    reader_config_path_body,
+                    argument={"clean_api": 1, "popup_clean": 0},
+                ),
+                self._response(
+                    "https://api5-normal-lf.fqnovel.com/reading/reader/read_setting",
+                    reader_config_path_body,
+                    argument={"clean_api": 1, "popup_clean": 0},
+                ),
+            ],
+        )
+        self.assertEqual(
+            _json_body(_done(extra_results[0])),
+            {
+                "book_id": "b",
+                "ad_footer_show": False,
+                "reader_bottom_widget": {"title": "普通底部组件"},
+            },
+        )
+        self.assertEqual(
+            _json_body(_done(extra_results[1])),
+            {
+                "bottom_banner_switch": False,
+                "reader_bottom_widget": {"title": "普通底部组件"},
+            },
+        )
+        self.assertEqual(
+            _json_body(_done(extra_results[2])),
+            {
+                "book_id": "b",
+                "reader_bottom_widget": {"title": "普通底部组件"},
+            },
+        )
+        for result in extra_results[3:]:
+            self.assertEqual(
+                _json_body(_done(result)),
+                {
+                    "bottom_banner_switch": False,
+                    "reader_bottom_widget": {"title": "普通底部组件"},
+                },
+            )
+
+    def test_reader_plural_only_config_payload_is_cleaned_without_chapter_marker(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/reader_config"
+        body = {
+            "layout": "vertical",
+            "bottom_banners": {"ad_id": "1"},
+            "footer_advertisements": {"ad_id": "2"},
+            "reader_promos": {"ad_id": "3"},
+            "bottom_recommendations": [{"book_id": "r", "title": "推荐"}],
+            "reader_banners_title": "横幅标题",
+            "bottom_banners_show": True,
+            "reader_bottom_widget": {"title": "普通底部组件"},
+        }
+        results = run_script(
+            "DragonReadPure.js",
+            [self._response(url, body, argument={"clean_api": 1, "popup_clean": 0})],
+        )
+        self.assertEqual(
+            _json_body(_done(results[0])),
+            {
+                "layout": "vertical",
+                "bottom_banners_show": False,
+                "reader_bottom_widget": {"title": "普通底部组件"},
+            },
+        )
+
+    def test_reading_promo_adv_sponsor_and_nested_bottom_paths_return_empty_list(self):
+        urls = [
+            "https://reading.snssdk.com/reading/reader/bottom_adv",
+            "https://api5-normal-lf.fqnovel.com/reading/reader/footer_adv",
+            "https://api5-normal-lf.fqnovel.com/reading/reader/page_bottom_adv?x=1",
+            "https://reading.snssdk.com/reading/reader/ad/bottom",
+            "https://reading.snssdk.com/reading/reader/banners/bottom",
+            "https://api5-normal-lf.fqnovel.com/reading/reader/page_end_banner",
+            "https://api5-normal-lf.fqnovel.com/reading/reader/pageEndBanner?x=1",
+            "https://reading.snssdk.com/reading/reader/endPageBanner",
+            "https://reading.snssdk.com/reading/reader/bottomBarBanner",
+            "https://reading.snssdk.com/reading/reader/bottom/bar/banner",
+            "https://reading.snssdk.com/reading/reader/chapter/end/ad",
+            "https://reading.snssdk.com/reading/commerceapi/adv",
+            "https://api5-normal-lf.fqnovel.com/reading/commerceapi/bottom/sponsored",
+            "https://reading.snssdk.com/reading/reader/bottom/promoted",
+        ]
+        request_results = run_script(
+            "DragonReadPure.js", [{"request": {"url": url}} for url in urls]
+        )
+        for result in request_results:
+            self._assert_empty_list_response(result)
+
+        body = {
+            "code": 0,
+            "data": {
+                "adv_list": [{"ad_id": "1", "title": "推广"}],
+                "sponsored_card": {"ad_id": "2"},
+                "bottom_banner": {"ad_id": "3"},
+                "recommend_list": [{"book_id": "9", "book_name": "推荐书"}],
+            },
+        }
+        response_results = run_script(
+            "DragonReadPure.js", [self._response(url, body) for url in urls]
+        )
+        for result in response_results:
+            payload = json.loads(_done(result)["body"])
+            self.assertEqual(payload["code"], 0)
+            self.assertEqual(payload["data"]["banner_list"], [])
+            self.assertEqual(payload["data"]["recommend_list"], [])
+            self.assertNotIn("bottom_banner", payload["data"])
+
+        for url in (
+            "https://reading.snssdk.com/reading/reader/advance",
+            "https://reading.snssdk.com/reading/reader/advice",
+            "https://reading.snssdk.com/reading/reader/banner",
+            "https://reading.snssdk.com/reading/reader/bottom/paragraph",
+            "https://reading.snssdk.com/reading/reader/chapter/end/paragraph",
+            "https://reading.snssdk.com/reading/bookapi/get",
+        ):
+            request = run_script("DragonReadPure.js", [{"request": {"url": url}}])[0]
+            self.assertEqual(_done(request), {}, url)
+            response = run_script(
+                "DragonReadPure.js",
+                [self._response(url, body, argument={"empty_ad_sdk": 1, "clean_api": 0})],
+            )[0]
+            self.assertEqual(_done(response), {}, url)
+
+    def test_reader_adv_sponsor_promoted_and_ai_drama_entry_variants_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/reader_config"
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "bottom_adv": {"ad_id": "1"},
+            "reader_bottom_adv": {"ad_id": "2"},
+            "page_bottom_adv_show": True,
+            "bottom_adv_id": "adv1",
+            "reader_adv_card": {"ad_id": "3"},
+            "bottom_sponsored": {"ad_id": "4"},
+            "reader_sponsor_card": {"ad_id": "5"},
+            "bottom_promote_card": {"ad_id": "6"},
+            "page_promoted_banner": {"ad_id": "7"},
+            "bottom_sponsor_show": True,
+            "reader_promoted_card_switch": True,
+            "reader_bottom_adv_url": "https://example.com/adv",
+            "bottom_ad_badge": {"ad_id": "8"},
+            "bottom_ad_sticker": {"ad_id": "9"},
+            "bottom_advance_card": {"title": "普通进阶卡"},
+            "reader_advice": {"title": "普通提示"},
+            "book_promo": {"book_id": "keep"},
+            "book_promo_id": "keep",
+            "reader_bottom_mask": {"title": "普通遮罩"},
+            "reader_bottom_float_button": {"title": "普通悬浮按钮"},
+            "reader_ai_drama_card": {"title": "AI互动剧卡片"},
+            "pip_ai_drama": {"title": "画中画互动剧"},
+            "interstitial_ai_drama": {"title": "插屏互动剧"},
+            "splash_ai_drama": {"title": "开屏互动剧"},
+            "window_ai_drama": {"title": "悬浮窗互动剧"},
+            "task_ai_drama": {"title": "任务互动剧"},
+            "reward_ai_drama": {"title": "奖励互动剧"},
+            "bubble_ai_drama": {"title": "气泡互动剧"},
+            "card_ai_drama": {"title": "卡片互动剧"},
+            "dialog_ai_drama": {"title": "弹窗互动剧"},
+            "full_screen_ai_drama": {"title": "全屏互动剧"},
+            "top_right_ai_drama": {"title": "角标互动剧"},
+            "ai_drama_suspend": {"title": "挂起互动剧"},
+            "ai_drama_pendant": {"title": "挂件互动剧"},
+            "ai_drama_sticker": {"title": "贴纸互动剧"},
+            "ai_drama_task": {"title": "任务入口互动剧"},
+            "ai_drama_mission": {"title": "任务互动剧"},
+            "ai_drama_exit": {"title": "退出互动剧"},
+            "pip_ai_drama_show": True,
+            "interstitial_ai_drama_enabled": True,
+            "ai_tool_pip": {"title": "普通AI画中画"},
+            "ai_tool_card": {"title": "普通AI工具卡"},
+            "manhua_card": {"title": "普通漫画卡"},
+            "reader_bottom_widget": {"title": "普通底部组件"},
+            "elements": [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "adv_card", "title": "广告卡"},
+                {"type": "bottom_adv", "title": "底部广告"},
+                {"type": "reader_adv_tip", "title": "广告提示"},
+                {"type": "bottom_sponsored", "title": "赞助卡"},
+                {"type": "reader_promoted_card", "title": "推广卡"},
+                {"type": "reader_bottom_adv", "title": "底部推广"},
+                {"type": "advice", "title": "普通建议"},
+                {"type": "pip_ai_drama", "title": "画中画互动剧"},
+                {"type": "interstitial_ai_drama", "title": "插屏互动剧"},
+                {"type": "ai_drama_sticker", "title": "贴纸互动剧"},
+                {"type": "ai_drama_task", "title": "任务互动剧"},
+                {"type": "ai_tool", "title": "普通AI工具"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        }
+        login_body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "reader_bottom_adv": {
+                "title": "登录后查看推广",
+                "login_url": "https://example.com/login",
+            },
+            "pip_ai_drama": {"title": "登录后看互动剧", "need_login": True},
+        }
+        scenarios = [
+            self._response(url, body, argument={"clean_api": 1, "popup_clean": 0}),
+            self._response(url, body, argument={"clean_api": 1}),
+            self._response(url, login_body, argument={"clean_api": 1}),
+            self._response(
+                url,
+                {"layout": "vertical", "bottom_adv": {"ad_id": "1"}},
+                argument={"clean_api": 1, "popup_clean": 0},
+            ),
+        ]
+        results = run_script("DragonReadPure.js", scenarios)
+        expected = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "page_bottom_adv_show": False,
+            "bottom_sponsor_show": False,
+            "reader_promoted_card_switch": False,
+            "bottom_advance_card": {"title": "普通进阶卡"},
+            "reader_advice": {"title": "普通提示"},
+            "book_promo": {"book_id": "keep"},
+            "book_promo_id": "keep",
+            "reader_bottom_mask": {"title": "普通遮罩"},
+            "reader_bottom_float_button": {"title": "普通悬浮按钮"},
+            "pip_ai_drama_show": False,
+            "interstitial_ai_drama_enabled": False,
+            "ai_tool_pip": {"title": "普通AI画中画"},
+            "ai_tool_card": {"title": "普通AI工具卡"},
+            "manhua_card": {"title": "普通漫画卡"},
+            "reader_bottom_widget": {"title": "普通底部组件"},
+            "elements": [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "advice", "title": "普通建议"},
+                {"type": "ai_tool", "title": "普通AI工具"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        }
+        self.assertEqual(_json_body(_done(results[0])), expected)
+        self.assertEqual(_json_body(_done(results[1])), expected)
+        self.assertEqual(_done(results[2]), {})
+        self.assertEqual(_json_body(_done(results[3])), {"layout": "vertical"})
+
+    def test_reading_promo_brand_commercial_nested_and_download_paths_return_empty_list(self):
+        urls = [
+            "https://reading.snssdk.com/reading/reader/brand_ad",
+            "https://api5-normal-lf.fqnovel.com/reading/reader/bottom/brand_ad",
+            "https://reading.snssdk.com/reading/reader/brand/bottom",
+            "https://reading.snssdk.com/reading/commerceapi/brand/ad",
+            "https://reading.snssdk.com/reading/commerceapi/ad/brand",
+            "https://api5-normal-lf.fqnovel.com/reading/reader/info_flow/ad",
+            "https://reading.snssdk.com/reading/reader/native/ad",
+            "https://reading.snssdk.com/reading/reader/union/ad",
+            "https://reading.snssdk.com/reading/reader/pangle/ad",
+            "https://reading.snssdk.com/reading/reader/gromore/ad",
+            "https://reading.snssdk.com/reading/reader/bottom/download_bar",
+            "https://api5-normal-lf.fqnovel.com/reading/reader/page_bottom/download",
+            "https://reading.snssdk.com/reading/reader/open_app_card",
+            "https://reading.snssdk.com/reading/reader/bottom/open_app",
+            "https://reading.snssdk.com/reading/reader/bottom/bar/ad",
+            "https://reading.snssdk.com/reading/reader/footer/banner",
+            "https://reading.snssdk.com/reading/reader/page/bottom/banner",
+            "https://api5-normal-lf.fqnovel.com/reading/reader/page/footer/banner",
+            "https://reading.snssdk.com/reading/reader/chapter/end/banner",
+            "https://reading.snssdk.com/reading/reader/chapter/bottom/ad",
+            "https://reading.snssdk.com/reading/reader/end/banner",
+            "https://reading.snssdk.com/reading/reader/end/ad",
+            "https://reading.snssdk.com/reading/reader/ad/end",
+            "https://reading.snssdk.com/reading/reader/bottom/commercial",
+            "https://reading.snssdk.com/reading/reader/bottom/marketing",
+            "https://reading.snssdk.com/reading/reader/commercial/bottom",
+            "https://reading.snssdk.com/reading/commerceapi/commercial/ad",
+            "https://reading.snssdk.com/reading/commerceapi/brand/bottom",
+            "https://reading.snssdk.com/reading/reader/cover/ad",
+            "https://reading.snssdk.com/reading/reader/catalog/ad",
+            "https://reading.snssdk.com/reading/reader/comment/ad",
+            "https://reading.snssdk.com/reading/reader/page/bottom/ad",
+        ]
+        request_results = run_script(
+            "DragonReadPure.js", [{"request": {"url": url}} for url in urls]
+        )
+        for result in request_results:
+            self._assert_empty_list_response(result)
+
+        body = {
+            "code": 0,
+            "data": {
+                "brand_ad": {"ad_id": "1", "title": "品牌广告"},
+                "bottom_banner": {"ad_id": "2", "title": "底部广告"},
+                "recommend_list": [{"book_id": "9", "book_name": "推荐书"}],
+            },
+        }
+        response_results = run_script(
+            "DragonReadPure.js", [self._response(url, body) for url in urls]
+        )
+        for result in response_results:
+            payload = json.loads(_done(result)["body"])
+            self.assertEqual(payload["code"], 0)
+            self.assertEqual(payload["data"]["banner_list"], [])
+            self.assertEqual(payload["data"]["recommend_list"], [])
+            self.assertNotIn("brand_ad", payload["data"])
+            self.assertNotIn("bottom_banner", payload["data"])
+
+        for url in (
+            "https://reading.snssdk.com/reading/reader/brand",
+            "https://reading.snssdk.com/reading/reader/bottom/brand",
+            "https://reading.snssdk.com/reading/reader/commercial",
+            "https://reading.snssdk.com/reading/reader/marketing",
+            "https://reading.snssdk.com/reading/reader/end/paragraph",
+            "https://reading.snssdk.com/reading/reader/page/bottom/paragraph",
+            "https://reading.snssdk.com/reading/reader/cover/paragraph",
+            "https://reading.snssdk.com/reading/reader/download",
+            "https://reading.snssdk.com/reading/reader/open_app",
+            "https://reading.snssdk.com/reading/reader/ad/paragraph",
+            "https://reading.snssdk.com/reading/commerceapi/brand",
+            "https://reading.snssdk.com/reading/reader/business",
+            "https://reading.snssdk.com/reading/reader/bottom/brand_card_placeholder",
+        ):
+            request = run_script("DragonReadPure.js", [{"request": {"url": url}}])[0]
+            self.assertEqual(_done(request), {}, url)
+            response = run_script(
+                "DragonReadPure.js",
+                [self._response(url, body, argument={"empty_ad_sdk": 1, "clean_api": 0})],
+            )[0]
+            self.assertEqual(_done(response), {}, url)
+
+        for url, key, value in (
+            ("https://reading.snssdk.com/reading/reader/brand_ad", "brand_ad", {"title": "品牌广告"}),
+            ("https://reading.snssdk.com/reading/reader/open_app_card", "open_app_card", {"title": "打开 App"}),
+        ):
+            result = run_script(
+                "DragonReadPure.js",
+                [
+                    self._response(
+                        url,
+                        {"book_name": "正常书籍", key: value},
+                        argument={"empty_ad_sdk": 0, "clean_api": 1, "popup_clean": 0},
+                    )
+                ],
+            )[0]
+            self.assertEqual(_json_body(_done(result)), {"book_name": "正常书籍"}, url)
+
+    def test_reader_brand_commercial_manju_cross_platform_and_guide_fields_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/reader_config"
+        removed = {
+            "ad_pos": "3",
+            "ad_click": "click",
+            "ad_callback": {"url": "https://example.com/cb"},
+            "ad_report": ["report"],
+            "brand_ad": {"title": "品牌广告"},
+            "brandAd": {"title": "驼峰品牌广告"},
+            "brand_banner": {"title": "品牌横幅"},
+            "brand_promo": {"title": "品牌推广"},
+            "brand_commercial": {"title": "品牌商业推广"},
+            "reader_brand_ad": {"title": "阅读器品牌广告"},
+            "commercial_card": {"title": "商业卡"},
+            "reader_commercial": {"title": "阅读器商业推广"},
+            "bottom_commercial": {"title": "底部商业推广"},
+            "marketing_banner": {"title": "营销横幅"},
+            "marketing_popup": {"title": "营销弹窗"},
+            "native_card": {"title": "原生卡"},
+            "info_flow_ad": {"title": "信息流广告"},
+            "union_ad": {"title": "联盟广告"},
+            "union_banner": {"title": "联盟横幅"},
+            "pangle_ad": {"title": "穿山甲广告"},
+            "gromore_ad": {"title": "巨量广告"},
+            "download_bar": {"title": "下载底栏"},
+            "download_guide": {"title": "下载引导"},
+            "book_download_bar": {"title": "书籍下载底栏"},
+            "download_app_bar": {"title": "下载 App 底栏"},
+            "app_open_card": {"title": "打开 App 卡片"},
+            "open_app_bar": {"title": "打开 App 底栏"},
+            "open_url_card": {"title": "打开链接卡片"},
+            "deep_link_bar": {"title": "深链底栏"},
+            "deeplink_bar": {"title": "深链底栏二"},
+            "scheme_bar": {"title": "Scheme 底栏"},
+            "ai_manju": {"title": "AI 漫剧"},
+            "manju": {"title": "漫剧"},
+            "manju_card": {"title": "漫剧卡片"},
+            "ai_manju_popup": {"title": "漫剧弹窗"},
+            "manju_ai": {"title": "漫剧 AI"},
+            "manju_drama": {"title": "漫剧短剧"},
+            "interactive_manju": {"title": "互动漫剧"},
+            "douyin_short_play": {"title": "抖音短剧"},
+            "hongguo_drama": {"title": "红果短剧"},
+            "fanqie_short_drama": {"title": "番茄短剧"},
+            "tomato_drama": {"title": "番茄短剧二"},
+            "red_fruit_short_play": {"title": "红果短剧二"},
+            "xigua_short_video": {"title": "西瓜短剧"},
+            "related_drama": {"title": "相关短剧"},
+            "external_ai_drama": {"title": "站外 AI 互动剧"},
+            "app_short_play": {"title": "App 短剧"},
+            "ai_drama_tooltip": {"title": "提示"},
+            "ai_drama_red_packet": {"title": "红包"},
+            "ai_drama_redpacket": {"title": "红包二"},
+            "ai_drama_lottery": {"title": "抽奖"},
+            "ai_drama_welfare": {"title": "福利"},
+            "ai_drama_corner": {"title": "角标"},
+            "ai_drama_side": {"title": "侧边入口"},
+        }
+        preserved = {
+            "brand_name": {"title": "普通品牌名"},
+            "commerce_order": {"title": "普通商业订单"},
+            "download_url": "https://example.com/book.epub",
+            "app_open_time": "12:00",
+            "ai_drama_player": {"title": "互动剧播放器"},
+            "ai_drama_close": {"title": "关闭互动剧"},
+            "ai_tool_pip": {"title": "普通 AI 画中画"},
+            "manhua_card": {"title": "普通漫画卡"},
+        }
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "bottom_brand_ad_enable": True,
+            "brand_ad_show": True,
+            "ai_manju_show": True,
+            **removed,
+            **preserved,
+        }
+        body["elements"] = [
+            {"type": "paragraph", "text": "正文一"},
+            {"type": "brand_ad", "title": "品牌广告"},
+            {"type": "commercial_card", "title": "商业卡"},
+            {"type": "ai_manju", "title": "AI 漫剧"},
+            {"type": "manju", "title": "漫剧"},
+            {"type": "hongguo_short_play", "title": "红果短剧"},
+            {"type": "ai_drama_tooltip", "title": "互动剧提示"},
+            {"type": "manhua_card", "title": "普通漫画卡"},
+            {"type": "paragraph", "text": "正文二"},
+        ]
+        results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(url, body, argument={"clean_api": 1, "popup_clean": 0}),
+                self._response(
+                    url,
+                    {"layout": "vertical", "manju_card": {"title": "仅漫剧字段"}},
+                    argument={"clean_api": 1, "drama_clean": 1},
+                ),
+                self._response(
+                    url,
+                    {"layout": "vertical", "commercial_card": {"title": "仅商业字段"}},
+                    argument={"clean_api": 1, "popup_clean": 0},
+                ),
+            ],
+        )
+        payload = _json_body(_done(results[0]))
+        for key in removed:
+            self.assertNotIn(key, payload)
+        for key, value in preserved.items():
+            self.assertEqual(payload[key], value)
+        self.assertFalse(payload["bottom_brand_ad_enable"])
+        self.assertFalse(payload["brand_ad_show"])
+        self.assertFalse(payload["ai_manju_show"])
+        self.assertEqual(
+            payload["elements"],
+            [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "manhua_card", "title": "普通漫画卡"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        )
+        self.assertEqual(_json_body(_done(results[1])), {"layout": "vertical"})
+        self.assertEqual(_json_body(_done(results[2])), {"layout": "vertical"})
+
+        login_body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "brand_ad": {"title": "登录后查看品牌广告", "login_url": "https://example.com/login"},
+            "ai_manju": {"title": "登录后查看漫剧", "need_login": True},
+        }
+        login_result = run_script(
+            "DragonReadPure.js", [self._response(url, login_body, argument={"clean_api": 1})]
+        )[0]
+        self.assertEqual(_done(login_result), {})
+
+    def test_reading_promo_expanded_brand_commercial_infoflow_and_guide_paths_return_empty_list(self):
+        paths = (
+            "brand_float",
+            "brand_entry",
+            "brand_module",
+            "brand_banner_info",
+            "brand_ad_info",
+            "commercial_entry",
+            "commerce_ad",
+            "commerce_banner",
+            "commerce_popup",
+            "commerce_entry",
+            "commerce_module",
+            "commerce_tab",
+            "info_flow",
+            "info_flow_card",
+            "info_flow_nav",
+            "download_app_card",
+            "download_app_banner",
+            "open_app_entry",
+            "open_app_popup",
+            "open_app_float",
+            "open_url_popup",
+            "deep_link_popup",
+            "deeplink_popup",
+            "scheme_popup",
+            "jump_app_popup",
+            "jump_app_card",
+            "launch_app_popup",
+            "reader_guide",
+            "reader_download",
+            "bottom_guide",
+            "promotion_popup",
+            "promo_popup",
+            "page/commercial_card",
+            "page/bottom/download_app_card",
+            "chapter/end/brand_card",
+            "chapter_end/brand_card",
+        )
+        urls = [
+            prefix + path + "?x=1"
+            for prefix in (
+                "https://reading.snssdk.com/reading/reader/",
+                "https://reading.snssdk.com/reading/commerceapi/",
+            )
+            for path in paths
+        ]
+        request_results = run_script(
+            "DragonReadPure.js", [{"request": {"url": url}} for url in urls]
+        )
+        for result in request_results:
+            self._assert_empty_list_response(result)
+
+        disabled = run_script(
+            "DragonReadPure.js",
+            [
+                {
+                    "request": {"url": urls[index]},
+                    "argument": {"empty_ad_sdk": 0},
+                }
+                for index in (0, len(paths), len(urls) - 1)
+            ],
+        )
+        for result in disabled:
+            self.assertEqual(_done(result), {})
+            self.assertIsNone(result["error"])
+
+        for url in (
+            "https://reading.snssdk.com/reading/reader/brand_card_placeholder",
+            "https://reading.snssdk.com/reading/reader/info_flow_placeholder",
+            "https://reading.snssdk.com/reading/reader/brand/name",
+            "https://reading.snssdk.com/reading/reader/commerce/order",
+        ):
+            result = run_script("DragonReadPure.js", [{"request": {"url": url}}])[0]
+            self.assertEqual(_done(result), {}, url)
+
+    def test_reader_brand_infoflow_commerce_tracking_and_drama_nav_fields_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/reader_config"
+        removed = {
+            "brand_card": {"title": "品牌卡片"},
+            "brand_cards": {"title": "品牌卡片组"},
+            "brand_entry": {"title": "品牌入口"},
+            "brand_bar": {"title": "品牌底栏"},
+            "brand_float": {"title": "品牌浮层"},
+            "brand_module": {"title": "品牌模块"},
+            "brand_content": {"title": "品牌内容"},
+            "brand_guide": {"title": "品牌引导"},
+            "brand_tooltip": {"title": "品牌提示"},
+            "brand_activity": {"title": "品牌活动"},
+            "brand_welfare": {"title": "品牌福利"},
+            "brand_lottery": {"title": "品牌抽奖"},
+            "brand_btn": {"title": "品牌按钮"},
+            "brand_button": {"title": "品牌按钮二"},
+            "brand_link": "https://example.com/brand",
+            "brand_url": "https://example.com/brand-url",
+            "reader_brand_card": {"title": "阅读器品牌卡"},
+            "bottom_brand_card": {"title": "底部品牌卡"},
+            "brand_popup_card": {"title": "品牌弹窗卡"},
+            "brand_float_ball": {"title": "品牌浮球"},
+            "brand_popup": {"title": "品牌弹窗"},
+            "brand_dialog": {"title": "品牌对话框"},
+            "commerce_popup": {"title": "电商弹窗"},
+            "native_popup": {"title": "原生弹窗"},
+            "native_dialog": {"title": "原生对话框"},
+            "union_popup": {"title": "联盟弹窗"},
+            "pangle_popup": {"title": "穿山甲弹窗"},
+            "gromore_popup": {"title": "巨量弹窗"},
+            "info_flow_popup": {"title": "信息流弹窗"},
+            "deep_link_popup": {"title": "深链弹窗"},
+            "scheme_popup": {"title": "Scheme 弹窗"},
+            "jump_app_popup": {"title": "跳转 App 弹窗"},
+            "commercial_guide": {"title": "商业引导"},
+            "commercial_content": {"title": "商业内容"},
+            "commercial_btn": {"title": "商业按钮"},
+            "marketing_guide": {"title": "营销引导"},
+            "marketing_btn": {"title": "营销按钮"},
+            "info_flow": {"title": "信息流"},
+            "info_flow_card": {"title": "信息流卡片"},
+            "info_flow_popup": {"title": "信息流弹窗二"},
+            "info_flow_entry": {"title": "信息流入口"},
+            "info_flow_module": {"title": "信息流模块"},
+            "info_flow_tab": {"title": "信息流标签"},
+            "info_flow_nav": {"title": "信息流导航"},
+            "commerce_ad": {"title": "电商广告"},
+            "commerce_banner": {"title": "电商横幅"},
+            "commerce_entry": {"title": "电商入口"},
+            "commerce_module": {"title": "电商模块"},
+            "commerce_tab": {"title": "电商标签"},
+            "ad_expose": "1",
+            "ad_log": "2",
+            "adlog": "3",
+            "ad_tracking": "4",
+            "ad_request_id": "req-1",
+            "ad_pos_id": "pos-1",
+            "ad_pos_info": {"pos": "1"},
+            "ad_material_id": "mat-1",
+            "ad_source_id": "src-1",
+            "ad_plan_id": "plan-1",
+            "ad_show_time": "10",
+            "ad_click_id": "click-1",
+            "ad_clickid": "click-2",
+            "ad_trackid": "track-1",
+            "ad_expose_id": "expose-1",
+            "ad_show_count": "3",
+            "ad_play_count": "4",
+            "ad_interval": "30",
+            "ad_cooldown": "60",
+            "ad_frequency": "5",
+            "ad_frequency_control": "6",
+            "ad_load_timeout": "3000",
+            "ad_wait_time": "1000",
+            "ad_retry": "2",
+            "ad_max_count": "9",
+            "ad_plan": {"title": "广告计划"},
+            "download_app_card": {"title": "下载 App 卡片"},
+            "download_app_banner": {"title": "下载 App 横幅"},
+            "open_app_entry": {"title": "打开 App 入口"},
+            "open_app_btn": {"title": "打开 App 按钮"},
+            "open_app_float": {"title": "打开 App 浮层"},
+            "download_float": {"title": "下载浮层"},
+            "open_url_popup": {"title": "打开链接弹窗"},
+            "deep_link_popup": {"title": "深链弹窗二"},
+            "scheme_popup": {"title": "Scheme 弹窗二"},
+            "jump_app_popup": {"title": "跳转 App 弹窗二"},
+            "jump_app_card": {"title": "跳转 App 卡片"},
+            "launch_app_card": {"title": "启动 App 卡片"},
+            "launch_app_popup": {"title": "启动 App 弹窗"},
+            "jump_app_bar": {"title": "跳转 App 底栏"},
+            "jumpAppBar": {"title": "跳转 App 底栏二"},
+            "manju_nav": {"title": "漫剧导航"},
+            "manju_center": {"title": "漫剧中心"},
+            "manju_mask": {"title": "漫剧蒙层"},
+            "manju_interstitial": {"title": "漫剧插屏"},
+            "manju_splash": {"title": "漫剧开屏"},
+            "manju_launch": {"title": "漫剧启动器"},
+            "manju_open_screen": {"title": "漫剧开屏二"},
+            "manju_retain": {"title": "漫剧留存"},
+            "aigc_manju_nav": {"title": "AIGC 漫剧导航"},
+            "interactive_manju_center": {"title": "互动漫剧中心"},
+            "ai_drama_nav": {"title": "AI 剧导航"},
+            "ai_drama_center": {"title": "AI 剧中心"},
+            "ai_drama_mask": {"title": "AI 剧蒙层"},
+            "ai_drama_retain": {"title": "AI 剧留存"},
+            "ai_manju_interactive_card": {"title": "AI 漫剧互动卡"},
+            "drama_tooltip": {"title": "短剧提示"},
+            "drama_red_packet": {"title": "短剧红包"},
+            "drama_lottery": {"title": "短剧抽奖"},
+            "drama_welfare": {"title": "短剧福利"},
+            "drama_corner": {"title": "短剧角标"},
+            "drama_side": {"title": "短剧侧边入口"},
+            "drama_tab": {"title": "短剧标签"},
+            "drama_nav": {"title": "短剧导航"},
+            "drama_guide": {"title": "短剧引导"},
+            "drama_float": {"title": "短剧浮层"},
+            "drama_icon": {"title": "短剧图标"},
+            "drama_button": {"title": "短剧按钮"},
+            "drama_bubble": {"title": "短剧气泡"},
+            "drama_badge": {"title": "短剧角标二"},
+            "drama_entry": {"title": "短剧入口"},
+            "drama_entry_icon": {"title": "短剧入口图标"},
+            "drama_popup_card": {"title": "短剧弹窗卡"},
+            "drama_promo_card": {"title": "短剧推广卡"},
+        }
+        preserved = {
+            "brand_name": {"title": "普通品牌名"},
+            "brand_id": "brand-normal",
+            "brand_info": {"title": "品牌介绍"},
+            "brand_data": {"title": "品牌资料"},
+            "commerce_order": {"order_id": "o1", "title": "普通订单"},
+            "commerce_card": {"title": "普通商品卡"},
+            "reader_bottom_mask": {"title": "普通遮罩"},
+            "reader_bottom_float_button": {"title": "普通悬浮按钮"},
+            "reader_bottom_widget": {"title": "普通底部组件"},
+            "bottom_welfare_button": {"title": "普通福利按钮"},
+            "book_promo": {"book_id": "keep"},
+            "book_promo_id": "keep",
+            "manhua_card": {"title": "普通漫画卡"},
+            "ai_tool_card": {"title": "普通 AI 工具卡"},
+            "ai_tool_fab": {"title": "普通 AI 悬浮按钮"},
+            "ai_tool_pip": {"title": "普通 AI 画中画"},
+            "bottom_advance_card": {"title": "普通进阶卡"},
+            "reader_advice": {"title": "普通提示"},
+            "advice": "普通建议",
+            "ai_drama_player": {"title": "互动剧播放器"},
+            "ai_drama_close": {"title": "关闭互动剧"},
+            "drama_id": "d1",
+            "drama_name": "普通短剧名",
+            "drama_type": "normal",
+            "download_url": "https://example.com/book.epub",
+            "app_open_time": "12:00",
+            "chapter_content": "正常正文",
+            "book_name": "书名",
+            "ad_count": "8",
+        }
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "brand_card_show": True,
+            "info_flow_enable": True,
+            "manju_nav_show": True,
+            "commerce_popup_enable": True,
+            **removed,
+            **preserved,
+        }
+        body["elements"] = [
+            {"type": "paragraph", "text": "正文一"},
+            {"type": "brand_card", "title": "品牌卡片"},
+            {"type": "info_flow", "title": "信息流"},
+            {"type": "commerce_popup", "title": "电商弹窗"},
+            {"type": "open_app_entry", "title": "打开 App 入口"},
+            {"type": "drama_tooltip", "title": "短剧提示"},
+            {"type": "drama_nav", "title": "短剧导航"},
+            {"type": "drama_icon", "title": "短剧图标"},
+            {"type": "ai_drama_nav", "title": "AI 剧导航"},
+            {"type": "manju_nav", "title": "漫剧导航"},
+            {"type": "advice", "title": "普通建议"},
+            {"type": "paragraph", "text": "正文二"},
+        ]
+        login_body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "brand_card": {
+                "title": "登录后查看品牌卡",
+                "login_url": "https://example.com/login",
+            },
+            "drama_nav": {"title": "登录后观看短剧", "need_login": True},
+        }
+        results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(url, body, argument={"clean_api": 1}),
+                self._response(url, body, argument={"clean_api": 1, "popup_clean": 0}),
+                self._response(url, login_body, argument={"clean_api": 1}),
+            ],
+        )
+        payload = _json_body(_done(results[0]))
+        for key in removed:
+            self.assertNotIn(key, payload)
+        for key, value in preserved.items():
+            self.assertEqual(payload[key], value)
+        self.assertFalse(payload["brand_card_show"])
+        self.assertFalse(payload["info_flow_enable"])
+        self.assertFalse(payload["manju_nav_show"])
+        self.assertFalse(payload["commerce_popup_enable"])
+        self.assertEqual(
+            payload["elements"],
+            [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "advice", "title": "普通建议"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        )
+        second = _json_body(_done(results[1]))
+        for key in removed:
+            if key.endswith(("_popup", "_dialog")):
+                continue
+            self.assertNotIn(key, second)
+        for key in ("native_popup", "native_dialog", "union_popup", "pangle_popup", "gromore_popup"):
+            self.assertIn(key, second)
+        self.assertEqual(_done(results[2]), {})
+
+
+    def test_reading_promo_v136_guide_download_app_infoflow_and_brand_paths_return_empty_list(self):
+        paths = (
+            "brand_splash",
+            "brand_interstitial",
+            "brand_task",
+            "brand_icon",
+            "brand_sticker",
+            "brand_capsule",
+            "brand_bubble",
+            "brand_toast",
+            "brand_notice",
+            "brand_badge",
+            "brand_tag",
+            "brand_label",
+            "brand_tab",
+            "brand_nav",
+            "brand_center",
+            "brand_mask",
+            "brand_red_packet",
+            "commerce_red_packet",
+            "commerce_welfare",
+            "commerce_nav",
+            "commerce_guide",
+            "commerce_float",
+            "commerce_mask",
+            "commerce_activity",
+            "commerce_recommend",
+            "ecommerce/ad",
+            "ecommerce_popup",
+            "ecommerce_banner",
+            "shop_popup",
+            "mall_popup",
+            "goods_popup",
+            "product_popup",
+            "infoflow",
+            "information_flow",
+            "infoflow_card",
+            "guide_bar",
+            "guide_entry",
+            "guide_btn",
+            "guide_button",
+            "guide_float",
+            "guide_tab",
+            "guide_module",
+            "reader_guide_bar",
+            "download_entry",
+            "download_btn",
+            "download_tab",
+            "download_mask",
+            "app_download_bar",
+            "app_download_entry",
+            "app_download_btn",
+            "book_download_entry",
+            "open_url_guide",
+            "open_url_entry",
+            "open_url_float",
+            "open_url_tab",
+            "open_app_tab",
+            "open_app_mask",
+            "open_app_module",
+            "open_app_page",
+            "jump_app_tab",
+            "jump_app_mask",
+            "jump_app_guide",
+            "deep_link_guide",
+            "deep_link_entry",
+            "deeplink_guide",
+            "scheme_guide",
+            "scheme_float",
+            "mini_program_card",
+            "mini_program_popup",
+            "miniprogram_card",
+            "app_jump_card",
+            "app_redirect_card",
+            "app_launch_card",
+        )
+        urls = [
+            prefix + path + "?x=1"
+            for prefix in (
+                "https://reading.snssdk.com/reading/reader/",
+                "https://reading.snssdk.com/reading/commerceapi/",
+            )
+            for path in paths
+        ]
+        request_results = run_script(
+            "DragonReadPure.js", [{"request": {"url": url}} for url in urls]
+        )
+        for result in request_results:
+            self._assert_empty_list_response(result)
+
+        disabled = run_script(
+            "DragonReadPure.js",
+            [
+                {
+                    "request": {"url": urls[index]},
+                    "argument": {"empty_ad_sdk": 0},
+                }
+                for index in (0, len(paths), len(urls) - 1)
+            ],
+        )
+        for result in disabled:
+            self.assertEqual(_done(result), {})
+            self.assertIsNone(result["error"])
+
+        for url in (
+            "https://reading.snssdk.com/reading/reader/download_url",
+            "https://reading.snssdk.com/reading/reader/guide_config",
+            "https://reading.snssdk.com/reading/reader/brand_placeholder",
+            "https://reading.snssdk.com/reading/reader/brand_tag_placeholder",
+            "https://reading.snssdk.com/reading/reader/info_flow_placeholder",
+            "https://reading.snssdk.com/reading/reader/mini_program",
+            "https://reading.snssdk.com/reading/reader/app_redirect",
+            "https://reading.snssdk.com/reading/reader/commerce_order",
+            "https://reading.snssdk.com/reading/reader/product_card",
+            "https://reading.snssdk.com/reading/reader/shop_card",
+            "https://reading.snssdk.com/reading/reader/brand_type",
+        ):
+            result = run_script("DragonReadPure.js", [{"request": {"url": url}}])[0]
+            self.assertEqual(_done(result), {}, url)
+
+        context_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    "https://reading.snssdk.com/reading/reader/commerce",
+                    {"layout": "vertical", "commerce_banner": {"title": "电商横幅"}},
+                    argument={"clean_api": 1},
+                ),
+                self._response(
+                    "https://reading.snssdk.com/reading/reader/brands",
+                    {"layout": "vertical", "brand_tab": {"title": "品牌标签"}},
+                    argument={"clean_api": 1},
+                ),
+                self._response(
+                    "https://reading.snssdk.com/reading/reader/promo",
+                    {"layout": "vertical", "brand_tab": {"title": "推广标签"}},
+                    argument={"clean_api": 1},
+                ),
+                self._response(
+                    "https://reading.snssdk.com/reading/reader/market/banner",
+                    {"layout": "vertical", "brand_tab": {"title": "营销标签"}},
+                    argument={"clean_api": 1},
+                ),
+            ],
+        )
+        for result in context_results:
+            payload = _json_body(_done(result))
+            self.assertNotIn("commerce_banner", payload)
+            self.assertNotIn("brand_tab", payload)
+
+    def test_reader_v136_guide_download_brand_commerce_infoflow_tracking_and_short_drama_fields_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/reader_config"
+        removed = {
+            "brand_splash": {"title": "品牌开屏"},
+            "brand_interstitial": {"title": "品牌插屏"},
+            "brand_red_packet": {"title": "品牌红包"},
+            "brand_task": {"title": "品牌任务"},
+            "brand_mission": {"title": "品牌任务二"},
+            "brand_sign": {"title": "品牌签到"},
+            "brand_corner": {"title": "品牌角标"},
+            "brand_side": {"title": "品牌侧边"},
+            "brand_icon": {"title": "品牌图标"},
+            "brand_tag": {"title": "品牌标签"},
+            "brand_label": {"title": "品牌文案"},
+            "brand_badge": {"title": "品牌徽章"},
+            "brand_sticker": {"title": "品牌贴纸"},
+            "brand_capsule": {"title": "品牌胶囊"},
+            "brand_bubble": {"title": "品牌气泡"},
+            "brand_toast": {"title": "品牌轻提示"},
+            "brand_notice": {"title": "品牌通知"},
+            "commerce_welfare": {"title": "电商福利"},
+            "commerce_lottery": {"title": "电商抽奖"},
+            "commerce_recommend": {"title": "电商推荐"},
+            "commerce_nav": {"title": "电商导航"},
+            "commerce_guide": {"title": "电商引导"},
+            "commerce_float": {"title": "电商浮层"},
+            "commerce_mask": {"title": "电商蒙层"},
+            "commerce_splash": {"title": "电商开屏"},
+            "commerce_activity": {"title": "电商活动"},
+            "commerce_red_packet": {"title": "电商红包"},
+            "native_entry": {"title": "原生入口"},
+            "native_module": {"title": "原生模块"},
+            "union_card": {"title": "联盟卡片"},
+            "union_entry": {"title": "联盟入口"},
+            "pangle_card": {"title": "穿山甲卡片"},
+            "pangle_banner": {"title": "穿山甲横幅"},
+            "gromore_card": {"title": "巨量卡片"},
+            "gromore_entry": {"title": "巨量入口"},
+            "infoflow": {"title": "信息流"},
+            "information_flow": {"title": "信息流二"},
+            "flow_card": {"title": "信息流卡"},
+            "stream_card": {"title": "信息流卡二"},
+            "business_card": {"title": "商业卡"},
+            "ecommerce_popup": {"title": "电商弹窗"},
+            "ecommerce_banner": {"title": "电商横幅"},
+            "shop_popup": {"title": "商城弹窗"},
+            "mall_popup": {"title": "商场弹窗"},
+            "goods_popup": {"title": "商品弹窗"},
+            "product_popup": {"title": "商品弹窗二"},
+            "native_popup": {"title": "原生弹窗"},
+            "native_dialog": {"title": "原生对话框"},
+            "union_popup": {"title": "联盟弹窗"},
+            "pangle_popup": {"title": "穿山甲弹窗"},
+            "gromore_popup": {"title": "巨量弹窗"},
+            "guide_bar": {"title": "引导条"},
+            "bottom_guide": {"title": "底部引导"},
+            "reader_guide_bar": {"title": "阅读器引导条"},
+            "guide_entry": {"title": "引导入口"},
+            "guide_btn": {"title": "引导按钮"},
+            "guide_float": {"title": "引导浮层"},
+            "guide_tab": {"title": "引导标签"},
+            "guide_nav": {"title": "引导导航"},
+            "guide_module": {"title": "引导模块"},
+            "download_entry": {"title": "下载入口"},
+            "download_button": {"title": "下载按钮"},
+            "download_btn": {"title": "下载按钮二"},
+            "download_tab": {"title": "下载标签"},
+            "download_mask": {"title": "下载蒙层"},
+            "app_download_bar": {"title": "应用下载条"},
+            "app_download_entry": {"title": "应用下载入口"},
+            "app_download_btn": {"title": "应用下载按钮"},
+            "book_download_entry": {"title": "书籍下载入口"},
+            "open_url_guide": {"title": "外链引导"},
+            "open_url_entry": {"title": "外链入口"},
+            "open_url_float": {"title": "外链浮层"},
+            "open_url_module": {"title": "外链模块"},
+            "open_app_tab": {"title": "打开 App 标签"},
+            "open_app_mask": {"title": "打开 App 蒙层"},
+            "open_app_module": {"title": "打开 App 模块"},
+            "open_app_page": {"title": "打开 App 页"},
+            "jump_app_tab": {"title": "跳转 App 标签"},
+            "jump_app_mask": {"title": "跳转 App 蒙层"},
+            "app_jump_card": {"title": "应用跳转卡片"},
+            "app_jump_popup": {"title": "应用跳转弹窗"},
+            "app_redirect_card": {"title": "应用重定向卡片"},
+            "app_launch_card": {"title": "应用启动卡片"},
+            "deep_link_guide": {"title": "深链引导"},
+            "deep_link_entry": {"title": "深链入口"},
+            "deeplink_guide": {"title": "深链引导二"},
+            "scheme_guide": {"title": "Scheme 引导"},
+            "scheme_entry": {"title": "Scheme 入口"},
+            "scheme_card": {"title": "Scheme 卡片"},
+            "mini_program_card": {"title": "小程序卡片"},
+            "mini_program_popup": {"title": "小程序弹窗"},
+            "miniprogram_card": {"title": "小程序卡片二"},
+            "app_open_guide": {"title": "打开应用引导"},
+            "app_open_tab": {"title": "打开应用标签"},
+            "ad_click_time": "100",
+            "ad_close_time": "120",
+            "ad_show_timestamp": "1700000000",
+            "ad_expose_time": "110",
+            "ad_expose_count": "2",
+            "ad_click_count": "3",
+            "ad_show_interval": "30",
+            "ad_load_failed": True,
+            "ad_fail_count": "1",
+            "ad_ecpm": "12.5",
+            "ad_cpm": "15",
+            "ad_bid_price": "2.5",
+            "ad_bidfloor": "2",
+            "ad_bid_floor": "2.1",
+            "ad_request_time": "50",
+            "ad_response_time": "80",
+            "drama_pendant": {"title": "短剧挂件"},
+            "drama_sticker": {"title": "短剧贴纸"},
+            "drama_orb": {"title": "短剧浮球"},
+            "drama_drawer": {"title": "短剧抽屉"},
+            "drama_sheet": {"title": "短剧面板"},
+            "drama_task": {"title": "短剧任务"},
+            "drama_mission": {"title": "短剧任务二"},
+            "drama_invite": {"title": "短剧邀请"},
+            "drama_redpacket": {"title": "短剧红包"},
+            "short_drama_tab": {"title": "短剧标签"},
+            "short_drama_nav": {"title": "短剧导航"},
+            "short_drama_mask": {"title": "短剧蒙层"},
+            "short_drama_entry": {"title": "短剧入口"},
+            "short_play_tab": {"title": "短剧播放标签"},
+            "short_play_nav": {"title": "短剧播放导航"},
+            "short_play_entry": {"title": "短剧播放入口"},
+            "mini_drama_tab": {"title": "微短剧标签"},
+            "video_drama_card": {"title": "视频短剧卡片"},
+            "manju_pendant": {"title": "漫剧挂件"},
+            "manju_sticker": {"title": "漫剧贴纸"},
+            "manju_invite": {"title": "漫剧邀请"},
+        }
+        preserved = {
+            "brand_name": "作者品牌",
+            "brand_id": "brand-1",
+            "brand_info": {"name": "作者品牌"},
+            "brand_data": {"id": "brand-2"},
+            "brand_logo": "https://example.com/logo.png",
+            "commerce_order": {"id": "order-1"},
+            "commerce_card": {"id": "card-1"},
+            "commerce_order_card": {"id": "card-2"},
+            "guide_id": "guide-1",
+            "guide_name": "阅读引导",
+            "download_url": "https://example.com/book.epub",
+            "app_open_time": "12:00",
+            "short_drama_id": "sd-1",
+            "short_drama_name": "普通短剧",
+            "short_drama_type": "normal",
+            "short_play_id": "sp-1",
+            "mini_program_id": "mp-1",
+            "chapter_content": "正常正文",
+            "book_name": "书名",
+            "book_promo": {"book_id": "book-1"},
+            "book_promo_id": "bp-1",
+            "manhua_card": {"id": "mh-1"},
+            "ai_tool_card": {"id": "tool-1"},
+            "ai_tool_fab": {"id": "fab-1"},
+            "ai_tool_pip": {"id": "pip-1"},
+            "ai_drama_player": {"id": "player-1"},
+            "ai_drama_close": {"id": "close-1"},
+            "drama_id": "drama-1",
+            "drama_name": "普通短剧",
+            "drama_type": "normal",
+            "ad_count": "8",
+            "pageAdShowCount": "9",
+            "pageAdExposureCount": "10",
+            "downloadCardCount": "11",
+            "openScreenTime": "12",
+            "short_video_banner_count": 2,
+        }
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "guide_bar_show": True,
+            "bottom_guide_enable": True,
+            "brand_tab_enable": True,
+            "brand_splash_show": True,
+            "commerce_welfare_switch": True,
+            "commerce_nav_show": True,
+            "short_drama_tab_show": True,
+            "short_play_nav_enable": True,
+            "infoflow_enable": True,
+            "information_flow_show": True,
+            "app_download_bar_show": True,
+            "mini_program_card_enable": True,
+            "ecommerce_popup_show": True,
+            "guideConfig": {"step": 2},
+            **removed,
+            **preserved,
+        }
+        body["elements"] = [
+            {"type": "paragraph", "text": "正文一"},
+            {"type": "guide_bar", "title": "引导条"},
+            {"type": "bottom_guide", "title": "底部引导"},
+            {"type": "download_entry", "title": "下载入口"},
+            {"type": "app_download_bar", "title": "应用下载条"},
+            {"type": "open_app_tab", "title": "打开 App 标签"},
+            {"type": "mini_program_card", "title": "小程序卡片"},
+            {"type": "ecommerce_popup", "title": "电商弹窗"},
+            {"type": "brand_tab", "title": "品牌标签"},
+            {"type": "native_entry", "title": "原生入口"},
+            {"type": "union_card", "title": "联盟卡片"},
+            {"type": "short_drama_tab", "title": "短剧标签"},
+            {"type": "short_play_entry", "title": "短剧播放入口"},
+            {"type": "drama_pendant", "title": "短剧挂件"},
+            {"type": "guide_config", "title": "普通引导配置"},
+            {"type": "download", "title": "普通下载元素"},
+            {"type": "advice", "title": "普通建议"},
+            {"type": "paragraph", "text": "正文二"},
+        ]
+        login_body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "guide_bar": {"title": "登录后查看引导", "need_login": True},
+            "brand_tab": {"title": "登录后查看品牌", "login_url": "https://example.com/login"},
+            "short_drama_tab": {"title": "登录后观看短剧", "need_login": True},
+        }
+        results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(url, body, argument={"clean_api": 1}),
+                self._response(
+                    url,
+                    body,
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                ),
+                self._response(url, login_body, argument={"clean_api": 1}),
+            ],
+        )
+        payload = _json_body(_done(results[0]))
+        for key in removed:
+            self.assertNotIn(key, payload)
+        for key, value in preserved.items():
+            self.assertEqual(payload[key], value)
+        for key in (
+            "guide_bar_show",
+            "bottom_guide_enable",
+            "brand_tab_enable",
+            "brand_splash_show",
+            "commerce_welfare_switch",
+            "commerce_nav_show",
+            "short_drama_tab_show",
+            "short_play_nav_enable",
+            "infoflow_enable",
+            "information_flow_show",
+            "app_download_bar_show",
+            "mini_program_card_enable",
+            "ecommerce_popup_show",
+        ):
+            self.assertFalse(payload[key])
+        self.assertEqual(
+            payload["elements"],
+            [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "guide_config", "title": "普通引导配置"},
+                {"type": "download", "title": "普通下载元素"},
+                {"type": "advice", "title": "普通建议"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        )
+        second = _json_body(_done(results[1]))
+        for key in (
+            "native_popup",
+            "native_dialog",
+            "union_popup",
+            "pangle_popup",
+            "gromore_popup",
+            "shop_popup",
+            "mall_popup",
+            "goods_popup",
+            "product_popup",
+            "guideConfig",
+            "short_drama_tab",
+            "drama_pendant",
+        ):
+            self.assertIn(key, second)
+        self.assertEqual(_done(results[2]), {})
+
+
+    def test_reading_promo_v137_shop_mall_goods_product_and_sdk_paths_return_empty_list(self):
+        paths = (
+            "shop_banner",
+            "mall_ad",
+            "goods_welfare",
+            "product_red_packet",
+            "shop_sticker",
+            "mall_splash",
+            "goods_task",
+            "product_guide",
+            "shop_nav",
+            "mall_masks",
+            "goods_activity",
+            "product_dialog",
+            "shop_entries",
+            "mall_modules",
+            "goods_tabs",
+            "product_links",
+            "shop_btn",
+            "mall_urls",
+            "goods_tags",
+            "product_labels",
+            "shop_icons",
+            "mall_badges",
+            "goods_toasts",
+            "product_notices",
+        )
+        urls = [
+            prefix + path + "?x=1"
+            for prefix in (
+                "https://reading.snssdk.com/reading/reader/",
+                "https://reading.snssdk.com/reading/commerceapi/",
+            )
+            for path in paths
+        ] + [
+            "https://reading.snssdk.com/reading/reader/page/shop_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/mall_welfare?x=1",
+        ]
+        results = run_script(
+            "DragonReadPure.js", [{"request": {"url": url}} for url in urls]
+        )
+        for result in results:
+            self._assert_empty_list_response(result)
+            self.assertIsNone(result["error"])
+
+        disabled = run_script(
+            "DragonReadPure.js",
+            [
+                {
+                    "request": {"url": urls[index]},
+                    "argument": {"empty_ad_sdk": 0},
+                }
+                for index in (0, len(paths), len(urls) - 1)
+            ],
+        )
+        for result in disabled:
+            self.assertEqual(_done(result), {})
+            self.assertIsNone(result["error"])
+
+        for url in (
+            "https://reading.snssdk.com/reading/reader/shop_card",
+            "https://reading.snssdk.com/reading/reader/product_card",
+            "https://reading.snssdk.com/reading/reader/mall_card",
+            "https://reading.snssdk.com/reading/reader/goods_card",
+            "https://reading.snssdk.com/reading/reader/shop_order",
+            "https://reading.snssdk.com/reading/reader/product_detail",
+            "https://reading.snssdk.com/reading/reader/shop_cart",
+            "https://reading.snssdk.com/reading/reader/mall_detail",
+            "https://reading.snssdk.com/reading/reader/goods_order",
+        ):
+            result = run_script("DragonReadPure.js", [{"request": {"url": url}}])[0]
+            self.assertEqual(_done(result), {}, url)
+
+        context_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_name": "书名",
+                        "content": "正常正文",
+                        "brand_name": "作者品牌",
+                        "shop_card": {"id": "shop-card"},
+                        "product_card": {"id": "product-card"},
+                        "shop_banner": {"title": "商城横幅广告"},
+                    },
+                    argument={"clean_api": 1, "empty_ad_sdk": 0},
+                )
+                for url in (
+                    "https://reading.snssdk.com/reading/reader/shop_welfare",
+                    "https://reading.snssdk.com/reading/reader/page/shop_welfare",
+                    "https://reading.snssdk.com/reading/reader/bottom/mall_banner",
+                )
+            ],
+        )
+        for result in context_results:
+            payload = _json_body(_done(result))
+            self.assertNotIn("shop_banner", payload)
+            self.assertEqual(payload["book_name"], "书名")
+            self.assertEqual(payload["content"], "正常正文")
+            self.assertEqual(payload["brand_name"], "作者品牌")
+            self.assertEqual(payload["shop_card"], {"id": "shop-card"})
+            self.assertEqual(payload["product_card"], {"id": "product-card"})
+
+    def test_reader_v137_shop_mall_goods_product_sdk_business_and_tracking_fields_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/reader_config"
+        removed = {
+            key: {"title": "电商推广"}
+            for key in (
+                "ecommerce_welfare",
+                "ecommerce_lottery",
+                "ecommerce_activity",
+                "ecommerce_recommend",
+                "ecommerce_nav",
+                "ecommerce_mask",
+                "ecommerce_red_packet",
+                "ecommerce_task",
+                "ecommerce_sign",
+                "ecommerce_sticker",
+                "ecommerce_capsule",
+                "ecommerce_bubble",
+                "ecommerce_toast",
+                "ecommerce_notice",
+                "ecommerce_badge",
+                "ecommerce_icon",
+                "ecommerce_tag",
+                "ecommerce_label",
+                "ecommerce_corner",
+                "ecommerce_side",
+                "ecommerce_button",
+                "ecommerce_link",
+                "ecommerce_url",
+                "ecommerce_popup",
+            )
+        }
+        for prefix in ("shop", "mall", "goods", "product"):
+            for suffix in (
+                "banner",
+                "ad",
+                "welfare",
+                "task",
+                "red_packet",
+                "sticker",
+                "capsule",
+                "bubble",
+                "toast",
+                "notice",
+                "badge",
+                "icon",
+                "tag",
+                "label",
+                "guide",
+                "float",
+                "nav",
+                "mask",
+                "splash",
+                "activity",
+                "popup",
+            ):
+                removed[f"{prefix}_{suffix}"] = {"title": "商城推广"}
+        for prefix in ("native", "union", "pangle", "gromore"):
+            for suffix in (
+                "splash",
+                "interstitial",
+                "task",
+                "mission",
+                "sign",
+                "checkin",
+                "welfare",
+                "activity",
+                "red_packet",
+                "corner",
+                "side",
+                "bubble",
+                "toast",
+                "notice",
+                "badge",
+                "icon",
+                "tag",
+                "label",
+                "button",
+                "link",
+                "url",
+                "sticker",
+                "capsule",
+                "popup",
+            ):
+                removed[f"{prefix}_{suffix}"] = {"title": "联盟广告"}
+        tracking = (
+            "ad_show_duration",
+            "ad_play_duration",
+            "ad_play_time",
+            "ad_close_timestamp",
+            "ad_impression_count",
+            "ad_impression_time",
+            "ad_impression_timestamp",
+            "ad_load_count",
+            "ad_load_time",
+            "ad_load_duration",
+            "ad_load_timestamp",
+            "ad_request_count",
+            "ad_render_time",
+            "ad_render_duration",
+            "ad_fetch_time",
+            "ad_fill_time",
+            "ad_timeout",
+            "ad_timeout_count",
+            "ad_retry_count",
+            "ad_retry_time",
+            "ad_show_gap",
+            "ad_show_position",
+            "ad_show_index",
+            "ad_click_ratio",
+            "ad_show_ratio",
+            "ad_refresh_count",
+            "ad_refresh_interval",
+        )
+        for key in tracking:
+            removed[key] = "12"
+        for key in (
+            "infoflow_task",
+            "information_flow_activity",
+            "business_welfare",
+            "business_task",
+            "flow_task",
+            "flow_activity",
+            "stream_welfare",
+            "stream_sticker",
+            "business_nav",
+            "flow_nav",
+            "stream_nav",
+            "business_splash",
+            "flow_capsule",
+            "stream_badge",
+        ):
+            removed[key] = {"title": "信息流推广"}
+        preserved = {
+            "brand_name": "作者品牌",
+            "brand_id": "brand-1",
+            "brand_info": {"name": "作者品牌"},
+            "brand_data": {"id": "brand-2"},
+            "brand_logo": "https://example.com/logo.png",
+            "shop_card": {"id": "shop-card"},
+            "product_card": {"id": "product-card"},
+            "commerce_order": {"id": "order-1"},
+            "commerce_card": {"id": "card-1"},
+            "commerce_order_card": {"id": "card-2"},
+            "guide_id": "guide-1",
+            "guide_name": "阅读引导",
+            "download_url": "https://example.com/book.epub",
+            "app_open_time": "12:00",
+            "short_drama_id": "sd-1",
+            "short_drama_name": "普通短剧",
+            "short_drama_type": "normal",
+            "short_play_id": "sp-1",
+            "mini_program_id": "mp-1",
+            "drama_id": "drama-1",
+            "drama_name": "普通短剧",
+            "drama_type": "normal",
+            "book_promo": {"book_id": "book-1"},
+            "book_promo_id": "bp-1",
+            "manhua_card": {"id": "mh-1"},
+            "ai_tool_card": {"id": "tool-1"},
+            "ai_tool_fab": {"id": "fab-1"},
+            "ai_tool_pip": {"id": "pip-1"},
+            "ai_drama_player": {"id": "player-1"},
+            "ai_drama_close": {"id": "close-1"},
+            "ad_count": "8",
+            "pageAdShowCount": "9",
+            "pageAdExposureCount": "10",
+            "downloadCardCount": "11",
+            "openScreenTime": "12",
+            "chapter_content": "正常正文",
+            "book_name": "书名",
+        }
+        switches = {
+            "shop_welfare_show": True,
+            "native_splash_enable": True,
+            "ecommerce_activity_switch": True,
+            "business_nav_show": True,
+            "pangle_task_show": True,
+            "flow_welfare_enable": True,
+            "goods_sticker_show": True,
+        }
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            **switches,
+            **removed,
+            **preserved,
+        }
+        body["elements"] = [
+            {"type": "paragraph", "text": "正文一"},
+            {"type": "shop_banner", "title": "商城横幅"},
+            {"type": "ecommerce_welfare", "title": "电商福利"},
+            {"type": "native_welfare", "title": "联盟福利"},
+            {"type": "pangle_splash", "title": "穿山甲开屏"},
+            {"type": "business_nav", "title": "商业导航"},
+            {"type": "infoflow_task", "title": "信息流任务"},
+            {"type": "goods_red_packet", "title": "商品红包"},
+            {"type": "product_card", "title": "普通商品卡"},
+            {"type": "shop_card", "title": "普通商城卡"},
+            {"type": "brand_name", "title": "普通作者品牌"},
+            {"type": "guide_config", "title": "普通引导配置"},
+            {"type": "download", "title": "普通下载元素"},
+            {"type": "advice", "title": "普通建议"},
+            {"type": "paragraph", "text": "正文二"},
+        ]
+        results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(url, body, argument={"clean_api": 1}),
+                self._response(
+                    url,
+                    body,
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                ),
+            ],
+        )
+        payload = _json_body(_done(results[0]))
+        for key in removed:
+            self.assertNotIn(key, payload)
+        for key, value in preserved.items():
+            self.assertEqual(payload[key], value)
+        for key in switches:
+            self.assertFalse(payload[key])
+        self.assertEqual(
+            payload["elements"],
+            [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "product_card", "title": "普通商品卡"},
+                {"type": "shop_card", "title": "普通商城卡"},
+                {"type": "brand_name", "title": "普通作者品牌"},
+                {"type": "guide_config", "title": "普通引导配置"},
+                {"type": "download", "title": "普通下载元素"},
+                {"type": "advice", "title": "普通建议"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        )
+        second = _json_body(_done(results[1]))
+        for key in (
+            "native_popup",
+            "union_popup",
+            "pangle_popup",
+            "gromore_popup",
+            "shop_popup",
+            "mall_popup",
+            "goods_popup",
+            "product_popup",
+        ):
+            self.assertEqual(second[key], removed[key])
+        for key in (
+            "ecommerce_popup",
+            "shop_banner",
+            "native_splash",
+            "business_nav",
+            "ad_show_duration",
+            "infoflow_task",
+        ):
+            self.assertNotIn(key, second)
+
+        camel_keys = (
+            "nativeWelfare",
+            "flowSticker",
+            "streamBadge",
+            "businessTask",
+            "unionRedPacket",
+            "pangleSplash",
+            "gromoreSticker",
+        )
+        camel_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        key: {"title": "驼峰推广"},
+                    },
+                    argument={"clean_api": 1},
+                )
+                for key in camel_keys
+            ],
+        )
+        for key, result in zip(camel_keys, camel_results):
+            payload = _json_body(_done(result))
+            self.assertNotIn(key, payload)
+
+
+    def test_reader_v139_task_lottery_red_packet_tooltip_splash_and_widget_fields_are_cleaned(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/reader_config"
+        removed = {
+            "tooltip_ad": {"id": "1"},
+            "tooltip_banner": {"id": "1"},
+            "red_packet_ad": {"id": "1"},
+            "red_packet_banner": {"id": "1"},
+            "redpacket_banner": {"id": "1"},
+            "lottery_ad": {"id": "1"},
+            "lottery_banner": {"id": "1"},
+            "task_ad": {"id": "1"},
+            "task_banner": {"id": "1"},
+            "mission_ad": {"id": "1"},
+            "mission_banner": {"id": "1"},
+            "corner_ad": {"id": "1"},
+            "corner_banner": {"id": "1"},
+            "side_ad": {"id": "1"},
+            "side_banner": {"id": "1"},
+            "sticker_ad": {"id": "1"},
+            "sticker_banner": {"id": "1"},
+            "notice_ad": {"id": "1"},
+            "notice_banner": {"id": "1"},
+            "badge_ad": {"id": "1"},
+            "badge_banner": {"id": "1"},
+            "icon_ad": {"id": "1"},
+            "icon_banner": {"id": "1"},
+            "tag_ad": {"id": "1"},
+            "tag_banner": {"id": "1"},
+            "label_ad": {"id": "1"},
+            "label_banner": {"id": "1"},
+            "url_ad": {"id": "1"},
+            "link_ad": {"id": "1"},
+            "splash_banner": {"id": "1"},
+            "launch_ad": {"id": "1"},
+            "launch_banner": {"id": "1"},
+            "side_ball": {"id": "1"},
+            "corner_ball": {"id": "1"},
+            "side_badge": {"id": "1"},
+            "task_ball": {"id": "1"},
+            "red_packet_ball": {"id": "1"},
+            "lottery_ball": {"id": "1"},
+            "shop_ball": {"id": "1"},
+            "task_capsule": {"id": "1"},
+            "sign_orb": {"id": "1"},
+            "download_ball": {"id": "1"},
+            "guide_capsule": {"id": "1"},
+            "side_icon": {"id": "1"},
+            "corner_sticker": {"id": "1"},
+            "task_banner_url": "https://example.com/task",
+            "task_banner_id": "1",
+            "splash_ad_id": "1",
+            "red_packet_ad_url": "https://example.com/red-packet",
+            "tooltip_banner_url": "https://example.com/tooltip",
+            "mission_banner_image": "https://example.com/mission.png",
+            "sticker_banner_link": "https://example.com/sticker",
+            "shop_task_banner": {"id": "1"},
+        }
+        switches = {
+            "task_banner_show": True,
+            "lottery_banner_show": True,
+            "side_ball_show": True,
+            "tooltip_banner_enable": True,
+        }
+        preserved = {
+            "brand_name": "作者品牌",
+            "brand_logo": "https://example.com/logo.png",
+            "shop_card": {"id": "shop"},
+            "product_card": {"id": "product"},
+            "guide_config": {"id": "guide"},
+            "download_url": "https://example.com/book",
+            "app_open_time": "12:00",
+            "task_id": "t1",
+            "task_name": "正常任务",
+            "task_progress": 3,
+            "task_status": "ok",
+            "task_url": "https://example.com/task-detail",
+            "mission_title": "正常任务",
+            "side_button": {"id": "side-button"},
+            "side_config": {"id": "side-config"},
+            "lottery_info": {"draw": 1},
+            "red_packet_amount": "1.2",
+            "reader_bottom_float_button": {"title": "普通悬浮按钮"},
+            "reader_bottom_widget": {"title": "普通组件"},
+            "reader_bottom_mask": {"title": "普通遮罩"},
+            "chapter_content": "正文",
+            "book_name": "书名",
+        }
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "paragraphs": [{"type": "paragraph", "text": "正文"}],
+            "elements": [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "task_banner", "title": "任务横幅"},
+                {"type": "red_packet_banner", "title": "红包横幅"},
+                {"type": "tooltip_banner", "title": "提示横幅"},
+                {"type": "splash_banner", "title": "开屏横幅"},
+                {"type": "side_badge", "title": "侧边角标"},
+                {"type": "task_card", "title": "普通任务卡"},
+                {"type": "side_button", "title": "普通侧边按钮"},
+                {"type": "shop_card", "title": "商城卡"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        }
+        body.update(removed)
+        body.update(switches)
+        body.update(preserved)
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in removed:
+            self.assertNotIn(key, payload)
+        for key in switches:
+            self.assertIs(payload.get(key), False)
+        for key, value in preserved.items():
+            self.assertEqual(payload.get(key), value)
+        self.assertEqual(
+            payload["elements"],
+            [
+                {"type": "paragraph", "text": "正文一"},
+                {"type": "task_card", "title": "普通任务卡"},
+                {"type": "side_button", "title": "普通侧边按钮"},
+                {"type": "shop_card", "title": "商城卡"},
+                {"type": "paragraph", "text": "正文二"},
+            ],
+        )
+
+        camel_keys = [
+            "taskBanner",
+            "lotteryBanner",
+            "redPacketBanner",
+            "tooltipBanner",
+            "splashBanner",
+            "launchBanner",
+            "sideBadge",
+            "taskBall",
+            "shopBall",
+            "sideBall",
+            "redPacketBall",
+            "taskBannerUrl",
+            "taskBannerId",
+            "taskBannerShow",
+        ]
+        camel_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        key: ({"title": "驼峰推广"} if not key.endswith("Show") else True),
+                    },
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+                for key in camel_keys
+            ],
+        )
+        for key, result in zip(camel_keys, camel_results):
+            payload = _json_body(_done(result))
+            if key.endswith("Show"):
+                self.assertIs(payload.get(key), False)
+            else:
+                self.assertNotIn(key, payload)
+
+        popup_camel_keys = ["taskFloat", "taskPopup", "redPacketTaskPopup"]
+        popup_camel_results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        key: {"title": "弹窗推广"},
+                    },
+                    argument={"clean_api": 1, "popup_clean": 0, "drama_clean": 0},
+                )
+                for key in popup_camel_keys
+            ],
+        )
+        for key, result in zip(popup_camel_keys, popup_camel_results):
+            self.assertEqual(_done(result), {})
+
+    def test_dynamic_popup_v139_task_lottery_red_packet_tooltip_and_widget_categories(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        popup_keys = [
+            "lottery_popup",
+            "task_popup",
+            "task_float",
+            "lottery_dialog",
+            "sign_task_popup",
+            "corner_popup",
+            "side_popup",
+            "sticker_popup",
+            "capsule_popup",
+            "bubble_popup",
+            "toast_popup",
+            "notice_popup",
+            "badge_popup",
+            "icon_popup",
+            "tag_popup",
+            "label_popup",
+            "button_popup",
+            "tooltip_popup",
+            "tip_popup",
+            "hint_popup",
+            "reminder_popup",
+            "red_packet_task_popup",
+            "welfare_task_popup",
+            "activity_task_popup",
+            "shop_task_popup",
+            "mall_red_packet_popup",
+            "ecommerce_lottery_popup",
+            "native_task_popup",
+            "drama_task_popup",
+            "redPacketTaskPopup",
+            "taskFloat",
+            "lotteryPopup",
+            "tooltipPopup",
+            "sidePopup",
+            "cornerPopup",
+            "stickerPopup",
+            "capsulePopup",
+            "bubblePopup",
+            "toastPopup",
+            "noticePopup",
+            "badgePopup",
+            "iconPopup",
+            "tagPopup",
+            "labelPopup",
+            "buttonPopup",
+            "tipPopup",
+            "hintPopup",
+            "reminderPopup",
+            "taskPopupButton",
+            "taskFloatBall",
+        ]
+        body = {key: {"title": "推广弹窗"} for key in popup_keys}
+        body.update({"task_float_show": True, "task_popup_show": True})
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "reader_clean": 0,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in popup_keys:
+            self.assertNotIn(key, payload)
+        self.assertIs(payload.get("task_float_show"), False)
+        self.assertIs(payload.get("task_popup_show"), False)
+
+        preserved_body = {
+            "lottery_popup": {"title": "抽奖弹窗"},
+            "task_popup": {"title": "任务弹窗"},
+            "task_float": {"title": "任务浮球"},
+            "corner_popup": {"title": "角标弹窗"},
+            "side_popup": {"title": "侧边弹窗"},
+            "sticker_popup": {"title": "贴纸弹窗"},
+            "tooltip_popup": {"title": "提示弹窗"},
+            "redPacketTaskPopup": {"title": "红包任务弹窗"},
+            "taskFloat": {"title": "任务浮球"},
+            "taskFloatShow": True,
+            "native_popup": {"title": "原生弹窗"},
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    preserved_body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 0,
+                        "reader_clean": 1,
+                        "drama_clean": 0,
+                    },
+                )
+            ],
+        )[0]
+        self.assertEqual(_done(result), {})
+
 
 if __name__ == "__main__":
     unittest.main()
