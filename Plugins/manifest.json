@@ -21,10 +21,10 @@
     "name": "DragonRead",
     "plugin": "Plugins/DragonRead_remove_ads.lpx",
     "plugin_source": "https://kelee.one/Tool/Loon/Lpx/DragonRead_remove_ads.lpx",
-    "date": "2026-12-25 15:53:33",
+    "date": "2026-12-25 18:47:39",
     "changed": true,
-    "sha256": "5e1a50df28cb06996cc08e4820be286d5f710b7038a8e380f08801afd4b89b0e",
-    "size": 53411,
+    "sha256": "ac72cc976053d9f50c237957c3cbfc711a3420af7db5dcd5fc1642a5a3dfdd07",
+    "size": 53418,
     "scripts": [
       {
         "file": "Plugins/Scripts/DragonReadPure.js",

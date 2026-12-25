@@ -1,14 +1,14 @@
 #!name=番茄小说去广告
 #!desc=移除番茄小说开屏广告、移除文章底部和章末广告、移除听书页面广告、移除悬浮部件和底栏多余的福利标签。
 #!openUrl=https://apps.apple.com/app/id1468454200
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md], Anonymous[https://github.com/Anonymousnl]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md], Anonymous[https://github.com/Anonymousnl]
 #!tag=去广告
 #!system=
 #!system_version=
 #!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DragonRead.png
-#!date=2026-12-25 15:53:33
+#!date=2026-12-25 18:47:39
 
 [Argument]
 empty_ad_sdk = switch,true,tag=广告请求本地秒空,desc=穿山甲/巨量聚合、ads*-normal.zijieapi.com、pglstatp-*toutiao*.com 与 ad-sign.byteimg.com 广告主机的 /api/ad/... 请求直接回 200 空包；ad.zijieapi.com 的 /api/ad 与 /api/ad/... 阅读流 / 底部 Banner / 开屏 / 联盟广告、ib.snssdk.com/api/ad/ 预加载广告，以及 reading.snssdk.com 与 api*-normal*.fqnovel.com 的章末卡 / 底部 Banner / 页脚底栏推广 / 品牌、联盟、电商与信息流广告（brand / commercial / commerce / ecommerce / shop / mall / goods / product / info_flow / infoflow / information_flow / native / union / pangle / gromore 及 page/bottom 嵌套路径，含 splash / interstitial / task / icon / sticker / recommendation 等形态）/ guide_bar、download_entry、app_download、open_app_tab、open_url_guide、deep_link_guide、mini_program_card 等引导与打开 App 接口 / 推荐 / 书末推荐接口在本地回空列表 JSON（不含激励视频 inspire / incentive），广告位判无填充，不转圈也不换源重试。默认在 [Mitm] 用 3 个穿山甲根域通配主机、ads0/1/2/4-normal.zijieapi.com、pglstatp 四个根域及子域通配、ad-sign.byteimg.com、ad.zijieapi.com 与 ib.snssdk.com 覆盖；关闭本开关会同时停用请求秒空与广告响应兜底脚本，上述主机仍会被 [Mitm] 解密。

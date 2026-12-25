@@ -1,17 +1,17 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-24T18:00:38+08:00",
+  "generated_at": "2026-12-25T18:47:21+08:00",
   "categories": [
     {
       "name": "Speedtest",
       "policy": "DIRECT",
       "local_rules": 0,
-      "Loon": 3612,
+      "Loon": 3613,
       "pruned": {
         "Loon": 0,
         "Mihomo": 0
       },
-      "Mihomo": 3612
+      "Mihomo": 3613
     },
     {
       "name": "AppleIntelligence",
@@ -270,12 +270,12 @@
       "name": "PrimeVideo",
       "policy": "美国优选",
       "local_rules": 0,
-      "Loon": 26,
+      "Loon": 31,
       "pruned": {
         "Loon": 3,
         "Mihomo": 3
       },
-      "Mihomo": 25
+      "Mihomo": 30
     },
     {
       "name": "Spotify",
@@ -457,12 +457,12 @@
       "name": "China",
       "policy": "DIRECT",
       "local_rules": 1,
-      "Loon": 24551,
+      "Loon": 24792,
       "pruned": {
-        "Loon": 10308,
-        "Mihomo": 10308
+        "Loon": 10313,
+        "Mihomo": 10313
       },
-      "Mihomo": 24552
+      "Mihomo": 24793
     },
     {
       "name": "Direct",
@@ -479,23 +479,23 @@
       "name": "CDN",
       "policy": "兜底策略",
       "local_rules": 0,
-      "Loon": 4809,
+      "Loon": 4810,
       "pruned": {
         "Loon": 68,
         "Mihomo": 68
       },
-      "Mihomo": 4809
+      "Mihomo": 4810
     },
     {
       "name": "Global",
       "policy": "兜底策略",
       "local_rules": 0,
-      "Loon": 15071,
+      "Loon": 15477,
       "pruned": {
-        "Loon": 6306,
-        "Mihomo": 6306
+        "Loon": 6484,
+        "Mihomo": 6484
       },
-      "Mihomo": 15053
+      "Mihomo": 15460
     }
   ],
   "extras": [
@@ -560,18 +560,18 @@
     "Global"
   ],
   "totals": {
-    "Loon": 56778,
-    "Mihomo": 56652
+    "Loon": 57432,
+    "Mihomo": 57307
   },
   "grand_totals": {
-    "Loon": 56779,
-    "Mihomo": 56653
+    "Loon": 57433,
+    "Mihomo": 57308
   },
   "source_count": 234,
   "source_counts": {
     "sukka_domain:speedtest": {
-      "Loon": 3618,
-      "Mihomo": 3618
+      "Loon": 3619,
+      "Mihomo": 3619
     },
     "sukka:apple_intelligence": {
       "Loon": 5,
@@ -930,8 +930,8 @@
       "Mihomo": 11
     },
     "repcz:PrimeVideo": {
-      "Loon": 27,
-      "Mihomo": 26
+      "Loon": 31,
+      "Mihomo": 30
     },
     "moli:PrimeVideo": {
       "Loon": 16,
@@ -1238,8 +1238,8 @@
       "Mihomo": 14663
     },
     "repcz:ChinaIP": {
-      "Loon": 5159,
-      "Mihomo": 5159
+      "Loon": 5401,
+      "Mihomo": 5401
     },
     "repcz:Bilibili": {
       "Loon": 21,
@@ -1318,20 +1318,20 @@
       "Mihomo": 2
     },
     "sukka_ip:china_ip": {
-      "Loon": 3866,
-      "Mihomo": 3866
+      "Loon": 3862,
+      "Mihomo": 3862
     },
     "sukka_ip:china_ip_ipv6": {
-      "Loon": 1293,
-      "Mihomo": 1293
+      "Loon": 1536,
+      "Mihomo": 1536
     },
     "wool_asn:ASN-CN": {
       "Loon": 5139,
       "Mihomo": 5139
     },
     "v2fly:geolocation-cn": {
-      "Loon": 9657,
-      "Mihomo": 9660
+      "Loon": 9659,
+      "Mihomo": 9662
     },
     "repcz:Direct": {
       "Loon": 34,
@@ -1342,8 +1342,8 @@
       "Mihomo": 218
     },
     "repcz:CDN": {
-      "Loon": 4783,
-      "Mihomo": 4722
+      "Loon": 4784,
+      "Mihomo": 4723
     },
     "repcz:Cloudflare": {
       "Loon": 77,
@@ -1366,8 +1366,8 @@
       "Mihomo": 3
     },
     "sukka_domain:cdn": {
-      "Loon": 4703,
-      "Mihomo": 4703
+      "Loon": 4704,
+      "Mihomo": 4704
     },
     "repcz:Oracle": {
       "Loon": 25,
@@ -1378,8 +1378,8 @@
       "Mihomo": 22
     },
     "repcz:Proxy": {
-      "Loon": 19514,
-      "Mihomo": 19533
+      "Loon": 20118,
+      "Mihomo": 20138
     },
     "repcz:ProxyGFW": {
       "Loon": 7958,

@@ -20,8 +20,8 @@
 
 | 产物 | 订阅 / 引用地址 | 规模 |
 | --- | --- | ---: |
-| Loon | `https://raw.githubusercontent.com/{owner}/ShuntRules/main/Dist/Loon/{分类}.lsr` | 56,779 条 / 46 个文件 |
-| Mihomo | `https://raw.githubusercontent.com/{owner}/ShuntRules/main/Dist/Mihomo/{分类}.yaml` | 56,653 条 / 46 个文件 |
+| Loon | `https://raw.githubusercontent.com/{owner}/ShuntRules/main/Dist/Loon/{分类}.lsr` | 57,433 条 / 46 个文件 |
+| Mihomo | `https://raw.githubusercontent.com/{owner}/ShuntRules/main/Dist/Mihomo/{分类}.yaml` | 57,308 条 / 46 个文件 |
 | 清单 | `https://raw.githubusercontent.com/{owner}/ShuntRules/main/Dist/manifest.json` | 分类、顺序、计数与裁剪条数 |
 
 > 条数以 `manifest.json` 的 `grand_totals` 为准（`totals` 不含 `GeoCN`），定时同步会自动刷新上表条数与文件数；加载顺序见[规则顺序](#规则顺序)。

@@ -1,7 +1,7 @@
 # ShuntRules - Speedtest
 # Policy: DIRECT
-# Rules: 3612
-# Generated: 2026-12-24 18:00:38 (Asia/Shanghai)
+# Rules: 3613
+# Generated: 2026-12-25 18:47:21 (Asia/Shanghai)
 # Sources:
 #   - sukka_domain:speedtest
 payload:
@@ -1221,6 +1221,7 @@ payload:
 - DOMAIN,speedtest.oit.duke.edu
 - DOMAIN,speedtest.okencore.com
 - DOMAIN,speedtest.p1.mhn.cloud
+- DOMAIN,speedtest.paulannes.fr
 - DOMAIN,speedtest.pemtelco.com
 - DOMAIN,speedtest.pineland.net
 - DOMAIN,speedtest.pingless.com
