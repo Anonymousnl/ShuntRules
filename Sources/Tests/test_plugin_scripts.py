@@ -21978,5 +21978,378 @@ class DragonReadScriptTests(unittest.TestCase):
         self.assertNotIn("tencentAdManager", fourth)
 
 
+    def test_reader_fetch_metrics_creative_fields_infra_loaders_and_csj_platform(self):
+        reader_url = "https://reading.snssdk.com/reading/reader/general"
+        non_reader_url = "https://reading.snssdk.com/reading/bookapi/get"
+        metadata_stems = (
+            "fetch_duration",
+            "fetch_count",
+            "no_fill",
+            "no_fill_count",
+            "ecpm",
+            "cpm",
+            "request_id",
+            "trace_id",
+            "auction_id",
+            "bid_id",
+            "dispatch_id",
+            "placement",
+            "slot_id",
+            "scene_id",
+            "source_id",
+            "group_id",
+            "group_name",
+            "creative_id",
+            "position_id",
+            "zone_id",
+            "area_id",
+            "slot_index",
+            "request_at",
+            "skip_at",
+            "play_progress",
+            "fail_code",
+            "status_msg",
+            "load_type",
+            "show_type",
+            "source_type",
+            "updated_at",
+            "retry_times",
+            "show_times",
+            "click_times",
+            "load_times",
+            "refresh_times",
+            "play_times",
+            "show_ts",
+            "click_ts",
+            "load_ts",
+            "request_ts",
+            "title",
+            "subtitle",
+            "description",
+            "button_text",
+            "close_text",
+            "icon_url",
+            "image_url",
+            "logo_url",
+            "video_url",
+            "landing_url",
+            "deeplink",
+            "deep_link",
+            "app_package",
+            "app_name",
+            "app_download_url",
+        )
+        container_stems = (
+            "loader",
+            "loaders",
+            "listener",
+            "listeners",
+            "callback",
+            "callbacks",
+            "renderer",
+            "renderers",
+            "logger",
+            "loggers",
+            "reporter",
+            "reporters",
+            "observer",
+            "observers",
+            "mediator",
+            "mediators",
+            "orchestrator",
+            "orchestrators",
+            "registry",
+            "registries",
+            "builder",
+            "builders",
+            "driver",
+            "drivers",
+            "worker",
+            "workers",
+            "thread",
+            "threads",
+            "executor",
+            "executors",
+            "delegate",
+            "delegates",
+            "resolver",
+            "resolvers",
+            "selector",
+            "selectors",
+            "bidder",
+            "bidders",
+            "event_bus",
+            "event_buses",
+            "state_machine",
+            "state_machines",
+            "hook",
+            "hooks",
+            "linker",
+            "linkers",
+            "surface",
+            "surfaces",
+        )
+        prefixes = ("ad", "ads", "adv", "advert", "advertisement")
+
+        def _camel(stem):
+            parts = stem.split("_")
+            return parts[0] + "".join(part[:1].upper() + part[1:] for part in parts[1:])
+
+        def _key(prefix, stem):
+            body = _camel(stem)
+            return prefix + body[:1].upper() + body[1:]
+
+        metadata_keys = tuple(_key(prefix, stem) for prefix in prefixes for stem in metadata_stems)
+        container_keys = tuple(_key(prefix, stem) for prefix in prefixes for stem in container_stems)
+        platform_keys = (
+            "csjAdManager",
+            "csjAdService",
+            "csjAdLoader",
+            "csjAdListener",
+            "csjAdReporter",
+            "csjAdEventBus",
+            "csjAdStateMachine",
+            "csjAdObserver",
+            "csjAdOrchestrator",
+            "csjAdRegistry",
+            "csjAdUnit",
+            "csjAdSlot",
+            "csjAdPlacement",
+        )
+        plain_protected = (
+            "title",
+            "subtitle",
+            "description",
+            "buttonText",
+            "closeText",
+            "iconUrl",
+            "imageUrl",
+            "logoUrl",
+            "videoUrl",
+            "landingUrl",
+            "deeplink",
+            "deepLink",
+            "appPackage",
+            "appName",
+            "appDownloadUrl",
+            "requestId",
+            "traceId",
+            "auctionId",
+            "bidId",
+            "dispatchId",
+            "placement",
+            "slotId",
+            "sceneId",
+            "sourceId",
+            "groupId",
+            "groupName",
+            "creativeId",
+            "positionId",
+            "zoneId",
+            "areaId",
+            "slotIndex",
+            "requestAt",
+            "skipAt",
+            "playProgress",
+            "failCode",
+            "statusMsg",
+            "loadType",
+            "showType",
+            "sourceType",
+            "updatedAt",
+            "retryTimes",
+            "showTimes",
+            "clickTimes",
+            "loadTimes",
+            "refreshTimes",
+            "playTimes",
+            "showTs",
+            "clickTs",
+            "loadTs",
+            "requestTs",
+            "ecpm",
+            "cpm",
+            "noFill",
+            "noFillCount",
+            "fetchCount",
+            "fetchDuration",
+            "loader",
+            "listener",
+            "callbacks",
+            "renderer",
+            "logger",
+            "reporter",
+            "observer",
+            "mediator",
+            "orchestrator",
+            "registry",
+            "builder",
+            "driver",
+            "worker",
+            "thread",
+            "executor",
+            "delegate",
+            "resolver",
+            "selector",
+            "bidder",
+            "eventBus",
+            "stateMachine",
+            "hook",
+            "linker",
+            "surface",
+        )
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "elements": [{"type": "paragraph", "text": "正文"}],
+            "adShown": True,
+        }
+        body.update({key: 7 for key in metadata_keys})
+        body.update({key: {"id": 1} for key in container_keys})
+        body.update({key: {"id": 1} for key in platform_keys})
+        body.update({key: "KEEP" for key in plain_protected})
+        body.update(
+            {
+                "adClosed": True,
+                "adDisabled": True,
+                "adIsClosed": True,
+                "requestAdEnabled": True,
+                "adCount": 5,
+                "showCount": 123,
+                "requestTime": 55,
+                "clickCount": 66,
+                "loadFailed": 77,
+                "phase": "reading",
+                "stage": "content",
+                "ad_network_config": {"title": "网络配置"},
+                "gdt_config": {"title": "优量汇配置"},
+                "adTrackerConfig": {"id": 1},
+                "adSession": {"id": 9},
+                "adsSession": {"id": 8},
+                "csjConfig": {"title": "穿山甲配置"},
+                "csjAdConfig": {"title": "穿山甲广告配置"},
+            }
+        )
+        results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    reader_url,
+                    body,
+                    argument={"clean_api": 1, "reader_clean": 1, "popup_clean": 1, "drama_clean": 1},
+                ),
+                self._response(
+                    reader_url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        "elements": [{"type": "paragraph", "text": "正文"}],
+                        "adShown": True,
+                        "adFetchDuration": 7,
+                        "csjAdManager": {"title": "平台", "need_login": True},
+                        "adEventBus": {"title": "总线", "login_tip": "请登录"},
+                    },
+                    argument={"clean_api": 1, "reader_clean": 1, "popup_clean": 1, "drama_clean": 1},
+                ),
+                self._response(
+                    reader_url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        "elements": [{"type": "paragraph", "text": "正文"}],
+                        "adShown": True,
+                        "adLoader": {"id": 1},
+                        "csjAdManager": {"id": 1},
+                        "adFetchDuration": 7,
+                        "adClosed": True,
+                    },
+                    argument={"clean_api": 1, "reader_clean": 0},
+                ),
+                self._response(
+                    non_reader_url,
+                    {
+                        "book_note": "keep",
+                        "adShown": True,
+                        "adLoader": {"id": 1},
+                        "csjAdManager": {"id": 1},
+                        "adFetchDuration": 7,
+                    },
+                    argument={"clean_api": 1, "reader_clean": 1, "popup_clean": 1, "drama_clean": 1},
+                ),
+            ],
+        )
+        payload = _json_body(_done(results[0]))
+        self.assertEqual(payload.get("book_id"), "b")
+        self.assertIs(payload.get("adShown"), False)
+        for key in plain_protected:
+            self.assertEqual(payload.get(key), "KEEP", key)
+        self.assertEqual(
+            {key: payload.get(key) for key in (
+                "adClosed",
+                "adDisabled",
+                "adIsClosed",
+                "requestAdEnabled",
+                "adCount",
+                "showCount",
+                "requestTime",
+                "clickCount",
+                "loadFailed",
+                "phase",
+                "stage",
+                "ad_network_config",
+                "gdt_config",
+                "adTrackerConfig",
+                "adSession",
+                "adsSession",
+                "csjConfig",
+                "csjAdConfig",
+            )},
+            {
+                "adClosed": True,
+                "adDisabled": True,
+                "adIsClosed": True,
+                "requestAdEnabled": True,
+                "adCount": 5,
+                "showCount": 123,
+                "requestTime": 55,
+                "clickCount": 66,
+                "loadFailed": 77,
+                "phase": "reading",
+                "stage": "content",
+                "ad_network_config": {"title": "网络配置"},
+                "gdt_config": {"title": "优量汇配置"},
+                "adTrackerConfig": {"id": 1},
+                "adSession": {"id": 9},
+                "adsSession": {"id": 8},
+                "csjConfig": {"title": "穿山甲配置"},
+                "csjAdConfig": {"title": "穿山甲广告配置"},
+            },
+        )
+        for key in metadata_keys:
+            self.assertNotIn(key, payload, key)
+        for key in container_keys + platform_keys:
+            self.assertNotIn(key, payload, key)
+        second = _json_body(_done(results[1]))
+        self.assertIs(second.get("adShown"), False)
+        self.assertEqual(second.get("csjAdManager"), {"title": "平台", "need_login": True})
+        self.assertEqual(second.get("adEventBus"), {"title": "总线", "login_tip": "请登录"})
+        self.assertNotIn("adFetchDuration", second)
+        third = _json_body(_done(results[2]))
+        self.assertIs(third.get("adShown"), False)
+        self.assertEqual(third.get("adLoader"), {"id": 1})
+        self.assertIs(third.get("adClosed"), True)
+        self.assertNotIn("csjAdManager", third)
+        self.assertNotIn("adFetchDuration", third)
+        fourth = _json_body(_done(results[3]))
+        self.assertEqual(fourth.get("book_note"), "keep")
+        self.assertIs(fourth.get("adShown"), False)
+        self.assertEqual(fourth.get("adLoader"), {"id": 1})
+        self.assertNotIn("csjAdManager", fourth)
+        self.assertNotIn("adFetchDuration", fourth)
+
+
 if __name__ == "__main__":
     unittest.main()
