@@ -20705,6 +20705,7 @@ class DragonReadScriptTests(unittest.TestCase):
             "popup_interstitial": True,
             "popup_interstitial_ad": True,
             "popup_interstitial_show": "enable",
+            "article_ad": True,
         }
         result = run_script(
             "DragonReadPure.js",
@@ -20740,9 +20741,57 @@ class DragonReadScriptTests(unittest.TestCase):
             "activity_center_popup",
             "popup_interstitial",
             "popup_interstitial_ad",
+            "article_ad",
         ):
             self.assertIs(payload.get(key), False, key)
         self.assertEqual(payload.get("popup_interstitial_show"), "disabled")
+
+    def test_page_placement_reader_popup_and_article_urls_return_empty_list(self):
+        positive = [
+            "https://reading.snssdk.com/reading/reader/page/home_page_ad",
+            "https://reading.snssdk.com/reading/reader/page/home_page_banner",
+            "https://reading.snssdk.com/reading/reader/page/detail_page_ad",
+            "https://reading.snssdk.com/reading/reader/page/profile_page_banner",
+            "https://reading.snssdk.com/reading/reader/page/search_page_banner",
+            "https://reading.snssdk.com/reading/reader/page/search_native",
+            "https://reading.snssdk.com/reading/reader/page/search_native_ad",
+            "https://reading.snssdk.com/reading/reader/page/home_page_gdt_ad",
+            "https://reading.snssdk.com/reading/reader/page/profile_page_banner_tiktok",
+            "https://reading.snssdk.com/reading/reader/page/home_page_banner_gdt",
+            "https://reading.snssdk.com/reading/reader/page/permission_popup",
+            "https://reading.snssdk.com/reading/reader/page/teen_mode_popup",
+            "https://reading.snssdk.com/reading/reader/page/activity_center_popup",
+            "https://reading.snssdk.com/reading/reader/page/popup_interstitial",
+            "https://reading.snssdk.com/reading/reader/page/popup_interstitial_ad",
+            "https://reading.snssdk.com/reading/reader/page/homePageBanner",
+            "https://reading.snssdk.com/reading/reader/page/permission-popup",
+            "https://reading.snssdk.com/reading/reader/page/popup-interstitial-ad",
+            "https://reading.snssdk.com/reading/reader/page/article_ad",
+            "https://reading.snssdk.com/reading/reader/article_ad",
+        ]
+        negative = [
+            "https://reading.snssdk.com/reading/reader/page/search_page",
+            "https://reading.snssdk.com/reading/reader/page/home_page",
+            "https://reading.snssdk.com/reading/reader/page/profile",
+            "https://reading.snssdk.com/reading/reader/page/permission",
+            "https://reading.snssdk.com/reading/reader/page/search_history",
+            "https://reading.snssdk.com/reading/reader/page/home_page_config",
+            "https://reading.snssdk.com/reading/reader/page/downloadUrlConfig",
+            "https://reading.snssdk.com/reading/reader/page/popup_config",
+            "https://reading.snssdk.com/reading/reader/page/permission_request",
+            "https://reading.snssdk.com/reading/reader/page/content",
+            "https://reading.snssdk.com/reading/reader/page/home_page_ad_config",
+            "https://reading.snssdk.com/reading/reader/page/home_page_ad?login_url=x",
+            "https://reading.snssdk.com/reading/reader/page/home_page_ad?need_login=1",
+        ]
+        results = run_script(
+            "DragonReadPure.js",
+            [{"request": {"url": url}} for url in positive + negative],
+        )
+        for index, result in enumerate(results[: len(positive)]):
+            self._assert_empty_list_response(result)
+        for index, result in enumerate(results[len(positive) :]):
+            self.assertEqual(_done(result), {}, negative[index])
 
 
 if __name__ == "__main__":

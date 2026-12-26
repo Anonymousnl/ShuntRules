@@ -9,6 +9,7 @@ from unittest import mock
 from Sources.Core.dragonread import (
     AUTHOR_ADDITION,
     LOCAL_RULES,
+    LOCAL_SCRIPT_TEMPLATES,
     PLUGIN_FILE,
     PLUGIN_URL,
     SCRIPT_FILE,
@@ -2452,6 +2453,58 @@ class RepoDragonReadTests(unittest.TestCase):
             "sha256": hashlib.sha256(script_payload).hexdigest(),
             "size": len(script_payload),
         }])
+
+    def test_promo_script_patterns_cover_page_placement_and_reader_popup_urls(self):
+        positive = [
+            "https://reading.snssdk.com/reading/reader/page/home_page_ad",
+            "https://reading.snssdk.com/reading/reader/page/home_page_banner",
+            "https://reading.snssdk.com/reading/reader/page/detail_page_ad",
+            "https://reading.snssdk.com/reading/reader/page/profile_page_banner",
+            "https://reading.snssdk.com/reading/reader/page/search_page_banner",
+            "https://reading.snssdk.com/reading/reader/page/search_native",
+            "https://reading.snssdk.com/reading/reader/page/search_native_ad",
+            "https://reading.snssdk.com/reading/reader/page/home_page_gdt_ad",
+            "https://reading.snssdk.com/reading/reader/page/profile_page_banner_tiktok",
+            "https://reading.snssdk.com/reading/reader/page/home_page_banner_gdt",
+            "https://reading.snssdk.com/reading/reader/page/permission_popup",
+            "https://reading.snssdk.com/reading/reader/page/teen_mode_popup",
+            "https://reading.snssdk.com/reading/reader/page/activity_center_popup",
+            "https://reading.snssdk.com/reading/reader/page/popup_interstitial",
+            "https://reading.snssdk.com/reading/reader/page/popup_interstitial_ad",
+            "https://reading.snssdk.com/reading/reader/page/homePageBanner",
+            "https://reading.snssdk.com/reading/reader/page/permission-popup",
+            "https://reading.snssdk.com/reading/reader/page/popup-interstitial-ad",
+            "https://reading.snssdk.com/reading/reader/page/article_ad",
+            "https://reading.snssdk.com/reading/reader/article_ad",
+        ]
+        negative = [
+            "https://reading.snssdk.com/reading/reader/page/search_page",
+            "https://reading.snssdk.com/reading/reader/page/home_page",
+            "https://reading.snssdk.com/reading/reader/page/profile",
+            "https://reading.snssdk.com/reading/reader/page/permission",
+            "https://reading.snssdk.com/reading/reader/page/search_history",
+            "https://reading.snssdk.com/reading/reader/page/home_page_config",
+            "https://reading.snssdk.com/reading/reader/page/downloadUrlConfig",
+            "https://reading.snssdk.com/reading/reader/page/popup_config",
+            "https://reading.snssdk.com/reading/reader/page/permission_request",
+            "https://reading.snssdk.com/reading/reader/page/content",
+            "https://reading.snssdk.com/reading/reader/page/home_page_ad_config",
+            "https://reading.snssdk.com/reading/reader/page/home_page_ad?login_url=x",
+            "https://reading.snssdk.com/reading/reader/page/home_page_ad?need_login=1",
+        ]
+        patterns = []
+        for tag in ("番茄阅读页推广请求空列表", "番茄阅读页推广响应兜底清空"):
+            template = next(
+                line for line in LOCAL_SCRIPT_TEMPLATES if tag in line
+            )
+            pattern = re.search(r"\$\{url\} ~= /(.*)/i then", template).group(1)
+            compiled = re.compile(pattern, re.I)
+            patterns.append(pattern)
+            for url in positive:
+                self.assertRegex(url, compiled, (tag, url))
+            for url in negative:
+                self.assertNotRegex(url, compiled, (tag, url))
+        self.assertEqual(patterns[0], patterns[1])
 
 
 if __name__ == "__main__":
