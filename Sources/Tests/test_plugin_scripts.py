@@ -21696,5 +21696,287 @@ class DragonReadScriptTests(unittest.TestCase):
         self.assertEqual(_done(results[2]), {})
 
 
+    def test_reader_extended_count_time_failure_infra_and_platform_containers(self):
+        reader_url = "https://reading.snssdk.com/reading/reader/general"
+        non_reader_url = "https://reading.snssdk.com/reading/bookapi/get"
+        metadata_keys = (
+            "adsClickCount",
+            "advPlayCount",
+            "advertLoadCount",
+            "advertisementRequestCount",
+            "adResponseCount",
+            "adExposureCount",
+            "adsImpressionCount",
+            "adTimeoutCount",
+            "adActionCount",
+            "adsInstallCount",
+            "advConvertCount",
+            "advertConversionCount",
+            "advertisementPayCount",
+            "adsRequestTime",
+            "advResponseTime",
+            "advertRenderTime",
+            "advertisementShowTime",
+            "adPlayTime",
+            "adsFinishTime",
+            "advCompleteTime",
+            "advertCloseTime",
+            "advertisementDismissTime",
+            "adReportTime",
+            "adsTrackTime",
+            "advExposureTime",
+            "advertExposeTime",
+            "advertisementServeTime",
+            "adFetchTime",
+            "adsFirstLoadTime",
+            "advLastLoadTime",
+            "advertFirstRequestTime",
+            "advertisementLastRequestTime",
+            "adReadyTime",
+            "adsCostTime",
+            "advTimeCost",
+            "advertLatency",
+            "advertisementLatencyMs",
+            "adsTimeout",
+            "adsLoadFailed",
+            "advLoadError",
+            "advertRenderError",
+            "advertisementDisplayFailed",
+            "adRequestFailed",
+            "adsRequestError",
+            "advTimeoutFailed",
+            "advertPlayFailed",
+            "advertisementPlayError",
+            "adsClickFailed",
+            "advReportFailed",
+            "advertUploadFailed",
+            "adInvalid",
+            "adsIsExpired",
+            "advPhase",
+            "advertStage",
+            "advertisementId",
+            "adsAdvId",
+            "advAdvertId",
+            "adRefreshCount",
+            "adsFrequency",
+            "adsDownloadApp",
+            "advOpenApp",
+            "advertOffline",
+            "advertisementOfflineAd",
+            "adRotator",
+            "adsCallback",
+            "advertDrawAd",
+            "advertisementImageAd",
+            "adNative",
+            "adsNativeAd",
+            "advPictureAd",
+            "advertRewardVideo",
+            "advertisementRewardVideoAd",
+            "adsRewarded",
+            "advRewardedVideo",
+            "advertStream",
+            "advertisementStreamAd",
+        )
+        container_keys = (
+            "adProvider",
+            "adsProviders",
+            "adAdapter",
+            "adsAdapters",
+            "adAgent",
+            "adBridge",
+            "adsBroker",
+            "adClient",
+            "adsClients",
+            "adContext",
+            "adsContexts",
+            "adCoordinator",
+            "adsCoordinator",
+            "adEngine",
+            "adsEngines",
+            "adFacade",
+            "adsFactories",
+            "adFactory",
+            "adGateway",
+            "adsGateways",
+            "adHelper",
+            "adsHelpers",
+            "adHolder",
+            "adsHolders",
+            "adInstance",
+            "adsInstances",
+            "adInterceptor",
+            "adsInterceptors",
+            "adMiddleware",
+            "adsMiddlewares",
+            "adPipeline",
+            "adsPipelines",
+            "adPlugin",
+            "adsPlugins",
+            "adPresenter",
+            "adsPresenters",
+            "adProxy",
+            "adsProxies",
+            "adRepo",
+            "adsRepos",
+            "adRepository",
+            "adsRepositories",
+            "adRouter",
+            "adsRouters",
+            "adRuntime",
+            "adsRuntimes",
+            "adTracker",
+            "adsTrackers",
+            "adUtil",
+            "adsUtils",
+        )
+        platform_keys = (
+            "tencentAdManager",
+            "tencentAdService",
+            "gdtAdManager",
+            "gdtAdService",
+            "pangleAdManager",
+            "pangleAdService",
+            "bytedanceAdManager",
+            "bytedanceAdService",
+            "toutiaoAdManager",
+            "toutiaoAdService",
+            "ksAdManager",
+            "kuaishouAdManager",
+            "baiduAdManager",
+            "sigmobAdManager",
+            "mintegralAdManager",
+            "gromoreAdManager",
+            "gromoreAdService",
+            "pangleAdProvider",
+            "tencentAdTracker",
+            "bytedanceAdController",
+            "toutiaoAdScheduler",
+        )
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "elements": [{"type": "paragraph", "text": "正文"}],
+            "book_note": "keep",
+            "adShown": True,
+            "requestTime": 55,
+            "clickCount": 66,
+            "loadFailed": 77,
+            "phase": "reading",
+            "stage": "content",
+            "callback": "keep",
+            "native": "keep",
+            "stream": "keep",
+            "offline": "keep",
+            "invalid": 0,
+            "timeout": 5000,
+            "userProvider": {"title": "用户"},
+            "bookRouter": {"title": "书籍"},
+            "pageEngine": {"title": "页面"},
+            "adClosed": True,
+            "adDisabled": True,
+            "adIsClosed": True,
+            "requestAdEnabled": True,
+            "adCount": 5,
+            "showCount": 123,
+            "adSession": {"id": 9},
+            "adsSession": {"id": 8},
+            "ad_network_config": {"title": "网络配置"},
+            "gdt_config": {"title": "优量汇配置"},
+            "adTrackerConfig": {"id": 1},
+        }
+        for key in metadata_keys:
+            body[key] = 12345 if not key.endswith(("Timeout", "Duration")) else 0
+        for key in container_keys + platform_keys:
+            body[key] = {"title": "x"}
+        results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    reader_url,
+                    body,
+                    argument={"clean_api": 1, "reader_clean": 1, "popup_clean": 1, "drama_clean": 1},
+                ),
+                self._response(
+                    reader_url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        "elements": [{"type": "paragraph", "text": "正文"}],
+                        "adShown": True,
+                        "adContext": {"title": "上下文", "login_tip": "请登录"},
+                        "tencentAdManager": {"title": "平台", "need_login": True},
+                    },
+                    argument={"clean_api": 1, "reader_clean": 1, "popup_clean": 1, "drama_clean": 1},
+                ),
+                self._response(
+                    reader_url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        "adShown": True,
+                        "adsClickCount": 5,
+                        "adTracker": {"id": 1},
+                        "tencentAdManager": {"id": 1},
+                    },
+                    argument={"clean_api": 1, "reader_clean": 0},
+                ),
+                self._response(
+                    non_reader_url,
+                    {"book_note": "keep", "adShown": True, "adsClickCount": 5, "adTracker": {"id": 1}, "tencentAdManager": {"id": 1}},
+                    argument={"clean_api": 1, "reader_clean": 1, "popup_clean": 1, "drama_clean": 1},
+                ),
+            ],
+        )
+        payload = _json_body(_done(results[0]))
+        self.assertEqual(payload.get("book_note"), "keep")
+        self.assertEqual(payload.get("requestTime"), 55)
+        self.assertEqual(payload.get("clickCount"), 66)
+        self.assertEqual(payload.get("loadFailed"), 77)
+        self.assertEqual(payload.get("phase"), "reading")
+        self.assertEqual(payload.get("stage"), "content")
+        self.assertEqual(payload.get("callback"), "keep")
+        self.assertEqual(payload.get("native"), "keep")
+        self.assertEqual(payload.get("stream"), "keep")
+        self.assertEqual(payload.get("offline"), "keep")
+        self.assertEqual(payload.get("invalid"), 0)
+        self.assertEqual(payload.get("timeout"), 5000)
+        self.assertEqual(payload.get("userProvider"), {"title": "用户"})
+        self.assertEqual(payload.get("bookRouter"), {"title": "书籍"})
+        self.assertEqual(payload.get("pageEngine"), {"title": "页面"})
+        self.assertIs(payload.get("adClosed"), True)
+        self.assertIs(payload.get("adDisabled"), True)
+        self.assertIs(payload.get("adIsClosed"), True)
+        self.assertIs(payload.get("requestAdEnabled"), True)
+        self.assertEqual(payload.get("adCount"), 5)
+        self.assertEqual(payload.get("showCount"), 123)
+        self.assertEqual(payload.get("adSession"), {"id": 9})
+        self.assertEqual(payload.get("adsSession"), {"id": 8})
+        self.assertEqual(payload.get("ad_network_config"), {"title": "网络配置"})
+        self.assertEqual(payload.get("gdt_config"), {"title": "优量汇配置"})
+        self.assertEqual(payload.get("adTrackerConfig"), {"id": 1})
+        for key in metadata_keys:
+            self.assertNotIn(key, payload, key)
+        for key in container_keys + platform_keys:
+            self.assertNotIn(key, payload, key)
+        second = _json_body(_done(results[1]))
+        self.assertEqual(second.get("adContext"), {"title": "上下文", "login_tip": "请登录"})
+        self.assertEqual(second.get("tencentAdManager"), {"title": "平台", "need_login": True})
+        third = _json_body(_done(results[2]))
+        self.assertEqual(third.get("book_id"), "b")
+        self.assertIs(third.get("adShown"), False)
+        self.assertEqual(third.get("adTracker"), {"id": 1})
+        self.assertNotIn("adsClickCount", third)
+        self.assertNotIn("tencentAdManager", third)
+        fourth = _json_body(_done(results[3]))
+        self.assertEqual(fourth.get("book_note"), "keep")
+        self.assertIs(fourth.get("adShown"), False)
+        self.assertEqual(fourth.get("adTracker"), {"id": 1})
+        self.assertNotIn("adsClickCount", fourth)
+        self.assertNotIn("tencentAdManager", fourth)
+
+
 if __name__ == "__main__":
     unittest.main()
