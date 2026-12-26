@@ -22,11 +22,11 @@ request if ${url} ~= /^https:\/\/www\.flyert\.com\.cn\/api\/mobile\/index\.php\?
 
 [Script]
 # 板块广告
-response if ${url} ~= /^https:\/\/www\.flyert\.com\.cn\/api\/mobile\/index\.php\?version=5/i then script("https://hub.kelee.one/plugins/js/FlyerTea/FlyerTea_remove_ads.js") with tag="移除板块广告", requires_body=true
+response if ${url} ~= /^https:\/\/www\.flyert\.com\.cn\/api\/mobile\/index\.php\?version=5/i then script("https://hub.kelee.one/js/FlyerTea/FlyerTea_remove_ads.js") with tag="移除板块广告", requires_body=true
 # 我的页面 - 新用户推广横幅
-# http-response ^https:\/\/www\.flyert\.com\.cn\/api\/mobile\/index\.php\?module=basicdata&type=app_onoff script-path=https://hub.kelee.one/plugins/js/FlyerTea/FlyerTea_remove_ads.js, requires-body=true, tag=清理我的页面
+# http-response ^https:\/\/www\.flyert\.com\.cn\/api\/mobile\/index\.php\?module=basicdata&type=app_onoff script-path=https://hub.kelee.one/js/FlyerTea/FlyerTea_remove_ads.js, requires-body=true, tag=清理我的页面
 # 签到弹窗广告
-response if ${url} ~= /^https:\/\/www\.flyert\.com\.cn\/api\/mobile\/index\.php\?module=plugin&id=k_misign:sign/i then script("https://hub.kelee.one/plugins/js/FlyerTea/FlyerTea_remove_ads.js") with tag="移除签到弹窗广告", requires_body=true
+response if ${url} ~= /^https:\/\/www\.flyert\.com\.cn\/api\/mobile\/index\.php\?module=plugin&id=k_misign:sign/i then script("https://hub.kelee.one/js/FlyerTea/FlyerTea_remove_ads.js") with tag="移除签到弹窗广告", requires_body=true
 
 [MitM]
 hostname=www.flyert.com.cn, ptf.flyertrip.com

@@ -22,7 +22,7 @@ request if ${url} ~= /^https:\/\/api\.ys7\.com\/v3\/configurations\/gray\/info\?
 request if ${url} ~= /^https:\/\/api\.ys7\.com\/v3\/videoclips\/square\/video\/query/i then reject_dict(200)
 
 [Script]
-# http-response ^https:\/\/api\.ys7\.com\/v3\/valueadded\/operation\/config\/master\/station script-path=https://hub.kelee.one/plugins/js/VideoGo/VideoGo_remove_ads.js, requires-body=true, tag=我的页面去广告
+# http-response ^https:\/\/api\.ys7\.com\/v3\/valueadded\/operation\/config\/master\/station script-path=https://hub.kelee.one/js/VideoGo/VideoGo_remove_ads.js, requires-body=true, tag=我的页面去广告
 
 [MitM]
 hostname=api.ys7.com, i.ys7.com

@@ -24,7 +24,7 @@ request if ${url} ~= /^https:\/\/saas\.hpplay\.cn\/api\/lebo-desk\/endpoint\/app
 
 [Script]
 # 移除底栏视频标签
-response if ${url} ~= /^https:\/\/saas\.hpplay\.cn\/api\/lebo-desk\/endpoint\/app-resource\/app_tab_red_dot\?user-tag=1$/i then script("https://hub.kelee.one/plugins/js/TV_Assistant/TV_Assistant_remove_ads.js") with tag="移除底栏视频标签", requires_body=true
+response if ${url} ~= /^https:\/\/saas\.hpplay\.cn\/api\/lebo-desk\/endpoint\/app-resource\/app_tab_red_dot\?user-tag=1$/i then script("https://hub.kelee.one/js/TV_Assistant/TV_Assistant_remove_ads.js") with tag="移除底栏视频标签", requires_body=true
 
 [MitM]
 hostname=saas.hpplay.cn

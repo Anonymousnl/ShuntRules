@@ -11,7 +11,7 @@
 #!date=2026-10-02 13:57:49
 
 [Script]
-response if ${url} ~= /^https:\/\/mobileconfig-gateway\.hellobike\.com\/api$/i then script("https://hub.kelee.one/plugins/js/EasyBike/mobileconfig-gateway.js") with tag="去广告", requires_body=true
+response if ${url} ~= /^https:\/\/mobileconfig-gateway\.hellobike\.com\/api$/i then script("https://hub.kelee.one/js/EasyBike/mobileconfig-gateway.js") with tag="去广告", requires_body=true
 
 
 [MitM]

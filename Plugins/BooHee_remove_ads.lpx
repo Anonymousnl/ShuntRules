@@ -40,7 +40,7 @@ request if ${url} ~= /^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/se
 
 [Script]
 # 广场 - 推荐 - 横幅
-response if ${url} ~= /^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/plaza-flow\?/i then script("https://hub.kelee.one/plugins/js/BooHee/BooHee_remove_ads.js") with tag="移除广场推荐页面横幅", requires_body=true
+response if ${url} ~= /^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/plaza-flow\?/i then script("https://hub.kelee.one/js/BooHee/BooHee_remove_ads.js") with tag="移除广场推荐页面横幅", requires_body=true
 
 [MitM]
 hostname=api.boohee.com, bohe.sfo-tx-shanghai-01.saas.sensorsdata.cn, lego.boohee.com, status.boohee.com

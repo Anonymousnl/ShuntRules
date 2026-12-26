@@ -25,7 +25,7 @@ response if ${url} ~= /^https:\/\/api\.meiyan\.com\/operation\/get_config\.json\
 
 [Script]
 # 首页功能栏目和美颜推荐
-response if ${url} ~= /^https:\/\/api\.meiyan\.com\/operation\/home\.json\?/i then script("https://hub.kelee.one/plugins/js/MeituMYXJ/MeituMYXJ_remove_ads.js") with tag="精简首页功能栏目并移除美颜推荐", requires_body=true
+response if ${url} ~= /^https:\/\/api\.meiyan\.com\/operation\/home\.json\?/i then script("https://hub.kelee.one/js/MeituMYXJ/MeituMYXJ_remove_ads.js") with tag="精简首页功能栏目并移除美颜推荐", requires_body=true
 
 [MitM]
 hostname=api.meiyan.com

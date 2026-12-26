@@ -38,10 +38,10 @@ request if ${url} ~= /^https:\/\/apimall\.qbb6\.com\/mall\/homepage\/data\/get\/
 
 [Script]
 # 精简我的页面
-response if ${url} ~= /^https:\/\/api\.qbb6\.com\/commons\/self\/button\/group\/get\/v\d\?/i then script("https://hub.kelee.one/plugins/js/Qbb/my.js") with tag="精简我的页面", requires_body=true
+response if ${url} ~= /^https:\/\/api\.qbb6\.com\/commons\/self\/button\/group\/get\/v\d\?/i then script("https://hub.kelee.one/js/Qbb/my.js") with tag="精简我的页面", requires_body=true
 
 # 精简育儿页面
-response if ${url} ~= /^https:\/\/apipt\.qbb6\.com\/parenting\/pt\/homepage\/get\/v\d\?/i then script("https://hub.kelee.one/plugins/js/Qbb/homepage.js") with tag="精简育儿页面", requires_body=true
+response if ${url} ~= /^https:\/\/apipt\.qbb6\.com\/parenting\/pt\/homepage\/get\/v\d\?/i then script("https://hub.kelee.one/js/Qbb/homepage.js") with tag="精简育儿页面", requires_body=true
 
 [MitM]
 hostname=api.qbb6.com, apicommunity.qbb6.com, apipt.qbb6.com, apiuser.qbb6.com, apimall.qbb6.com

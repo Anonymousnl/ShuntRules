@@ -35,11 +35,11 @@ request if ${url} ~= /^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\
 
 [Script]
 # 顶部标签
-response if ${url} ~= /^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/GetClassPageAllTabs/i then script("https://hub.kelee.one/plugins/js/BiliComic/BiliComic_remove_ads.js") with tag="移除顶部标签", requires_body=true
+response if ${url} ~= /^https:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/GetClassPageAllTabs/i then script("https://hub.kelee.one/js/BiliComic/BiliComic_remove_ads.js") with tag="移除顶部标签", requires_body=true
 # 我的页面
-response if ${url} ~= /^https:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.User\/UCenterConf/i then script("https://hub.kelee.one/plugins/js/BiliComic/BiliComic_remove_ads.js") with tag="精简我的页面", requires_body=true
+response if ${url} ~= /^https:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.User\/UCenterConf/i then script("https://hub.kelee.one/js/BiliComic/BiliComic_remove_ads.js") with tag="精简我的页面", requires_body=true
 # 小说列表横幅
-# http-response ^https:\/\/manga\.bilibili\.com\/twirp\/novel\.v\d\.Home\/Home script-path=https://hub.kelee.one/plugins/js/BiliComic/BiliComic_remove_ads.js, requires-body=true, tag=移除小说列表横幅
+# http-response ^https:\/\/manga\.bilibili\.com\/twirp\/novel\.v\d\.Home\/Home script-path=https://hub.kelee.one/js/BiliComic/BiliComic_remove_ads.js, requires-body=true, tag=移除小说列表横幅
 
 [MitM]
 hostname=manga.bilibili.com

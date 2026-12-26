@@ -28,7 +28,7 @@ request if ${url} ~= /^https:\/\/businessapi\.ksedt\.com\/signupindex\/jxlist/i 
 
 [Script]
 # 下发广告
-response if ${url} ~= /^https:\/\/portal-portm\.meituan\.com\/horn_ios\/mergeRequest/i then script("https://hub.kelee.one/plugins/js/iMaiCai/iMaiCai_remove_ads.js") with tag="移除下发广告", requires_body=true
+response if ${url} ~= /^https:\/\/portal-portm\.meituan\.com\/horn_ios\/mergeRequest/i then script("https://hub.kelee.one/js/iMaiCai/iMaiCai_remove_ads.js") with tag="移除下发广告", requires_body=true
 
 [MitM]
 hostname=portal-portm.meituan.com, mall.meituan.com, businessapi.ksedt.com

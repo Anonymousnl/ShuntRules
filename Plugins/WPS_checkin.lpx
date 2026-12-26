@@ -21,10 +21,10 @@ CRONEXP=input, "0 8 * * *", tag=定时参数, desc=这里需要输入符合CRON�
 
 [Script]
 # 捕获Cookie
-request if ${url} ~= /^https:\/\/moapi\.wps\.cn\/app\/ios\/v1\/app$/i then script("https://hub.kelee.one/plugins/js/WPS/WPS_checkin.js") with enable=${CaptureCookie}, tag="捕获Cookie", requires_body=true
+request if ${url} ~= /^https:\/\/moapi\.wps\.cn\/app\/ios\/v1\/app$/i then script("https://hub.kelee.one/js/WPS/WPS_checkin.js") with enable=${CaptureCookie}, tag="捕获Cookie", requires_body=true
 
 # 定时签到
-cron ${CRONEXP} then script("https://hub.kelee.one/plugins/js/WPS/WPS_checkin.js", {${AK}, ${SK}, ${MAX_RETRIES}}) with tag="WPS每日签到", timeout=120
+cron ${CRONEXP} then script("https://hub.kelee.one/js/WPS/WPS_checkin.js", {${AK}, ${SK}, ${MAX_RETRIES}}) with tag="WPS每日签到", timeout=120
 
 [MitM]
 hostname=moapi.wps.cn

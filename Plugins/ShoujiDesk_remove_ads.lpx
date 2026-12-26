@@ -19,7 +19,7 @@ request if ${url} ~= /^https:\/\/api\.tdz5\.com\/ring\/hot\?/i then reject_dict(
 
 [Script]
 # 首页初始化配置 - 移除广告配置、下载限制、主题配置
-response if ${url} ~= /^https:\/\/api\.tdz5\.com\/base\/init\?/i then script("https://hub.kelee.one/plugins/js/ShoujiDesk/base_init.js") with tag="移除首页广告配置", requires_body=true
+response if ${url} ~= /^https:\/\/api\.tdz5\.com\/base\/init\?/i then script("https://hub.kelee.one/js/ShoujiDesk/base_init.js") with tag="移除首页广告配置", requires_body=true
 
 [MitM]
 hostname=api.tdz5.com

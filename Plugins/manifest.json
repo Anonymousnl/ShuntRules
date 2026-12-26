@@ -40,25 +40,15 @@
     "plugin": "Plugins/Taobao_remove_ads.lpx",
     "plugin_source": "https://hub.kelee.one/plugins/Taobao_remove_ads.lpx",
     "upstream": "https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.plugin",
-    "date": "2026-12-23 21:23:40",
-    "changed": false,
-    "sha256": "d6809fb79967ca1368d3bf30820979cffb6fb29a6e8220671b75a2aa85f936c5",
-    "size": 13952,
+    "date": "2026-12-26 12:46:24",
+    "changed": true,
+    "sha256": "5197da3537152fca49929633bedccab134c5c7b7701ad47bccfe96716e13c92c",
+    "size": 13016,
     "scripts": [
       {
         "file": "Plugins/Scripts/Taobao.js",
-        "sha256": "91fc45705c12a77335e5eca7e6c4fba68ea4dc10338d16464575fbe91ebf3166",
-        "size": 53813
-      },
-      {
-        "file": "Plugins/Scripts/TaobaoBadge.js",
-        "sha256": "3bb4ff960a785a90879eaf8eb04c4ce3824611e9de954922c82be6ecb7e27268",
-        "size": 2756
-      },
-      {
-        "file": "Plugins/Scripts/TaobaoGlobal.js",
-        "sha256": "1f796e004bd5e39eb1bfa5ef08649bdbbb50b10cdcbd71ef48acefcc05560420",
-        "size": 9162
+        "sha256": "579dfe69d96cf9140866db6591ada7e7aa2f652e8628f150f532253db4deaf9d",
+        "size": 42154
       }
     ]
   },

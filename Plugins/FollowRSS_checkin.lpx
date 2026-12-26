@@ -17,7 +17,7 @@ cron=input, "0 1 * * *", tag=定时参数, desc=这里需要输入符合CRON表�
 
 [Script]
 # 定时签到
-cron ${cron} then script("https://hub.kelee.one/plugins/js/FollowRSS/FollowRSS_checkin.js", {${token}, ${cookie}}) with tag="Follow每日签到", timeout=120
+cron ${cron} then script("https://hub.kelee.one/js/FollowRSS/FollowRSS_checkin.js", {${token}, ${cookie}}) with tag="Follow每日签到", timeout=120
 
 [MitM]
 hostname=api.follow.is

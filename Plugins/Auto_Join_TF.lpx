@@ -22,6 +22,6 @@ TaskMonitor=input, "0 * * * * ?", tag=监控TF定时参数, desc=这里需要输
 DOMAIN, testflight.apple.com, PROXY
 
 [Script]
-request if ${url} ~= /^https?:\/\/testflight\.apple\.com\/v3\/accounts\/.*\/apps$/i then script("https://hub.kelee.one/plugins/js/TestFlight/CaptureAccountToken.js") with enable=${CaptureAccountToken}, tag="获取账号令牌"
-cron ${TaskCron} then script("https://hub.kelee.one/plugins/js/TestFlight/AutoJoinTF.js") with enable=${RunTask}, tag="自动加入TF", timeout=600
-cron ${TaskMonitor} then script("https://hub.kelee.one/plugins/js/TestFlight/AutoMonitorTF.js") with enable=${RunMonitor}, tag="监控TF位置", timeout=30
+request if ${url} ~= /^https?:\/\/testflight\.apple\.com\/v3\/accounts\/.*\/apps$/i then script("https://hub.kelee.one/js/TestFlight/CaptureAccountToken.js") with enable=${CaptureAccountToken}, tag="获取账号令牌"
+cron ${TaskCron} then script("https://hub.kelee.one/js/TestFlight/AutoJoinTF.js") with enable=${RunTask}, tag="自动加入TF", timeout=600
+cron ${TaskMonitor} then script("https://hub.kelee.one/js/TestFlight/AutoMonitorTF.js") with enable=${RunMonitor}, tag="监控TF位置", timeout=30

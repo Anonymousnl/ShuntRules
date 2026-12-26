@@ -1,7 +1,7 @@
 # ShuntRules - China
 # Policy: DIRECT
-# Rules: 24915
-# Generated: 2026-12-25 22:58:27 (Asia/Shanghai)
+# Rules: 24919
+# Generated: 2026-12-26 13:00:00 (Asia/Shanghai)
 # Sources:
 #   - repcz:ChinaASN
 #   - repcz:ChinaDomain
@@ -19647,6 +19647,10 @@ payload:
 - IP-CIDR6,2c0f:f7a8:8211::/48
 - IP-CIDR6,2c0f:f7a8:9041::/48
 - IP-CIDR,43.132.0.0/16,no-resolve
+- IP-CIDR,27.0.80.0/21
+- IP-CIDR,160.222.168.0/21
+- IP-CIDR,202.68.96.0/21
+- IP-CIDR,204.10.96.0/21
 - IP-ASN,10111
 - IP-ASN,10206
 - IP-ASN,10212

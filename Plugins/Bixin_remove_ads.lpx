@@ -59,10 +59,10 @@ response if ${url} ~= /^https:\/\/api\.hibixin\.com\/resource\/v\d\/common\/tab$
 
 [Script]
 # 精简首页标签
-response if ${url} ~= /^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/common\/tab\/query$/i then script("https://hub.kelee.one/plugins/js/Bixin/common_tab.js") with tag="精简首页标签", requires_body=true
+response if ${url} ~= /^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/common\/tab\/query$/i then script("https://hub.kelee.one/js/Bixin/common_tab.js") with tag="精简首页标签", requires_body=true
 
 # 精简我的页面
-response if ${url} ~= /^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/my\/page$/i then script("https://hub.kelee.one/plugins/js/Bixin/my_page.js") with tag="精简我的页面", requires_body=true
+response if ${url} ~= /^https:\/\/gateway\.hibixin\.com\/resource\/v\d\/my\/page$/i then script("https://hub.kelee.one/js/Bixin/my_page.js") with tag="精简我的页面", requires_body=true
 
 [MitM]
 hostname=web.hibixin.com, api.hibixin.com, gateway.hibixin.com, gateway.xxqapp.cn, api.xxqapp.cn, web-bxyuer.bixin.cn, gateway.bxyuer.com

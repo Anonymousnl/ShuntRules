@@ -34,7 +34,7 @@ response if ${url} ~= /^https:\/\/venus\.douyucdn\.cn\/venus\/config\/static\/up
 
 [Script]
 # 首页轮播图和视频流广告
-response if ${url} ~= /^https:\/\/apiv2\.douyucdn\.cn\/mgapi\/livenc\/home\/getRecV3/i then script("https://hub.kelee.one/plugins/js/Douyu/Douyu_remove_ads.js") with tag="移除首页轮播图和视频流广告", requires_body=true
+response if ${url} ~= /^https:\/\/apiv2\.douyucdn\.cn\/mgapi\/livenc\/home\/getRecV3/i then script("https://hub.kelee.one/js/Douyu/Douyu_remove_ads.js") with tag="移除首页轮播图和视频流广告", requires_body=true
 
 [MitM]
 hostname=rtbapi.douyucdn.cn, apiv2.douyucdn.cn, venus.douyucdn.cn

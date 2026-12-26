@@ -41,7 +41,7 @@ response if ${url} ~= /^https:\/\/api\.chelaile\.net\.cn\/encourage\/activity\/c
 
 [Script]
 # 配置修改
-response if ${url} ~= /^https:\/\/api\.chelaile\.net\.cn\/bus-side\/appToggle\/getStatus\?/i then script("https://hub.kelee.one/plugins/js/Chelaile/Chelaile_remove_ads.js") with tag="清洗配置", requires_body=true
+response if ${url} ~= /^https:\/\/api\.chelaile\.net\.cn\/bus-side\/appToggle\/getStatus\?/i then script("https://hub.kelee.one/js/Chelaile/Chelaile_remove_ads.js") with tag="清洗配置", requires_body=true
 
 [MitM]
 hostname=api.chelaile.net.cn, web.chelaile.net.cn, cdn.web.chelaile.net.cn, image3.chelaile.net.cn

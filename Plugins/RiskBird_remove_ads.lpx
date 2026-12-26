@@ -19,7 +19,7 @@ request if ${url} ~= /^https:\/\/m\.riskbird\.com\/prod-qbb-api\/searchHotEnt/i 
 
 [Script]
 # 查老板 - 推荐老板
-response if ${url} ~= /^https:\/\/m\.riskbird\.com\/prod-qbb-api\/query\/person\/personRecommend/i then script("https://hub.kelee.one/plugins/js/RiskBird/RiskBird_remove_ads.js") with tag="移除推荐老板", requires_body=true
+response if ${url} ~= /^https:\/\/m\.riskbird\.com\/prod-qbb-api\/query\/person\/personRecommend/i then script("https://hub.kelee.one/js/RiskBird/RiskBird_remove_ads.js") with tag="移除推荐老板", requires_body=true
 
 [MitM]
 hostname=m.riskbird.com

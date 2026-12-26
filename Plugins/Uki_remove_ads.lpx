@@ -25,16 +25,16 @@ request if ${url} ~= /^https:\/\/api\.chenlongtech\.cn\/v\d\/user\/checkQTSheIns
 
 [Script]
 # 匹配卡横幅
-response if ${url} ~= /^https:\/\/api\.chenlongtech\.cn\/v\d\/lover\/productList/i then script("https://hub.kelee.one/plugins/js/Uki/Uki_remove_ads.js") with tag="移除匹配卡横幅", requires_body=true
+response if ${url} ~= /^https:\/\/api\.chenlongtech\.cn\/v\d\/lover\/productList/i then script("https://hub.kelee.one/js/Uki/Uki_remove_ads.js") with tag="移除匹配卡横幅", requires_body=true
 
 # 密友横幅
-response if ${url} ~= /^https:\/\/api\.chenlongtech\.cn\/v\d\/friends\/closeFriend\/home/i then script("https://hub.kelee.one/plugins/js/Uki/Uki_remove_ads.js") with tag="移除密友横幅", requires_body=true
+response if ${url} ~= /^https:\/\/api\.chenlongtech\.cn\/v\d\/friends\/closeFriend\/home/i then script("https://hub.kelee.one/js/Uki/Uki_remove_ads.js") with tag="移除密友横幅", requires_body=true
 
 # 娱乐页面横幅和悬浮窗配置
-response if ${url} ~= /^https:\/\/api\.chenlongtech\.cn\/v\d\/party\/config$/i then script("https://hub.kelee.one/plugins/js/Uki/Uki_remove_ads.js") with tag="移除娱乐页面横幅和悬浮窗配置", requires_body=true
+response if ${url} ~= /^https:\/\/api\.chenlongtech\.cn\/v\d\/party\/config$/i then script("https://hub.kelee.one/js/Uki/Uki_remove_ads.js") with tag="移除娱乐页面横幅和悬浮窗配置", requires_body=true
 
 # 广场搜索填充词
-response if ${url} ~= /^https:\/\/api\.chenlongtech\.cn\/v1\/post\/fetchSearchRecommend$/i then script("https://hub.kelee.one/plugins/js/Uki/Uki_remove_ads.js") with tag="移除广场搜索填充词", requires_body=true
+response if ${url} ~= /^https:\/\/api\.chenlongtech\.cn\/v1\/post\/fetchSearchRecommend$/i then script("https://hub.kelee.one/js/Uki/Uki_remove_ads.js") with tag="移除广场搜索填充词", requires_body=true
 
 [MitM]
 hostname=api.chenlongtech.cn

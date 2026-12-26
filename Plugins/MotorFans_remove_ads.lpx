@@ -35,7 +35,7 @@ response if ${url} ~= /^https:\/\/api\.58moto\.com\/forum\/public\/businessEssay
 
 [Script]
 # 修改配置
-response if ${url} ~= /^https:\/\/api\.58moto\.com\/expands\/config\/appWholeConfig\?key=app_whole_config$/i then script("https://hub.kelee.one/plugins/js/MotorFans/MotorFans_remove_ads.js") with tag="修改配置", requires_body=true
+response if ${url} ~= /^https:\/\/api\.58moto\.com\/expands\/config\/appWholeConfig\?key=app_whole_config$/i then script("https://hub.kelee.one/js/MotorFans/MotorFans_remove_ads.js") with tag="修改配置", requires_body=true
 
 [MitM]
 hostname=api.58moto.com

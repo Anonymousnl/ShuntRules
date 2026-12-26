@@ -68,8 +68,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/12306_remove_ads.lpx",
       "file": "Plugins/12306_remove_ads.lpx",
-      "sha256": "2009672024d33c022a849dc749de112eb5cc33690ef50ef1c7e8374bc403e39a",
-      "size": 1151
+      "sha256": "21139088f3a0cff74cd77e625eed8459d2116e8c20060e81baa85013b1e53b6a",
+      "size": 1135
     },
     {
       "name": "123云盘去广告",
@@ -285,8 +285,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/DjDuoDuo_remove_ads.lpx",
       "file": "Plugins/DjDuoDuo_remove_ads.lpx",
-      "sha256": "89a7028c931db7f6889133e1678a393b9385c69b5bc7241bb1c2680e1eb73941",
-      "size": 634
+      "sha256": "d73780e79604bfd7a2bfe48eb05730f51dcee9ee3f9657073d89e22b2387ad16",
+      "size": 626
     },
     {
       "name": "DNS防泄露",
@@ -380,8 +380,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Fileball_mount.lpx",
       "file": "Plugins/Fileball_mount.lpx",
-      "sha256": "aaf57615a9007c7eb95be0ac21dda71f18e651bf889d4fe6adb0bb8e7f2cf965",
-      "size": 792
+      "sha256": "79d753a9ee4e44a9946ade6c08cbc61413212694f5af8ae982d9f5ef237c873e",
+      "size": 784
     },
     {
       "name": "Follow每日签到",
@@ -403,8 +403,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/FollowRSS_checkin.lpx",
       "file": "Plugins/FollowRSS_checkin.lpx",
-      "sha256": "c3b2f74f60e4eb3ce824c8b32422c2bcd08a510b2342f0f69f5af92152ec2186",
-      "size": 992
+      "sha256": "a05299fd6335e170fc5ac98967d0acafbf37259330d18f07d33a2c413d4bb811",
+      "size": 984
     },
     {
       "name": "Foodie去广告",
@@ -503,8 +503,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/IPATool.lpx",
       "file": "Plugins/IPATool.lpx",
-      "sha256": "27219e657d9c9e7cdc11f146fb66504c11c410c88b7b71f7fba815f60ea0bc3d",
-      "size": 823
+      "sha256": "87070912d2255f6e6185dcd2be4236733d4edb29fd2f2105704d6f96c4d4adc3",
+      "size": 807
     },
     {
       "name": "IT之家去广告",
@@ -522,8 +522,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/IThome_remove_ads.lpx",
       "file": "Plugins/IThome_remove_ads.lpx",
-      "sha256": "615881f9b25f4271318d325bc3b24f4d89a80a00dab2f15518491ae705eaa23d",
-      "size": 1157
+      "sha256": "d6b0799657c0198c3b896799e126ecc9ff34ed53fe802075decf2afd62a355be",
+      "size": 1149
     },
     {
       "name": "Jump去广告",
@@ -731,8 +731,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Reddit_remove_ads.lpx",
       "file": "Plugins/Reddit_remove_ads.lpx",
-      "sha256": "08e078d41b7bcb669658d1234e010f88f6b7ab8e62396911448d1cc60a81ed7c",
-      "size": 559
+      "sha256": "cbc3c60168ef11dbdbe17a91d224d2a919f6b6213ae21ef1a58f7299d1d636ec",
+      "size": 551
     },
     {
       "name": "ReelShort去广告",
@@ -846,8 +846,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Soul_remove_ads.lpx",
       "file": "Plugins/Soul_remove_ads.lpx",
-      "sha256": "2b59ed854bdf275d08dcc409ad51fec5376ad8725524eec7c1b36c193e57a3e1",
-      "size": 2247
+      "sha256": "2eb9e78d2635d4c314ac4117dfa64457110f8f2f60e784cdc099d19ef0b8092d",
+      "size": 2239
     },
     {
       "name": "Spotify去广告",
@@ -865,8 +865,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Spotify_remove_ads.lpx",
       "file": "Plugins/Spotify_remove_ads.lpx",
-      "sha256": "3da7135e06279c917f4410066c02b038cd598ce6b723efa12ca7b984a40cbff5",
-      "size": 1573
+      "sha256": "c52334ada8f347efd609083a6001469626a8d657f004d26cbc8a0ad8c788f6b2",
+      "size": 1565
     },
     {
       "name": "Spotify歌词增强",
@@ -884,8 +884,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Spotify_lyrics_translation.lpx",
       "file": "Plugins/Spotify_lyrics_translation.lpx",
-      "sha256": "502de50dd63c5e28e65b7803c02dd64fa967e2a2a37705db4e32d0ba7a0e680f",
-      "size": 2243
+      "sha256": "a53ad4cb0c6de6fee33567c33ca5aff516d0ff1c106c8837c24e991dfdc3d4dc",
+      "size": 2187
     },
     {
       "name": "Sub-Store",
@@ -1017,8 +1017,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Uki_remove_ads.lpx",
       "file": "Plugins/Uki_remove_ads.lpx",
-      "sha256": "b5602e66e34dfe3aeea56629b457518d0707735da1ac594eefc1009cd8c211d7",
-      "size": 2203
+      "sha256": "2fc5bf60931caee4614666c3bc3be217c2648a1baf1f4d206f823ea2b4f9c0ca",
+      "size": 2171
     },
     {
       "name": "VVebo时间线修复",
@@ -1040,8 +1040,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/VVebo_repair.lpx",
       "file": "Plugins/VVebo_repair.lpx",
-      "sha256": "eec89861d3135825d580fc006b3c3848e5bf41d058a171b7126399fd3109a669",
-      "size": 1432
+      "sha256": "f0bba710d05f4dd33142fdc6a008b0169590312517ea063007989de8c28bb722",
+      "size": 1392
     },
     {
       "name": "WARP节点查询",
@@ -1082,8 +1082,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/WPS_checkin.lpx",
       "file": "Plugins/WPS_checkin.lpx",
-      "sha256": "4f765b69c1e51bb78f428b7072ae782cba9ee3f2328d8b0979a07c0a71e6f2a2",
-      "size": 1553
+      "sha256": "1da6a210409a2e817417d7a20c91e661d9a15edabdc7351fbafc53cd3dd3de69",
+      "size": 1537
     },
     {
       "name": "WakeUp课程表去广告",
@@ -1174,8 +1174,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/YouTube_remove_ads.lpx",
       "file": "Plugins/YouTube_remove_ads.lpx",
-      "sha256": "f6ce5ec764a96c6b98c48feffd21a9b78f90fa13429c1898a750419c0c4e948d",
-      "size": 2568
+      "sha256": "826f02ad0a0a7cff01968238ccc56b339d96091483f1146219c7ac7f49c39b7f",
+      "size": 2544
     },
     {
       "name": "YouTube双语翻译",
@@ -1193,8 +1193,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/YouTubeSubtitlesTranslation.lpx",
       "file": "Plugins/YouTubeSubtitlesTranslation.lpx",
-      "sha256": "e11679a4a57c76b55f1d35a5d5b649fdb3186f8e442d6f4ba3365c6627e10fc7",
-      "size": 4932
+      "sha256": "5a1d4399674d1337c199b19f55575e0b8dce445168507ea6fbeb1a6ef5c0da64",
+      "size": 4836
     },
     {
       "name": "ZAKER去广告",
@@ -1364,8 +1364,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/PICC_Insurance_remove_ads.lpx",
       "file": "Plugins/PICC_Insurance_remove_ads.lpx",
-      "sha256": "6e41137f272e79078db502cf3ff6c5f3bc3f9900b172f5628c42f3a5b802489d",
-      "size": 1324
+      "sha256": "499c1d0b2cc104601cf9e787c54f0c31918865ad7ebef2c9a5d2f782ab91d15c",
+      "size": 1308
     },
     {
       "name": "中国天气去广告",
@@ -1402,8 +1402,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/mobileClouds_remove_ads.lpx",
       "file": "Plugins/mobileClouds_remove_ads.lpx",
-      "sha256": "efd436d383913273643d769a8d72af6e2337b843b7783aed0a609f31f8ba4aa3",
-      "size": 979
+      "sha256": "d9854fdd265a6c05450e305aed5503706a9091db550eb0ccc1254b76ed3c0051",
+      "size": 963
     },
     {
       "name": "丰巢去广告",
@@ -1440,8 +1440,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/TV_Assistant_remove_ads.lpx",
       "file": "Plugins/TV_Assistant_remove_ads.lpx",
-      "sha256": "f7dd359595746e5ba5ba43bf502474fc8097e1b2a3c86a6763edf73e5cfda1af",
-      "size": 1574
+      "sha256": "97f05967799b74411ede9cd73aee028cef41cef0bf4e61a24c5a6d5fb4962466",
+      "size": 1566
     },
     {
       "name": "书旗小说去广告",
@@ -1459,8 +1459,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/ShuQiCenterReader_remove_ads.lpx",
       "file": "Plugins/ShuQiCenterReader_remove_ads.lpx",
-      "sha256": "309639f913778fa93672d02228d897d50a1ab9072825088a3919cc98a04b8cca",
-      "size": 1483
+      "sha256": "6415fdd01590a296bca3bc7e0ad2db15b2613ab42daea8293f198cd2cd876c78",
+      "size": 1475
     },
     {
       "name": "云鲸智能去广告",
@@ -1501,8 +1501,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/JD_remove_ads.lpx",
       "file": "Plugins/JD_remove_ads.lpx",
-      "sha256": "689fc6261119fd93b412664783178262a27725f05d0c1a10416c4012179d41b2",
-      "size": 1344
+      "sha256": "c08b21e0994ddc5e291aacdd6fe48689f38db23a506d94e7d40a73432235e41f",
+      "size": 1336
     },
     {
       "name": "京东外卖去广告",
@@ -1547,8 +1547,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/JD_Price.lpx",
       "file": "Plugins/JD_Price.lpx",
-      "sha256": "a7945f5778926260fb0a6719dbbe39575c552a1e1fca9f5e0cb91b91a4673e7f",
-      "size": 1025
+      "sha256": "429afda7406494638eb08786ff7b291169b230b50fc9b87dac6aaa446c179818",
+      "size": 1009
     },
     {
       "name": "亲宝宝去广告",
@@ -1566,8 +1566,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Qbb_remove_ads.lpx",
       "file": "Plugins/Qbb_remove_ads.lpx",
-      "sha256": "8a984187352c84ac423ec192e299b17c83e8c416727a6fc3a623354ea58a002d",
-      "size": 2150
+      "sha256": "1b30125b5f539ed03880735d470cfade09dd303b1613dfc4476cf662fb44e2dd",
+      "size": 2134
     },
     {
       "name": "什么值得买去广告",
@@ -1585,8 +1585,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/smzdm_remove_ads.lpx",
       "file": "Plugins/smzdm_remove_ads.lpx",
-      "sha256": "bc94336c7b167cb647b201ca5cc54acfe6637522b333975bd92479b0324e5179",
-      "size": 5306
+      "sha256": "997300bcfd837ec1ffcc5aa1af03389e1bc63d4d1fba57eea9f10287a52c0125",
+      "size": 5298
     },
     {
       "name": "他趣去广告",
@@ -1623,8 +1623,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/NodeLinkCheck.lpx",
       "file": "Plugins/NodeLinkCheck.lpx",
-      "sha256": "79e084eabf92b6a5069262ec0d03b6edaa8ae6ef0e5971fc4a961ae8ca59346e",
-      "size": 666
+      "sha256": "81830f7619522882ac9ca8fed6a284004df37dd94f91b694fc6e5146f2c76219",
+      "size": 658
     },
     {
       "name": "优酷视频去广告",
@@ -1855,8 +1855,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/ShoujiDesk_remove_ads.lpx",
       "file": "Plugins/ShoujiDesk_remove_ads.lpx",
-      "sha256": "e64dc2e5277fd300184909d764cdf8829f6e6da42e7c399d578519077ad42c85",
-      "size": 944
+      "sha256": "3bf2804d07800d9dc806136e94a59a615646704e5122fe0a3ecb4d646bf4e642",
+      "size": 936
     },
     {
       "name": "叮咚买菜去广告",
@@ -1939,8 +1939,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/QiXinBao_remove_ads.lpx",
       "file": "Plugins/QiXinBao_remove_ads.lpx",
-      "sha256": "6250b0498e545e1e947a6f710ba469ee4df59aa11bd9bde33cab0caea352ad0e",
-      "size": 2170
+      "sha256": "9233ffb869621166834437ac8c52cae468e5f281d888d15646a11f3a8aa72bb2",
+      "size": 2162
     },
     {
       "name": "哈罗去广告",
@@ -1958,8 +1958,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/EasyBike_remove_ads.lpx",
       "file": "Plugins/EasyBike_remove_ads.lpx",
-      "sha256": "7ca1b9e4aa993e399d57e3053c27bb2fe5e91ca783d186a0bd88c88e907d1618",
-      "size": 647
+      "sha256": "41ece4c420badd0ce47f9dbc39399627e8405c202bd5edb096e7ee4bac7a07f7",
+      "size": 639
     },
     {
       "name": "哔哩哔哩去广告",
@@ -1977,8 +1977,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Bilibili_remove_ads.lpx",
       "file": "Plugins/Bilibili_remove_ads.lpx",
-      "sha256": "1e628a88c17f2b844c628955b7c9479cd353066c2f8a80f16950c59f2b3bba60",
-      "size": 8439
+      "sha256": "155b9a763f58fd8cd01f740256e9bd6e06f7c799b55186f29359be47fa3f4ba7",
+      "size": 8391
     },
     {
       "name": "哔哩哔哩漫画去广告",
@@ -1996,8 +1996,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/BiliComic_remove_ads.lpx",
       "file": "Plugins/BiliComic_remove_ads.lpx",
-      "sha256": "84fd3d41be7df4f62f2ae76a9b244aa0434993c54900e394571b6579afc590f1",
-      "size": 2920
+      "sha256": "26dec9b91e1b3426609dd7a89ff1447ce2f22b4c3ed0c72e6f2ea4c35d07f9fe",
+      "size": 2896
     },
     {
       "name": "喜马拉雅去广告",
@@ -2338,8 +2338,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/BabyTree_remove_ads.lpx",
       "file": "Plugins/BabyTree_remove_ads.lpx",
-      "sha256": "e2e8fa35c8b584ed993475a7c2d6868a9f289ded4ec72fe24f29151b0c86bbb8",
-      "size": 1910
+      "sha256": "be388374979d2dad517b9ce1a2fb312eb2cbd93966e1f697b4b7fffe451d0718",
+      "size": 1886
     },
     {
       "name": "小喵看书去广告",
@@ -2494,8 +2494,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/RedPaper_remove_ads.lpx",
       "file": "Plugins/RedPaper_remove_ads.lpx",
-      "sha256": "cb3affee4dfe7230bc57c32da1f6876b1b57e11bfb67a0b45018f4bc0be3b965",
-      "size": 4937
+      "sha256": "5e3045a2d0068d6fd5de79072252a8f2b74ab3e31729c8f03afffb0f9b6798e7",
+      "size": 4841
     },
     {
       "name": "小蚕霸王餐去广告",
@@ -2536,8 +2536,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/iMaiCai_remove_ads.lpx",
       "file": "Plugins/iMaiCai_remove_ads.lpx",
-      "sha256": "1dba4f68fc40de825f22178a5be5d1c64443a5545491e79744cf81286303215c",
-      "size": 1727
+      "sha256": "4f972c0188b95e2908cb47e64a6eaf9b3e706a10d1400ab2c7d5e9ac8c8d752e",
+      "size": 1719
     },
     {
       "name": "小黑盒去广告",
@@ -2574,8 +2574,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/KebidaDushu_remove_ads.lpx",
       "file": "Plugins/KebidaDushu_remove_ads.lpx",
-      "sha256": "01ab11255db88f8bb225bc8423536aa9b56c54f4387ee7fd8f59ec1cab584424",
-      "size": 3876
+      "sha256": "66f4a0c2ec1257083ee90242f5868a2cdb135e3dec9978ee12d1268c1c2ae46a",
+      "size": 3804
     },
     {
       "name": "广告平台拦截器",
@@ -2632,8 +2632,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/ColorfulClouds_remove_ads.lpx",
       "file": "Plugins/ColorfulClouds_remove_ads.lpx",
-      "sha256": "8b5c2f10e3ae13210bf86dd12252576669ed16ddc7a55874824e3901a182e14e",
-      "size": 1208
+      "sha256": "f6c363db4e9edb317278251dc0ea528dd8aed1b584ba46b75cdc1d4c06c357bb",
+      "size": 1200
     },
     {
       "name": "得物去广告",
@@ -2689,8 +2689,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Weixin_Official_Accounts_remove_ads.lpx",
       "file": "Plugins/Weixin_Official_Accounts_remove_ads.lpx",
-      "sha256": "1fa0ab66c6a0706e78dcec35715e66a49f58697c92294bb8d3a25164f7a04d6b",
-      "size": 1109
+      "sha256": "d3d08aed113b021c0b7fd451c9e8509145d8deec270de40d6c5a30f1a3e67a03",
+      "size": 1101
     },
     {
       "name": "微信外部链接解锁",
@@ -2708,8 +2708,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Weixin_external_links_unlock.lpx",
       "file": "Plugins/Weixin_external_links_unlock.lpx",
-      "sha256": "e8c66d6c7b66756841a02cf6824d37a308fbdea698fe2ad2ab46c6417218180c",
-      "size": 976
+      "sha256": "420952332925945ec8dffdf2096c4569784c414959ab75257c0bf412154fc565",
+      "size": 968
     },
     {
       "name": "微信小程序去广告",
@@ -2727,8 +2727,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/WexinMiniPrograms_Remove_ads.lpx",
       "file": "Plugins/WexinMiniPrograms_Remove_ads.lpx",
-      "sha256": "8f84f3560199bcfb922c9849235d65bd59eb7fe428cd879ec28c8edbc48dd7c1",
-      "size": 24063
+      "sha256": "8f2a2b30cf0d8ab1c4edf8f016bedceceea7e5a6bd62d07eeadc6f6b671dafbb",
+      "size": 23967
     },
     {
       "name": "微博去广告",
@@ -2750,8 +2750,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Weibo_remove_ads.lpx",
       "file": "Plugins/Weibo_remove_ads.lpx",
-      "sha256": "98baa283628e54e16bb4296933350dc2ed7bff43eaf4d087e06430acb40b46f6",
-      "size": 7791
+      "sha256": "37a1c5e329fd469f92b1f8d1e6cecf5c5f87a3d08999717141c3f1b897f8dbf3",
+      "size": 7631
     },
     {
       "name": "微博轻享版去广告",
@@ -2788,8 +2788,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Weidian_remove_ads.lpx",
       "file": "Plugins/Weidian_remove_ads.lpx",
-      "sha256": "0cd627daa65f3968141bef5362d214285e104402e6dc334552fd9d1ac438b949",
-      "size": 2797
+      "sha256": "d7a74b189ddfe62a7e7654ad69f65f6b6acd4c0cc781c2ca58b0d317ef7c296f",
+      "size": 2781
     },
     {
       "name": "微脉圈去广告",
@@ -2902,8 +2902,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/KuaiKanComic_remove_ads.lpx",
       "file": "Plugins/KuaiKanComic_remove_ads.lpx",
-      "sha256": "02b2a807c3fac3407393057462db2a8f8cd9361f8014071330b070e64bcbc885",
-      "size": 4621
+      "sha256": "ee7f9439bac5f7f0a9bd66f667f3cc926bef814241463a5ddf8248f25e0f30c2",
+      "size": 4589
     },
     {
       "name": "快递100去广告",
@@ -2982,8 +2982,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/PinDuoDuo_remove_ads.lpx",
       "file": "Plugins/PinDuoDuo_remove_ads.lpx",
-      "sha256": "d3ddec6827958efb692073b03da472c8e75533324ee85e9e3191aa608f5b0448",
-      "size": 6144
+      "sha256": "ecb5ebe9ff556e48f8248ccbda6987fe7898c9355a2fd33468405647191ffd5d",
+      "size": 6136
     },
     {
       "name": "挖财记账去广告",
@@ -3153,8 +3153,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/MotorFans_remove_ads.lpx",
       "file": "Plugins/MotorFans_remove_ads.lpx",
-      "sha256": "f3e8469a160883720445f3a2485d1433f5ec81b50423d727bf9ffbdf30af57c5",
-      "size": 2108
+      "sha256": "c800e34ba3fb32ca406c6f3cb03592ffda20b1c4b653cfbf4b2271344b39479d",
+      "size": 2100
     },
     {
       "name": "收银通商户端去广告",
@@ -3210,8 +3210,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Douyu_remove_ads.lpx",
       "file": "Plugins/Douyu_remove_ads.lpx",
-      "sha256": "0bac50b73f45861cc0048c22e7e9c57c412dcf0043c45cff41eb756e1e049655",
-      "size": 2111
+      "sha256": "e8509c95eb2fbb8d1fd6e5dd6662d45983a1194b2b233f152892f8347113852b",
+      "size": 2103
     },
     {
       "name": "新浪财经去广告",
@@ -3343,8 +3343,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/iWallBiZhi_remove_ads.lpx",
       "file": "Plugins/iWallBiZhi_remove_ads.lpx",
-      "sha256": "2d5446ad8ee538a15b87e84132315a91547839a4ee0ba8f854589a5ade02c20c",
-      "size": 1469
+      "sha256": "6f416acd5fce1ffa424c749a7bacdbf6bd4a5bbf3bb9c580b8b2068328a36fdd",
+      "size": 1445
     },
     {
       "name": "有道云笔记去广告",
@@ -3404,8 +3404,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/PuPuMall_remove_ads.lpx",
       "file": "Plugins/PuPuMall_remove_ads.lpx",
-      "sha256": "6c9f0c269c53fec63226ae484bd56dcb77f680b9c209554936952b32349651c9",
-      "size": 2390
+      "sha256": "cea892bea9b7ea582671f79ce3ed541a1e4f2915469ac11235134bb3a6987c98",
+      "size": 2342
     },
     {
       "name": "每日赛车去广告",
@@ -3442,8 +3442,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Bixin_remove_ads.lpx",
       "file": "Plugins/Bixin_remove_ads.lpx",
-      "sha256": "551e56fe6914674f596238b7d1a421b48fc458e1c351bc04ef72441cd2774927",
-      "size": 3573
+      "sha256": "f057430dc8dc36a9ca1668f7fc7d1fd5a87075f4bded4eb2dfd77bc0311afe94",
+      "size": 3557
     },
     {
       "name": "比特球云盘去广告",
@@ -3480,8 +3480,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/SodaMusic_remove_ads.lpx",
       "file": "Plugins/SodaMusic_remove_ads.lpx",
-      "sha256": "5ec60be309bb42678565643808352b08dcfb8f0259efc8e115fd51f328429fc8",
-      "size": 4034
+      "sha256": "c2e61ce3a654644952f4495b5b4671a6f80c3d3e6dba7c27b6eb4ee2f6504f65",
+      "size": 4026
     },
     {
       "name": "汽车之家去广告",
@@ -3499,8 +3499,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/AutoHome_remove_ads.lpx",
       "file": "Plugins/AutoHome_remove_ads.lpx",
-      "sha256": "cfc40db27eea7b3360e511f2eb6f6f60e6df8f72e6694d814c9f9871de0559ab",
-      "size": 6031
+      "sha256": "d03b794608a932f2a61317eec18c68e0b6867ceea9bbcdb60ac861beb5d1c939",
+      "size": 5983
     },
     {
       "name": "沃尔玛去广告",
@@ -3585,7 +3585,7 @@
         "去广告"
       ],
       "icon": "https://hub.kelee.one/icons/app/Taobao.png",
-      "date": "2026-12-23 21:23:40",
+      "date": "2026-12-26 12:46:24",
       "author": [
         {
           "name": "RuCu6",
@@ -3594,23 +3594,13 @@
       ],
       "source": "https://hub.kelee.one/plugins/Taobao_remove_ads.lpx",
       "file": "Plugins/Taobao_remove_ads.lpx",
-      "sha256": "d6809fb79967ca1368d3bf30820979cffb6fb29a6e8220671b75a2aa85f936c5",
-      "size": 13952,
+      "sha256": "5197da3537152fca49929633bedccab134c5c7b7701ad47bccfe96716e13c92c",
+      "size": 13016,
       "scripts": [
         {
           "file": "Plugins/Scripts/Taobao.js",
-          "sha256": "91fc45705c12a77335e5eca7e6c4fba68ea4dc10338d16464575fbe91ebf3166",
-          "size": 53813
-        },
-        {
-          "file": "Plugins/Scripts/TaobaoBadge.js",
-          "sha256": "3bb4ff960a785a90879eaf8eb04c4ce3824611e9de954922c82be6ecb7e27268",
-          "size": 2756
-        },
-        {
-          "file": "Plugins/Scripts/TaobaoGlobal.js",
-          "sha256": "1f796e004bd5e39eb1bfa5ef08649bdbbb50b10cdcbd71ef48acefcc05560420",
-          "size": 9162
+          "sha256": "579dfe69d96cf9140866db6591ada7e7aa2f652e8628f150f532253db4deaf9d",
+          "size": 42154
         }
       ]
     },
@@ -3687,8 +3677,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/MKZ_remove_ads.lpx",
       "file": "Plugins/MKZ_remove_ads.lpx",
-      "sha256": "5eb3510a4bcdc0db86bcecf083ecfa41cfe3859f5e3139d33fe5650f99c1b8d0",
-      "size": 1309
+      "sha256": "5dfb92a53dbd02e92ee65f3ba3eaa529dc996598c7dbab90f28e501e0d0d30ad",
+      "size": 1301
     },
     {
       "name": "爱企查去广告",
@@ -3867,8 +3857,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/BaiduSearchWebpage_remove_ads.lpx",
       "file": "Plugins/BaiduSearchWebpage_remove_ads.lpx",
-      "sha256": "30afae0b7a59a4b828c36e25b0716328ba7473ec33d56ba7fe580f5e57683c93",
-      "size": 623
+      "sha256": "dbb552c702e26ac2bcd5f73ed8d8b726f05445966603401d970ab471cbf0b9e5",
+      "size": 615
     },
     {
       "name": "百度翻译去广告",
@@ -3909,8 +3899,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Tieba_remove_ads.lpx",
       "file": "Plugins/Tieba_remove_ads.lpx",
-      "sha256": "20ead37244391dc7f41fa0e7b41efaf39fdc2fda3469ccacf634dd95455daf43",
-      "size": 5412
+      "sha256": "1a6c23250a706bb6f576331c3e023450e0cf89770e17847de817d9e0e7bf7d15",
+      "size": 5404
     },
     {
       "name": "百度输入法去广告",
@@ -3928,8 +3918,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Baidu_input_method_remove_ads.lpx",
       "file": "Plugins/Baidu_input_method_remove_ads.lpx",
-      "sha256": "011a87a9d9ef898b29c9019c0d7cfe73532d796db93561bee19a4b2c536aa2bc",
-      "size": 1672
+      "sha256": "f4318c063a30f2748e599e87cbd9b385ac2ab3723fc1797e129ce4823508c81d",
+      "size": 1664
     },
     {
       "name": "皮皮虾去广告",
@@ -4215,8 +4205,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/NeteaseCloudMusic_remove_ads.lpx",
       "file": "Plugins/NeteaseCloudMusic_remove_ads.lpx",
-      "sha256": "1e130b047ef5290b69bfeb39ab79fdbd164f8f6702f944500aee05f8b7f74463",
-      "size": 5401
+      "sha256": "c5804d0c5c59c026b03cfd606c18ffe089c483eae8955f9eacbf5b6cf067542a",
+      "size": 5345
     },
     {
       "name": "网易大神去广告",
@@ -4234,8 +4224,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/NetEaseGodlike_remove_ads.lpx",
       "file": "Plugins/NetEaseGodlike_remove_ads.lpx",
-      "sha256": "a65a7bb135703bc2ef99c590e630065cc53df8ecb7dab801a100b52da204a735",
-      "size": 3380
+      "sha256": "e5d578550644b1e51e37ef2ed0c3abecc75517895c28c8ac500eb4e5236d06fd",
+      "size": 3372
     },
     {
       "name": "网易新闻去广告",
@@ -4253,8 +4243,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/NeteaseNews_remove_ads.lpx",
       "file": "Plugins/NeteaseNews_remove_ads.lpx",
-      "sha256": "4d49153826bb4ec4c2bea42ccff1bff43857ffef7aee5f0dcc95ac16689ff0c4",
-      "size": 2023
+      "sha256": "78d2af23df53b5b2d38f1dd320b0e96ed87b070a4c29742f4230c72c1969135c",
+      "size": 1999
     },
     {
       "name": "网易有道词典去广告",
@@ -4367,8 +4357,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/MeituMYXJ_remove_ads.lpx",
       "file": "Plugins/MeituMYXJ_remove_ads.lpx",
-      "sha256": "d0f29c9082e9e8b3d82fcb8699d7737c15fcac953453ead14408a1a72b1a630c",
-      "size": 1527
+      "sha256": "79a284b50e76a32732f6161285a16391de4a3d1eda2442266bb44f5f80c7982c",
+      "size": 1519
     },
     {
       "name": "美食杰去广告",
@@ -4443,8 +4433,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/MaiMai_remove_ads.lpx",
       "file": "Plugins/MaiMai_remove_ads.lpx",
-      "sha256": "15e774e06729d9ccd8e3ff7f9f2310d1da5cad06b483f9e56f00269775c5df73",
-      "size": 1557
+      "sha256": "ca7f48bcacc51ec775a9359261b4a2d85b78231077d915033e915c5fdef5eaf0",
+      "size": 1549
     },
     {
       "name": "腾讯文档去广告",
@@ -4481,8 +4471,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Tencent_Video_remove_ads.lpx",
       "file": "Plugins/Tencent_Video_remove_ads.lpx",
-      "sha256": "578010332c7b178038ee75413ea843f7f1c0dd89cac6bed3cb2b298cd4ebbb63",
-      "size": 1704
+      "sha256": "8a705c1cf2ec85dc5795628ba22762f25bbef58f6b2cef6ddd4ac6dd01fa1774",
+      "size": 1696
     },
     {
       "name": "自动加入TestFlight",
@@ -4508,8 +4498,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Auto_Join_TF.lpx",
       "file": "Plugins/Auto_Join_TF.lpx",
-      "sha256": "26236aa64d01b741ed010577cd046138039007c1b6119f142c56b60605d0acdb",
-      "size": 1604
+      "sha256": "614c75abf0394d1d21ce9c74b44d6355f5d4857ef1aa28edfdd40c9544937291",
+      "size": 1580
     },
     {
       "name": "航旅纵横去广告",
@@ -4527,8 +4517,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Umetrip_remove_ads.lpx",
       "file": "Plugins/Umetrip_remove_ads.lpx",
-      "sha256": "aca0582ab34d4c047da0ecbe895b7e95a0183a0cf4d354d0fd74beb2efdeb58f",
-      "size": 690
+      "sha256": "c0176bfff3167c3532d063565fd1f9fcd093ab95e90f36938c8b0f636aea43fb",
+      "size": 682
     },
     {
       "name": "节点检测工具",
@@ -4558,8 +4548,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Node_detection_tool.lpx",
       "file": "Plugins/Node_detection_tool.lpx",
-      "sha256": "493d7d7c524b8d68225509b6151954567292480bb21a47b01afb51a5aea0bb9e",
-      "size": 1116
+      "sha256": "84d022af08512651665f451a37ee1716d17605d38a9b6f1244eb27c7137cce8e",
+      "size": 1092
     },
     {
       "name": "芒果TV去广告",
@@ -4657,8 +4647,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/VideoGo_remove_ads.lpx",
       "file": "Plugins/VideoGo_remove_ads.lpx",
-      "sha256": "de142663f7a8d67b18c3f2778c9099de7a3f0ab1986ea8d27ae0e8b39eb01b32",
-      "size": 1384
+      "sha256": "ba584554a1b25cdf93be70fee60fcf8f9654bf623fed28b602a3312364df3cb4",
+      "size": 1376
     },
     {
       "name": "薄荷健康去广告",
@@ -4676,8 +4666,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/BooHee_remove_ads.lpx",
       "file": "Plugins/BooHee_remove_ads.lpx",
-      "sha256": "7293c9a81d49121e3e7b86b20d1f0e45a4db41da07ce5fc59c114d4451464d30",
-      "size": 2628
+      "sha256": "03afe8a35d3a95f91dc2978959737d4de7dba61504938697896ce85e7972f62a",
+      "size": 2620
     },
     {
       "name": "虎嗅去广告",
@@ -4714,8 +4704,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/HUPU_remove_ads.lpx",
       "file": "Plugins/HUPU_remove_ads.lpx",
-      "sha256": "341886a76a1e323477c30dc09a96c0a3b1077fec02233370ee236fbb72e611e3",
-      "size": 2467
+      "sha256": "ca069a57dc70a92228286b3dbcabecf1c4b0b052ef29cccf81f450b599b06942",
+      "size": 2435
     },
     {
       "name": "蜗牛睡眠去广告",
@@ -4866,8 +4856,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/CaixinMedia_remove_ads.lpx",
       "file": "Plugins/CaixinMedia_remove_ads.lpx",
-      "sha256": "aa91ed0d35cb014fdfe5c7bce820ea1c7ea9c44ce7d21dc5d5c4c4751f8d1d7d",
-      "size": 2628
+      "sha256": "383147cdb7f693ed075c424451c01e95136a045b5e04a7bda2553784eb2154a0",
+      "size": 2580
     },
     {
       "name": "起点读书去广告",
@@ -4923,8 +4913,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Chelaile_remove_ads.lpx",
       "file": "Plugins/Chelaile_remove_ads.lpx",
-      "sha256": "4df0bc3eb5b0c25339a56e86adda2e6f59b4d175a51287bf7f31964768608081",
-      "size": 2731
+      "sha256": "b29872ba29c44f7cf0e132bebbaf0133875e03b069d777e8ef87ece40381f29e",
+      "size": 2723
     },
     {
       "name": "转转去广告",
@@ -4980,8 +4970,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/DubbingShow_remove_ads.lpx",
       "file": "Plugins/DubbingShow_remove_ads.lpx",
-      "sha256": "9a2fd225b8cb456a584e5d93c1906a88f738e273603a24689f324072c3485a67",
-      "size": 1339
+      "sha256": "d73265b0a30e6d67db04b9fb434b7a3ede2c9ea22f87c8ae9c7775d6d49dc4c0",
+      "size": 1331
     },
     {
       "name": "酷安去广告",
@@ -5193,8 +5183,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/AliYunDrive_remove_ads.lpx",
       "file": "Plugins/AliYunDrive_remove_ads.lpx",
-      "sha256": "f28c0bbaa4e21e4ec76b0a57e3437b481a1f2538b219f23406b6ff6c02ad18d6",
-      "size": 1233
+      "sha256": "1d62452573a3ef48f6033891d95643ec208586024faeca1f4e79951898f6f1dc",
+      "size": 1217
     },
     {
       "name": "随手记去广告",
@@ -5269,8 +5259,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/RiskBird_remove_ads.lpx",
       "file": "Plugins/RiskBird_remove_ads.lpx",
-      "sha256": "f516df67b8b333c14da0b3a3ccc99ce389b04fba992a6a172df83a19711054dc",
-      "size": 949
+      "sha256": "a1efffc0a2ddcf03de3fa29b0570321a9035bd506f6a2f88c8cb953f7657f936",
+      "size": 941
     },
     {
       "name": "飞客去广告",
@@ -5288,8 +5278,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/FlyerTea_remove_ads.lpx",
       "file": "Plugins/FlyerTea_remove_ads.lpx",
-      "sha256": "e98c5328dbd8d25697b4154a3c8eed29dc551b90cae0733093af59f698d95a25",
-      "size": 1859
+      "sha256": "52191ab481da013fa90823864809c19cc2dc069abcf1f7d48460829734012459",
+      "size": 1835
     },
     {
       "name": "飞猪旅行去广告",
@@ -5421,8 +5411,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Amap_remove_ads.lpx",
       "file": "Plugins/Amap_remove_ads.lpx",
-      "sha256": "674771e3fc362886dcc9f73f605372eda0bb1b41ad6e7a029f53815b291931ae",
-      "size": 8331
+      "sha256": "65805855a2d25a42333ea1763ccbcbfc0638a67237601417a7f30511c1653d0d",
+      "size": 8315
     }
   ]
 }
