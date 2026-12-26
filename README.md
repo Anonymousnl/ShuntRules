@@ -40,12 +40,12 @@ loon://import?plugin=https://raw.githubusercontent.com/{owner}/ShuntRules/main/P
 | 番茄小说去广告 | `DragonRead_remove_ads.lpx` | `DragonReadPure.js` |
 | 扫描全能王解锁 | `CamScanner_unlock.lpx` | `CamScanner.js` |
 | 今日水印相机去广告 | `Watermark_remove_ads.lpx` | 无（纯规则 / 重写） |
-| 淘宝去广告（合并版） | `Taobao_remove_ads.lpx` | `Taobao.js`、`TaobaoBadge.js`、`TaobaoGlobal.js` |
+| 淘宝去广告（合并版） | `Taobao_remove_ads.lpx` | `Taobao.js` |
 | AppleFlow Siri AI 分流 | `AppleFlow-SiriAI-CHA.lpx` | 无（纯规则） |
 
 - 脚本走 raw 主链接，不附带 `?v=` 版本参数；仍显示旧版时删除插件重新导入。
-- `DragonReadPure.js` / `CamScanner.js` 正文变化自动递增 `VERSION` 并刷新 `#!date`；`JDPure.js` 的 `VERSION` 跟随上游；淘宝三个脚本按上游原文同步、不注入 `VERSION`，插件 `#!date` 取模板与上游最新提交时间中的较晚者。
-- `Dist/`、`Plugins/*manifest.json`、hub 镜像、`JDPure.lpx` / `JDPure.js`、`DragonRead_remove_ads.lpx`、`Taobao_remove_ads.lpx`、`AppleFlow-SiriAI-CHA.lpx`、`Plugins/Scripts/Taobao*.js` 均为生成物，勿手改；重建失败保留旧镜像并记 `*_error`，规则照常提交。插件不改 App 本体，接口变更后可能失效。
+- `DragonReadPure.js` / `CamScanner.js` 正文变化自动递增 `VERSION` 并刷新 `#!date`；`JDPure.js` 的 `VERSION` 跟随上游；淘宝脚本按上游原文同步、不注入 `VERSION`，插件 `#!date` 取模板与上游最新提交时间中的较晚者。
+- `Dist/`、`Plugins/*manifest.json`、hub 镜像、`JDPure.lpx` / `JDPure.js`、`DragonRead_remove_ads.lpx`、`Taobao_remove_ads.lpx`、`AppleFlow-SiriAI-CHA.lpx`、`Plugins/Scripts/Taobao.js` 均为生成物，勿手改；上游移除的旧 `Taobao*.js` 会自动清理；重建失败保留旧镜像并记 `*_error`，规则照常提交。插件不改 App 本体，接口变更后可能失效。
 
 ### 插件说明
 
@@ -90,9 +90,9 @@ loon://import?plugin=https://raw.githubusercontent.com/{owner}/ShuntRules/main/P
 <details>
 <summary><strong>淘宝去广告（合并版） · Taobao</strong></summary>
 
-- 由 `Sources/Core/taobao.py` 合并 kelee 模板 `https://hub.kelee.one/plugins/Taobao_remove_ads.lpx`（RuCu6）与 `xingjiu29/Taobao` 的 `Taobao.plugin`；模板头部除 `#!author` 追加 xingjiu29 上游作者（带仓库链接）、`#!date` 刷新外保持不变，`#!date` 取模板与上游插件 / 三个脚本最新提交时间中的较晚者（北京时间）。
+- 由 `Sources/Core/taobao.py` 合并 kelee 模板 `https://hub.kelee.one/plugins/Taobao_remove_ads.lpx`（RuCu6）与 `xingjiu29/Taobao` 的 `Taobao.plugin`；模板头部除 `#!author` 追加 xingjiu29 上游作者（带仓库链接）、`#!date` 刷新外保持不变，`#!date` 取模板与上游插件 / 上游脚本最新提交时间中的较晚者（北京时间）。
 - 模板优先：规则按身份去重并跳过冲突项，重写去重并跳过模板脚本已处理的冲突项，脚本按整行去重；保留模板脚本与本地 `REJECT` 规则，追加 xingjiu29 的 `[Argument]`、非冲突规则 / 重写 / 脚本与去重后的 `[Mitm]` 主机。
-- xingjiu29 的 8 条脚本地址重写为本仓 `Taobao.js`、`TaobaoBadge.js`、`TaobaoGlobal.js` 并同步上游原文、清理旧 `Taobao*.js`。
+- xingjiu29 的脚本地址重写为本仓 `Taobao.js` 并同步上游原文；上游已合并为单一脚本，构建时会自动清理不再引用的旧 `Taobao*.js`。
 
 </details>
 
@@ -191,7 +191,7 @@ python -m Sources.Core.readme_counts --check      # 校验 README 条数与文�
 <summary><strong>插件镜像</strong>：同步命令 · 生成器 · 换 owner</summary>
 
 - hub 的 275 个插件默认原样镜像；`DragonRead_remove_ads.lpx`、`Taobao_remove_ads.lpx` 由生成器整合（`LOCAL_OVERRIDES`），`AppleFlow-SiriAI-CHA.lpx` 由 `Sources/Core/appleflow.py` 从上游 sgmodule 转换（`GENERATED_PLUGINS`），`JDPure` / `CamScanner` / `Watermark` 在 `LOCAL_PLUGINS`，hub 不覆盖。`hub-manifest.json` 记 hub 清单；`manifest.json` 记 `hub_manifest` 指针与 `jdpure` / `dragonread` / `taobao` / `appleflow` / `local` 条目（失败时含 `*_error`），哈希 / 体积按实际文件计算。
-- `JDPure` 从 `Hey-sayiwanna/Surge-Modules` 重建并抓取引用 JS；`DragonRead` 从 `hub.kelee.one/plugins/` 重建并上游优先合并；`Taobao` 从 `hub.kelee.one/plugins/` 模板与 `xingjiu29/Taobao` 模板合并并同步三个脚本；`AppleFlow` 从 `Kianuni/AppleFlow` 的 `AppleFlow-SiriAI-CHA.sgmodule` 转换为 Loon `.lpx`（头部顺序与格式参照可莉插件）。插件与规则拉取均保留 `clash.meta` UA，兼容可莉服务器后续的 Cloudflare 检测。`DragonReadPure.js` / `CamScanner.js` 清单另记 `version` 与 `body_sha256`。
+- `JDPure` 从 `Hey-sayiwanna/Surge-Modules` 重建并抓取引用 JS；`DragonRead` 从 `hub.kelee.one/plugins/` 重建并上游优先合并；`Taobao` 从 `hub.kelee.one/plugins/` 模板与 `xingjiu29/Taobao` 模板合并并同步上游引用脚本；`AppleFlow` 从 `Kianuni/AppleFlow` 的 `AppleFlow-SiriAI-CHA.sgmodule` 转换为 Loon `.lpx`（头部顺序与格式参照可莉插件）。插件与规则拉取均保留 `clash.meta` UA，兼容可莉服务器后续的 Cloudflare 检测。`DragonReadPure.js` / `CamScanner.js` 清单另记 `version` 与 `body_sha256`。
 - 重建失败保留旧镜像并记 warning；本仓库 raw `script-path` 必须存在。hub 列表或正文使用过期缓存时保留快照并返回非零。`--skip-hub` 跳过 hub 拉取但仍刷新本地插件与生成器，且不因旧快照 `stale` / `errors` 失败；`--skip-jdpure` / `--skip-dragonread` / `--skip-taobao` / `--skip-appleflow` 跳过对应重建。
 
 ```powershell
@@ -219,7 +219,7 @@ Sources/                      Core/、Config/{sources,auto-exclude}.yaml、Tests
 
 1. 安装依赖、恢复 / 保存 `.cache/http`，运行 `Sources/Tests` 全量测试。
 2. 备份旧 `Dist/`，以 `--ignore-auto-exclude --out "$RUNNER_TEMP/raw-dist"` 构建原始基线并输出 `audit --strict --json` 报告；`repair` 对照旧 `Dist` 全量对账 `auto-exclude.yaml`，再正常重建并以 `--strict` 复核；`Sources.Core.readme_counts` 刷新 README 条数与文件数。
-3. 镜像 hub 插件并重建 JDPure、DragonRead、Taobao（含 `Plugins/Scripts/Taobao*.js`）与 AppleFlow；插件重建失败只告警并保留旧镜像。
+3. 镜像 hub 插件并重建 JDPure、DragonRead、Taobao（同步上游脚本并清理旧 `Taobao*.js`）与 AppleFlow；插件重建失败只告警并保留旧镜像。
 4. `git add Dist Plugins Sources/Config/auto-exclude.yaml README.md`，提交信息 `chore: sync rules and plugins`；无变化不提交，推送前 `git pull --rebase`。
 
 ## 常见问题
@@ -242,7 +242,7 @@ Sources/                      Core/、Config/{sources,auto-exclude}.yaml、Tests
 | 抓取、解析、构建、审计逻辑 | `Sources/Core/*.py` | `python -m unittest discover -s Sources/Tests -v` |
 | JDPure 补丁 / 标题 / 脚本版本 | `Sources/Core/jdpure.py` | `test_jdpure` + `plugins --skip-hub` |
 | DragonRead 上游合并 / 本地整合段 | `Sources/Core/dragonread.py`、`Plugins/Scripts/DragonReadPure.js` | `test_dragonread` + `plugins --skip-hub`（正文变化自动递增 `VERSION`） |
-| 淘宝模板合并 / 上游补充规则 | `Sources/Core/taobao.py` | `test_taobao` + `plugins --skip-hub`（自动刷新日期与三个脚本） |
+| 淘宝模板合并 / 上游补充规则 | `Sources/Core/taobao.py` | `test_taobao` + `plugins --skip-hub`（自动刷新日期与上游脚本） |
 | AppleFlow 上游转换 / 头部顺序 | `Sources/Core/appleflow.py` | `test_appleflow` + `plugins --skip-hub` |
 | 扫描 / 水印插件、本地脚本与插件文件改名 | `Plugins/CamScanner_unlock.lpx`、`Plugins/Watermark_remove_ads.lpx` 与 `Plugins/Scripts/DragonReadPure.js` / `CamScanner.js`；改名同步 `plugins.py` 的 `LOCAL_PLUGINS` / `LOCAL_OVERRIDES` | `test_plugins` + `test_plugin_scripts`（含脚本行为 / `node --check`）+ 客户端重新导入 |
 | 插件清单 | 自动生成 | 不手改 `Plugins/*manifest.json` |
