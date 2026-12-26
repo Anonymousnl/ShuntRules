@@ -20325,6 +20325,91 @@ class DragonReadScriptTests(unittest.TestCase):
         payload = _json_body(_done(result))
         self.assertEqual(payload.get("items"), kept_items)
 
+    def test_platform_popup_switches_preserve_login_popup_protection(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        reader_url = "https://reading.snssdk.com/reading/reader/page/content?x=1"
+        popup_switches = (
+            "linkedinPopupShow",
+            "linkedinDialogEnable",
+            "popup_linkedin_native_show",
+            "showLinkedinSplash",
+            "exitScreenPopupLinkedInShow",
+            "splash_admob_ads_show",
+            "open_splash_admob_banner_show",
+            "open_screen_linkedin_show",
+        )
+        popup_object = {"title": "弹窗"}
+        p_only_popup_object = {"title": "广告弹窗"}
+        base_args = {
+            "clean_api": 1,
+            "popup_clean": 0,
+            "reader_clean": 0,
+            "drama_clean": 0,
+            "empty_ad_sdk": 0,
+        }
+        clean_body = {
+            "code": 0,
+            "layout": "vertical",
+            "ad_info": {"id": "ad"},
+            "linkedinAdsShow": True,
+            "showLinkedInPopup": popup_object,
+            "popup_linkedin_native_enable": p_only_popup_object,
+        }
+        for key in popup_switches:
+            clean_body[key] = True
+        login_body = {
+            "book_id": "book-1",
+            "chapter_id": "chapter-2",
+            "layout": "vertical",
+            "paragraphs": [{"content": "正文内容"}],
+            "content": "正文内容",
+            "ad_info": {"id": "ad"},
+            "login_popup": {"title": "请登录后查看"},
+            "showLinkedInPopup": popup_object,
+            "popup_linkedin_native_enable": p_only_popup_object,
+        }
+        for key in popup_switches:
+            login_body[key] = True
+        scenarios = [self._response(url, clean_body, argument=base_args)]
+        login_patches = (
+            {"popup_clean": 1, "reader_clean": 1},
+            {"popup_clean": 0, "reader_clean": 1},
+            {"popup_clean": 1, "reader_clean": 0},
+        )
+        for patch in login_patches:
+            scenarios.append(
+                self._response(
+                    reader_url,
+                    login_body,
+                    argument=dict(base_args, **patch),
+                )
+            )
+        results = run_script("DragonReadPure.js", scenarios)
+        payload = _json_body(_done(results[0]))
+        self.assertNotIn("ad_info", payload)
+        self.assertIs(payload.get("linkedinAdsShow"), False)
+        self.assertNotIn("showLinkedInPopup", payload)
+        self.assertNotIn("popup_linkedin_native_enable", payload)
+        for key in popup_switches:
+            self.assertIs(payload.get(key), False, key)
+
+        for patch, result in zip(login_patches, results[1:]):
+            with self.subTest(patch=patch):
+                payload = _json_body(_done(result))
+                self.assertNotIn("ad_info", payload)
+                self.assertEqual(
+                    payload.get("login_popup"), {"title": "请登录后查看"}
+                )
+                self.assertEqual(
+                    payload.get("showLinkedInPopup"), popup_object
+                )
+                self.assertEqual(
+                    payload.get("popup_linkedin_native_enable"),
+                    p_only_popup_object,
+                )
+                for key in popup_switches:
+                    self.assertIs(payload.get(key), True, key)
+
 
 if __name__ == "__main__":
     unittest.main()

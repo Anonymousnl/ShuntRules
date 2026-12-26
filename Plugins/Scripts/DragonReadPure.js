@@ -1,4 +1,4 @@
-VERSION = "v196";
+VERSION = "v200";
 (function () {
 function dragonreadpure() {
   const url = ((typeof $response !== "undefined" && $response && $response.url) || (typeof $request !== "undefined" && $request && $request.url) || "");
@@ -815,7 +815,7 @@ function dragonreadpure() {
         continue;
       }
       if (args.popup_clean && (keyMatches(POPUP_OBJ_KEY, k) || (popupDynamicAllowed && (POPUP_DYNAMIC_OBJ_KEY.test(popupDynamicKey) || POPUP_DYNAMIC_REVERSE_PLATFORM_OBJ_KEY.test(popupDynamicKey) || AD_PLATFORM_POPUP_TYPE_RE.test(popupDynamicKey)))) && !isEmpty(v)) {
-        if (hasLoginHint(v)) continue;
+        if (hasLoginHint(v) || (protectLoginPopups && AD_PLATFORM_POPUP_SWITCH_KEY.test(popupDynamicKey))) continue;
         if (typeof v === "object") { delete node[k]; hits.push("弹窗:" + k); ch = true; continue; }
         if (typeof v === "string" && v.length > 1 && (v.charAt(0) === "{" || v.charAt(0) === "[")) { delete node[k]; hits.push("弹窗:" + k); ch = true; continue; }
       }
@@ -855,14 +855,14 @@ function dragonreadpure() {
       const readerKeyAllowed = args.reader_clean && readerContext;
       const readerDynamicKey = readerKeyAllowed ? normalizeDynamicKey(k) : "";
       const readerDynamicAllowed = readerKeyAllowed && !READER_LOGIN_KEY.test(readerDynamicKey);
-      const feedCardKey = readerKeyAllowed ? normalizeDynamicKey(k) : "";
+      const feedCardKey = readerDynamicKey;
       const feedCardCore = feedCardKey.replace(/^(?:(?:is|has|need|can|should|must|will|show|enable|allow|display|open|load|preload)_)+/, "");
       const feedCardAd = readerKeyAllowed && /^feed_card_(?:ads?|advs?|adverts?|advertisements?|banners?|modules?)(?:_[a-z0-9]+)*$/i.test(feedCardCore);
       const feedCardAdSwitch = feedCardAd && (feedCardCore !== feedCardKey || /_(?:flag|displayed|display|enabled|enable|allowed|allow|visible|switch|show|open|on|status|state|active|available|loaded|toggle|toggled|is|has|need|can|should|must|will)$/i.test(feedCardCore));
       const readerSwitchMatched = readerKeyAllowed && (keyMatches(READER_SWITCH_KEY, k) ||
         (readerDynamicAllowed && !keyMatches(READER_FLAG_KEY, k) && (READER_DYNAMIC_SWITCH_KEY.test(readerDynamicKey) || READER_DYNAMIC_SWITCH_EXTRA_KEY.test(readerDynamicKey))));
       if (readerSwitchMatched) {
-        if (hasLoginHint(v) || (protectLoginPopups && (FULLSCREEN_AD_KEY_RE.test(readerDynamicKey) || keyMatches(POPUP_SWITCH_KEY, k) || POPUP_DYNAMIC_SWITCH_KEY.test(readerDynamicKey)))) continue;
+        if (hasLoginHint(v) || (protectLoginPopups && (FULLSCREEN_AD_KEY_RE.test(readerDynamicKey) || keyMatches(POPUP_SWITCH_KEY, k) || POPUP_DYNAMIC_SWITCH_KEY.test(readerDynamicKey) || AD_PLATFORM_POPUP_SWITCH_KEY.test(readerDynamicKey)))) continue;
         const nv = switchValue(v);
         if (nv !== undefined) {
           if (v !== nv) { node[k] = nv; hits.push("阅读页开关:" + k); ch = true; }
@@ -889,7 +889,7 @@ function dragonreadpure() {
         (readerDynamicAllowed && (READER_DYNAMIC_OBJ_KEY.test(readerDynamicKey) || READER_DYNAMIC_OBJ_EXTRA_KEY.test(readerDynamicKey) || READER_DYNAMIC_RESOURCE_KEY.test(readerDynamicKey))));
       const readerBarePromo = readerDynamicKey === "promo" || readerDynamicKey === "promotion";
       if (readerObjMatched && (!readerBarePromo || isStructuredPromoValue(v)) && hasReaderPromoValue(v)) {
-        if (hasLoginHint(v)) continue;
+        if (hasLoginHint(v) || (protectLoginPopups && AD_PLATFORM_POPUP_SWITCH_KEY.test(readerDynamicKey))) continue;
         if (typeof v === "object" || (typeof v === "string" && v.trim() !== "")) {
           delete node[k]; hits.push("阅读页:" + k); ch = true; continue;
         }
@@ -912,8 +912,9 @@ function dragonreadpure() {
           delete node[k]; hits.push("阅读页标记:" + k); ch = true; continue;
         }
       }
-      if (keyMatches(AD_SWITCH_KEY, k) || (readerKeyAllowed && (keyMatches(AD_FORMAT_SWITCH_KEY, k) || AD_PREFIX_FORMAT_SWITCH_KEY.test(normalizeDynamicKey(k)) || AD_PLATFORM_FORMAT_SWITCH_KEY.test(normalizeDynamicKey(k)) || AD_PLACEMENT_REVERSE_PLATFORM_SWITCH_KEY.test(normalizeDynamicKey(k)) || feedCardAdSwitch)) || FULLSCREEN_AD_SWITCH_KEY.test(normalizeDynamicKey(k)) || AD_PLATFORM_SWITCH_KEY.test(normalizeDynamicKey(k)) || AD_PLATFORM_REVERSE_SWITCH_KEY.test(normalizeDynamicKey(k)) || AD_PLATFORM_POPUP_SWITCH_KEY.test(normalizeDynamicKey(k))) {
-        if (hasLoginHint(v) || (protectLoginPopups && FULLSCREEN_AD_KEY_RE.test(normalizeDynamicKey(k)))) continue;
+      const adKeyNorm = normalizeDynamicKey(k);
+      if (keyMatches(AD_SWITCH_KEY, k) || (readerKeyAllowed && (keyMatches(AD_FORMAT_SWITCH_KEY, k) || AD_PREFIX_FORMAT_SWITCH_KEY.test(adKeyNorm) || AD_PLATFORM_FORMAT_SWITCH_KEY.test(adKeyNorm) || AD_PLACEMENT_REVERSE_PLATFORM_SWITCH_KEY.test(adKeyNorm) || feedCardAdSwitch)) || FULLSCREEN_AD_SWITCH_KEY.test(adKeyNorm) || AD_PLATFORM_SWITCH_KEY.test(adKeyNorm) || AD_PLATFORM_REVERSE_SWITCH_KEY.test(adKeyNorm) || AD_PLATFORM_POPUP_SWITCH_KEY.test(adKeyNorm)) {
+        if (hasLoginHint(v) || (protectLoginPopups && (FULLSCREEN_AD_KEY_RE.test(adKeyNorm) || AD_PLATFORM_POPUP_SWITCH_KEY.test(adKeyNorm)))) continue;
         const nv = switchValue(v);
         if (nv !== undefined) {
           if (v !== nv) { node[k] = nv; hits.push(k); ch = true; }
@@ -922,7 +923,7 @@ function dragonreadpure() {
         if (typeof v === "object" && !isEmpty(v)) {
           delete node[k]; hits.push(k); ch = true; continue;
         }
-        if (normalizeDynamicKey(k) !== "ad" && normalizeDynamicKey(k) !== "ads") continue;
+        if (adKeyNorm !== "ad" && adKeyNorm !== "ads") continue;
       }
       const adMetaExtraMatched = keyMatches(AD_META_EXTRA_KEY, k);
       if (adMetaExtraMatched && !isEmpty(v)) {
