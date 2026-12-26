@@ -20581,6 +20581,169 @@ class DragonReadScriptTests(unittest.TestCase):
         kept_types = [item.get("type") for item in array_payload if isinstance(item, dict)]
         self.assertEqual(kept_types, ["paragraph", "paragraph", "shopping_cart"])
 
+    def test_login_named_subtrees_are_preserved_without_leaking_ad_fields(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/reader/chapter"
+        login_popup = {
+            "title": "请登录",
+            "login_title": "登录",
+            "ad_banner": {"id": "banner-1"},
+            "has_ad": True,
+            "popup_show": True,
+        }
+        popup = {
+            "title": "登录弹窗",
+            "login_url": "https://example.com/login",
+            "ad_banner": {"id": "banner-2"},
+            "popup_show": True,
+            "has_ad": True,
+        }
+        login_item = {
+            "title": "请登录",
+            "login_title": "登录",
+            "ad_banner": {"id": "banner-3"},
+            "has_ad": True,
+        }
+        body = {
+            "chapter_id": "1",
+            "content": "正文",
+            "ad_info": {"id": "ad-1"},
+            "login_popup": login_popup,
+            "popup": popup,
+            "elements": [
+                login_item,
+                {"type": "paragraph", "text": "正文"},
+            ],
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "drama_clean": 1,
+                        "reader_clean": 1,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        self.assertEqual(payload["login_popup"], login_popup)
+        self.assertEqual(payload["popup"], popup)
+        self.assertEqual(payload["elements"], [login_item, {"type": "paragraph", "text": "正文"}])
+        self.assertNotIn("ad_info", payload)
+
+    def test_numeric_popup_switches_clean_but_count_and_timing_metadata_survive(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/reader/chapter"
+        body = {
+            "chapter_id": "1",
+            "content": "正文",
+            "member_popup": 1,
+            "popup_interstitial_ad": 1,
+            "search_native": 1,
+            "profile_page_banner": 1,
+            "popup_count": 2,
+            "popup_show_count": 2,
+            "popup_cooldown": 60,
+            "popup_wait": 3,
+            "popup_interval": 5,
+            "popup_limit": 1,
+            "ad_count": 3,
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "drama_clean": 1,
+                        "reader_clean": 1,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in ("member_popup", "popup_interstitial_ad", "search_native"):
+            self.assertEqual(payload.get(key), 0, key)
+        self.assertEqual(payload.get("profile_page_banner"), 0)
+        for key, expected in {
+            "popup_count": 2,
+            "popup_show_count": 2,
+            "popup_cooldown": 60,
+            "popup_wait": 3,
+            "popup_interval": 5,
+            "popup_limit": 1,
+            "ad_count": 3,
+        }.items():
+            self.assertEqual(payload.get(key), expected, key)
+
+    def test_page_placement_popup_interstitial_and_permission_popup_tokens(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/reader/chapter"
+        body = {
+            "chapter_id": "1",
+            "content": "正文",
+            "home_page_ad": True,
+            "home_page_banner": True,
+            "detail_page_ad": True,
+            "profile_ad": True,
+            "profile_page_banner": True,
+            "search_native": True,
+            "search_page_banner": True,
+            "return_ad": True,
+            "reopen_ad": True,
+            "reenter_ad": True,
+            "reentry_ad": True,
+            "permission_ad": True,
+            "permission_popup": True,
+            "teen_mode_popup": True,
+            "activity_center_popup": True,
+            "popup_interstitial": True,
+            "popup_interstitial_ad": True,
+            "popup_interstitial_show": "enable",
+        }
+        result = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    url,
+                    body,
+                    argument={
+                        "clean_api": 1,
+                        "popup_clean": 1,
+                        "drama_clean": 1,
+                        "reader_clean": 1,
+                    },
+                )
+            ],
+        )[0]
+        payload = _json_body(_done(result))
+        for key in (
+            "home_page_ad",
+            "home_page_banner",
+            "detail_page_ad",
+            "profile_ad",
+            "profile_page_banner",
+            "search_native",
+            "search_page_banner",
+            "return_ad",
+            "reopen_ad",
+            "reenter_ad",
+            "reentry_ad",
+            "permission_ad",
+            "permission_popup",
+            "teen_mode_popup",
+            "activity_center_popup",
+            "popup_interstitial",
+            "popup_interstitial_ad",
+        ):
+            self.assertIs(payload.get(key), False, key)
+        self.assertEqual(payload.get("popup_interstitial_show"), "disabled")
+
 
 if __name__ == "__main__":
     unittest.main()

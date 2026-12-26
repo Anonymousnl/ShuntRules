@@ -5,7 +5,7 @@
     "plugin": "Plugins/JDPure.lpx",
     "plugin_source": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.plugin",
     "date": "2026-12-26 15:25:28",
-    "changed": true,
+    "changed": false,
     "sha256": "d2e3685277cc24cefbb80380544a0c5e3ceac535fbe5503a6c9aa33d98b12b91",
     "size": 8414,
     "scripts": [
@@ -21,17 +21,17 @@
     "name": "DragonRead",
     "plugin": "Plugins/DragonRead_remove_ads.lpx",
     "plugin_source": "https://hub.kelee.one/plugins/DragonRead_remove_ads.lpx",
-    "date": "2026-12-26 14:59:37",
-    "changed": false,
-    "sha256": "e2795c33d02c6ded948dfaad3dbe4d5bf426c1edb34f3337f8c7db22aa29b1d9",
+    "date": "2026-12-26 16:09:41",
+    "changed": true,
+    "sha256": "e919667b487f87d95086eca3c903a8e42b8a6f78811908ff2a52bde16ffac12d",
     "size": 235499,
     "scripts": [
       {
         "file": "Plugins/Scripts/DragonReadPure.js",
-        "version": "v204",
-        "body_sha256": "685ff08126b05d12a60a1f37776c9184fddbcc339290d25c579e3803dcc6dc7a",
-        "sha256": "13bf0262d3322f77b622225210cbed8c3b3c133ed28b836a985a4d8484957500",
-        "size": 355048
+        "version": "v206",
+        "body_sha256": "6452b94a7c1cc69a95ca2f7d7fd31b965366a0f846f9083524aa016c600103fc",
+        "sha256": "32edeb26bb0bbd4ad142b20d02c0b789513cda818c60f3db009d8ffd6273d6a7",
+        "size": 358378
       }
     ]
   },
