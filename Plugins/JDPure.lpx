@@ -1,14 +1,14 @@
 #!name=京东去广告
 #!desc=v22：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（秒送页按钮和超级补贴的开关只在这里），或插件参数。
 #!openUrl=https://apps.apple.com/app/id414245413
-#!author=Hey-sayiwanna
+#!author=Hey-sayiwanna[https://github.com/Hey-sayiwanna/Surge-Modules]
 #!tag=去广告
 #!system=iOS,iPadOS
 #!system_version=
 #!loon_version=3.2.1(734)
 #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
 #!icon=https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Icons/App/JD.png
-#!date=2026-12-24 18:50:40
+#!date=2026-12-26 15:25:28
 
 [Argument]
 top_keep_tejia = switch,true,tag=首页顶栏保留「特价」,desc=关闭后移除首页顶栏「特价」标签页（京东「我的 → 设置 → 去广告设置」里保存的设置优先）

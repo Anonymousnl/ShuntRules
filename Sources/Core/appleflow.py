@@ -10,6 +10,7 @@ from .fetch import HttpCache
 from .jdpure import parse_header, reorder_header
 from .plugin_utils import (
     fresh_payload as _fresh_payload,
+    normalize_author_value,
     parse_sections as _parse_sections,
     replace_files as _replace_files,
     sha256,
@@ -44,11 +45,15 @@ class AppleFlowResult:
 def _loon_header(
     header: dict[str, str], *, date: str, base_url: str
 ) -> dict[str, str]:
+    default_author = "Kianuni[https://github.com/Kianuni/AppleFlow]"
+    author = header.get("author") or default_author
     return {
         "name": header.get("name") or "AppleFlow · Siri AI (Beta)",
         "desc": header.get("desc") or "",
         "openUrl": PLUGIN_OPEN_URL,
-        "author": header.get("author") or "Kianuni[https://github.com/Kianuni/AppleFlow]",
+        "author": normalize_author_value(
+            author, fallback_link="https://github.com/Kianuni/AppleFlow"
+        ),
         "tag": PLUGIN_TAG,
         "system": PLUGIN_SYSTEM,
         "system_version": "",

@@ -304,8 +304,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Prevent_DNS_Leaks.lpx",
       "file": "Plugins/Prevent_DNS_Leaks.lpx",
-      "sha256": "b1245340bc538202e8f6bb7033559068ecb65a8595d79b3135c02c8565de364c",
-      "size": 1235
+      "sha256": "58b01f57ab12c3740ab0e6afecea019d5633bdec8f273340e371c387bce1b23e",
+      "size": 1258
     },
     {
       "name": "DREAME去广告",
@@ -380,8 +380,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Fileball_mount.lpx",
       "file": "Plugins/Fileball_mount.lpx",
-      "sha256": "79d753a9ee4e44a9946ade6c08cbc61413212694f5af8ae982d9f5ef237c873e",
-      "size": 784
+      "sha256": "65d9421d7ef802a76e9a46ddfbe4e18521633f58d69d5f193f38ffedacef7cfb",
+      "size": 807
     },
     {
       "name": "Follow每日签到",
@@ -484,8 +484,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/HongKongToolbar_remove_ads.lpx",
       "file": "Plugins/HongKongToolbar_remove_ads.lpx",
-      "sha256": "00dbd1c4a41e69e694a1b4348eff266d2664987b512ba1a2d998f194a313cc73",
-      "size": 544
+      "sha256": "4331940d465b01f6cdfe02c0fcf224b7deeb529c1b86139fc5cf2e0e51cf6799",
+      "size": 567
     },
     {
       "name": "IPA工具箱助手",
@@ -503,8 +503,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/IPATool.lpx",
       "file": "Plugins/IPATool.lpx",
-      "sha256": "87070912d2255f6e6185dcd2be4236733d4edb29fd2f2105704d6f96c4d4adc3",
-      "size": 807
+      "sha256": "19ead7118f2ccf76d06beffb20c33b34e80d992d8262eec6ae474fbec52a67c8",
+      "size": 830
     },
     {
       "name": "IT之家去广告",
@@ -800,8 +800,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Script-Hub.lpx",
       "file": "Plugins/Script-Hub.lpx",
-      "sha256": "10b21129533bb4fa965cd0ca72656e93c6d86f9c5a7e084870e44b77dfbaf354",
-      "size": 1667
+      "sha256": "945622f438f0c3aa2b1c6c7ad701fce8c1fbdebed97c6bf0b26ed3ee6904a97b",
+      "size": 1690
     },
     {
       "name": "Sofascore去广告",
@@ -1082,8 +1082,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/WPS_checkin.lpx",
       "file": "Plugins/WPS_checkin.lpx",
-      "sha256": "1da6a210409a2e817417d7a20c91e661d9a15edabdc7351fbafc53cd3dd3de69",
-      "size": 1537
+      "sha256": "5236e5c248f6b68488b20fabe17059899d75bcba2f79e8a14cf428600c9128da",
+      "size": 1560
     },
     {
       "name": "WakeUp课程表去广告",
@@ -1882,8 +1882,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/DingdongMaicai_remove_ads.lpx",
       "file": "Plugins/DingdongMaicai_remove_ads.lpx",
-      "sha256": "ad28c9c4b6f441aef3a4def2383e29a0e45ffdb96762124301162573e4b5f2f4",
-      "size": 3767
+      "sha256": "96768505a07bdccfa27f1a48bf5ae1a6881cdd4da6c14e6670e41583c6a46aee",
+      "size": 3790
     },
     {
       "name": "可莉广告过滤器",
@@ -2376,8 +2376,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/CosmosPodcast_remove_ads.lpx",
       "file": "Plugins/CosmosPodcast_remove_ads.lpx",
-      "sha256": "847f1efa0c2dbf64dbefa0b037dea643bfe080e9a213f8de831c05ff2ba90d6b",
-      "size": 1061
+      "sha256": "c76eb9dc9fede0b5686737f7ebf687b3f399d76d49b5fb04d2ee637cf77b8a66",
+      "size": 1084
     },
     {
       "name": "小店掌柜去广告",
@@ -3763,7 +3763,7 @@
         "去广告"
       ],
       "icon": "https://hub.kelee.one/icons/app/DragonRead.png",
-      "date": "2026-12-26 13:00:00",
+      "date": "2026-12-26 14:59:37",
       "author": [
         {
           "name": "可莉🅥",
@@ -3772,15 +3772,15 @@
       ],
       "source": "https://hub.kelee.one/plugins/DragonRead_remove_ads.lpx",
       "file": "Plugins/DragonRead_remove_ads.lpx",
-      "sha256": "cc975f03326964900969f036560ed7519a108a9616472ce4d51b906e94d0f32c",
-      "size": 230865,
+      "sha256": "e2795c33d02c6ded948dfaad3dbe4d5bf426c1edb34f3337f8c7db22aa29b1d9",
+      "size": 235499,
       "scripts": [
         {
           "file": "Plugins/Scripts/DragonReadPure.js",
-          "version": "v200",
-          "body_sha256": "647c9982d606b5eccc22bf217694ff32d7ddba80e4e7acf576dc557e7d59cc4e",
-          "sha256": "c2537a384ee7577cca6015c625982dacdbc2bffa521b37d8b769331deba56b77",
-          "size": 348427
+          "version": "v204",
+          "body_sha256": "685ff08126b05d12a60a1f37776c9184fddbcc339290d25c579e3803dcc6dc7a",
+          "sha256": "13bf0262d3322f77b622225210cbed8c3b3c133ed28b836a985a4d8484957500",
+          "size": 355048
         }
       ]
     },
@@ -4517,8 +4517,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Umetrip_remove_ads.lpx",
       "file": "Plugins/Umetrip_remove_ads.lpx",
-      "sha256": "c0176bfff3167c3532d063565fd1f9fcd093ab95e90f36938c8b0f636aea43fb",
-      "size": 682
+      "sha256": "5e5b43bf62f84be6aabeae9b5802c7899c5b458cd926feec98b083630f6c6ec3",
+      "size": 705
     },
     {
       "name": "节点检测工具",
@@ -4590,8 +4590,8 @@
       ],
       "source": "https://hub.kelee.one/plugins/Cainiao_remove_ads.lpx",
       "file": "Plugins/Cainiao_remove_ads.lpx",
-      "sha256": "42258996043e3fb417a2bdaab5877f2c30657cf6e710290e84a6432ad3450ccf",
-      "size": 1925
+      "sha256": "df8d83f40aba51d8616b773ed2f47db172efa28f6a76f4863ab8a577b01a4199",
+      "size": 1948
     },
     {
       "name": "萌娘百科去广告",

@@ -250,6 +250,13 @@ class DragonReadTests(unittest.TestCase):
             "https://reading.snssdk.com/reading/commerceapi/ad/brand",
             "https://api5-normal-lf.fqnovel.com/reading/reader/info_flow/ad",
             "https://reading.snssdk.com/reading/reader/native/ad",
+            "https://reading.snssdk.com/reading/reader/mrec_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/linkedin_mrec_ad",
+            "https://reading.snssdk.com/reading/reader/offerwall_ad",
+            "https://reading.snssdk.com/reading/reader/safe_area_ad",
+            "https://reading.snssdk.com/reading/reader/loading_splash_ad",
+            "https://reading.snssdk.com/reading/reader/rewardedModalAd",
+            "https://reading.snssdk.com/reading/reader/native_display_ad",
             "https://reading.snssdk.com/reading/reader/union/ad",
             "https://reading.snssdk.com/reading/reader/pangle/ad",
             "https://reading.snssdk.com/reading/reader/gromore/ad",
@@ -1685,7 +1692,10 @@ class DragonReadTests(unittest.TestCase):
         self.assertEqual(header["loon_version"], "3.6.0(1)")
         self.assertEqual(header["homepage"], "https://hub.example.com")
         self.assertEqual(header["author"].count(AUTHOR_ADDITION), 1)
-        self.assertEqual(header["author"], "新作者, " + AUTHOR_ADDITION)
+        self.assertEqual(
+            header["author"],
+            "新作者[https://hub.kelee.one], " + AUTHOR_ADDITION,
+        )
         self.assertIn(
             "hostname = example.com, api-access.pangolin-sdk-toutiao.com, "
             "*.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao1.com, "

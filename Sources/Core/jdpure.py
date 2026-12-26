@@ -7,7 +7,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .build import now_beijing
-from .plugin_utils import sha256, strip_date as _strip_date
+from .plugin_utils import (
+    AUTHOR_FALLBACK_LINK,
+    normalize_author_value,
+    sha256,
+    strip_date as _strip_date,
+)
 
 PLUGIN_URL = "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.plugin"
 SCRIPT_RE = re.compile(r"https://raw\.githubusercontent\.com/Hey-sayiwanna/Surge-Modules/main/JD/[A-Za-z0-9._-]+\.js")
@@ -144,6 +149,10 @@ def patch_plugin(text: str, *, base_url: str, date: str | None = None) -> str:
     # 本地品牌头：标题固定，说明保持上游原文不动。
     header["name"] = PLUGIN_NAME
     header["openUrl"] = PLUGIN_OPEN_URL
+    header["author"] = normalize_author_value(
+        header.get("author", ""),
+        fallback_link=header.get("homepage") or AUTHOR_FALLBACK_LINK,
+    )
     header.setdefault("system_version", "")
     return reorder_header(header, body)
 

@@ -20411,5 +20411,176 @@ class DragonReadScriptTests(unittest.TestCase):
                     self.assertIs(payload.get(key), True, key)
 
 
+    def test_round1_ad_formats_promotion_metadata_popup_scalar_and_status_strings(self):
+        url = "https://api5-normal-lf.fqnovel.com/reading/bookapi/get"
+        args = {
+            "empty_ad_sdk": 0,
+            "clean_api": 1,
+            "popup_clean": 1,
+            "drama_clean": 1,
+            "reader_clean": 1,
+        }
+        format_objects = (
+            "mrecAd",
+            "offerWallConfig",
+            "companionAd",
+            "loadingSplashAd",
+            "safeAreaAdConfig",
+            "rewardedModalAd",
+            "popup_mrec_linkedin",
+            "popupNativeLinkedin",
+        )
+        promotion_objects = (
+            "promotion_info",
+            "promotion_obj",
+            "promotion_object",
+            "promotionInfo",
+        )
+        metadata_keys = (
+            "ad_skip",
+            "adSkips",
+            "ad_times",
+            "ad_charge_info",
+            "ad_count_down",
+            "ad_clickable",
+            "ad_ext_json",
+        )
+        preserved_objects = {
+            "safe_area": {"top": 1},
+            "loading_splash": {"image": "普通启动图"},
+            "in_page": {"enabled": 1},
+            "out_page": {"enabled": 1},
+            "companion": {"name": "普通伴随信息"},
+            "shopping": {"items": [1]},
+            "ad_count": "8",
+            "promotion": ["满减", "热销"],
+            "promotions": {"discount": 0.8, "title": "满减活动"},
+            "promotion_module": [{"id": "p-1", "title": "普通优惠"}],
+            "promotion_card": {"book_id": "book-3", "drama_id": "d-5", "title": "书推卡片"},
+            "book_promotion": {"title": "书籍推广"},
+        }
+        object_body = {
+            "code": 0,
+            "chapter_id": "chapter-1",
+            "content": "正文内容",
+            "ad_info": {"id": "ad"},
+            **preserved_objects,
+        }
+        for key in format_objects + promotion_objects:
+            object_body[key] = {"id": key, "title": "推广"}
+        for key in metadata_keys:
+            object_body[key] = {"value": 1}
+
+        switch_keys = (
+            "mrecAd",
+            "mrecAdEnable",
+            "offerWallAd",
+            "loadingSplashAd",
+            "safeAreaAd",
+            "rewardedModalAd",
+            "companionAd",
+            "nativeDisplayAd",
+            "shoppableAd",
+            "linkedinMrecAd",
+            "mrecAdLinkedin",
+            "showPopupMrecLinkedin",
+            "isPopupMrecLinkedin",
+        )
+        popup_keys = (
+            "popupAd",
+            "popupHome",
+            "splashPopup",
+            "loadingSplashPopup",
+            "mrecPopup",
+            "offerwallPopup",
+            "popupMrecLinkedin",
+            "mrecPopupLinkedin",
+            "linkedinMrecPopup",
+        )
+        expected_status = {
+            "promotion_enable": "disabled",
+            "promotion_show": "hide",
+            "mrecAdShow": "hidden",
+            "offerWallAdEnable": "inactive",
+            "safeAreaAdShow": "disallowed",
+            "loadingSplashAdEnable": "unavailable",
+            "popupAdShow": "unloaded",
+            "popupMrecLinkedinShow": "hide",
+            "popup_mrec_linkedin_show": "hide",
+            "linkedinMrecAdShow": "hidden",
+            "mrecAdLinkedinShow": "hidden",
+        }
+        switch_body = {
+            "code": 0,
+            "chapter_id": "chapter-1",
+            "content": "正文内容",
+            "ad_info": {"id": "ad"},
+            "promotion_enable": "enable",
+            "promotion_show": "display",
+            "mrecAdShow": "visible",
+            "offerWallAdEnable": "active",
+            "safeAreaAdShow": "allowed",
+            "loadingSplashAdEnable": "available",
+            "popupAdShow": "loaded",
+            "popupMrecLinkedinShow": "display",
+            "popup_mrec_linkedin_show": "display",
+            "linkedinMrecAdShow": "visible",
+            "mrecAdLinkedinShow": "visible",
+        }
+        for key in switch_keys + popup_keys:
+            switch_body[key] = True
+
+        ad_types = (
+            "mrec",
+            "medium_rectangle",
+            "offerwall",
+            "offer_wall",
+            "companion_ad",
+            "interscroller",
+            "native_display",
+            "shoppable",
+            "shopping_ad",
+            "inpage_ad",
+            "loading_splash_ad",
+            "rewarded_modal_ad",
+            "safe_area_ad",
+        )
+        array_body = [
+            {"type": "paragraph", "id": 1, "content": "正文一"},
+            {"type": "paragraph", "id": 2, "content": "正文二"},
+            {"type": "shopping_cart", "id": 99},
+        ]
+        for index, ad_type in enumerate(ad_types, 3):
+            array_body.append({"type": ad_type, "id": index, "title": "广告"})
+
+        scenarios = [
+            self._response(url, object_body, argument=args),
+            self._response(url, switch_body, argument=args),
+            self._response(url, array_body, argument=args),
+        ]
+        results = run_script("DragonReadPure.js", scenarios)
+
+        obj_payload = _json_body(_done(results[0]))
+        self.assertEqual(obj_payload.get("content"), "正文内容")
+        self.assertEqual(obj_payload.get("chapter_id"), "chapter-1")
+        for key in ("ad_info",) + format_objects + promotion_objects + metadata_keys:
+            self.assertNotIn(key, obj_payload, key)
+        for key, expected in preserved_objects.items():
+            self.assertEqual(obj_payload.get(key), expected, key)
+
+        switch_payload = _json_body(_done(results[1]))
+        self.assertEqual(switch_payload.get("content"), "正文内容")
+        self.assertNotIn("ad_info", switch_payload)
+        for key in switch_keys + popup_keys:
+            self.assertIs(switch_payload.get(key), False, key)
+        for key, expected in expected_status.items():
+            self.assertEqual(switch_payload.get(key), expected, key)
+
+        array_payload = _json_body(_done(results[2]))
+        self.assertIsInstance(array_payload, list)
+        kept_types = [item.get("type") for item in array_payload if isinstance(item, dict)]
+        self.assertEqual(kept_types, ["paragraph", "paragraph", "shopping_cart"])
+
+
 if __name__ == "__main__":
     unittest.main()

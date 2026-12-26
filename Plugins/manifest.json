@@ -4,10 +4,10 @@
     "name": "JDPure",
     "plugin": "Plugins/JDPure.lpx",
     "plugin_source": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.plugin",
-    "date": "2026-12-24 18:50:40",
-    "changed": false,
-    "sha256": "e634efa2c9c77b219e8388cb6b0627ee85dab312949ce16741dc9b9e4e3ef555",
-    "size": 8366,
+    "date": "2026-12-26 15:25:28",
+    "changed": true,
+    "sha256": "d2e3685277cc24cefbb80380544a0c5e3ceac535fbe5503a6c9aa33d98b12b91",
+    "size": 8414,
     "scripts": [
       {
         "file": "Plugins/Scripts/JDPure.js",
@@ -21,17 +21,17 @@
     "name": "DragonRead",
     "plugin": "Plugins/DragonRead_remove_ads.lpx",
     "plugin_source": "https://hub.kelee.one/plugins/DragonRead_remove_ads.lpx",
-    "date": "2026-12-26 13:00:00",
+    "date": "2026-12-26 14:59:37",
     "changed": false,
-    "sha256": "cc975f03326964900969f036560ed7519a108a9616472ce4d51b906e94d0f32c",
-    "size": 230865,
+    "sha256": "e2795c33d02c6ded948dfaad3dbe4d5bf426c1edb34f3337f8c7db22aa29b1d9",
+    "size": 235499,
     "scripts": [
       {
         "file": "Plugins/Scripts/DragonReadPure.js",
-        "version": "v200",
-        "body_sha256": "647c9982d606b5eccc22bf217694ff32d7ddba80e4e7acf576dc557e7d59cc4e",
-        "sha256": "c2537a384ee7577cca6015c625982dacdbc2bffa521b37d8b769331deba56b77",
-        "size": 348427
+        "version": "v204",
+        "body_sha256": "685ff08126b05d12a60a1f37776c9184fddbcc339290d25c579e3803dcc6dc7a",
+        "sha256": "13bf0262d3322f77b622225210cbed8c3b3c133ed28b836a985a4d8484957500",
+        "size": 355048
       }
     ]
   },
@@ -41,7 +41,7 @@
     "plugin_source": "https://hub.kelee.one/plugins/Taobao_remove_ads.lpx",
     "upstream": "https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.plugin",
     "date": "2026-12-26 12:46:24",
-    "changed": true,
+    "changed": false,
     "sha256": "5197da3537152fca49929633bedccab134c5c7b7701ad47bccfe96716e13c92c",
     "size": 13016,
     "scripts": [

@@ -90,7 +90,10 @@ class JDPureTests(unittest.TestCase):
         self.assertEqual(parsed["name"], "JDPure")
         self.assertTrue(patched.startswith("#!name=京东去广告"))
         self.assertNotIn("\ufeff", patched)
-        self.assertIn("#!author=Hey-sayiwanna", patched)
+        self.assertIn(
+            "#!author=Hey-sayiwanna[https://github.com/Hey-sayiwanna/Surge-Modules]",
+            patched,
+        )
         self.assertIn("#!tag=去广告", patched)
         self.assertEqual(patched.count("[Argument]"), 1)
 

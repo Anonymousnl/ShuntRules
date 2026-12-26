@@ -12,6 +12,7 @@ from .build import now_beijing
 from .fetch import HttpCache
 from .plugin_utils import (
     fresh_payload as _fresh_payload,
+    normalize_author_value,
     parse_sections as _parse_sections,
     replace_files as _replace_files,
     sha256,
@@ -84,7 +85,9 @@ def _merge_author(template_header: list[str], upstream_header: list[str]) -> str
                 part = f"{part}[{UPSTREAM_REPO_URL}]"
             if part and part not in names:
                 names.append(part)
-    return ", ".join(names)
+    return normalize_author_value(
+        ", ".join(names), fallback_link=UPSTREAM_REPO_URL
+    )
 
 
 def _render_header(

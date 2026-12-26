@@ -18,6 +18,7 @@ from .dragonread import build_dragonread_mirror
 from .fetch import USER_AGENT, HttpCache
 from .plugin_utils import (
     fresh_payload as _fresh_payload,
+    normalize_author_header as _normalize_author_header,
     read_json as _read_json,
     sha256 as _sha256,
 )
@@ -88,6 +89,19 @@ def _write_json(path: Path, data: dict) -> None:
         path,
         (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
     )
+
+
+def _normalize_author_payload(payload: bytes) -> bytes:
+    """Canonicalize a mirrored plugin's author header while preserving encoding."""
+    bom = b"\xef\xbb\xbf" if payload.startswith(b"\xef\xbb\xbf") else b""
+    try:
+        text = payload.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return payload
+    normalized = _normalize_author_header(text)
+    if normalized == text:
+        return payload
+    return bom + normalized.encode("utf-8")
 
 
 def _refresh_saved_hub(root: Path) -> None:
@@ -495,6 +509,7 @@ def mirror_hub(root: Path, cache: HttpCache, hub_json: Path | None = None) -> di
             text = payload.decode("utf-8", "replace")
             header, _ = parse_header(text)
         elif apply_changes:
+            payload = _normalize_author_payload(payload)
             _write_bytes(path, payload)
         for item in jobs[url]:
             row = {

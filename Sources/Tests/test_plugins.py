@@ -13,6 +13,11 @@ from unittest import mock
 from Sources.Core import plugins as plugins_module
 from Sources.Core.jdpure import PLUGIN_URL as JDPURE_PLUGIN_URL
 from Sources.Tests.test_jdpure import JS as JDPURE_JS, PLUGIN as JDPURE_PLUGIN
+from Sources.Core.plugin_utils import (
+    AUTHOR_FALLBACK_LINK,
+    normalize_author_header,
+    normalize_author_value,
+)
 from Sources.Core.plugins import (
     DEFAULT_BASE_URL,
     HUB_URL,
@@ -107,6 +112,56 @@ class _PartialFailureCache(_Cache):
         if url in self.failing:
             raise RuntimeError("transient failure")
         return super().fetch(url)
+
+
+class AuthorFormatTests(unittest.TestCase):
+    def test_normalize_formats_entries_and_preserves_existing_links(self):
+        self.assertEqual(
+            normalize_author_value(
+                "A[https://a.example],B[ http://b.example/path ], A[https://a.example]"
+            ),
+            "A[https://a.example], B[http://b.example/path]",
+        )
+
+    def test_normalize_adds_links_for_bare_authors(self):
+        self.assertEqual(
+            normalize_author_value("小白脸, C.Hiang"),
+            f"小白脸[{AUTHOR_FALLBACK_LINK}], C.Hiang[{AUTHOR_FALLBACK_LINK}]",
+        )
+        self.assertEqual(
+            normalize_author_value("Hey-sayiwanna"),
+            "Hey-sayiwanna[https://github.com/Hey-sayiwanna/Surge-Modules]",
+        )
+
+    def test_normalize_author_header_keeps_bom_crlf_and_body(self):
+        text = (
+            "\ufeff#!name=Test\r\n#!author = A,B[https://b.example]\r\n\r\n"
+            "[Rule]\r\n#!author=body-only\r\n"
+        )
+        self.assertEqual(
+            normalize_author_header(text),
+            "\ufeff#!name=Test\r\n"
+            f"#!author=A[{AUTHOR_FALLBACK_LINK}], B[https://b.example]\r\n\r\n"
+            "[Rule]\r\n#!author=body-only\r\n",
+        )
+
+    def test_mirror_hub_normalizes_author_and_hashes_written_bytes(self):
+        url = "https://example.com/test.lpx"
+        hub = json.dumps({"lists": [{"name": "Test", "url": url}]}).encode()
+        files = {url: b"#!name=Test\n#!author=A,B[https://b.example]\n\nbody\n"}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = mirror_hub(root, _Cache(hub=hub, files=files))
+            payload = (root / "Plugins" / "test.lpx").read_bytes()
+            self.assertEqual(
+                payload,
+                f"#!name=Test\n#!author=A[{AUTHOR_FALLBACK_LINK}], B[https://b.example]\n\nbody\n".encode(),
+            )
+            self.assertEqual(
+                manifest["plugins"][0]["sha256"],
+                hashlib.sha256(payload).hexdigest(),
+            )
+            self.assertEqual(manifest["plugins"][0]["size"], len(payload))
 
 
 class PluginMirrorTests(unittest.TestCase):
@@ -1503,6 +1558,25 @@ class RepoPluginTests(unittest.TestCase):
         # 原始 hub list 不再单独存档，仓库里只有 hub-manifest.json 一份快照。
         plugins = REPO_ROOT / "Plugins"
         self.assertFalse((plugins / "hub.json").exists())
+
+    def test_all_plugin_author_headers_are_normalized(self):
+        paths = sorted((REPO_ROOT / "Plugins").glob("*.lpx"))
+        self.assertTrue(paths)
+        for path in paths:
+            with self.subTest(plugin=path.name):
+                text = path.read_text(encoding="utf-8-sig")
+                lines = [
+                    line for line in text.splitlines()
+                    if line.startswith("#!author")
+                ]
+                self.assertEqual(len(lines), 1, path.name)
+                expected = normalize_author_header(lines[0] + "\n").splitlines()[0]
+                self.assertEqual(lines[0], expected, path.name)
+                self.assertRegex(
+                    lines[0],
+                    r"^#!author=[^\[\],]+\[[^\[\]]+\]"
+                    r"(?:, [^\[\],]+\[[^\[\]]+\])*$",
+                )
 
     def test_manifest_paths_match_exact_disk_case(self):
         def exact(rel: str) -> bool:
