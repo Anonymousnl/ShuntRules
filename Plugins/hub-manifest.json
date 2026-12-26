@@ -3763,7 +3763,7 @@
         "去广告"
       ],
       "icon": "https://hub.kelee.one/icons/app/DragonRead.png",
-      "date": "2026-12-26 18:14:05",
+      "date": "2026-12-26 18:44:50",
       "author": [
         {
           "name": "可莉🅥",
@@ -3772,15 +3772,15 @@
       ],
       "source": "https://hub.kelee.one/plugins/DragonRead_remove_ads.lpx",
       "file": "Plugins/DragonRead_remove_ads.lpx",
-      "sha256": "039117ac610d3a4394f88a606f5fc1c389b4ee72db543920edc01577d619741a",
-      "size": 248826,
+      "sha256": "9813f26aa74392565e66d9ccbc9f6f56a658cdb31f9b54b079f710b11e524b9a",
+      "size": 249678,
       "scripts": [
         {
           "file": "Plugins/Scripts/DragonReadPure.js",
-          "version": "v215",
-          "body_sha256": "f255c168a10621fcb6780bb5bfdd9610cad81261bd2d28d5e9f62ff920a67ae3",
-          "sha256": "ddbd295a539674ebbfd8b22550988a4ed53fed7135de9cfb1e5c886afad851d4",
-          "size": 362777
+          "version": "v219",
+          "body_sha256": "bc9181f3a0782b58a4c23334934f44265a132c55c54e8f75fa139c080b34164a",
+          "sha256": "864f384a507aef23104fd859eb36cf011c84d0284d683e413facec26e21b5b3c",
+          "size": 364051
         }
       ]
     },

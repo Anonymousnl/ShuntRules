@@ -21160,5 +21160,214 @@ class DragonReadScriptTests(unittest.TestCase):
 
 
 
+    def test_reader_extended_metadata_event_flags_and_container_variants(self):
+        reader_url = "https://reading.snssdk.com/reading/reader/general"
+        non_reader_url = "https://reading.snssdk.com/reading/bookapi/get"
+        metadata_keys = (
+            "adKey",
+            "ad_ad_key",
+            "adInitTime",
+            "adCallbackTime",
+            "adCountdown",
+            "adSeconds",
+            "adRemaining",
+            "adMaxWait",
+            "adTimeoutMs",
+            "adIntervalMs",
+            "adDelayMs",
+            "adLoopCount",
+            "adFillCount",
+            "adErrorCount",
+            "adRenderCount",
+            "adWeight",
+            "adPosition",
+            "adPos",
+            "adPlacementId",
+            "adScenario",
+            "adScene",
+            "adChannel",
+            "adElapsedTime",
+            "adElapsed",
+            "adDurationMs",
+            "adRemainingSeconds",
+            "adCountdownSeconds",
+            "adDelaySeconds",
+            "adIntervalSeconds",
+            "adTimeoutSeconds",
+            "adSkipCountdown",
+            "adMaxRetry",
+            "adRetryLimit",
+            "adMaxRetryCount",
+            "adMaxLoadRetry",
+            "adPreloadCount",
+            "adInitTimeoutMs",
+            "adFillTimeoutMs",
+            "adFetchTimeout",
+            "adCallbackTimeout",
+            "adResponseTimeout",
+            "adWaitMs",
+            "adLoopInterval",
+            "adCacheTimeout",
+            "adFillTimestamp",
+            "adInitTimestamp",
+            "adInitAt",
+            "adLoadAt",
+            "adShowAt",
+            "adClickAt",
+            "adCloseAt",
+            "adLastShowTime",
+            "adFirstShowTime",
+            "adLastShow",
+            "adFirstShow",
+            "adEverShown",
+            "adSkipCount",
+            "adCloseCount",
+            "adRefreshAt",
+            "adLoadStartTime",
+            "adLoadEndTime",
+            "adShowStartTime",
+            "adShowEndTime",
+            "adDuration",
+            "adTimeStamp",
+            "adDelayTime",
+            "adIntervalTime",
+            "adExposeTime",
+            "adClickTime",
+            "adFailed",
+            "adFailure",
+            "adStale",
+        )
+        flag_keys = (
+            "adCanLoad",
+            "adNeedLoad",
+            "adHasCache",
+            "adShowNow",
+            "adLoadNow",
+            "adRendered",
+            "adShown",
+            "adRequested",
+            "adImpressed",
+            "adClicked",
+            "adViewed",
+            "adWatched",
+            "adStarted",
+            "adCompleted",
+            "adFinished",
+            "adDisplaying",
+            "adPlaying",
+            "adShowing",
+            "adIsShowing",
+            "adDone",
+            "adOk",
+            "adCached",
+            "adWatch",
+            "adLoadOk",
+            "adLoadedOk",
+            "adShownOk",
+        )
+        container_keys = (
+            "adReports",
+            "adStats",
+            "adRecords",
+            "adSnapshots",
+            "adStores",
+            "adCollections",
+            "adMaps",
+            "adDicts",
+            "adArrays",
+            "adBundles",
+            "adNodes",
+            "adTrees",
+            "adQueues",
+            "adPools",
+            "adTables",
+            "adDocs",
+            "adDocuments",
+            "adModels",
+            "adSpecs",
+            "adDescriptors",
+            "adMessages",
+            "adResultSet",
+        )
+        body = {
+            "chapter_id": "c1",
+            "content": "normal",
+            "book_note": "keep",
+            "adCount": 5,
+            "load_delay": 10,
+            "position": 2,
+            "weight": 8,
+            "channel": "reader",
+            "adClosed": True,
+            "adDisabled": True,
+            "requestAdEnabled": True,
+            "ad_network_config": {"title": "网络配置"},
+            "gdt_config": {"title": "优量汇配置"},
+            "ad_info": {"login_url": "https://example.com/login", "title": "登录"},
+            "adReports": {"title": "报告", "login_url": "https://example.com/login"},
+            "adSnapshots": [{"id": 1}],
+        }
+        for key in metadata_keys:
+            body[key] = 12345
+        for key in flag_keys:
+            body[key] = True
+        for key in container_keys:
+            if key not in body:
+                body[key] = {"id": 1}
+        non_reader_body = {
+            "book_note": "keep",
+            "adReports": {"id": 1},
+            "adStats": {"id": 2},
+        }
+        results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    reader_url,
+                    body,
+                    argument={"clean_api": 1, "reader_clean": 1, "popup_clean": 1, "drama_clean": 1},
+                ),
+                self._response(
+                    reader_url,
+                    {"chapter_id": "c1", "content": "normal", "adInitTime": 123, "adShown": True},
+                    argument={"clean_api": 1, "reader_clean": 0},
+                ),
+                self._response(
+                    non_reader_url,
+                    non_reader_body,
+                    argument={"clean_api": 1, "reader_clean": 1, "popup_clean": 1, "drama_clean": 1},
+                ),
+            ],
+        )
+        payload = _json_body(_done(results[0]))
+        self.assertEqual(payload.get("book_note"), "keep")
+        self.assertEqual(payload.get("adCount"), 5)
+        self.assertEqual(payload.get("load_delay"), 10)
+        self.assertEqual(payload.get("position"), 2)
+        self.assertEqual(payload.get("weight"), 8)
+        self.assertEqual(payload.get("channel"), "reader")
+        self.assertIs(payload.get("adClosed"), True)
+        self.assertIs(payload.get("adDisabled"), True)
+        self.assertIs(payload.get("requestAdEnabled"), True)
+        self.assertEqual(payload.get("ad_network_config"), {"title": "网络配置"})
+        self.assertEqual(payload.get("gdt_config"), {"title": "优量汇配置"})
+        self.assertEqual(
+            payload.get("ad_info"),
+            {"login_url": "https://example.com/login", "title": "登录"},
+        )
+        self.assertEqual(
+            payload.get("adReports"),
+            {"title": "报告", "login_url": "https://example.com/login"},
+        )
+        for key in metadata_keys + container_keys:
+            if key == "adReports":
+                continue
+            self.assertNotIn(key, payload, key)
+        for key in flag_keys:
+            self.assertIs(payload.get(key), False, key)
+        self.assertEqual(_done(results[1]), {})
+        self.assertEqual(_done(results[2]), {})
+
+
 if __name__ == "__main__":
     unittest.main()
