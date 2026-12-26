@@ -20926,5 +20926,239 @@ class DragonReadScriptTests(unittest.TestCase):
         self.assertIs(enabled.get("ad_popup_enable"), True)
 
 
+    def test_reader_metadata_precedence_timing_index_and_readiness_flags(self):
+        url = "https://reading.snssdk.com/reading/reader/general"
+        body = {
+            "chapter_id": "c1",
+            "content": "normal",
+            "load_delay": 10,
+            "show_priority": 2,
+            "chapter_index": 3,
+            "shadow_delay": 5,
+            "ad_closed": True,
+            "request_ad_enabled": True,
+            "ad_disabled": True,
+            "adStatus": 1,
+            "ad_state": "loaded",
+            "adLoadStatus": 1,
+            "ad_load_state": "loaded",
+            "adRefreshEnable": "true",
+            "ad_close_enable": "true",
+            "adSkipEnable": "true",
+            "adInitTimeout": 12345,
+            "ad_fill_timeout": 12345,
+            "adPreloadTimeout": 12345,
+            "adInitInterval": 12345,
+            "ad_load_interval": 30000,
+            "ad_load_delay": 12345,
+            "adShowDelay": 12345,
+            "ad_request_delay": 12345,
+            "adRetryDelay": 12345,
+            "ad_refresh_delay": 12345,
+            "ad_delay": 120,
+            "adLoadIndex": 1,
+            "ad_show_index": 2,
+            "adLoadSeq": 3,
+            "adShowPriority": 10,
+            "ad_priority": 5,
+            "ad_response_status": True,
+            "ad_skip_status": 1,
+            "ad_banner_show_status": 1,
+            "ad_close_switch": "1",
+            "adShowable": True,
+            "ad_loadable": True,
+            "adRenderable": True,
+            "ad_playable": True,
+            "adPrepared": True,
+            "ad_initialized": True,
+            "adRequesting": True,
+            "ad_loading": True,
+            "adSuccess": True,
+            "ad_load_success": True,
+            "ad_succeeded": True,
+        }
+        non_reader = {
+            "book_id": "b",
+            "adLoadDelay": 12345,
+            "adInitTimeout": 12345,
+            "ad_show_priority": 12345,
+            "ad_showable": True,
+            "load_delay": 10,
+        }
+        login_meta = {
+            "chapter_id": "c1",
+            "content": "normal",
+            "ad_status": {"login_url": "https://example.com/login", "title": "登录"},
+            "ad_load_status": 1,
+        }
+        results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(url, body, argument={"clean_api": 1, "reader_clean": 1}),
+                self._response(
+                    "https://reading.snssdk.com/reading/bookapi/get",
+                    non_reader,
+                    argument={"clean_api": 1, "reader_clean": 1},
+                ),
+                self._response(url, login_meta, argument={"clean_api": 1, "reader_clean": 1}),
+            ],
+        )
+        cleaned = _json_body(_done(results[0]))
+        self.assertEqual(cleaned.get("load_delay"), 10)
+        self.assertEqual(cleaned.get("show_priority"), 2)
+        self.assertEqual(cleaned.get("chapter_index"), 3)
+        self.assertEqual(cleaned.get("shadow_delay"), 5)
+        self.assertIs(cleaned.get("ad_closed"), True)
+        self.assertIs(cleaned.get("request_ad_enabled"), True)
+        self.assertIs(cleaned.get("ad_disabled"), True)
+        for key in (
+            "adStatus",
+            "ad_state",
+            "adLoadStatus",
+            "ad_load_state",
+            "adRefreshEnable",
+            "ad_close_enable",
+            "adSkipEnable",
+            "adInitTimeout",
+            "ad_fill_timeout",
+            "adPreloadTimeout",
+            "adInitInterval",
+            "ad_load_interval",
+            "ad_load_delay",
+            "adShowDelay",
+            "ad_request_delay",
+            "adRetryDelay",
+            "ad_refresh_delay",
+            "ad_delay",
+            "adLoadIndex",
+            "ad_show_index",
+            "adLoadSeq",
+            "adShowPriority",
+            "ad_priority",
+        ):
+            self.assertNotIn(key, cleaned, key)
+        self.assertIs(cleaned.get("ad_response_status"), False)
+        self.assertEqual(cleaned.get("ad_skip_status"), 0)
+        self.assertEqual(cleaned.get("ad_banner_show_status"), 0)
+        self.assertEqual(cleaned.get("ad_close_switch"), "0")
+        for key in (
+            "adShowable",
+            "ad_loadable",
+            "adRenderable",
+            "ad_playable",
+            "adPrepared",
+            "ad_initialized",
+            "adRequesting",
+            "ad_loading",
+            "adSuccess",
+            "ad_load_success",
+            "ad_succeeded",
+        ):
+            self.assertIs(cleaned.get(key), False, key)
+        self.assertEqual(
+            _json_body(_done(results[1])),
+            {"book_id": "b", "ad_showable": False, "load_delay": 10},
+        )
+        self.assertEqual(
+            _json_body(_done(results[2])),
+            {
+                "chapter_id": "c1",
+                "content": "normal",
+                "ad_status": {"login_url": "https://example.com/login", "title": "登录"},
+            },
+        )
+
+
+
+    def test_generic_ad_containers_and_switch_isolation(self):
+        reader_url = "https://reading.snssdk.com/reading/reader/general"
+        non_reader_url = "https://reading.snssdk.com/reading/bookapi/get"
+        container_body = {
+            "chapter_id": "c1",
+            "content": "normal",
+            "book_note": "keep",
+            "adCount": 5,
+            "load_delay": 10,
+            "adTaskInfo": {"id": 1},
+            "adBrandInfo": {"id": 2},
+            "ad_response_info": {"id": 3},
+            "adCouponInfo": {"id": 4},
+            "adDownloadInfo": {"id": 5},
+            "adShowConfig": {"id": 6},
+            "adTaskCount": 7,
+            "ad_info": {"login_url": "https://example.com/login", "title": "登录"},
+            "ad_login_info": {"id": 1},
+            "ad_account_info": {"id": 2},
+        }
+        non_reader_body = {
+            "book_id": "b",
+            "adTaskInfo": {"id": 1},
+            "ad_response_info": {"id": 2},
+            "book_note": "keep",
+        }
+        gated_body = {
+            "ad_task_info": {"id": 1},
+            "book_note": "keep",
+        }
+        mixed_body = {
+            "chapter_id": "c1",
+            "content": "normal",
+            "book_note": "keep",
+            "ad_task_info": {"id": 1},
+            "ad_drama_info": {"id": 2},
+            "ad_splash_info": {"id": 3},
+        }
+        results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(reader_url, container_body, argument={"clean_api": 1, "reader_clean": 1}),
+                self._response(non_reader_url, non_reader_body, argument={"clean_api": 1, "reader_clean": 1}),
+                self._response(
+                    reader_url,
+                    gated_body,
+                    argument={"clean_api": 1, "reader_clean": 0, "popup_clean": 0},
+                ),
+                self._response(
+                    reader_url,
+                    mixed_body,
+                    argument={"clean_api": 1, "reader_clean": 1, "popup_clean": 0, "drama_clean": 0},
+                ),
+            ],
+        )
+        cleaned = _json_body(_done(results[0]))
+        self.assertEqual(cleaned.get("book_note"), "keep")
+        self.assertEqual(cleaned.get("adCount"), 5)
+        self.assertEqual(cleaned.get("load_delay"), 10)
+        self.assertEqual(cleaned.get("adTaskCount"), 7)
+        self.assertEqual(
+            cleaned.get("ad_info"),
+            {"login_url": "https://example.com/login", "title": "登录"},
+        )
+        self.assertEqual(cleaned.get("ad_login_info"), {"id": 1})
+        self.assertEqual(cleaned.get("ad_account_info"), {"id": 2})
+        for key in (
+            "adTaskInfo",
+            "adBrandInfo",
+            "ad_response_info",
+            "adCouponInfo",
+            "adDownloadInfo",
+            "adShowConfig",
+        ):
+            self.assertNotIn(key, cleaned, key)
+        self.assertEqual(_done(results[1]), {})
+        self.assertEqual(_done(results[2]), {})
+        self.assertEqual(
+            _json_body(_done(results[3])),
+            {
+                "chapter_id": "c1",
+                "content": "normal",
+                "book_note": "keep",
+                "ad_drama_info": {"id": 2},
+                "ad_splash_info": {"id": 3},
+            },
+        )
+
+
+
 if __name__ == "__main__":
     unittest.main()
