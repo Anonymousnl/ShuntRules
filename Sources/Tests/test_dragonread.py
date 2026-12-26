@@ -2476,6 +2476,15 @@ class RepoDragonReadTests(unittest.TestCase):
             "https://reading.snssdk.com/reading/reader/page/popup-interstitial-ad",
             "https://reading.snssdk.com/reading/reader/page/article_ad",
             "https://reading.snssdk.com/reading/reader/article_ad",
+            "https://reading.snssdk.com/reading/reader/csj_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/csj_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/csj_feed?x=1",
+            "https://reading.snssdk.com/reading/reader/csj_native_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/csj_native_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/csj-native-popup-modal?x=1",
+            "https://reading.snssdk.com/reading/reader/csj-interstitial-screen?x=1",
+            "https://reading.snssdk.com/reading/reader/csj?x=1",
+            "https://reading.snssdk.com/reading/reader/page/csj?x=1",
         ]
         negative = [
             "https://reading.snssdk.com/reading/reader/page/search_page",
@@ -2491,6 +2500,11 @@ class RepoDragonReadTests(unittest.TestCase):
             "https://reading.snssdk.com/reading/reader/page/home_page_ad_config",
             "https://reading.snssdk.com/reading/reader/page/home_page_ad?login_url=x",
             "https://reading.snssdk.com/reading/reader/page/home_page_ad?need_login=1",
+            "https://reading.snssdk.com/reading/reader/csj_config?x=1",
+            "https://reading.snssdk.com/reading/reader/csj_banner/config",
+            "https://reading.snssdk.com/reading/reader/csj?login=1",
+            "https://reading.snssdk.com/reading/reader/csj?need_login=1",
+            "https://reading.snssdk.com/reading/reader/csjLogin",
         ]
         patterns = []
         for tag in ("番茄阅读页推广请求空列表", "番茄阅读页推广响应兜底清空"):

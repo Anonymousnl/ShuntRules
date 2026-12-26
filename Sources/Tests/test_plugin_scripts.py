@@ -22350,6 +22350,290 @@ class DragonReadScriptTests(unittest.TestCase):
         self.assertNotIn("csjAdManager", fourth)
         self.assertNotIn("adFetchDuration", fourth)
 
+    def test_reader_creative_attribution_metrics_bus_config_guard_and_csj_static_urls(self):
+        reader_url = "https://reading.snssdk.com/reading/reader/general"
+        non_reader_url = "https://reading.snssdk.com/reading/bookapi/get"
+        metadata_stems = (
+            "desc", "text", "btn_text", "button", "button_label", "btn_label",
+            "close_btn", "close_icon", "action_text", "cta_text", "cta_label",
+            "label_text", "tip_text", "notice_text", "cover", "cover_url",
+            "cover_urls", "video_cover", "video_cover_url", "video_cover_image",
+            "icon", "image", "logo", "image_urls", "icon_urls", "logo_urls",
+            "creative_url", "creative_urls", "material_url", "material_urls",
+            "media_url", "media_urls", "play_url", "play_urls", "preview_url",
+            "preview_urls", "video_urls", "img_url", "img_urls", "pic_url",
+            "pic_urls", "picture_url", "big_image_url", "small_image_url",
+            "banner_url", "banner_urls", "splash_url", "splash_urls",
+            "creative_type", "material_type", "media_type", "cover_type",
+            "click_url", "click_urls", "click_url_list", "click_url_list_v2",
+            "click_track_url", "click_track_urls", "track_url", "track_urls",
+            "tracking_url", "tracking_urls", "report_url", "report_urls",
+            "monitor_url", "monitor_urls", "impression_url", "impression_urls",
+            "expose_url", "expose_urls", "exposure_url", "exposure_urls",
+            "event_url", "event_urls", "log_url", "log_urls", "notify_url",
+            "callback_url", "callback_urls", "feedback_url", "landing_page",
+            "landing_page_url", "landing_pages", "jump_url", "jump_urls",
+            "open_url", "open_urls", "app_url", "app_urls", "h5_url", "h5_urls",
+            "web_url", "web_urls", "scheme", "scheme_url", "deeplink_url",
+            "deep_link_url", "universal_link", "universal_url", "action_url",
+            "action_urls", "package_name", "package", "download_url",
+            "download_urls", "event_id", "event_ids", "event_type", "event_types",
+            "log_id", "log_ids", "log_type", "scene_code", "scene_codes",
+            "placement_code", "placement_codes", "unit_code", "slot_code",
+            "position_code", "creative_code", "material_code", "template_code",
+            "group_code", "plan_code", "campaign_code", "advertiser_code",
+            "bid_type", "bid_types", "bid_price", "bid_price_cny",
+            "bid_price_cents", "bid_floor", "bid_floor_price", "floor_price_cny",
+            "ecpm_cny", "cpm_cny", "income_cny", "revenue_cny", "cost_cny",
+            "price_cny", "auction_price", "win_price", "win_price_cny",
+            "bid_result", "bid_result_type", "auction_result",
+            "auction_result_type", "auction_status", "bid_status",
+            "render_status", "show_status", "display_status",
+            "load_success_count", "load_fail_count", "load_error_count",
+            "fill_success_count", "fill_fail_count", "fill_error_count",
+            "request_success_count", "request_fail_count", "request_error_count",
+            "show_success_count", "show_fail_count", "show_error_count",
+            "click_success_count", "click_fail_count", "render_success_count",
+            "render_fail_count", "render_error_count", "timeout_error_count",
+            "play_success_count", "play_error_count", "finish_success_count",
+            "close_success_count", "jump_success_count", "download_success_count",
+            "convert_success_count", "exposure_success_count",
+            "impression_success_count", "load_success_rate", "load_fail_rate",
+            "fill_success_rate", "fill_reason", "fail_reason", "error_reason",
+            "load_error_code", "render_error_code", "render_error_msg",
+            "show_error_code", "click_error_code", "fail_msg",
+            "error_description", "error_stack", "load_error_msg",
+            "timeout_error_msg", "app_icon", "app_icon_url", "app_logo",
+            "app_logo_url", "app_size", "app_category", "app_developer",
+            "app_score", "app_rating", "app_download_count", "app_privacy_url",
+            "app_permission_url", "app_package_name", "app_deeplink",
+            "app_scheme", "app_universal_link", "developer", "developer_name",
+            "company_name", "privacy_url", "permission_url",
+            "privacy_policy_url", "user_agreement_url", "source_url",
+            "click_event", "click_event_name", "expose_event",
+            "expose_event_name", "show_event", "show_event_name",
+            "track_event", "report_event", "impression_event",
+            "conversion_event", "event_params", "click_id", "expose_id",
+            "impression_id", "show_id", "conversion_id", "install_id",
+            "channel_id", "track_id", "tracking_id",
+        )
+        self.assertEqual(len(metadata_stems), len(set(metadata_stems)))
+
+        def camel(stem):
+            parts = stem.split("_")
+            return parts[0] + "".join(part[:1].upper() + part[1:] for part in parts[1:])
+
+        prefixes = ("ad", "ads", "adv", "advert", "advertisement")
+        metadata_keys = [
+            f"{prefix}{camel(stem)[0].upper()}{camel(stem)[1:]}"
+            for prefix in prefixes
+            for stem in metadata_stems
+        ] + [
+            "ad_desc", "ads_click_urls", "adv_load_success_count",
+            "advert_event_id", "advertisement_track_urls",
+            "ad_scheme", "ads_package_name", "adv_error_stack",
+        ]
+        container_keys = [f"{prefix}Bus" for prefix in prefixes] + [
+            "csjAdBus",
+            "csjAdConfigManager",
+        ]
+        config_preserved = {
+            "csjAdConfig": {"title": "穿山甲广告配置"},
+            "csjConfig": {"title": "穿山甲配置"},
+            "csjBannerConfig": {"title": "穿山甲横幅配置"},
+            "csjNativeConfig": {"title": "穿山甲原生配置"},
+            "csj_ad_config": {"title": "穿山甲广告配置"},
+            "csj_config": {"title": "穿山甲配置"},
+            "csj_banner_config": {"title": "穿山甲横幅配置"},
+            "csj_native_config": {"title": "穿山甲原生配置"},
+            "gdtAdConfig": {"title": "优量汇广告配置"},
+            "gdtBannerConfig": {"title": "优量汇横幅配置"},
+            "gdt_config": {"title": "优量汇配置"},
+            "ksAdConfig": {"title": "快手广告配置"},
+            "pangleAdConfig": {"title": "Pangle 广告配置"},
+            "tencentAdConfig": {"title": "腾讯广告配置"},
+            "ad_network_config": {"title": "网络配置"},
+            "adTrackerConfig": {"title": "埋点配置"},
+            "csjAdPolicyConfig": {"title": "穿山甲策略配置"},
+        }
+        plain_protected = {
+            "desc": "KEEP", "text": "KEEP", "button": "KEEP",
+            "cover": "KEEP", "cover_url": "KEEP", "icon": "KEEP",
+            "image": "KEEP", "logo": "KEEP", "click_url": "KEEP",
+            "track_url": "KEEP", "report_url": "KEEP", "landing_page": "KEEP",
+            "jump_url": "KEEP", "scheme": "KEEP", "package_name": "KEEP",
+            "download_url": "KEEP", "event_id": "KEEP", "log_id": "KEEP",
+            "scene_code": "KEEP", "bid_price": "KEEP",
+            "load_success_count": "KEEP", "error_stack": "KEEP",
+            "fill_reason": "KEEP", "auction_status": "KEEP",
+            "app_icon": "KEEP", "developer": "KEEP", "company_name": "KEEP",
+            "privacy_url": "KEEP", "source_url": "KEEP",
+            "click_event": "KEEP", "event_params": "KEEP", "click_id": "KEEP",
+        }
+        guard_fields = {
+            "adClosed": True,
+            "adDisabled": True,
+            "adIsClosed": True,
+            "requestAdEnabled": True,
+            "adCount": 5,
+            "showCount": 123,
+            "requestTime": 55,
+            "clickCount": 66,
+            "loadFailed": 77,
+            "phase": "reading",
+            "stage": "content",
+        }
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "elements": [{"type": "paragraph", "text": "正文"}],
+            "adShown": True,
+        }
+        for key in metadata_keys:
+            body[key] = 7
+        for key in container_keys:
+            body[key] = {"id": 1}
+        body.update(config_preserved)
+        body.update(plain_protected)
+        body.update(guard_fields)
+        results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    reader_url,
+                    body,
+                    argument={"clean_api": 1, "reader_clean": 1, "popup_clean": 1, "drama_clean": 1},
+                ),
+                self._response(
+                    reader_url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        "elements": [{"type": "paragraph", "text": "正文"}],
+                        "adShown": True,
+                        "csjAdManager": {"id": 1, "need_login": True},
+                        "adEventBus": {"id": 1, "login_tip": "请登录"},
+                        "adBus": {"id": 1, "login_tip": "请登录"},
+                        "adDesc": {"login_tip": "请登录"},
+                    },
+                    argument={"clean_api": 1, "reader_clean": 1, "popup_clean": 1, "drama_clean": 1},
+                ),
+                self._response(
+                    reader_url,
+                    {
+                        "book_id": "b",
+                        "chapter_id": "c",
+                        "content": "正文",
+                        "elements": [{"type": "paragraph", "text": "正文"}],
+                        "adShown": True,
+                        "adBus": {"id": 1},
+                        "csjAdManager": {"id": 1},
+                        "adDesc": 7,
+                        "adClosed": True,
+                    },
+                    argument={"clean_api": 1, "reader_clean": 0},
+                ),
+                self._response(
+                    non_reader_url,
+                    {
+                        "book_note": "keep",
+                        "adShown": True,
+                        "adBus": {"id": 1},
+                        "csjAdManager": {"id": 1},
+                        "adDesc": 7,
+                        "csjAdConfig": {"title": "配置"},
+                    },
+                    argument={"clean_api": 1, "reader_clean": 1, "popup_clean": 1, "drama_clean": 1},
+                ),
+            ],
+        )
+        payload = _json_body(_done(results[0]))
+        self.assertEqual(payload.get("book_id"), "b")
+        self.assertIs(payload.get("adShown"), False)
+        for key, value in config_preserved.items():
+            self.assertEqual(payload.get(key), value, key)
+        for key, value in plain_protected.items():
+            self.assertEqual(payload.get(key), value, key)
+        for key, value in guard_fields.items():
+            self.assertEqual(payload.get(key), value, key)
+        for key in metadata_keys:
+            self.assertNotIn(key, payload, key)
+        for key in container_keys:
+            self.assertNotIn(key, payload, key)
+        second = _json_body(_done(results[1]))
+        self.assertIs(second.get("adShown"), False)
+        self.assertEqual(second.get("csjAdManager"), {"id": 1, "need_login": True})
+        self.assertEqual(second.get("adEventBus"), {"id": 1, "login_tip": "请登录"})
+        self.assertEqual(second.get("adBus"), {"id": 1, "login_tip": "请登录"})
+        self.assertEqual(second.get("adDesc"), {"login_tip": "请登录"})
+        third = _json_body(_done(results[2]))
+        self.assertEqual(third.get("adBus"), {"id": 1})
+        self.assertNotIn("csjAdManager", third)
+        self.assertIs(third.get("adClosed"), True)
+        self.assertNotIn("adDesc", third)
+        fourth = _json_body(_done(results[3]))
+        self.assertEqual(fourth.get("book_note"), "keep")
+        self.assertEqual(fourth.get("adBus"), {"id": 1})
+        self.assertEqual(fourth.get("csjAdConfig"), {"title": "配置"})
+        self.assertNotIn("csjAdManager", fourth)
+        self.assertNotIn("adDesc", fourth)
+
+        csj_urls = [
+            "https://reading.snssdk.com/reading/reader/csj_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/page/csj_banner?x=1",
+            "https://reading.snssdk.com/reading/reader/csj_feed?x=1",
+            "https://reading.snssdk.com/reading/reader/csj_native_ad?x=1",
+            "https://reading.snssdk.com/reading/reader/csj_native_popup?x=1",
+            "https://reading.snssdk.com/reading/reader/csj-native-popup-modal?x=1",
+            "https://reading.snssdk.com/reading/reader/csj-interstitial-screen?x=1",
+            "https://reading.snssdk.com/reading/reader/csj?x=1",
+            "https://reading.snssdk.com/reading/reader/page/csj?x=1",
+            "https://reading.snssdk.com/reading/commerceapi/feed_csj?x=1",
+            "https://reading.snssdk.com/reading/bookapi/csj_native_ad_popup?x=1",
+        ]
+        csj_negative = [
+            "https://reading.snssdk.com/reading/reader/csj_config?x=1",
+            "https://reading.snssdk.com/reading/reader/csj_banner/config",
+            "https://reading.snssdk.com/reading/reader/csj?login=1",
+            "https://reading.snssdk.com/reading/reader/csj?need_login=1",
+            "https://reading.snssdk.com/reading/reader/csjLogin",
+        ]
+        argument = {"clean_api": 1, "reader_clean": 1, "popup_clean": 1, "drama_clean": 1, "empty_ad_sdk": 1}
+        request_results = run_script(
+            "DragonReadPure.js",
+            [
+                {"request": {"url": url, "headers": {}}, "argument": argument}
+                for url in csj_urls + csj_negative
+            ],
+        )
+        for index, url in enumerate(csj_urls):
+            done = _done(request_results[index])
+            self.assertIn("response", done, url)
+            self.assertEqual(done["response"].get("status"), 200, url)
+            self.assertTrue(done["response"].get("body"), url)
+        for offset, url in enumerate(csj_negative, start=len(csj_urls)):
+            self.assertEqual(_done(request_results[offset]), {}, url)
+        promo_result = run_script(
+            "DragonReadPure.js",
+            [
+                {
+                    "request": {"url": csj_urls[0], "headers": {}},
+                    "response": {
+                        "status": 200,
+                        "body": json.dumps({"data": {"ads": [{"id": 1}]}}, ensure_ascii=False),
+                    },
+                    "argument": argument,
+                }
+            ],
+        )
+        cleared_body = _done(promo_result[0]).get("body", "")
+        cleared = json.loads(cleared_body)
+        self.assertEqual(cleared.get("ads"), [])
+        self.assertEqual(cleared.get("data", {}).get("ads"), [])
+        self.assertNotIn('"id"', cleared_body)
+
 
 if __name__ == "__main__":
     unittest.main()
