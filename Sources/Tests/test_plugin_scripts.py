@@ -22635,5 +22635,194 @@ class DragonReadScriptTests(unittest.TestCase):
         self.assertNotIn('"id"', cleared_body)
 
 
+    def test_reader_round30_lifecycle_attribution_meta_popup_config_guard_and_switch_semantics(self):
+        reader_url = "https://reading.snssdk.com/reading/reader/general"
+        actions = (
+            "fill", "request", "show", "click", "render", "play", "finish",
+            "close", "jump", "download", "convert", "exposure", "impression",
+            "track", "report", "event", "preload", "fetch",
+        )
+        metric_suffixes = (
+            "success_count", "fail_count", "error_count", "success_rate",
+            "fail_rate", "error_rate", "failed", "error_code", "error_msg",
+            "error_reason", "fail_reason",
+        )
+        attribution_stems = (
+            "material_name", "landing_id", "landing_ids", "landing_name",
+            "landing_title", "landing_time", "landing_timestamp",
+            "deeplink_name", "deeplink_title", "deeplink_type", "deeplink_time",
+            "deeplink_timestamp", "deep_link_name", "deep_link_title",
+            "deep_link_type", "deep_link_time", "deep_link_timestamp",
+            "scheme_id", "scheme_ids", "scheme_name", "scheme_title",
+            "scheme_type", "scheme_time", "scheme_timestamp", "download_id",
+            "download_ids", "download_name", "download_title", "download_type",
+            "download_time", "download_timestamp", "convert_id", "convert_ids",
+            "convert_name", "convert_title", "convert_type", "convert_time",
+            "convert_timestamp", "jump_name", "jump_time", "jump_timestamp",
+            "fill_id", "fill_ids", "fill_name", "fill_title", "fill_type",
+            "event_value", "track_name", "track_timestamp", "report_id",
+            "report_ids", "report_name", "report_title", "report_timestamp",
+        )
+        metadata_stems = sorted(
+            {f"{action}_{suffix}" for action in actions for suffix in metric_suffixes}
+            | set(attribution_stems)
+        )
+        self.assertEqual(len(metadata_stems), 252)
+        self.assertEqual(len(metadata_stems), len(set(metadata_stems)))
+
+        def camel(stem):
+            parts = stem.split("_")
+            return parts[0] + "".join(part[:1].upper() + part[1:] for part in parts[1:])
+
+        snake_prefixes = ("ad", "ads", "adv", "advs", "advert", "adverts", "advertisement", "advertisements")
+        camel_prefixes = ("ad", "ads", "adv", "advert", "advertisement")
+        snake_keys = [f"{prefix}_{stem}" for prefix in snake_prefixes for stem in metadata_stems]
+        camel_keys = [
+            f"{prefix}{camel(stem)[0].upper()}{camel(stem)[1:]}"
+            for prefix in camel_prefixes
+            for stem in metadata_stems
+        ]
+        hyphen_keys = [
+            f"{prefix}-{stem.replace('_', '-')}"
+            for prefix in camel_prefixes
+            for stem in metadata_stems
+        ]
+        self.assertEqual(len(snake_keys), 2016)
+        self.assertEqual(len(camel_keys), 1260)
+        self.assertEqual(len(hyphen_keys), 1260)
+
+        login_keys = {
+            "adLandingId": {"login_tip": "请登录", "title": "keep"},
+            "adsFillEventName": {"login_tip": "请登录", "title": "keep"},
+            "advDownloadSuccessRate": {"login_tip": "请登录", "title": "keep"},
+            "advertReportTitle": {"login_tip": "请登录", "title": "keep"},
+            "advertisementTrackTimestamp": {"login_tip": "请登录", "title": "keep"},
+        }
+        plain_protected = {
+            "material_name": "KEEP", "landing_name": "KEEP",
+            "event_value": "KEEP", "report_title": "KEEP",
+            "track_name": "KEEP", "download_type": "KEEP",
+            "convert_id": "KEEP", "scheme_title": "KEEP",
+            "jump_time": "KEEP", "fill_type": "KEEP",
+            "online_count": "KEEP", "is_register": "KEEP",
+        }
+
+        platform_tokens = (
+            "csj", "gdt", "ks", "kuaishou", "pangle", "gromore", "topon",
+            "taku", "anythink", "mbridge", "mobvista",
+        )
+        popup_formats = ("Popup", "Splash", "Interstitial", "Float")
+        popup_config_preserved = {}
+        for platform in platform_tokens:
+            for fmt in popup_formats:
+                for kind in ("Config", "Settings", "Switches"):
+                    popup_config_preserved[f"{platform}{fmt}{kind}"] = {
+                        "platform": platform, "format": fmt, "kind": kind,
+                    }
+                    popup_config_preserved[f"{platform}_{fmt.lower()}_{kind.lower()}"] = {
+                        "platform": platform, "format": fmt.lower(), "kind": kind.lower(),
+                    }
+        popup_config_preserved.update(
+            {
+                "csjAdConfig": {"title": "穿山甲广告配置"},
+                "gdtBannerConfig": {"title": "优量汇横幅配置"},
+                "ksNativeConfig": {"title": "快手原生配置"},
+            }
+        )
+        config_deleted = {
+            "csjPopupConfigManager": {"v": 1},
+            "gdtSplashSettingsManager": {"v": 1},
+            "csjAdConfigManager": {"v": 1},
+            "csjAdManager": {"v": 1},
+        }
+        switch_obj_keys = [
+            f"{platform}{fmt}Switch"
+            for platform in platform_tokens
+            for fmt in popup_formats
+        ] + [
+            "csjPopupOpenSwitch", "gdtSplashShowSwitch",
+            "ksInterstitialEnable", "pangleFloatSwitch",
+        ]
+        switch_bool_keys = list(switch_obj_keys)
+
+        def body_with(extra):
+            body = {
+                "book_id": "b",
+                "chapter_id": "c",
+                "content": "正文",
+                "elements": [{"type": "paragraph", "text": "正文"}],
+                "adShown": True,
+            }
+            body.update(extra)
+            return body
+
+        arguments = {
+            "empty_ad_sdk": 1, "clean_api": 1,
+            "popup_clean": 1, "drama_clean": 1, "reader_clean": 1,
+        }
+        snake_body = body_with({key: 7 for key in snake_keys})
+        snake_body.update(login_keys)
+        snake_body.update(plain_protected)
+        snake_body.update(popup_config_preserved)
+        snake_body.update(config_deleted)
+        results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(reader_url, snake_body, argument=arguments),
+                self._response(
+                    reader_url,
+                    body_with({key: 7 for key in camel_keys} | plain_protected),
+                    argument=arguments,
+                ),
+                self._response(
+                    reader_url,
+                    body_with({key: 7 for key in hyphen_keys} | plain_protected),
+                    argument=arguments,
+                ),
+                self._response(
+                    reader_url,
+                    body_with({key: {"v": 1} for key in switch_obj_keys}),
+                    argument=arguments,
+                ),
+                self._response(
+                    reader_url,
+                    body_with({key: True for key in switch_bool_keys}),
+                    argument=arguments,
+                ),
+            ],
+        )
+        first = _json_body(_done(results[0]))
+        for key in snake_keys:
+            self.assertNotIn(key, first, key)
+        for key, value in login_keys.items():
+            self.assertEqual(first.get(key), value, key)
+        for key, value in plain_protected.items():
+            self.assertEqual(first.get(key), value, key)
+        for key, value in popup_config_preserved.items():
+            self.assertEqual(first.get(key), value, key)
+        for key in config_deleted:
+            self.assertNotIn(key, first, key)
+
+        second = _json_body(_done(results[1]))
+        for key in camel_keys:
+            self.assertNotIn(key, second, key)
+        for key, value in plain_protected.items():
+            self.assertEqual(second.get(key), value, key)
+
+        third = _json_body(_done(results[2]))
+        for key in hyphen_keys:
+            self.assertNotIn(key, third, key)
+        for key, value in plain_protected.items():
+            self.assertEqual(third.get(key), value, key)
+
+        fourth = _json_body(_done(results[3]))
+        for key in switch_obj_keys:
+            self.assertNotIn(key, fourth, key)
+
+        fifth = _json_body(_done(results[4]))
+        for key in switch_bool_keys:
+            self.assertIs(fifth.get(key), False, key)
+
+
 if __name__ == "__main__":
     unittest.main()
