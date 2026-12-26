@@ -58,7 +58,7 @@ jobs:
       - name: Sync README rule counts
         run: python -m Sources.Core.readme_counts
       - name: Mirror plugins
-        # Also rebuilds JDPure, DragonRead and Taobao, and refreshes local plugins.
+        # Also rebuilds JDPure, DragonRead, Taobao and AppleFlow, and refreshes local plugins.
         run: python -m Sources.Core.plugins --base-url "https://raw.githubusercontent.com/${{ github.repository }}/main" --hub-json Plugins/hub-manifest.json
       - name: Commit
         run: |

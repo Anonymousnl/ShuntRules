@@ -357,7 +357,7 @@ class PluginMirrorTests(unittest.TestCase):
 
             with mock.patch("Sources.Core.plugins.HttpCache", return_value=cache):
                 code = plugins_main([
-                    "--root", tmp, "--skip-jdpure", "--skip-dragonread", "--skip-taobao",
+                    "--root", tmp, "--skip-jdpure", "--skip-dragonread", "--skip-taobao", "--skip-appleflow",
                 ])
 
             self.assertEqual(code, 1)
@@ -457,7 +457,7 @@ class PluginMirrorTests(unittest.TestCase):
                 "Sources.Core.plugins.HttpCache", return_value=_BrokenAllCache()
             ), redirect_stderr(stderr):
                 code = plugins_main([
-                    "--root", tmp, "--skip-jdpure", "--skip-dragonread", "--skip-taobao",
+                    "--root", tmp, "--skip-jdpure", "--skip-dragonread", "--skip-taobao", "--skip-appleflow",
                 ])
 
             self.assertEqual(code, 1)
@@ -483,7 +483,7 @@ class PluginMirrorTests(unittest.TestCase):
                 return_value=_BrokenHubCache(files={url: b"#!name=Test\n"}),
             ):
                 code = plugins_main([
-                    "--root", tmp, "--skip-jdpure", "--skip-dragonread", "--skip-taobao",
+                    "--root", tmp, "--skip-jdpure", "--skip-dragonread", "--skip-taobao", "--skip-appleflow",
                     "--hub-json", str(fallback),
                 ])
 
@@ -1077,7 +1077,7 @@ class PluginMirrorTests(unittest.TestCase):
                 plugins_module, "now_beijing", return_value="2026-12-18 12:00:00"
             ):
                 code = plugins_main([
-                    "--root", tmp, "--skip-hub", "--skip-jdpure", "--skip-dragonread", "--skip-taobao",
+                    "--root", tmp, "--skip-hub", "--skip-jdpure", "--skip-dragonread", "--skip-taobao", "--skip-appleflow",
                 ])
 
             self.assertEqual(code, 0)
@@ -1151,7 +1151,7 @@ class PluginMirrorTests(unittest.TestCase):
             )
 
             code = plugins_main([
-                "--root", tmp, "--skip-hub", "--skip-jdpure", "--skip-dragonread", "--skip-taobao",
+                "--root", tmp, "--skip-hub", "--skip-jdpure", "--skip-dragonread", "--skip-taobao", "--skip-appleflow",
             ])
 
             self.assertEqual(code, 0)
@@ -1165,7 +1165,7 @@ class PluginMirrorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             code = plugins_main([
-                "--root", tmp, "--skip-hub", "--skip-jdpure", "--skip-dragonread", "--skip-taobao",
+                "--root", tmp, "--skip-hub", "--skip-jdpure", "--skip-dragonread", "--skip-taobao", "--skip-appleflow",
             ])
 
             self.assertEqual(code, 0)
@@ -1194,7 +1194,7 @@ class PluginMirrorTests(unittest.TestCase):
             )
 
             code = plugins_main([
-                "--root", tmp, "--skip-hub", "--skip-jdpure", "--skip-dragonread", "--skip-taobao",
+                "--root", tmp, "--skip-hub", "--skip-jdpure", "--skip-dragonread", "--skip-taobao", "--skip-appleflow",
             ])
 
             self.assertEqual(code, 0)
@@ -1240,7 +1240,7 @@ class PluginMirrorTests(unittest.TestCase):
             ):
                 code = plugins_main([
                     "--root", tmp,
-                    "--skip-dragonread", "--skip-taobao",
+                    "--skip-dragonread", "--skip-taobao", "--skip-appleflow",
                     "--base-url", "https://example.com/repo",
                 ])
 
@@ -1276,7 +1276,7 @@ class PluginMirrorTests(unittest.TestCase):
                 side_effect=ValueError("JDPure: args anchor missing"),
             ):
                 code = plugins_main([
-                    "--root", tmp, "--skip-hub", "--skip-dragonread", "--skip-taobao",
+                    "--root", tmp, "--skip-hub", "--skip-dragonread", "--skip-taobao", "--skip-appleflow",
                 ])
 
             self.assertEqual(code, 0)
@@ -1305,7 +1305,7 @@ class PluginMirrorTests(unittest.TestCase):
             cache = _StaleCache({JDPURE_PLUGIN_URL})
             with mock.patch("Sources.Core.plugins.HttpCache", return_value=cache):
                 code = plugins_main([
-                    "--root", tmp, "--skip-hub", "--skip-dragonread", "--skip-taobao",
+                    "--root", tmp, "--skip-hub", "--skip-dragonread", "--skip-taobao", "--skip-appleflow",
                 ])
 
             self.assertEqual(code, 0)
@@ -1394,7 +1394,7 @@ class PluginMirrorTests(unittest.TestCase):
             cache = _Cache(files={JDPURE_PLUGIN_URL: b"#!name=\xff\n"})
             with mock.patch("Sources.Core.plugins.HttpCache", return_value=cache):
                 code = plugins_main([
-                    "--root", tmp, "--skip-hub", "--skip-dragonread", "--skip-taobao",
+                    "--root", tmp, "--skip-hub", "--skip-dragonread", "--skip-taobao", "--skip-appleflow",
                 ])
 
             self.assertEqual(code, 0)
@@ -1528,7 +1528,7 @@ class RepoPluginTests(unittest.TestCase):
         if jdpure.get("plugin"):
             paths.append(jdpure["plugin"])
         paths.extend(script["file"] for script in jdpure.get("scripts", []))
-        for key in ("dragonread", "taobao"):
+        for key in ("dragonread", "taobao", "appleflow"):
             generated = manifest.get(key) or {}
             if generated.get("plugin"):
                 paths.append(generated["plugin"])
@@ -1562,7 +1562,7 @@ class RepoPluginTests(unittest.TestCase):
                 self.assertEqual(script["sha256"], hashlib.sha256(payload).hexdigest())
                 self.assertEqual(script["size"], len(payload))
 
-        for key in ("dragonread", "taobao"):
+        for key in ("dragonread", "taobao", "appleflow"):
             generated = manifest.get(key) or {}
             if generated.get("plugin"):
                 path = REPO_ROOT / generated["plugin"]
