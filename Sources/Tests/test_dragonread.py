@@ -2506,6 +2506,22 @@ class RepoDragonReadTests(unittest.TestCase):
                 self.assertNotRegex(url, compiled, (tag, url))
         self.assertEqual(patterns[0], patterns[1])
 
+    def test_reading_hosts_have_quic_reject_rules(self):
+        hosts = [
+            "api5-normal-sinfonlineb.fqnovel.com",
+            "api5-normal-sinfonlinea.fqnovel.com",
+            "api5-normal-sinfonlinec.fqnovel.com",
+            "api5-normal-sinfnormal.fqnovel.com",
+            "api5-normal-lf.fqnovel.com",
+            "api5-normal-lq.fqnovel.com",
+            "reading.snssdk.com",
+        ]
+        plugin = (REPO_ROOT / PLUGIN_FILE).read_text(encoding="utf-8-sig")
+        for host in hosts:
+            rule = f"AND,((DOMAIN,{host}),(PROTOCOL,QUIC)),REJECT-NO-DROP"
+            self.assertIn(rule, LOCAL_RULES)
+            self.assertIn(rule, plugin)
+
 
 if __name__ == "__main__":
     unittest.main()

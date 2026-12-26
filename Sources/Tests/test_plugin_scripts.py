@@ -20793,6 +20793,138 @@ class DragonReadScriptTests(unittest.TestCase):
         for index, result in enumerate(results[len(positive) :]):
             self.assertEqual(_done(result), {}, negative[index])
 
+    def test_generic_ad_status_switches_banner_and_non_reader_format_cleanup(self):
+        url = "https://reading.snssdk.com/reading/reader/general"
+        body = {
+            "ad_info": {"id": 0},
+            "is_show_ad": True,
+            "ad_response_status": True,
+            "ad_close_switch": "1",
+            "ad_skip_status": 1,
+            "ad_sdk_enable": "true",
+            "ad_service_switch": "yes",
+            "ad_frequency_switch": True,
+            "ad_show_control": "on",
+            "ad_load_control": True,
+            "ad_is_show": 1,
+            "show_feed_ad": True,
+            "is_banner_ad": "1",
+            "banner_ad_switch": True,
+            "banner_ad_enable": "true",
+            "ad_banner_show_status": 1,
+            "native_ad_switch": True,
+            "feed_ad_switch": "1",
+            "mrec_ad_switch": True,
+            "text_link_ad_switch": True,
+            "large_image_ad_switch": True,
+            "ad_native_switch": True,
+            "ad_banner_switch": True,
+            "ad_feed_switch": True,
+            "native_ad_info": {"id": 1},
+            "ad_native_info": {"id": 2},
+            "banner_ad_obj": {"id": 3},
+            "ad_banner_info": {"id": 4},
+            "ad_load_interval": 30000,
+            "ad_request_interval": 5000,
+            "ad_config": "true",
+            "banner_ad": 1,
+            "feed_card_ad": True,
+            "banner_address": "x",
+            "book_note": "c1",
+        }
+        gated_body = {
+            "ad_info": {
+                "login_url": "https://example.com/login",
+                "title": "登录广告配置",
+            },
+            "native_ad_switch": True,
+            "feed_ad_switch": True,
+            "ad_native_info": {"id": 1},
+            "ad_popup_enable": True,
+            "is_ad_splash": True,
+            "book_note": "c1",
+        }
+        results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(url, body, argument={"clean_api": 1}),
+                self._response(
+                    url,
+                    {"ad_info": True, "chapter_id": "c1", "normal": "keep"},
+                    argument={"clean_api": 1},
+                ),
+                self._response(
+                    url,
+                    gated_body,
+                    argument={"clean_api": 1, "reader_clean": 0, "popup_clean": 0},
+                ),
+                self._response(
+                    url, gated_body, argument={"clean_api": 1, "reader_clean": 1}
+                ),
+            ],
+        )
+        cleaned = _json_body(_done(results[0]))
+        expected_switches = {
+            "is_show_ad": False,
+            "ad_response_status": False,
+            "ad_close_switch": "0",
+            "ad_skip_status": 0,
+            "ad_sdk_enable": "false",
+            "ad_service_switch": "no",
+            "ad_frequency_switch": False,
+            "ad_show_control": "off",
+            "ad_load_control": False,
+            "ad_is_show": 0,
+            "show_feed_ad": False,
+            "is_banner_ad": "0",
+            "banner_ad_switch": False,
+            "banner_ad_enable": "false",
+            "ad_banner_show_status": 0,
+            "native_ad_switch": False,
+            "feed_ad_switch": "0",
+            "mrec_ad_switch": False,
+            "text_link_ad_switch": False,
+            "large_image_ad_switch": False,
+            "ad_native_switch": False,
+            "ad_banner_switch": False,
+            "ad_feed_switch": False,
+            "feed_card_ad": False,
+        }
+        for key, expected in expected_switches.items():
+            self.assertEqual(cleaned.get(key), expected, key)
+        for key in (
+            "ad_info",
+            "native_ad_info",
+            "ad_native_info",
+            "banner_ad_obj",
+            "ad_banner_info",
+            "ad_load_interval",
+            "ad_request_interval",
+        ):
+            self.assertNotIn(key, cleaned, key)
+        self.assertEqual(cleaned.get("ad_config"), "false")
+        self.assertEqual(cleaned.get("banner_ad"), 0)
+        self.assertEqual(cleaned.get("banner_address"), "x")
+        self.assertEqual(cleaned.get("book_note"), "c1")
+        self.assertEqual(
+            _json_body(_done(results[1])),
+            {"ad_info": False, "chapter_id": "c1", "normal": "keep"},
+        )
+        self.assertEqual(_done(results[2]), {})
+        enabled = _json_body(_done(results[3]))
+        self.assertIs(enabled.get("native_ad_switch"), False)
+        self.assertIs(enabled.get("feed_ad_switch"), False)
+        self.assertEqual(
+            enabled.get("ad_info"),
+            {
+                "login_url": "https://example.com/login",
+                "title": "登录广告配置",
+            },
+        )
+        self.assertEqual(enabled.get("book_note"), "c1")
+        self.assertNotIn("ad_native_info", enabled)
+        self.assertIs(enabled.get("ad_popup_enable"), True)
+
 
 if __name__ == "__main__":
     unittest.main()
