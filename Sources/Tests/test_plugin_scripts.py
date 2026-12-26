@@ -21304,6 +21304,21 @@ class DragonReadScriptTests(unittest.TestCase):
             "adClosed": True,
             "adDisabled": True,
             "requestAdEnabled": True,
+            "showCount": 123,
+            "retryCount": 456,
+            "loadTime": 789,
+            "watchTime": 321,
+            "viewTime": 654,
+            "cacheDuration": 11,
+            "viewDuration": 12,
+            "watchDuration": 13,
+            "playedDuration": 14,
+            "showDuration": 15,
+            "playDuration": 16,
+            "loadDuration": 17,
+            "renderDuration": 18,
+            "adSession": {"id": 9},
+            "adsSession": {"id": 8},
             "ad_network_config": {"title": "网络配置"},
             "gdt_config": {"title": "优量汇配置"},
             "ad_info": {"login_url": "https://example.com/login", "title": "登录"},
@@ -21352,6 +21367,21 @@ class DragonReadScriptTests(unittest.TestCase):
         self.assertIs(payload.get("adClosed"), True)
         self.assertIs(payload.get("adDisabled"), True)
         self.assertIs(payload.get("requestAdEnabled"), True)
+        self.assertEqual(payload.get("showCount"), 123)
+        self.assertEqual(payload.get("retryCount"), 456)
+        self.assertEqual(payload.get("loadTime"), 789)
+        self.assertEqual(payload.get("watchTime"), 321)
+        self.assertEqual(payload.get("viewTime"), 654)
+        self.assertEqual(payload.get("cacheDuration"), 11)
+        self.assertEqual(payload.get("viewDuration"), 12)
+        self.assertEqual(payload.get("watchDuration"), 13)
+        self.assertEqual(payload.get("playedDuration"), 14)
+        self.assertEqual(payload.get("showDuration"), 15)
+        self.assertEqual(payload.get("playDuration"), 16)
+        self.assertEqual(payload.get("loadDuration"), 17)
+        self.assertEqual(payload.get("renderDuration"), 18)
+        self.assertEqual(payload.get("adSession"), {"id": 9})
+        self.assertEqual(payload.get("adsSession"), {"id": 8})
         self.assertEqual(payload.get("ad_network_config"), {"title": "网络配置"})
         self.assertEqual(payload.get("gdt_config"), {"title": "优量汇配置"})
         self.assertEqual(
@@ -21508,6 +21538,160 @@ class DragonReadScriptTests(unittest.TestCase):
             if key == "adAnalytics":
                 continue
             self.assertNotIn(key, payload, key)
+        self.assertEqual(_done(results[1]), {})
+        self.assertEqual(_done(results[2]), {})
+
+
+    def test_reader_plural_advert_prefix_metadata_switches_and_infra_containers(self):
+        reader_url = "https://reading.snssdk.com/reading/reader/general"
+        non_reader_url = "https://reading.snssdk.com/reading/bookapi/get"
+        metadata_keys = (
+            "adsTimeoutMs",
+            "adsInitTime",
+            "adsShowCount",
+            "adsLastShowTime",
+            "adsDuration",
+            "adsFailed",
+            "adsStale",
+            "adsElapsedTime",
+            "adsDurationMs",
+            "adsRetryCount",
+            "adsCallbackTime",
+            "adsPlacementId",
+            "adsChannel",
+            "adsScene",
+            "adsWeight",
+            "adsPosition",
+            "advTimeoutMs",
+            "advLastShowTime",
+            "advShowCount",
+            "advDuration",
+            "advFailed",
+            "advElapsedTime",
+            "advLoadTime",
+            "advInitTime",
+            "advertTimeoutMs",
+            "advertShowCount",
+            "advertDuration",
+            "advertInitTime",
+            "advertFailed",
+            "adCacheDuration",
+            "adViewDuration",
+            "adWatchDuration",
+            "adPlayedDuration",
+            "adShowDuration",
+            "adPlayDuration",
+            "adLoadDuration",
+            "adRenderDuration",
+            "adsRenderFailed",
+            "advertisementWatchDuration",
+            "advertisementPlayedDuration",
+            "advertisementCacheDuration",
+        )
+        flag_keys = (
+            "advertCanLoad",
+            "advertShowNow",
+            "advCanFinish",
+            "adsLoadFinish",
+            "adsLoadSuccess",
+            "adsRenderSuccess",
+            "adsShowNow",
+            "adsNeedPreload",
+            "isAdsCanLoad",
+            "hasAdsShown",
+            "showAdsNow",
+        )
+        container_keys = (
+            "adInsights",
+            "adBenchmarks",
+            "adAudit",
+            "adAudits",
+            "adServing",
+            "adController",
+            "adManager",
+            "adDispatcher",
+            "adFetcher",
+            "adHandler",
+            "adProcessor",
+            "adScheduler",
+            "adRouting",
+            "adDispatch",
+            "adService",
+            "adsInsights",
+            "adsController",
+            "adsManager",
+            "adsService",
+            "advertAnalytics",
+            "advertTelemetry",
+        )
+        body = {
+            "book_id": "b",
+            "chapter_id": "c",
+            "content": "正文",
+            "elements": [{"type": "paragraph", "text": "正文"}],
+            "book_note": "keep",
+            "adShown": True,
+            "adCount": 5,
+            "adsCount": 4,
+            "advCount": 3,
+            "position": 2,
+            "weight": 8,
+            "channel": "reader",
+            "adClosed": True,
+            "adDisabled": True,
+            "requestAdEnabled": True,
+            "ad_network_config": {"title": "网络配置"},
+            "adInsights": {"title": "分析", "login_url": "https://example.com/login"},
+        }
+        for key in metadata_keys:
+            body[key] = 12345 if not key.endswith("Duration") else 0
+        for key in flag_keys:
+            body[key] = True
+        for key in container_keys:
+            if key not in body:
+                body[key] = {"id": 1}
+        results = run_script(
+            "DragonReadPure.js",
+            [
+                self._response(
+                    reader_url,
+                    body,
+                    argument={"clean_api": 1, "reader_clean": 1, "popup_clean": 1, "drama_clean": 1},
+                ),
+                self._response(
+                    reader_url,
+                    {"book_id": "b", "chapter_id": "c", "content": "正文", "adShown": True, "adsTimeoutMs": 123, "advertCanLoad": True},
+                    argument={"clean_api": 1, "reader_clean": 0},
+                ),
+                self._response(
+                    non_reader_url,
+                    {"book_note": "keep", "adInsights": {"id": 1}, "adManager": {"id": 2}},
+                    argument={"clean_api": 1, "reader_clean": 1, "popup_clean": 1, "drama_clean": 1},
+                ),
+            ],
+        )
+        payload = _json_body(_done(results[0]))
+        self.assertEqual(payload.get("book_note"), "keep")
+        self.assertEqual(payload.get("adCount"), 5)
+        self.assertEqual(payload.get("adsCount"), 4)
+        self.assertEqual(payload.get("advCount"), 3)
+        self.assertEqual(payload.get("position"), 2)
+        self.assertEqual(payload.get("weight"), 8)
+        self.assertEqual(payload.get("channel"), "reader")
+        self.assertIs(payload.get("adClosed"), True)
+        self.assertIs(payload.get("adDisabled"), True)
+        self.assertIs(payload.get("requestAdEnabled"), True)
+        self.assertEqual(payload.get("ad_network_config"), {"title": "网络配置"})
+        self.assertEqual(
+            payload.get("adInsights"),
+            {"title": "分析", "login_url": "https://example.com/login"},
+        )
+        for key in metadata_keys + container_keys:
+            if key == "adInsights":
+                continue
+            self.assertNotIn(key, payload, key)
+        for key in flag_keys:
+            self.assertIs(payload.get(key), False, key)
         self.assertEqual(_done(results[1]), {})
         self.assertEqual(_done(results[2]), {})
 
