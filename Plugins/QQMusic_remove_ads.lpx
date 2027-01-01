@@ -1,0 +1,25 @@
+#!name=QQ音乐去广告
+#!desc=去除QQ音乐开屏广告、音频贴片与页面广告，不影响听歌与歌单加载
+#!openUrl=https://apps.apple.com/app/id414603431
+#!author=msdogo[https://github.com/msdogo/loon-plugins]
+#!tag=去广告
+#!system=iOS,iPadOS
+#!system_version=
+#!loon_version=3.5.1(983)
+#!homepage=https://github.com/msdogo/loon-plugins
+#!icon=https://hub.kelee.one/icons/app/QQMusic.png
+#!date=2026-12-30 00:00:00
+
+[Argument]
+remove_topbanner = switch,true,tag=去除我的页面顶部横幅,desc=去除「我的」页面顶部的推广横幅
+
+[Rule]
+DOMAIN,tmead.y.qq.com,REJECT
+DOMAIN,ad.tencentmusic.com,REJECT
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/c6\.y\.qq\.com\/tips\/fcgi-bin\/fcg_get_advert\.fcg/i then reject(404)
+request if ${remove_topbanner} == true && ${url} ~= /^https?:\/\/c6\.y\.qq\.com\/musichall\/fcgi-bin\/3g_get_mymusic_topbanner\.fcg/i then reject(404)
+
+[MitM]
+hostname = c6.y.qq.com

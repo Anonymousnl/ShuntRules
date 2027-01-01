@@ -1,0 +1,230 @@
+#!name=番茄小说去广告
+#!desc=在标准稳定版基础上，额外对 reading.snssdk.com 商业化软广路径（章末商品卡/游戏卡/底部 Banner/书末推荐）与 fqnovelpic.com 广告图路径做精确 MITM 净化，并全部提供独立开关。注意：与标准版二选一，切勿同时启用；如遇正文加载异常请先关闭「商业化软广」开关或换回标准版。
+#!openUrl=https://apps.apple.com/app/id1468454200
+#!author=sweliar[https://github.com/sweliar/loon-fanqie-adblock]
+#!tag=去广告
+#!system=iOS
+#!system_version=15
+#!loon_version=3.2.0
+#!homepage=https://github.com/sweliar/loon-fanqie-adblock
+#!icon=https://hub.kelee.one/icons/app/DragonRead.png
+#!date=2026-12-14 21:00:00
+
+[Argument]
+block_commerce = switch, true, tag=拦截章末卡与底部Banner, desc=精确拦截 reading.snssdk.com 商业化软广路径（不碰正文接口）；若正文异常请关闭此项
+block_recommend = switch, true, tag=拦截书末猜你喜欢, desc=拦截章末/书末的推荐书籍与卡片
+block_inspire = switch, false, tag=拦截激励视频接口, desc=关闭时放行 ad.zijieapi.com 激励视频/领时长接口；开启则一并拦截
+
+[Rule]
+# ============================================================
+# 一、阻断字节 HTTPDNS（防止番茄小说绕过 Loon 域名分流直连广告 IP）
+# ============================================================
+DOMAIN-SUFFIX,httpdns.bytedance.com,REJECT
+DOMAIN-SUFFIX,httpdns.volces.com,REJECT
+
+# ============================================================
+# 二、阻断路径级 MITM 域的 QUIC（UDP/443），迫使 TTNet 回退 TCP 走重写/脚本
+# ============================================================
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,ad.zijieapi.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,ib.snssdk.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,reading.snssdk.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,fqnovelpic.com)),REJECT
+
+# ============================================================
+# 三、广告视频 CDN（精准穿透白名单 qznovelvod.com，绝不拦 -reading-video 正片）
+# ============================================================
+DOMAIN-SUFFIX,v5-reading-ad.qznovelvod.com,REJECT
+DOMAIN-SUFFIX,v6-reading-ad.qznovelvod.com,REJECT
+DOMAIN-SUFFIX,v9-reading-ad.qznovelvod.com,REJECT
+DOMAIN-SUFFIX,v11-reading-ad.qznovelvod.com,REJECT
+DOMAIN-SUFFIX,v13-reading-ad.qznovelvod.com,REJECT
+DOMAIN-SUFFIX,v26-reading-ad.qznovelvod.com,REJECT
+DOMAIN-SUFFIX,v96-reading-ad.qznovelvod.com,REJECT
+DOMAIN-SUFFIX,v5-bd-daily-reading-ad.qznovelvod.com,REJECT
+DOMAIN-SUFFIX,v5-se-sjy-daily-reading-ad.qznovelvod.com,REJECT
+DOMAIN-KEYWORD,-reading-ad.qznovelvod.com,REJECT
+
+# ============================================================
+# 四、广告素材签名 & 推广挂件图床（严格限定 byteimg.com，绝不拦 -novel-sign 正片图床）
+# ============================================================
+DOMAIN-SUFFIX,p3-ad-sign.byteimg.com,REJECT
+DOMAIN-SUFFIX,p6-ad-sign.byteimg.com,REJECT
+DOMAIN-SUFFIX,p9-ad-sign.byteimg.com,REJECT
+DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT
+DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT
+DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT
+
+# ============================================================
+# 五、字节广告计费接口 & 小游戏广告位
+# ============================================================
+DOMAIN-SUFFIX,ads3-normal.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads3-normal-hl.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads3-normal-lf.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads3-normal-lq.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads5-normal.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads5-normal-hl.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads5-normal-lf.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads5-normal-lq.zijieapi.com,REJECT
+DOMAIN-SUFFIX,minigame3-normal-hl.zijieapi.com,REJECT
+DOMAIN-SUFFIX,minigame3-normal-lf.zijieapi.com,REJECT
+DOMAIN-SUFFIX,minigame3-normal-lq.zijieapi.com,REJECT
+DOMAIN-SUFFIX,minigame5-normal-hl.zijieapi.com,REJECT
+DOMAIN-SUFFIX,minigame5-normal-lf.zijieapi.com,REJECT
+DOMAIN-SUFFIX,minigame5-normal-lq.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ma.zijieapi.com,REJECT
+
+# ============================================================
+# 六、穿山甲广告 SDK & 巨量引擎
+# ============================================================
+DOMAIN-SUFFIX,ad.toutiao.com,REJECT
+DOMAIN-SUFFIX,pangle.io,REJECT
+DOMAIN-SUFFIX,pglstatp.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao2.com,REJECT
+DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao3.com,REJECT
+DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao4.com,REJECT
+DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao5.com,REJECT
+DOMAIN-KEYWORD,pangolin-sdk-toutiao,REJECT
+DOMAIN-SUFFIX,oceanengine.com,REJECT
+
+# ============================================================
+# 七、广告位调度（TNC，已排除误伤的 snssdk 线路与裸 toutiaoapi.com）
+# ============================================================
+DOMAIN-SUFFIX,tnc0-aliec2.zijieapi.com,REJECT
+DOMAIN-SUFFIX,tnc0-alisc1.zijieapi.com,REJECT
+DOMAIN-SUFFIX,tnc3-aliec2.zijieapi.com,REJECT
+DOMAIN-SUFFIX,tnc3-alisc1.zijieapi.com,REJECT
+DOMAIN-SUFFIX,tnc0-bjlgy.zijieapi.com,REJECT
+DOMAIN-SUFFIX,tnc3-aliec1.toutiaoapi.com,REJECT
+DOMAIN-SUFFIX,tnc3-aliec2.toutiaoapi.com,REJECT
+DOMAIN-SUFFIX,tnc3-alisc1.toutiaoapi.com,REJECT
+DOMAIN-SUFFIX,tnc3-bjlgy.toutiaoapi.com,REJECT
+DOMAIN-SUFFIX,tnc3-aliec2.bytedance.com,REJECT
+DOMAIN-SUFFIX,tnc3-alisc1.bytedance.com,REJECT
+DOMAIN-SUFFIX,tnc3-bjlgy.bytedance.com,REJECT
+
+# ============================================================
+# 八、番茄小说专属埋点上报（-hl / -lf / -lq 全线路）
+# ============================================================
+DOMAIN-SUFFIX,log5-applog-hl.fqnovel.com,REJECT
+DOMAIN-SUFFIX,log3-applog-hl.fqnovel.com,REJECT
+DOMAIN-SUFFIX,rtlog5-applog-hl.fqnovel.com,REJECT
+DOMAIN-SUFFIX,rtlog3-applog-hl.fqnovel.com,REJECT
+DOMAIN-SUFFIX,mon11-misc-hl.fqnovel.com,REJECT
+DOMAIN-SUFFIX,mon3-misc-hl.fqnovel.com,REJECT
+DOMAIN-SUFFIX,log5-applog-lf.fqnovel.com,REJECT
+DOMAIN-SUFFIX,log3-applog-lf.fqnovel.com,REJECT
+DOMAIN-SUFFIX,rtlog5-applog-lf.fqnovel.com,REJECT
+DOMAIN-SUFFIX,rtlog3-applog-lf.fqnovel.com,REJECT
+DOMAIN-SUFFIX,mon11-misc-lf.fqnovel.com,REJECT
+DOMAIN-SUFFIX,mon3-misc-lf.fqnovel.com,REJECT
+DOMAIN-SUFFIX,log5-applog-lq.fqnovel.com,REJECT
+DOMAIN-SUFFIX,log3-applog-lq.fqnovel.com,REJECT
+DOMAIN-SUFFIX,rtlog5-applog-lq.fqnovel.com,REJECT
+DOMAIN-SUFFIX,rtlog3-applog-lq.fqnovel.com,REJECT
+DOMAIN-SUFFIX,mon11-misc-lq.fqnovel.com,REJECT
+DOMAIN-SUFFIX,mon3-misc-lq.fqnovel.com,REJECT
+
+# ============================================================
+# 九、推广活动 / 跳转追踪 / 实测抓包广告 CDN / 通用统计埋点
+# ============================================================
+DOMAIN-SUFFIX,bdurl.net,REJECT
+DOMAIN-SUFFIX,zjurl.cn,REJECT
+DOMAIN-SUFFIX,bdgp.cc,REJECT
+DOMAIN-SUFFIX,dailygn.com,REJECT
+DOMAIN-SUFFIX,ugsdk.cn,REJECT
+DOMAIN-SUFFIX,activity-ag.awemeughun.com,REJECT
+DOMAIN-SUFFIX,sf3-ttcdn-tos.pstatp.com,REJECT
+DOMAIN-SUFFIX,l2-toutiao-quic-ipv6-ml.gslb.ksyuncdn.com,REJECT
+DOMAIN-SUFFIX,wmzfylgdsz.com,REJECT
+DOMAIN-SUFFIX,comfylink.com,REJECT
+DOMAIN-SUFFIX,ndcpp.com,REJECT
+DOMAIN-SUFFIX,ydycdn.com,REJECT
+DOMAIN-SUFFIX,wuchuyun.com,REJECT
+DOMAIN-SUFFIX,xinqiucc.com,REJECT
+DOMAIN-SUFFIX,qrstuvwxyzab.com,REJECT
+DOMAIN-SUFFIX,jomoxc.com,REJECT
+DOMAIN-SUFFIX,sjxydc.com,REJECT
+DOMAIN-SUFFIX,zzcdnx.com,REJECT
+DOMAIN-SUFFIX,api.iegadp.qq.com,REJECT
+DOMAIN-SUFFIX,aeventlog.beacon.qq.com,REJECT
+DOMAIN-SUFFIX,ulogs.umeng.com,REJECT
+DOMAIN-SUFFIX,cnlogs.umeng.com,REJECT
+DOMAIN-SUFFIX,errnewlog.umeng.com,REJECT
+DOMAIN-SUFFIX,ossnt-errlog.umeng.com,REJECT
+DOMAIN-SUFFIX,applog.zijieapi.com,REJECT
+DOMAIN-SUFFIX,log.zijieapi.com,REJECT
+DOMAIN-SUFFIX,dm.toutiao.com,REJECT
+DOMAIN-SUFFIX,monsetting.toutiao.com,REJECT
+DOMAIN-SUFFIX,tobapplog.ctobsnssdk.com,REJECT
+DOMAIN-SUFFIX,toblog.ctobsnssdk.com,REJECT
+DOMAIN-SUFFIX,success.ctobsnssdk.com,REJECT
+
+# ============================================================
+# 十、白名单保护（置于插件底部；请将本插件排在其他通用去广告插件之前）
+# ============================================================
+DOMAIN-SUFFIX,reading.snssdk.com,DIRECT
+DOMAIN-SUFFIX,is.snssdk.com,DIRECT
+DOMAIN-SUFFIX,gecko.snssdk.com,DIRECT
+DOMAIN-SUFFIX,qznovelvod.com,DIRECT
+DOMAIN-SUFFIX,fqnovelvod.com,DIRECT
+DOMAIN-SUFFIX,fqnovelpic.com,DIRECT
+DOMAIN-SUFFIX,fqnovelstatic.com,DIRECT
+DOMAIN-SUFFIX,fqnovel.com,DIRECT
+DOMAIN,p3-novel.byteimg.com,DIRECT
+DOMAIN,p6-novel.byteimg.com,DIRECT
+DOMAIN,p9-novel.byteimg.com,DIRECT
+DOMAIN-SUFFIX,p3-novel-sign.byteimg.com,DIRECT
+DOMAIN-SUFFIX,p6-novel-sign.byteimg.com,DIRECT
+DOMAIN-SUFFIX,p9-novel-sign.byteimg.com,DIRECT
+
+[Rewrite]
+# ============================================================
+# MITM 重写层（优先于 [Rule] 执行，消除阅读页裂图与推广页）
+# ============================================================
+# 1. 广告图片 / 推广素材 -> 返回 1×1 透明图（消除裂图/白框）
+^https?:\/\/[^\/]*-ad-sign\.byteimg\.com\/ reject-img
+^https?:\/\/[^\/]*mgsdk-sign\.byteimg\.com\/ reject-img
+^https?:\/\/[^\/]*luckycat\.byteimg\.com\/ reject-img
+^https?:\/\/[^\/]+\.pglstatp-toutiao\.com\/(obj|img)\/(ad-app-package|ad|web\.business\.image)\/ reject-img
+^https?:\/\/[^\/]+\.pglstatp-toutiao\.com\/(ad-app-package|ad)\/ reject-img
+^https?:\/\/[^\/]+\.pglstatp-toutiao\.com\/obj\/ad-site-adstyle-public\/ reject-img
+# 深度版增强：仅针对 fqnovelpic.com 下的广告物料目录，不影响书籍封面与插图
+^https?:\/\/[^\/]*fqnovelpic\.com\/obj\/(tomato|novel-ad|ad)\/ reject-img
+
+# 2. 广告渲染器 / 推广活动页 / 广告视频流
+^https?:\/\/[^\/]+\.pglstatp-toutiao\.com\/obj\/ad-pattern\/renderer reject-dict
+^https?:\/\/([^\/]+\.)?dailygn\.com\/ reject-200
+^https?:\/\/[^\/]+\.pglstatp-toutiao\.com\/.+\/toutiao\.mp4 reject
+^https?:\/\/[^\/]*-reading-ad\.qznovelvod\.com\/ reject
+
+[Script]
+# ============================================================
+# 结构化空列表 JSON 响应层（让阅读器走 list empty 正常分支，防 defaultAd 空白页）
+# ============================================================
+# 1. 阅读流插页 / 底部 Banner / 联盟召回 / 聚合广告
+http-request ^https?:\/\/ad\.zijieapi\.com\/api\/ad\/v1\/(banner|patch|aggregate|recall_ads|byte_union|live_cmm) script-path=https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Plugins/Scripts/DragonRead__sweliar__empty_ad.js, requires-body=false, timeout=10, tag=番茄阅读流广告空列表
+
+# 2. 开屏广告 & 穿山甲联盟直投
+http-request ^https?:\/\/ad\.zijieapi\.com\/api\/ad\/(splash\/|v2\/ack\/splash|union\/sdk\/get_ads) script-path=https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Plugins/Scripts/DragonRead__sweliar__empty_ad.js, requires-body=false, timeout=10, tag=番茄开屏与联盟广告空列表
+
+# 3. 激励视频 / 听书领时长接口（默认放行，可在插件参数中开启拦截）
+http-request ^https?:\/\/ad\.zijieapi\.com\/api\/(ad\/v1\/(inspire|inspire_preload|inspire_send)|incentive\/) script-path=https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Plugins/Scripts/DragonRead__sweliar__empty_ad.js, requires-body=false, timeout=10, enable={block_inspire}, tag=番茄激励广告接口
+
+# 4. 预加载广告接口
+http-request ^https?:\/\/ib\.snssdk\.com\/api\/ad\/ script-path=https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Plugins/Scripts/DragonRead__sweliar__empty_ad.js, requires-body=false, timeout=10, tag=番茄预加载广告空列表
+
+# 5. 字节广告计费接口 & 穿山甲 SDK
+http-request ^https?:\/\/ads\d*-normal[^\/]*\.zijieapi\.com\/ script-path=https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Plugins/Scripts/DragonRead__sweliar__empty_ad.js, requires-body=false, timeout=10, tag=字节广告计费空列表
+http-request ^https?:\/\/[^\/]+\.pangolin-sdk-toutiao[^\/]*\.com\/api\/ad\/ script-path=https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Plugins/Scripts/DragonRead__sweliar__empty_ad.js, requires-body=false, timeout=10, tag=穿山甲SDK空列表
+
+# 6. 深度版增强：番茄商业化接口（精确路径，绝不碰 /reading/reader/full、batch_full、bookapi、crypt）
+http-request ^https?:\/\/reading\.snssdk\.com\/reading\/(commerceapi\/(ad\/|chapter_end\/resource|game_center\/)|reader\/(banner\/mget|bonus\/)) script-path=https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Plugins/Scripts/DragonRead__sweliar__empty_ad.js, requires-body=false, timeout=10, enable={block_commerce}, tag=番茄章末卡与底部Banner
+http-request ^https?:\/\/reading\.snssdk\.com\/reading\/reader\/(recommend\/(item|book|lost_item)|book\/lastpage\/recommend) script-path=https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Plugins/Scripts/DragonRead__sweliar__empty_ad.js, requires-body=false, timeout=10, enable={block_recommend}, tag=番茄书末猜你喜欢
+
+[Mitm]
+# 深度版额外包含 reading.snssdk.com 与 fqnovelpic.com；若正文加载异常，请停用本插件并改用标准版
+hostname = ad.zijieapi.com, ib.snssdk.com, reading.snssdk.com, fqnovelpic.com, *.fqnovelpic.com, ads3-normal*.zijieapi.com, ads5-normal*.zijieapi.com, *-ad-sign.byteimg.com, *mgsdk-sign.byteimg.com, *luckycat.byteimg.com, dailygn.com, *.dailygn.com, *.pglstatp-toutiao.com, *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao-b.com, api-access.pangolin-sdk-toutiao1.com, api-access.pangolin-sdk-toutiao2.com, api-access.pangolin-sdk-toutiao3.com, api-access.pangolin-sdk-toutiao4.com, api-access.pangolin-sdk-toutiao5.com, *-reading-ad.qznovelvod.com

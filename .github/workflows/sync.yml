@@ -1,0 +1,89 @@
+name: sync-rules
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync-rules
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e Sources/Packaging
+      - name: Cache upstream HTTP
+        uses: actions/cache@v4
+        with:
+          path: .cache/http
+          # actions/cache never overwrites a key, so a fixed key would restore
+          # the first snapshot forever. A per-run key plus restore-keys keeps a
+          # rolling cache of the latest ETags and bodies.
+          key: http-${{ hashFiles('Sources/Config/sources.yaml', 'Sources/Packaging/pyproject.toml') }}-${{ github.run_id }}
+          restore-keys: |
+            http-${{ hashFiles('Sources/Config/sources.yaml', 'Sources/Packaging/pyproject.toml') }}-
+            http-
+      - name: Test
+        run: python -m unittest discover -s Sources/Tests -v
+      - name: Snapshot previous Dist
+        run: cp -r Dist "$RUNNER_TEMP/previous-dist"
+      - name: Build raw rules
+        # Write the raw baseline outside Dist/: audit/repair then see the exact
+        # candidate build, and a failed run leaves the committed Dist untouched.
+        # Warnings (e.g. one stale cache source) must not abort before repair;
+        # hard errors still exit 1, and the final strict rebuild is the gate.
+        run: python -m Sources.Core --out "$RUNNER_TEMP/raw-dist" --ignore-auto-exclude
+      - name: Audit rules
+        continue-on-error: true
+        run: python -m Sources.Core.audit --dist "$RUNNER_TEMP/raw-dist" --strict --json > "$RUNNER_TEMP/audit-report.json"
+      - name: Reconcile auto excludes
+        run: python -m Sources.Core.repair --report "$RUNNER_TEMP/audit-report.json" --dist "$RUNNER_TEMP/raw-dist" --previous-dist "$RUNNER_TEMP/previous-dist"
+      - name: Rebuild rules
+        run: python -m Sources.Core --strict
+      - name: Verify rules
+        run: python -m Sources.Core.audit --dist Dist --strict
+      - name: Sync README rule counts
+        run: python -m Sources.Core.readme_counts
+      - name: Mirror plugins
+        # Also rebuilds JDPure and AppleFlow, and refreshes local plugins.
+        run: python -m Sources.Core.plugins --base-url "https://raw.githubusercontent.com/${{ github.repository }}/main" --hub-json Plugins/hub-manifest.json
+      - name: Merge upstream plugins
+        # Replaces Keli same-name bodies with Xingjiu/Hey/devchristian/sweliar/msdogo
+        # upstreams for the Loon.lcf subset, mirrors JS/resources and rewrites
+        # merge-report.json.
+        run: python -m Sources.Core.plugin_merge --base-url "https://raw.githubusercontent.com/${{ github.repository }}/main"
+      - name: Localize plugin scripts
+        # Moves every remote JS and jq/mock resource referenced by Plugins/*.lpx
+        # into Plugins/Scripts or Plugins/Resources and rewrites plugin URLs.
+        run: python -m Sources.Core.plugin_scripts --base-url "https://raw.githubusercontent.com/${{ github.repository }}/main"
+      - name: Summarize changes
+        run: |
+          git add Dist Plugins Sources/Config/auto-exclude.yaml README.md
+          python -m Sources.Core.sync_summary
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Dist Plugins Sources/Config/auto-exclude.yaml README.md
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "chore: sync rules and plugins"
+          # A manual push may land on main while this run is building; replay
+          # our data-only commit on the latest tip and fail safely on conflict.
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

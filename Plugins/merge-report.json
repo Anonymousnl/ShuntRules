@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "upstreams": {
+    "kelee": "https://hub.kelee.one/",
+    "xingjiu": "https://github.com/xingjiu29/XinG9",
+    "hey": "https://github.com/Hey-sayiwanna/Surge-Modules",
+    "devchristian": "https://github.com/devchristian1337/loon-plugins",
+    "sweliar": "https://github.com/sweliar/loon-fanqie-adblock",
+    "msdogo": "https://github.com/msdogo/loon-plugins"
+  },
+  "retired": {
+    "JDWaimai_remove_ads.lpx": "JDPure.lpx",
+    "JD_remove_ads.lpx": "JDPure.lpx"
+  },
+  "errors": {},
+  "apps": {
+    "Amap_remove_ads.lpx": {
+      "name": "高德地图去广告",
+      "kind": "merged",
+      "primary": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.plugin",
+      "templates": [
+        "https://hub.kelee.one/plugins/Amap_remove_ads.lpx"
+      ],
+      "sources": [
+        {
+          "tag": "hey",
+          "url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.plugin",
+          "kind": "primary",
+          "updated_at": "2026-12-26T15:59:40Z"
+        },
+        {
+          "tag": "keli",
+          "url": "https://hub.kelee.one/plugins/Amap_remove_ads.lpx",
+          "kind": "template",
+          "updated_at": "2026-10-20T04:06:08Z"
+        }
+      ],
+      "kept": {
+        "primary": 10,
+        "template": 0
+      },
+      "dropped": {},
+      "dropped_examples": {},
+      "warnings": [],
+      "scripts": [
+        "Plugins/Scripts/Amap__hey__AmapPure.js"
+      ],
+      "date": "2026-12-26 00:00:00",
+      "changed": false,
+      "sha256": "d4b960cf4eb036236a933bbe7c947f2840cdea4c4aa295ec9fcda8ada2dafb23",
+      "size": 2654
+    },
+    "Cainiao_remove_ads.lpx": {
+      "name": "菜鸟去广告",
+      "kind": "merged",
+      "primary": "https://raw.githubusercontent.com/xingjiu29/Cainiao/main/Cainiao.plugin",
+      "templates": [
+        "https://hub.kelee.one/plugins/Cainiao_remove_ads.lpx"
+      ],
+      "sources": [
+        {
+          "tag": "xingjiu",
+          "url": "https://raw.githubusercontent.com/xingjiu29/Cainiao/main/Cainiao.plugin",
+          "kind": "primary",
+          "updated_at": "2026-12-27T00:37:11Z"
+        },
+        {
+          "tag": "keli",
+          "url": "https://hub.kelee.one/plugins/Cainiao_remove_ads.lpx",
+          "kind": "template",
+          "updated_at": "2026-10-02T05:57:49Z"
+        }
+      ],
+      "kept": {
+        "primary": 72,
+        "template": 0
+      },
+      "dropped": {},
+      "dropped_examples": {},
+      "warnings": [],
+      "scripts": [
+        "Plugins/Scripts/Cainiao__xingjiu__Cainiao.js"
+      ],
+      "date": "2026-12-27 22:24:03",
+      "changed": false,
+      "sha256": "df5673f55fa94ed1e0d73a7f83730dffc3b13db78d7698fc1b33093e0306802e",
+      "size": 15391
+    },
+    "DragonRead_remove_ads.lpx": {
+      "name": "番茄小说去广告",
+      "kind": "merged",
+      "primary": "https://raw.githubusercontent.com/sweliar/loon-fanqie-adblock/main/FanqieNovel_AdBlock_Pro.lpx",
+      "templates": [
+        "https://hub.kelee.one/plugins/DragonRead_remove_ads.lpx"
+      ],
+      "sources": [
+        {
+          "tag": "sweliar",
+          "url": "https://raw.githubusercontent.com/sweliar/loon-fanqie-adblock/main/FanqieNovel_AdBlock_Pro.lpx",
+          "kind": "primary",
+          "updated_at": "2026-12-14T12:55:50Z"
+        },
+        {
+          "tag": "keli",
+          "url": "https://hub.kelee.one/plugins/DragonRead_remove_ads.lpx",
+          "kind": "template",
+          "updated_at": "2026-10-02T05:57:49Z"
+        }
+      ],
+      "kept": {
+        "primary": 148,
+        "template": 0
+      },
+      "dropped": {},
+      "dropped_examples": {},
+      "warnings": [],
+      "scripts": [
+        "Plugins/Scripts/DragonRead__sweliar__empty_ad.js"
+      ],
+      "date": "2026-12-14 21:00:00",
+      "changed": false,
+      "notes": "主上游为 sweliar/loon-fanqie-adblock 的 Pro 版；沿用可莉外壳字段；正文规则、重写、参数与脚本保持上游原文，不再添加本地放行补丁。",
+      "sha256": "1fa753288363961e45176d9a6f0e30b628a4ec5ba60dbb087091824e24172573",
+      "size": 13897
+    },
+    "FleaMarket_remove_ads.lpx": {
+      "name": "闲鱼去广告",
+      "kind": "merged",
+      "primary": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.plugin",
+      "templates": [
+        "https://hub.kelee.one/plugins/FleaMarket_remove_ads.lpx"
+      ],
+      "sources": [
+        {
+          "tag": "hey",
+          "url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.plugin",
+          "kind": "primary",
+          "updated_at": "2026-12-26T15:48:08Z"
+        },
+        {
+          "tag": "keli",
+          "url": "https://hub.kelee.one/plugins/FleaMarket_remove_ads.lpx",
+          "kind": "template",
+          "updated_at": "2026-10-02T05:57:49Z"
+        }
+      ],
+      "kept": {
+        "primary": 31,
+        "template": 0
+      },
+      "dropped": {},
+      "dropped_examples": {},
+      "warnings": [],
+      "scripts": [
+        "Plugins/Scripts/FleaMarket__hey__XianyuPure.js"
+      ],
+      "date": "2026-12-26 00:00:00",
+      "changed": false,
+      "sha256": "fa06b44b3038f1e553ef55ac94d4643bdc52e613fbcd2b46fb8e2633381ca561",
+      "size": 3814
+    },
+    "JDPure.lpx": {
+      "name": "京东去广告",
+      "kind": "jdpure",
+      "primary": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.plugin",
+      "templates": [
+        "https://hub.kelee.one/plugins/JD_remove_ads.lpx",
+        "https://hub.kelee.one/plugins/JDWaimai_remove_ads.lpx"
+      ],
+      "sources": [
+        {
+          "tag": "hey",
+          "url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.plugin",
+          "kind": "primary",
+          "updated_at": "2026-12-31T11:15:37Z"
+        },
+        {
+          "tag": "keli",
+          "url": "https://hub.kelee.one/plugins/JD_remove_ads.lpx",
+          "kind": "template",
+          "updated_at": "2026-10-02T05:57:49Z"
+        },
+        {
+          "tag": "keli",
+          "url": "https://hub.kelee.one/plugins/JDWaimai_remove_ads.lpx",
+          "kind": "template",
+          "updated_at": "2026-10-02T05:57:49Z"
+        }
+      ],
+      "kept": {
+        "primary": 54,
+        "template": 0
+      },
+      "dropped": {},
+      "dropped_examples": {},
+      "warnings": [],
+      "scripts": [],
+      "date": "2026-12-31 19:15:37",
+      "changed": false,
+      "notes": "主上游为 Hey JDPure；沿用可莉旧京东外壳字段（名称、图标、openUrl、system 等）；作者 / 主页、loon_version、date 优先取主上游；正文与 [Mitm] / 规则保持上游原文，仅补充「我的」页保留我的工具。",
+      "sha256": "ee62457a244336838aba263e34d5bdb3df5e0275a808ae1f9d0ab3164b6c44cd",
+      "size": 7832
+    },
+    "LuckinCoffee_remove_ads.lpx": {
+      "name": "瑞幸咖啡去广告",
+      "kind": "merged",
+      "primary": "https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/main/LuckinCoffee.plugin",
+      "templates": [
+        "https://hub.kelee.one/plugins/LuckinCoffee_remove_ads.lpx"
+      ],
+      "sources": [
+        {
+          "tag": "xingjiu",
+          "url": "https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/main/LuckinCoffee.plugin",
+          "kind": "primary",
+          "updated_at": "2026-12-22T07:33:56Z"
+        },
+        {
+          "tag": "keli",
+          "url": "https://hub.kelee.one/plugins/LuckinCoffee_remove_ads.lpx",
+          "kind": "template",
+          "updated_at": "2026-10-02T05:57:49Z"
+        }
+      ],
+      "kept": {
+        "primary": 26,
+        "template": 0
+      },
+      "dropped": {},
+      "dropped_examples": {},
+      "warnings": [],
+      "scripts": [
+        "Plugins/Scripts/LuckinCoffee__xingjiu__LuckinCoffee.js"
+      ],
+      "date": "2026-12-27 22:24:03",
+      "changed": false,
+      "sha256": "b96aac6f0db9ca7708824c672de91c075996e6ac38e957b9cf4c437a3b5b4f14",
+      "size": 3591
+    },
+    "QQMusic_remove_ads.lpx": {
+      "name": "QQ音乐去广告",
+      "kind": "merged",
+      "primary": "https://raw.githubusercontent.com/msdogo/loon-plugins/main/QQMusic_Remove_Ads.lpx",
+      "templates": [
+        "https://hub.kelee.one/plugins/QQMusic_remove_ads.lpx"
+      ],
+      "sources": [
+        {
+          "tag": "msdogo",
+          "url": "https://raw.githubusercontent.com/msdogo/loon-plugins/main/QQMusic_Remove_Ads.lpx",
+          "kind": "primary",
+          "updated_at": "2026-12-30T09:34:34Z"
+        },
+        {
+          "tag": "keli",
+          "url": "https://hub.kelee.one/plugins/QQMusic_remove_ads.lpx",
+          "kind": "template",
+          "updated_at": "2026-10-02T05:57:49Z"
+        }
+      ],
+      "kept": {
+        "primary": 6,
+        "template": 0
+      },
+      "dropped": {},
+      "dropped_examples": {},
+      "warnings": [],
+      "scripts": [],
+      "date": "2026-12-30 00:00:00",
+      "changed": false,
+      "sha256": "858027b82be399ff6833d95590f2cebe9d586b063282f44e69cd6dbf0187b85a",
+      "size": 933
+    },
+    "Taobao_remove_ads.lpx": {
+      "name": "淘宝去广告",
+      "kind": "merged",
+      "primary": "https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.plugin",
+      "templates": [
+        "https://hub.kelee.one/plugins/Taobao_remove_ads.lpx"
+      ],
+      "sources": [
+        {
+          "tag": "xingjiu",
+          "url": "https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.plugin",
+          "kind": "primary",
+          "updated_at": "2026-12-29T05:26:33Z"
+        },
+        {
+          "tag": "keli",
+          "url": "https://hub.kelee.one/plugins/Taobao_remove_ads.lpx",
+          "kind": "template",
+          "updated_at": "2026-10-02T05:57:49Z"
+        }
+      ],
+      "kept": {
+        "primary": 76,
+        "template": 0
+      },
+      "dropped": {},
+      "dropped_examples": {},
+      "warnings": [],
+      "scripts": [
+        "Plugins/Scripts/Taobao__xingjiu__Taobao.js"
+      ],
+      "date": "2026-12-29 19:17:26",
+      "changed": false,
+      "sha256": "1cbb7126ea6326c8d609611814e40804bc532eef66e58800d5459ab2ce42062d",
+      "size": 11987
+    },
+    "YouTube_remove_ads.lpx": {
+      "name": "YouTube去广告",
+      "kind": "merged",
+      "primary": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/YouTube.lpx",
+      "templates": [
+        "https://hub.kelee.one/plugins/YouTube_remove_ads.lpx"
+      ],
+      "sources": [
+        {
+          "tag": "devchristian",
+          "url": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/YouTube.lpx",
+          "kind": "primary",
+          "updated_at": "2026-11-07T23:13:13Z"
+        },
+        {
+          "tag": "keli",
+          "url": "https://hub.kelee.one/plugins/YouTube_remove_ads.lpx",
+          "kind": "template",
+          "updated_at": "2026-10-02T05:57:49Z"
+        }
+      ],
+      "kept": {
+        "primary": 35,
+        "template": 0
+      },
+      "dropped": {},
+      "dropped_examples": {},
+      "warnings": [],
+      "scripts": [
+        "Plugins/Scripts/YouTube__devchristian__request.min.js",
+        "Plugins/Scripts/YouTube__devchristian__response.min.js"
+      ],
+      "date": "2026-11-07 00:00:00",
+      "changed": false,
+      "sha256": "82c5e67c5f3405f327e7df1bcf9ca6cea026830473b42e0dccef28ce2a076c3f",
+      "size": 13491
+    }
+  }
+}

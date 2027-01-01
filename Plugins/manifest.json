@@ -1,0 +1,239 @@
+{
+  "hub_manifest": "Plugins/hub-manifest.json",
+  "jdpure": {
+    "name": "JDPure",
+    "plugin": "Plugins/JDPure.lpx",
+    "plugin_source": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.plugin",
+    "date": "2026-12-31 19:15:37",
+    "changed": false,
+    "sha256": "ee62457a244336838aba263e34d5bdb3df5e0275a808ae1f9d0ab3164b6c44cd",
+    "size": 7832,
+    "scripts": [
+      {
+        "file": "Plugins/Scripts/JDPure__hey__JDPure.js",
+        "source": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js",
+        "sha256": "ded2804110749c5b5aa69f066e567672a792b346b60a1af0e9a6f2a6b0a853b1",
+        "size": 70789,
+        "version": "v31",
+        "body_sha256": "c4786f74e983480732e9d2c74750d426783f064fdfb4e23742b3fe1462b9ec89"
+      }
+    ]
+  },
+  "appleflow": {
+    "name": "AppleFlow",
+    "plugin": "Plugins/AppleFlow-SiriAI-CHA.lpx",
+    "plugin_source": "https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow-SiriAI-CHA.sgmodule",
+    "date": "2026-12-26 11:23:54",
+    "changed": false,
+    "sha256": "bcc22bac8e5f401bd4437d5c0445d03ea6aaee4063b8db6d2c6e65b24e249cc2",
+    "size": 3007,
+    "scripts": []
+  },
+  "local": [
+    {
+      "name": "扫描全能王会员",
+      "desc": "扫描全能王-解锁VIP（改写会员属性与权益接口）",
+      "tag": [
+        "功能增强"
+      ],
+      "icon": "https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Icons/App/CamScanner.png",
+      "date": "2026-12-29 00:00:00",
+      "source": "local",
+      "file": "Plugins/CamScanner_unlock.lpx",
+      "sha256": "993a32caac7b9cb1ff128780ce583a64d047535dca584d13152363f21b4ea9be",
+      "size": 972,
+      "scripts": [
+        {
+          "file": "Plugins/Scripts/CamScanner__local__CamScanner.js",
+          "version": "v11",
+          "body_sha256": "6b7370133d5d99137c55205805497d147fc82abda01257dcb24cb307e0dc9b1a",
+          "sha256": "0c19b0e51a92154d229a7216158aff24fe836a47935799d7a51d205690cecee7",
+          "size": 9904
+        }
+      ]
+    },
+    {
+      "name": "今日水印相机去广告",
+      "desc": "今日水印相机_移除横幅、开屏与穿山甲广告素材及接口；素材规则按域名全局生效，可能误伤同 CDN 其他 App",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Icons/App/Watermark.png",
+      "date": "2026-12-29 00:00:00",
+      "source": "local",
+      "file": "Plugins/Watermark_remove_ads.lpx",
+      "sha256": "fb18544714dfa3d99b4a767222e5dc15b3510d823b7e9915ffbaa5445a33c3b6",
+      "size": 2030,
+      "scripts": []
+    }
+  ],
+  "merged": [
+    {
+      "name": "高德地图去广告",
+      "file": "Plugins/Amap_remove_ads.lpx",
+      "kind": "merged",
+      "primary": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.plugin",
+      "templates": [
+        "https://hub.kelee.one/plugins/Amap_remove_ads.lpx"
+      ],
+      "date": "2026-12-26 00:00:00",
+      "changed": false,
+      "sha256": "d4b960cf4eb036236a933bbe7c947f2840cdea4c4aa295ec9fcda8ada2dafb23",
+      "size": 2654,
+      "scripts": [
+        {
+          "file": "Plugins/Scripts/Amap__hey__AmapPure.js",
+          "source": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v8.js",
+          "sha256": "1e95b7f7051029d7c890508174c0ecb14e4968b41d2d45d4fb711763ad1c0bb1",
+          "size": 13503
+        }
+      ]
+    },
+    {
+      "name": "菜鸟去广告",
+      "file": "Plugins/Cainiao_remove_ads.lpx",
+      "kind": "merged",
+      "primary": "https://raw.githubusercontent.com/xingjiu29/Cainiao/main/Cainiao.plugin",
+      "templates": [
+        "https://hub.kelee.one/plugins/Cainiao_remove_ads.lpx"
+      ],
+      "date": "2026-12-27 22:24:03",
+      "changed": false,
+      "sha256": "df5673f55fa94ed1e0d73a7f83730dffc3b13db78d7698fc1b33093e0306802e",
+      "size": 15391,
+      "scripts": [
+        {
+          "file": "Plugins/Scripts/Cainiao__xingjiu__Cainiao.js",
+          "source": "https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js",
+          "sha256": "ea3245a742f97b077a2f460ce3b1d30b410e0d0dd19dd0d0468e494f6f9846ce",
+          "size": 34731
+        }
+      ]
+    },
+    {
+      "name": "番茄小说去广告",
+      "file": "Plugins/DragonRead_remove_ads.lpx",
+      "kind": "merged",
+      "primary": "https://raw.githubusercontent.com/sweliar/loon-fanqie-adblock/main/FanqieNovel_AdBlock_Pro.lpx",
+      "templates": [
+        "https://hub.kelee.one/plugins/DragonRead_remove_ads.lpx"
+      ],
+      "date": "2026-12-14 21:00:00",
+      "changed": false,
+      "sha256": "1fa753288363961e45176d9a6f0e30b628a4ec5ba60dbb087091824e24172573",
+      "size": 13897,
+      "scripts": [
+        {
+          "file": "Plugins/Scripts/DragonRead__sweliar__empty_ad.js",
+          "source": "https://raw.githubusercontent.com/sweliar/loon-fanqie-adblock/main/scripts/empty_ad.js",
+          "sha256": "fd8bb56a449c4ca3e19b320c73eb659f16832f261acca087723d7eb2326c8ec8",
+          "size": 739
+        }
+      ]
+    },
+    {
+      "name": "闲鱼去广告",
+      "file": "Plugins/FleaMarket_remove_ads.lpx",
+      "kind": "merged",
+      "primary": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.plugin",
+      "templates": [
+        "https://hub.kelee.one/plugins/FleaMarket_remove_ads.lpx"
+      ],
+      "date": "2026-12-26 00:00:00",
+      "changed": false,
+      "sha256": "fa06b44b3038f1e553ef55ac94d4643bdc52e613fbcd2b46fb8e2633381ca561",
+      "size": 3814,
+      "scripts": [
+        {
+          "file": "Plugins/Scripts/FleaMarket__hey__XianyuPure.js",
+          "source": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v10.js",
+          "sha256": "5a7f672b201479400fffa6ca5d0b0bfdaa26d6c5b91fc7fea96a929d67daf68e",
+          "size": 33352
+        }
+      ]
+    },
+    {
+      "name": "瑞幸咖啡去广告",
+      "file": "Plugins/LuckinCoffee_remove_ads.lpx",
+      "kind": "merged",
+      "primary": "https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/main/LuckinCoffee.plugin",
+      "templates": [
+        "https://hub.kelee.one/plugins/LuckinCoffee_remove_ads.lpx"
+      ],
+      "date": "2026-12-27 22:24:03",
+      "changed": false,
+      "sha256": "b96aac6f0db9ca7708824c672de91c075996e6ac38e957b9cf4c437a3b5b4f14",
+      "size": 3591,
+      "scripts": [
+        {
+          "file": "Plugins/Scripts/LuckinCoffee__xingjiu__LuckinCoffee.js",
+          "source": "https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/refs/heads/main/LuckinCoffee.js",
+          "sha256": "b9da80dc2a0a342480bb34b5fd55254ec83af4cf81877edef12bab893b8cf13d",
+          "size": 32014
+        }
+      ]
+    },
+    {
+      "name": "QQ音乐去广告",
+      "file": "Plugins/QQMusic_remove_ads.lpx",
+      "kind": "merged",
+      "primary": "https://raw.githubusercontent.com/msdogo/loon-plugins/main/QQMusic_Remove_Ads.lpx",
+      "templates": [
+        "https://hub.kelee.one/plugins/QQMusic_remove_ads.lpx"
+      ],
+      "date": "2026-12-30 00:00:00",
+      "changed": false,
+      "sha256": "858027b82be399ff6833d95590f2cebe9d586b063282f44e69cd6dbf0187b85a",
+      "size": 933,
+      "scripts": []
+    },
+    {
+      "name": "淘宝去广告",
+      "file": "Plugins/Taobao_remove_ads.lpx",
+      "kind": "merged",
+      "primary": "https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.plugin",
+      "templates": [
+        "https://hub.kelee.one/plugins/Taobao_remove_ads.lpx"
+      ],
+      "date": "2026-12-29 19:17:26",
+      "changed": false,
+      "sha256": "1cbb7126ea6326c8d609611814e40804bc532eef66e58800d5459ab2ce42062d",
+      "size": 11987,
+      "scripts": [
+        {
+          "file": "Plugins/Scripts/Taobao__xingjiu__Taobao.js",
+          "source": "https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js",
+          "sha256": "579dfe69d96cf9140866db6591ada7e7aa2f652e8628f150f532253db4deaf9d",
+          "size": 42154
+        }
+      ]
+    },
+    {
+      "name": "YouTube去广告",
+      "file": "Plugins/YouTube_remove_ads.lpx",
+      "kind": "merged",
+      "primary": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/main/Plugins/YouTube.lpx",
+      "templates": [
+        "https://hub.kelee.one/plugins/YouTube_remove_ads.lpx"
+      ],
+      "date": "2026-11-07 00:00:00",
+      "changed": false,
+      "sha256": "82c5e67c5f3405f327e7df1bcf9ca6cea026830473b42e0dccef28ce2a076c3f",
+      "size": 13491,
+      "scripts": [
+        {
+          "file": "Plugins/Scripts/YouTube__devchristian__request.min.js",
+          "source": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/request.min.js",
+          "sha256": "b38e21806f23f5efe80344e6276ff4fd5eac296855c9508ba42bca6e705e0678",
+          "size": 109205
+        },
+        {
+          "file": "Plugins/Scripts/YouTube__devchristian__response.min.js",
+          "source": "https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/YouTube/response.min.js",
+          "sha256": "4689a316554ac68330f5642e1a5f83ed560c7445c7e1380c8a66cf3f57ec160c",
+          "size": 151382
+        }
+      ]
+    }
+  ]
+}

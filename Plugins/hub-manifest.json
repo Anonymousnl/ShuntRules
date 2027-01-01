@@ -1,0 +1,592 @@
+{
+  "hub": "https://hub.kelee.one/list.json",
+  "notice": [
+    "本站内容由可莉个人维护，与Loon官方无关。",
+    "所有插件均为Loon专用，不建议其他工具转换使用。",
+    "禁止在中国境内平台公开传播或售卖本站及本仓库内容，如有发现请向平台举报。"
+  ],
+  "banners": [
+    {
+      "name": "PluginHub",
+      "img": "IMG/Banner/PluginHub.png",
+      "url": "https://github.com/luestr/IconResource",
+      "index": 0
+    },
+    {
+      "name": "Loon",
+      "img": "IMG/Banner/Loon_ad.png",
+      "url": "https://apps.apple.com/app/loon/id1373567447",
+      "index": 1
+    }
+  ],
+  "count": 26,
+  "expected": 26,
+  "unique_plugins": 26,
+  "errors": {},
+  "stale": [],
+  "plugins": [
+    {
+      "name": "12306去广告",
+      "desc": "过滤12306应用内广告及开屏广告",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/12306.png",
+      "date": "2026-10-02 13:57:49",
+      "author": [
+        {
+          "name": "RuCu6",
+          "homepage": "https://github.com/RuCu6"
+        },
+        {
+          "name": "可莉🅥",
+          "homepage": "https://github.com/luestr/ProxyResource/blob/main/README.md"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/12306_remove_ads.lpx",
+      "file": "Plugins/12306_remove_ads.lpx",
+      "sha256": "baaf677a05cdc9158a6f2c42089121495254b257e8171b6164faa199161ff4e6",
+      "size": 1255
+    },
+    {
+      "name": "DNS防泄露",
+      "desc": "专为小白设计的DNS防泄露",
+      "tag": [
+        "DNS"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/Prevent_DNS_Leaks.png",
+      "date": "2026-10-02 13:57:49",
+      "author": [
+        {
+          "name": "非正常人类研究中心",
+          "homepage": null
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/Prevent_DNS_Leaks.lpx",
+      "file": "Plugins/Prevent_DNS_Leaks.lpx",
+      "sha256": "58b01f57ab12c3740ab0e6afecea019d5633bdec8f273340e371c387bce1b23e",
+      "size": 1258
+    },
+    {
+      "name": "HTTPDNS拦截器",
+      "desc": "此插件是所有去广告插件的依赖，拦截常见的HTTPDNS服务，以确保这些请求都能够在Loon的DNS框架下工作。",
+      "tag": [
+        "去广告",
+        "依赖"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/HTTPDNS.png",
+      "date": "2026-10-02 13:57:49",
+      "author": [
+        {
+          "name": "可莉🅥",
+          "homepage": "https://github.com/luestr/ProxyResource/blob/main/README.md"
+        },
+        {
+          "name": "VirgilClyne",
+          "homepage": "https://github.com/VirgilClyne"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/Block_HTTPDNS.lpx",
+      "file": "Plugins/Block_HTTPDNS.lpx",
+      "sha256": "121db1b6eba68c58f1af986f67a1f0fe4d2c473562cadfbc84f53351fc770747",
+      "size": 14646
+    },
+    {
+      "name": "QQ链接解锁",
+      "desc": "解除QQ内访问非白名单之外的地址提示停止访问该页面的限制，并移除跟踪参数，使用前需要清除QQ的缓存数据。",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/QQ.png",
+      "date": "2026-10-02 13:57:49",
+      "author": [
+        {
+          "name": "可莉🅥",
+          "homepage": "https://github.com/luestr/ProxyResource/blob/main/README.md"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/QQ_Redirect.lpx",
+      "file": "Plugins/QQ_Redirect.lpx",
+      "sha256": "7fb23ff9858f599247bad1aaae95121d91e726eab9ed8d851102bde4748ef9f4",
+      "size": 1879
+    },
+    {
+      "name": "QQ音乐去广告",
+      "desc": "去除QQ音乐开屏广告、音频贴片与页面广告，不影响听歌与歌单加载",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/QQMusic.png",
+      "date": "2026-12-30 00:00:00",
+      "author": [
+        {
+          "name": "msdogo",
+          "homepage": "https://github.com/msdogo/loon-plugins"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/QQMusic_remove_ads.lpx",
+      "file": "Plugins/QQMusic_remove_ads.lpx",
+      "sha256": "858027b82be399ff6833d95590f2cebe9d586b063282f44e69cd6dbf0187b85a",
+      "size": 933,
+      "scripts": []
+    },
+    {
+      "name": "YouTube去广告",
+      "desc": "Removes ads from the YouTube app (feed, search, Shorts and player), optional background playback, Shorts shelves and bottom bar buttons hiding, manual or remote channel blocklist, subtitle translation to zh-CN or en-US. Logging captures media response headers only by default, full sampling may add delay. Requires MITM with a trusted certificate.",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/YouTube.png",
+      "date": "2026-11-07 00:00:00",
+      "author": [
+        {
+          "name": "devchristian1337",
+          "homepage": "https://github.com/devchristian1337/loon-plugins"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/YouTube_remove_ads.lpx",
+      "file": "Plugins/YouTube_remove_ads.lpx",
+      "sha256": "82c5e67c5f3405f327e7df1bcf9ca6cea026830473b42e0dccef28ce2a076c3f",
+      "size": 13491,
+      "scripts": [
+        {
+          "file": "Plugins/Scripts/YouTube__devchristian__request.min.js",
+          "sha256": "b38e21806f23f5efe80344e6276ff4fd5eac296855c9508ba42bca6e705e0678",
+          "size": 109205
+        },
+        {
+          "file": "Plugins/Scripts/YouTube__devchristian__response.min.js",
+          "sha256": "4689a316554ac68330f5642e1a5f83ed560c7445c7e1380c8a66cf3f57ec160c",
+          "size": 151382
+        }
+      ]
+    },
+    {
+      "name": "可莉广告过滤器",
+      "desc": "可莉自用的广告过滤器",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/KeLee.png",
+      "date": "2026-10-02 13:57:49",
+      "author": [
+        {
+          "name": "可莉🅥",
+          "homepage": "https://github.com/luestr/ProxyResource/blob/main/README.md"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/Remove_ads_by_keli.lpx",
+      "file": "Plugins/Remove_ads_by_keli.lpx",
+      "sha256": "0f541fc05f5157bbc663c1b7d6cd345b9187b924da1b1853485b9c16eeb712da",
+      "size": 13729
+    },
+    {
+      "name": "哔哩哔哩去广告",
+      "desc": "过滤哔哩哔哩广告、移除青少年模式弹窗和交互式弹幕、移除无用功能和链接跟踪参数，增加空降助手以便跳过视频中插入的广告。此插件仅建议iOS 15以上设备使用，且必须启用MitM-over-HTTP/2功能。\\n\\n空降助手是第三方提供的功能，依赖于Android版空降助手的服务器数据运作，可能会存在不准确或者失效的问题，此功能与哔哩哔哩官方无关。",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/Bilibili.png",
+      "date": "2026-10-02 13:57:49",
+      "author": [
+        {
+          "name": "kokoryh",
+          "homepage": "https://github.com/kokoryh"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/Bilibili_remove_ads.lpx",
+      "file": "Plugins/Bilibili_remove_ads.lpx",
+      "sha256": "dc6b28a8d89642c6aa429dbf7f2eb5172715e0f183849df7dffda5479b4a1000",
+      "size": 8755
+    },
+    {
+      "name": "小红书去广告",
+      "desc": "过滤信息流推广，移除图片及视频水印，如有异常，请先清除缓存再尝试。",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/RedPaper.png",
+      "date": "2026-10-02 13:57:49",
+      "author": [
+        {
+          "name": "RuCu6",
+          "homepage": "https://github.com/RuCu6"
+        },
+        {
+          "name": "fmz200",
+          "homepage": "https://github.com/fmz200"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/RedPaper_remove_ads.lpx",
+      "file": "Plugins/RedPaper_remove_ads.lpx",
+      "sha256": "7a81cbb22209f323f8677ad453f840ef73e6dc38736f480cac2af1854c1b1b06",
+      "size": 5561
+    },
+    {
+      "name": "广告平台拦截器",
+      "desc": "此插件是所有去广告插件的依赖，只针对广告平台处理。你依然需要安装其他去广告插件来搭配使用，并确保此插件始终排序在顶部。\\n\\n支持拦截腾讯、字节跳动、快手、百度、邑盟、倍孜、艾狄墨搏、袤博、极光、个推、友盟、阿里巴巴、阿里妈妈、阿里百川、超级汇川、优比客思、秒针、网易、美团、小米、京东、天目、讯飞、泛连、锐讯灵通、聚次方、美数、嗨量、维快网络、变现猫、章鱼、分秒、泰之菩、翼信、快易、数萤技术、方麟、益起、上量优选、新义互联、腾云天下、布里奇、塔酷、丽声、推啊、旺脉、新度博望、新多广告、快易科技、封狐信息、互裕科技、旺脉信息、佳量动力、享点科技、游昆信息、小川科技、旺脉科技、萃弈、泛为、米漫、易量跃动、秒针、贵士移动、星讯、倍业科技、创聚科技、硬核聚视、数因科技、芒拓网络、上海领页、神蓍科技、酷盈、凡提科技、亿帆、作业帮、畅行未来、华夏乐游、邑维、趣小猫、极准网络、元气智广、Google、SupersonicAds、APPSAD、Adjust、Sigmob、TradPlus、Fancy、MedPro、AppLovin、Unity3D、Tapjoy、Liftoff、Vungle、Moloco、Smadex、Tapad、Appier、InMobi、AppsFlyer、AppLovin、Moloco、RayJump、RixEngine、Amazon、Skarb、Amplitude、ToBid、UMS等广告平台的广告请求，更适合iOS平台的应用。",
+      "tag": [
+        "去广告",
+        "依赖"
+      ],
+      "icon": "https://hub.kelee.one/icons/website/TencentAd.png",
+      "date": "2026-10-02 13:57:49",
+      "author": [
+        {
+          "name": "可莉🅥",
+          "homepage": "https://github.com/luestr/ProxyResource/blob/main/README.md"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/BlockAdvertisers.lpx",
+      "file": "Plugins/BlockAdvertisers.lpx",
+      "sha256": "4776093134c9aee79f3133475ce463718c7358d809ce8139130be2d189ef381d",
+      "size": 17879
+    },
+    {
+      "name": "微信公众号去广告",
+      "desc": "过滤微信公众号广告",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/Weixin.png",
+      "date": "2026-10-02 13:57:49",
+      "author": [
+        {
+          "name": "RuCu6",
+          "homepage": "https://github.com/RuCu6"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/Weixin_Official_Accounts_remove_ads.lpx",
+      "file": "Plugins/Weixin_Official_Accounts_remove_ads.lpx",
+      "sha256": "c689560f35574d9d5ae405378e9748ea6ea92a8340e7fd1a26d8b7b6824ba42c",
+      "size": 1179
+    },
+    {
+      "name": "微信外部链接解锁",
+      "desc": "解锁微信外部链接访问限制，跳过中间界面。支付宝链接、被封禁链接进行通知弹窗跳转，在微信中用快照显示被封禁的链接（可选），在微信中进行强制重定向（可选），群聊及扫码均可使用，可选项可在脚本的2~3行更改，也可在BoxJs中更改。",
+      "tag": [
+        "功能增强"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/Weixin.png",
+      "date": "2026-10-02 13:57:49",
+      "author": [
+        {
+          "name": "zZPiglet",
+          "homepage": "https://github.com/zZPiglet"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/Weixin_external_links_unlock.lpx",
+      "file": "Plugins/Weixin_external_links_unlock.lpx",
+      "sha256": "1e63560fd344cc3ec375824dbc743b7c5f3ee4eadf7bc281246be0026c795a4d",
+      "size": 1050
+    },
+    {
+      "name": "微信小程序去广告",
+      "desc": "收录常用小程序的去广告，作者署名在插件内。",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/WeixinMiniPrograms.png",
+      "date": "2026-10-02 13:57:49",
+      "author": [
+        {
+          "name": "可莉🅥",
+          "homepage": "https://github.com/luestr/ProxyResource/blob/main/README.md"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/WexinMiniPrograms_Remove_ads.lpx",
+      "file": "Plugins/WexinMiniPrograms_Remove_ads.lpx",
+      "sha256": "27a7bba688ca5e71ccb81934642a42bdef60af7399242880af2d8e5557a3b003",
+      "size": 24600
+    },
+    {
+      "name": "斗鱼去广告",
+      "desc": "移除开屏、首页视频流、首页轮播图广告，移除直播间悬浮窗。",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/Douyu.png",
+      "date": "2026-10-02 13:57:49",
+      "author": [
+        {
+          "name": "可莉🅥",
+          "homepage": "https://github.com/luestr/ProxyResource/blob/main/README.md"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/Douyu_remove_ads.lpx",
+      "file": "Plugins/Douyu_remove_ads.lpx",
+      "sha256": "124acaeb08b5ebb584199292e95c31c8b07bd67bea479203ec92702c543c2d24",
+      "size": 2163
+    },
+    {
+      "name": "淘宝去广告",
+      "desc": "移除开屏广告与弹窗广告 移除「首页」金刚区图标栏、信息流广告与营销卡片、支持自定义顶栏频道 移除底栏视频角标 移除「消息页」AI购物助手、移除购物车底部瀑布流 精简「我的」页面 移除「搜索页」搜索发现、热搜榜与搜索框滚动热词 移除商详页底部促销词条、SKU顶部保障等浮条、顶部搜索框滚动词及底部看了又看瀑布流 移除下单确认页顶部轮播与顺手买 精简闪购页 移除菜鸟驿站底部瀑布流、服务调研悬浮球与身份码页面横幅广告及底部引流条 移除订单列表(全部/待付款/待发货/待收货)、待付款详情页、支付成功页、收藏底部你可能还喜欢商品瀑布流；已兼容淘宝全球版",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/Taobao.png",
+      "date": "2026-12-29 19:17:26",
+      "author": [
+        {
+          "name": "杏九",
+          "homepage": "https://github.com/xingjiu29/XinG9"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/Taobao_remove_ads.lpx",
+      "file": "Plugins/Taobao_remove_ads.lpx",
+      "sha256": "1cbb7126ea6326c8d609611814e40804bc532eef66e58800d5459ab2ce42062d",
+      "size": 11987,
+      "scripts": [
+        {
+          "file": "Plugins/Scripts/Taobao__xingjiu__Taobao.js",
+          "sha256": "579dfe69d96cf9140866db6591ada7e7aa2f652e8628f150f532253db4deaf9d",
+          "size": 42154
+        }
+      ]
+    },
+    {
+      "name": "滴滴去广告",
+      "desc": "移除开屏广告、弹窗广告、横幅推广，精简我的页面。",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/DiDi.png",
+      "date": "2026-10-02 13:57:49",
+      "author": [
+        {
+          "name": "可莉🅥",
+          "homepage": "https://github.com/luestr/ProxyResource/blob/main/README.md"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/DiDi_remove_ads.lpx",
+      "file": "Plugins/DiDi_remove_ads.lpx",
+      "sha256": "509a1344058caf6f5d5ae7713c4c9e50139da970a4bc1eddecc23d1a46564414",
+      "size": 7951
+    },
+    {
+      "name": "瑞幸咖啡去广告",
+      "desc": "移除开屏广告、首页/菜单页弹窗、我的页促销双卡与横幅广告、菜单页分类间横幅广告、新人/AR营销弹窗、任务推送条、跑马灯及底栏「特惠」角标；支持自定义隐藏首页中部促销三卡片、AI Lucky 悬浮球、首页底部即享商品瀑布流、我的页小幸运、礼品卡及咖啡日历",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/LuckinCoffee.png",
+      "date": "2026-12-27 22:24:03",
+      "author": [
+        {
+          "name": "杏九",
+          "homepage": "https://github.com/xingjiu29/XinG9"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/LuckinCoffee_remove_ads.lpx",
+      "file": "Plugins/LuckinCoffee_remove_ads.lpx",
+      "sha256": "b96aac6f0db9ca7708824c672de91c075996e6ac38e957b9cf4c437a3b5b4f14",
+      "size": 3591,
+      "scripts": [
+        {
+          "file": "Plugins/Scripts/LuckinCoffee__xingjiu__LuckinCoffee.js",
+          "sha256": "b9da80dc2a0a342480bb34b5fd55254ec83af4cf81877edef12bab893b8cf13d",
+          "size": 32014
+        }
+      ]
+    },
+    {
+      "name": "番茄小说去广告",
+      "desc": "在标准稳定版基础上，额外对 reading.snssdk.com 商业化软广路径（章末商品卡/游戏卡/底部 Banner/书末推荐）与 fqnovelpic.com 广告图路径做精确 MITM 净化，并全部提供独立开关。注意：与标准版二选一，切勿同时启用；如遇正文加载异常请先关闭「商业化软广」开关或换回标准版。",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/DragonRead.png",
+      "date": "2026-12-14 21:00:00",
+      "author": [
+        {
+          "name": "sweliar",
+          "homepage": "https://github.com/sweliar/loon-fanqie-adblock"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/DragonRead_remove_ads.lpx",
+      "file": "Plugins/DragonRead_remove_ads.lpx",
+      "sha256": "1fa753288363961e45176d9a6f0e30b628a4ec5ba60dbb087091824e24172573",
+      "size": 13897,
+      "scripts": [
+        {
+          "file": "Plugins/Scripts/DragonRead__sweliar__empty_ad.js",
+          "sha256": "fd8bb56a449c4ca3e19b320c73eb659f16832f261acca087723d7eb2326c8ec8",
+          "size": 739
+        }
+      ]
+    },
+    {
+      "name": "百度网页去广告",
+      "desc": "移除百度搜索移动端网页的首页广告信息流",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/Baidu.png",
+      "date": "2026-10-02 13:57:49",
+      "author": [
+        {
+          "name": "Keywos",
+          "homepage": "https://github.com/Keywos"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/BaiduSearchWebpage_remove_ads.lpx",
+      "file": "Plugins/BaiduSearchWebpage_remove_ads.lpx",
+      "sha256": "8c9c8a9a3afab9b580f3098172659c92b1a70752b94e18b5c26f6d5302a73d7f",
+      "size": 682
+    },
+    {
+      "name": "腾讯文档去广告",
+      "desc": "移除开屏广告、首页横幅推广。",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/TXDocs.png",
+      "date": "2026-10-02 13:57:49",
+      "author": [
+        {
+          "name": "可莉🅥",
+          "homepage": "https://github.com/luestr/ProxyResource/blob/main/README.md"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/TXDocs_remove_ads.lpx",
+      "file": "Plugins/TXDocs_remove_ads.lpx",
+      "sha256": "c62d266aab24fc7f14571bdb45238a3f9aff52ddd0f884525b181cf2814ea870",
+      "size": 712
+    },
+    {
+      "name": "菜鸟去广告",
+      "desc": "已同步适配微信/支付宝小程序（菜鸟、菜鸟裹裹寄件、菜鸟集运、菜鸟驿站）；移除开屏广告、穿山甲/优量汇广告、首页信息流广告瀑布流、首页/寄件/同城闪送/裹酱全屏弹窗、首页营销图标与活动卡片、我的页推广模块、搜索页推荐卡片、寄件页横幅/悬浮挂件/AI入口/营销角标与订单列表推广",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/Cainiao.png",
+      "date": "2026-12-27 22:24:03",
+      "author": [
+        {
+          "name": "杏九",
+          "homepage": "https://github.com/xingjiu29/XinG9"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/Cainiao_remove_ads.lpx",
+      "file": "Plugins/Cainiao_remove_ads.lpx",
+      "sha256": "df5673f55fa94ed1e0d73a7f83730dffc3b13db78d7698fc1b33093e0306802e",
+      "size": 15391,
+      "scripts": [
+        {
+          "file": "Plugins/Scripts/Cainiao__xingjiu__Cainiao.js",
+          "sha256": "ea3245a742f97b077a2f460ce3b1d30b410e0d0dd19dd0d0468e494f6f9846ce",
+          "size": 34731
+        }
+      ]
+    },
+    {
+      "name": "金山文档去广告",
+      "desc": "移除首页横幅推广、表单收集页面推广和我的页面推广。",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/WPS_Documents.png",
+      "date": "2026-10-02 13:57:49",
+      "author": [
+        {
+          "name": "可莉🅥",
+          "homepage": "https://github.com/luestr/ProxyResource/blob/main/README.md"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/WPS_Documents_remove_ads.lpx",
+      "file": "Plugins/WPS_Documents_remove_ads.lpx",
+      "sha256": "5ffd490cf4730258c95084a9d8b7f5214e32d13dfa8e6dd60559e884db32ad38",
+      "size": 980
+    },
+    {
+      "name": "闲鱼去广告",
+      "desc": "v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/FleaMarket.png",
+      "date": "2026-12-26 00:00:00",
+      "author": [
+        {
+          "name": "Hey-sayiwanna",
+          "homepage": "https://github.com/Hey-sayiwanna/Surge-Modules"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/FleaMarket_remove_ads.lpx",
+      "file": "Plugins/FleaMarket_remove_ads.lpx",
+      "sha256": "fa06b44b3038f1e553ef55ac94d4643bdc52e613fbcd2b46fb8e2633381ca561",
+      "size": 3814,
+      "scripts": [
+        {
+          "file": "Plugins/Scripts/FleaMarket__hey__XianyuPure.js",
+          "sha256": "5a7f672b201479400fffa6ca5d0b0bfdaa26d6c5b91fc7fea96a929d67daf68e",
+          "size": 33352
+        }
+      ]
+    },
+    {
+      "name": "顺丰速运去广告",
+      "desc": "移除开屏广告、首页下拉抽屉、首页推广、应用内悬浮窗、横幅广告，移除主题，精简我的页面。",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/SF-Express.png",
+      "date": "2026-10-02 13:57:49",
+      "author": [
+        {
+          "name": "可莉🅥",
+          "homepage": "https://github.com/luestr/ProxyResource/blob/main/README.md"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/SF-Express_remove_ads.lpx",
+      "file": "Plugins/SF-Express_remove_ads.lpx",
+      "sha256": "0e53ac6d421fad7960b3c797f513e83ed428e0aa1a3bfbeaa3ddeb5aec263a75",
+      "size": 1999
+    },
+    {
+      "name": "香港抖音去广告",
+      "desc": "精简左右侧边栏、移除底栏切换，其余内容后续再完善。",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/TikTok.png",
+      "date": "2026-10-02 13:57:49",
+      "author": [
+        {
+          "name": "可莉🅥",
+          "homepage": "https://github.com/luestr/ProxyResource/blob/main/README.md"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/HKDouYin_remove_ads.lpx",
+      "file": "Plugins/HKDouYin_remove_ads.lpx",
+      "sha256": "f6689ec741571c1b1e888e495f5a43692de1883b5a24238cf4df4c49472fe3e0",
+      "size": 3155
+    },
+    {
+      "name": "高德地图去广告",
+      "desc": "v7：支持高德地图 17.06.0。新增：去掉「我的」页水豚噜噜这类活动横幅。",
+      "tag": [
+        "去广告"
+      ],
+      "icon": "https://hub.kelee.one/icons/app/Amap.png",
+      "date": "2026-12-26 00:00:00",
+      "author": [
+        {
+          "name": "Hey-sayiwanna",
+          "homepage": "https://github.com/Hey-sayiwanna/Surge-Modules"
+        }
+      ],
+      "source": "https://hub.kelee.one/plugins/Amap_remove_ads.lpx",
+      "file": "Plugins/Amap_remove_ads.lpx",
+      "sha256": "d4b960cf4eb036236a933bbe7c947f2840cdea4c4aa295ec9fcda8ada2dafb23",
+      "size": 2654,
+      "scripts": [
+        {
+          "file": "Plugins/Scripts/Amap__hey__AmapPure.js",
+          "sha256": "1e95b7f7051029d7c890508174c0ecb14e4968b41d2d45d4fb711763ad1c0bb1",
+          "size": 13503
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+#!name=AppleFlow · Siri AI (Beta) 繁体/英文 & 保留 CH/A 专项模块
+#!desc=仅面向不使用大陆简体中文 Siri、改为繁体中文（台湾）或英文以开启 iOS 27.3+ 玻璃球 Siri AI (Beta)（含仅改 RegionCode=LL 保留 CH/A 后缀）的场景。注意：若你使用大陆简体普通话 Siri 与普通话来电筛选，请勿启用本模块，改用标准版 AppleFlow-Full.sgmodule。
+#!openUrl=https://kianuni.github.io/AppleFlow/
+#!author=Kianuni[https://github.com/Kianuni/AppleFlow]
+#!tag=功能增强
+#!system=iOS, iPadOS, macOS
+#!system_version=
+#!loon_version=3.5.1(998)
+#!homepage=https://kianuni.github.io/AppleFlow/
+#!icon=https://raw.githubusercontent.com/Anonymousnl/ShuntRules/main/Icons/App/AppleFlow.png
+#!date=2026-12-26 11:23:54
+
+[Rule]
+# 1. Siri AI (Beta) 繁体（台湾）/ 英文语音与种子接口（非大陆普通话 Siri 走代理）
+DOMAIN-SUFFIX,guzzoni.apple.com,PROXY
+DOMAIN,seed.siri.apple.com,PROXY
+DOMAIN,api-siri-prod.apple.com,PROXY
+DOMAIN-SUFFIX,smoot.apple.com,PROXY
+# 2. 保留 CH/A 后缀时的区域校验与 ChatGPT 扩展地区解锁补充域
+DOMAIN,gspe1-ssl.ls.apple.com,PROXY
+DOMAIN,gs-loc-cn.apple.com,PROXY
+DOMAIN,bag.itunes.apple.com,PROXY
+DOMAIN-SUFFIX,smp-device-content.apple.com,PROXY
+DOMAIN,wps.apple.com,PROXY
+DOMAIN,ls.apple.com,PROXY
+DOMAIN,setup.icloud.com,PROXY
+# 3. Apple PCC 隐私云计算中继与外部 AI 扩展
+DOMAIN-SUFFIX,issuer.apple.com,PROXY
+DOMAIN-SUFFIX,ropes.apple.com,PROXY
+DOMAIN,mask-api.icloud.com,PROXY
+DOMAIN,mask-api.fe2.apple-dns.net,PROXY
+DOMAIN,mask.icloud.com,PROXY
+DOMAIN,mask-h2.icloud.com,PROXY
+DOMAIN,ss-cleanup-proxy-prod.us-east-1m.app.apple.com,PROXY
+DOMAIN-SUFFIX,app.apple.com,PROXY
+DOMAIN-SUFFIX,apple-relay.apple.com,PROXY
+DOMAIN,apple-relay.mask.apple-dns.net,PROXY
+DOMAIN-SUFFIX,apple-relay.cloudflare.com,PROXY
+DOMAIN,apple-carry-relay.cloudflare.com,PROXY
+DOMAIN-SUFFIX,apple-relay.fastly-edge.com,PROXY
+DOMAIN-SUFFIX,apple-relay.akamaized.net,PROXY
+DOMAIN-SUFFIX,cp4.cloudflare.com,PROXY
+DOMAIN-SUFFIX,openai.com,PROXY
+DOMAIN-SUFFIX,chatgpt.com,PROXY
+DOMAIN-SUFFIX,chat.com,PROXY
+DOMAIN-SUFFIX,sora.com,PROXY
+DOMAIN-SUFFIX,oaistatic.com,PROXY
+DOMAIN-SUFFIX,oaiusercontent.com,PROXY
+DOMAIN-SUFFIX,oaistatsig.com,PROXY
+DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net,PROXY
+DOMAIN,openai-api.arkoselabs.com,PROXY
+DOMAIN-SUFFIX,chatgpt.livekit.cloud,PROXY
+DOMAIN-SUFFIX,host.livekit.cloud,PROXY
+DOMAIN-SUFFIX,turn.livekit.cloud,PROXY
+DOMAIN,lens.google.com,PROXY
+DOMAIN-SUFFIX,gemini.google.com,PROXY
+DOMAIN,gemini.gstatic.com,PROXY
+DOMAIN,generativelanguage.googleapis.com,PROXY
+DOMAIN,proactivebackend-pa.googleapis.com,PROXY
+DOMAIN,robinfrontend-pa.googleapis.com,PROXY
+DOMAIN,aistudio.google.com,PROXY
+DOMAIN,alkalimakersuite-pa.clients6.google.com,PROXY
+DOMAIN-SUFFIX,deepmind.google,PROXY
+DOMAIN-SUFFIX,anthropic.com,PROXY
+DOMAIN-SUFFIX,claude.ai,PROXY
+DOMAIN-SUFFIX,claude.com,PROXY
+DOMAIN-SUFFIX,claudeusercontent.com,PROXY
+DOMAIN-SUFFIX,x.ai,PROXY
+DOMAIN-SUFFIX,grok.com,PROXY
